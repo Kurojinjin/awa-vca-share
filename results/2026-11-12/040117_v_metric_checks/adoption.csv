@@ -1,0 +1,9 @@
+family,sigma,zero_and_peak_missing_detected,mdd_within_target,condition1,condition2,passes,chosen_sigma_for_family
+M,0.0,False,False,False,True,False,
+M,0.05,False,False,False,True,False,
+M,0.1,False,False,False,True,False,
+M,0.25,False,False,False,False,False,
+N,0.0,False,False,False,True,False,
+N,0.05,False,False,False,True,False,
+N,0.1,False,False,False,True,False,
+N,0.25,False,False,False,False,False,

@@ -1,0 +1,13 @@
+path,replicate,arm,n_evaluations,complete,min_pairwise_distance,no_duplicates,best_monotone,best_f,all_positive,exp_log_roundtrip
+identity_hartmann,1,bo,48,True,0.01738532049269586,True,True,-3.123280717371013,,
+identity_hartmann,1,sobol,48,True,0.2000565577116008,True,True,-2.341095891100231,,
+identity_hartmann,2,bo,48,True,0.046342390199972626,True,True,-2.87337758783002,,
+identity_hartmann,2,sobol,48,True,0.19613094648019253,True,True,-2.2512007736524264,,
+identity_hartmann,3,bo,48,True,0.03657388952918572,True,True,-2.887928126101362,,
+identity_hartmann,3,sobol,48,True,0.17682571465435426,True,True,-2.2877356806914,,
+log_positive,1,bo,48,True,0.024351131243945685,True,True,0.6180792085533753,True,8.881784197001252e-16
+log_positive,1,sobol,48,True,0.2000565577116008,True,True,1.158904108899769,True,8.881784197001252e-16
+log_positive,2,bo,48,True,0.0312896311497705,True,True,0.3941712548199683,True,8.881784197001252e-16
+log_positive,2,sobol,48,True,0.19613094648019253,True,True,1.2487992263475736,True,8.881784197001252e-16
+log_positive,3,bo,48,True,0.019658345583615938,True,True,0.3733442873979427,True,8.881784197001252e-16
+log_positive,3,sobol,48,True,0.17682571465435426,True,True,1.2122643193085998,True,8.881784197001252e-16

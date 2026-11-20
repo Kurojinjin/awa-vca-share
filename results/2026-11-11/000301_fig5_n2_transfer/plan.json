@@ -1,0 +1,93 @@
+{
+ "plan": "docs/fig5_transfer_plan.md",
+ "plan_sha256": "c81721ee129381043dc88696daa3fb90ec93b4f794c8e7f16770181004fb8a72",
+ "started_jst": "2026-11-11 00:03:01",
+ "predictions": "results/2026-11-10/162034_ca_weight_compare/held_predictions.csv",
+ "previous": "results/2026-11-10/030740_ca_pathway_compare",
+ "arms": [
+  "individual",
+  "concentration"
+ ],
+ "candidates": [
+  "gated",
+  "direct"
+ ],
+ "searches": [
+  1,
+  2,
+  3
+ ],
+ "fresh_seeds": [
+  20261114,
+  20261115,
+  20261116,
+  20261117,
+  20261118
+ ],
+ "with_b1": true,
+ "concentrations": [
+  -9.0,
+  -8.0,
+  -6.0,
+  -5.0
+ ],
+ "main_metric": "mse_all（全 600 フレーム）",
+ "shape_metric": "pearson_10_30（10〜30 s）",
+ "windows": {
+  "peak": {
+   "voltage": [
+    10,
+    14
+   ],
+   "calcium": [
+    10,
+    20
+   ]
+  },
+  "pearson": [
+   10,
+   30
+  ],
+  "reference": [
+   19,
+   20
+  ]
+ },
+ "low_response": "ピーク < 3.0 × 雑音（平均波形は SEM の時間平均、個体は刺激前の SD、予測は雑音 0）。ピーク ≤ 0 も低応答",
+ "ratio": "予測 ÷ 実測（実測が低応答か 0 以下なら未定義）、理由の列つき",
+ "checks": {
+  "individual_arm": {
+   "rule": "162034 の individual の Ca の予測波形（全候補、全フレーム）が 030740 の同じキーの行と完全一致",
+   "tolerance": 0,
+   "difference": "最大の |162034 の値 − 030740 の値|"
+  },
+  "saved_mse": {
+   "rule": "保存した予測と Fig1D の held の個体平均から作り直した Ca の MSE が fold_metrics.csv の ca_mse と一致",
+   "tolerance": 1e-09,
+   "difference": "|作り直した値 / 保存値 − 1|",
+   "saved_values": "individual は 030740、concentration は 162034 の fold_metrics.csv"
+  },
+  "units": {
+   "rule": "data.load_traces の %ΔF/F0 が、CSV を pandas で読んで (x − 1)·100 とした値と一致（Fig5AB と Fig1D）",
+   "tolerance": 0,
+   "difference": "最大の |読み込んだ値 − 独立に換算した値|（pandas の既定の読み込み。round_trip の読み込みでの差は参考の列）"
+  },
+  "voltage": {
+   "rule": "作り直した Fig1D の held の V の MSE が 030740 の fold_metrics.csv の v_mse と一致（T100 と B1）",
+   "tolerance": 1e-10,
+   "difference": "|作り直した値 / 保存値 − 1|（ca_structure_compare.V_CHECK_TOLERANCE）"
+  }
+ },
+ "voltage": "held の V̂ は iter_states と readout_fold で作り直す（学習は V の読み出しのリッジだけ。新しい探索はしない）",
+ "references": [
+  "interp（内側の fold だけ）",
+  "nearest",
+  "pooled_train3",
+  "pooled_train3_individual",
+  "zero"
+ ],
+ "panel_control": "Fig1D の同濃度の実測平均（別の表）",
+ "sampling_variation": "Fig5AB の平均波形の SEM² の時間平均（別の表）",
+ "not_done": "新しい係数の推定、scale・offset・遅れの調整、共同学習、10⁻⁷ の評価、exp・linear の評価",
+ "test_read": false
+}

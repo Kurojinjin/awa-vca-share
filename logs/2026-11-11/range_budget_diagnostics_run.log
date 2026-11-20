@@ -1,0 +1,24 @@
+results/2026-11-11/184526_range_budget_diagnostics
+	Command being timed: "/data/opt/conda_envs/awa_vca_tpe/bin/python range_budget_diagnostics.py results/2026-11-11/153312_structure_search_128"
+	User time (seconds): 32.98
+	System time (seconds): 0.92
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:33.96
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 274124
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 88263
+	Voluntary context switches: 1
+	Involuntary context switches: 12794
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 944
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

@@ -1,0 +1,28 @@
+{
+ "plan": "docs/v_metric_plan.md（第 3 版）",
+ "sigmas_s": [0.0, 0.05, 0.1, 0.25],
+ "n_draws": 1000,
+ "rng_seed": 20261201,
+ "quantile": 95,
+ "detect_fraction": 0.95,
+ "target_amplitude_fraction": 0.10,
+ "target_delay_s": 0.25,
+ "target_duration_s": 0.5,
+ "amplitude_grid": {"start": 0.02, "stop": 1.0, "step": 0.02, "unit": "ピーク振幅に対する比"},
+ "time_grid_frames": {"start": 1, "stop": 20, "unit": "フレーム（0.05 s）"},
+ "t_on_s": 10.0,
+ "t_off_s": 20.0,
+ "rise_tau_s": 0.3,
+ "offset_tau_s": 0.3,
+ "peak_delay_s": 1.5,
+ "undershoot_fall_tau_s": 0.5,
+ "undershoot_recovery_tau_s": 2.5,
+ "templates_source": "128 ノードの再現波形の図（results/2026-11-12/024650_outer_waveforms）で見た 4 濃度の個体平均の概形を丸めた値。データへの当てはめではない。",
+ "templates": {
+  "large": {"concentration": -6, "plateau": 0.6, "peak": 1.9, "peak_fwhm_s": 0.85, "undershoot": 0.5},
+  "medium": {"concentration": -5, "plateau": 0.7, "peak": 1.1, "peak_fwhm_s": 1.5, "undershoot": 0.5},
+  "small": {"concentration": -8, "plateau": 0.3, "peak": 0.3, "peak_fwhm_s": 2.0, "undershoot": 0.25}
+ },
+ "flat_concentration": -9,
+ "fake_peak_template": "small"
+}

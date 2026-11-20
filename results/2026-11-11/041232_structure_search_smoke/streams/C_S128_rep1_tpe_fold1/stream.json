@@ -1,0 +1,41 @@
+{
+ "n_init": 8,
+ "study_name": "C_S128_rep1_fold1",
+ "sec_register_initial": 0.005506699089892209,
+ "sampler": {
+  "n_startup_trials": 0,
+  "n_ei_candidates": 48,
+  "multivariate": true,
+  "group": false,
+  "constant_liar": false,
+  "warn_independent_sampling": true,
+  "consider_prior": true,
+  "prior_weight": 1.0,
+  "consider_magic_clip": true,
+  "consider_endpoints": false,
+  "weights": "default_weights",
+  "gamma": "min(ceil(0.2 n), 50)",
+  "gamma_values": {
+   "1": 1,
+   "5": 1,
+   "10": 2,
+   "128": 26,
+   "129": 26,
+   "250": 50,
+   "256": 50,
+   "300": 50,
+   "512": 50
+  },
+  "optuna": "4.3.0"
+ },
+ "registered_j": [
+  0.0867654670014195,
+  0.06440064266606889,
+  0.1000926749897999,
+  0.0855127202169612,
+  0.0997806570918525,
+  0.07096108996649046,
+  0.07716223631975114,
+  0.09468957248973635
+ ]
+}

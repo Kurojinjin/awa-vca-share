@@ -1,0 +1,29 @@
+/data/Users/kuroki/awa-vca/fig3_audit.py:204: UserWarning: Glyph 65288 (\N{FULLWIDTH LEFT PARENTHESIS}) missing from font(s) DejaVu Sans.
+  fig.tight_layout()
+/data/Users/kuroki/awa-vca/fig3_audit.py:204: UserWarning: Glyph 22522 (\N{CJK UNIFIED IDEOGRAPH-57FA}) missing from font(s) DejaVu Sans.
+  fig.tight_layout()
+/data/Users/kuroki/awa-vca/fig3_audit.py:204: UserWarning: Glyph 32218 (\N{CJK UNIFIED IDEOGRAPH-7DDA}) missing from font(s) DejaVu Sans.
+  fig.tight_layout()
+/data/Users/kuroki/awa-vca/fig3_audit.py:204: UserWarning: Glyph 65289 (\N{FULLWIDTH RIGHT PARENTHESIS}) missing from font(s) DejaVu Sans.
+  fig.tight_layout()
+/data/Users/kuroki/awa-vca/fig3_audit.py:204: UserWarning: Glyph 26178 (\N{CJK UNIFIED IDEOGRAPH-6642}) missing from font(s) DejaVu Sans.
+  fig.tight_layout()
+/data/Users/kuroki/awa-vca/fig3_audit.py:204: UserWarning: Glyph 38291 (\N{CJK UNIFIED IDEOGRAPH-9593}) missing from font(s) DejaVu Sans.
+  fig.tight_layout()
+/data/Users/kuroki/awa-vca/fig3_audit.py:205: UserWarning: Glyph 65288 (\N{FULLWIDTH LEFT PARENTHESIS}) missing from font(s) DejaVu Sans.
+  fig.savefig(os.path.join(folder, "fig3_mean_traces.png"), dpi=130)
+/data/Users/kuroki/awa-vca/fig3_audit.py:205: UserWarning: Glyph 22522 (\N{CJK UNIFIED IDEOGRAPH-57FA}) missing from font(s) DejaVu Sans.
+  fig.savefig(os.path.join(folder, "fig3_mean_traces.png"), dpi=130)
+/data/Users/kuroki/awa-vca/fig3_audit.py:205: UserWarning: Glyph 32218 (\N{CJK UNIFIED IDEOGRAPH-7DDA}) missing from font(s) DejaVu Sans.
+  fig.savefig(os.path.join(folder, "fig3_mean_traces.png"), dpi=130)
+/data/Users/kuroki/awa-vca/fig3_audit.py:205: UserWarning: Glyph 65289 (\N{FULLWIDTH RIGHT PARENTHESIS}) missing from font(s) DejaVu Sans.
+  fig.savefig(os.path.join(folder, "fig3_mean_traces.png"), dpi=130)
+/data/Users/kuroki/awa-vca/fig3_audit.py:205: UserWarning: Glyph 26178 (\N{CJK UNIFIED IDEOGRAPH-6642}) missing from font(s) DejaVu Sans.
+  fig.savefig(os.path.join(folder, "fig3_mean_traces.png"), dpi=130)
+/data/Users/kuroki/awa-vca/fig3_audit.py:205: UserWarning: Glyph 38291 (\N{CJK UNIFIED IDEOGRAPH-9593}) missing from font(s) DejaVu Sans.
+  fig.savefig(os.path.join(folder, "fig3_mean_traces.png"), dpi=130)
+results/2026-11-16/231046_fig3_audit
+
+real	0m7.976s
+user	0m10.015s
+sys	0m0.519s

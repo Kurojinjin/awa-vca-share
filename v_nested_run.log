@@ -1,0 +1,11 @@
+/data/opt/conda_envs/awa_vca_tpe/lib/python3.9/site-packages/optuna/_experimental.py:31: ExperimentalWarning: Argument ``multivariate`` is an experimental feature. The interface can change in the future.
+  warnings.warn(
+結果フォルダ: results/2026-11-13/195108_v_nested_compare（規模 main、並列 10、プロセスグループ 32350）  開始 2026-11-13 19:51:08
+フェーズ 1：Sobol ジョブ 36 本  2026-11-13 19:51:08
+フェーズ 2：TPE ジョブ 144 本  2026-11-14 04:08:54
+停止の信号を受けた。プロセスグループ 32350 を止める  11:01:46
+結果フォルダ: results/2026-11-13/195108_v_nested_compare（規模 main、並列 10、プロセスグループ 303815）  開始 2026-11-16 19:26:29
+フェーズ 1：Sobol ジョブ 36 本  2026-11-16 19:26:29
+フェーズ 2：TPE ジョブ 144 本  2026-11-16 19:26:40
+フェーズ 3：探索の完全性の確認（外側の得点は計算しない）  2026-11-16 21:41:55
+終了（状態：完了）  2026-11-16 21:42:33。外側の評価は実行していない（開始の判断の後に --outer）

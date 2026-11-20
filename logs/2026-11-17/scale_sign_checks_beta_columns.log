@@ -1,0 +1,27 @@
+current S128
+current S256
+current T128-tied
+current T128
+current T128-both
+wide S128
+wide S256
+wide T128-tied
+wide T128
+wide T128-both
+results/2026-11-17/053916_scale_sign_checks/sweep_input_scale.png
+results/2026-11-17/053916_scale_sign_checks/sweep_input_scale.pdf
+results/2026-11-17/053916_scale_sign_checks/sweep_inter_scale.png
+results/2026-11-17/053916_scale_sign_checks/sweep_inter_scale.pdf
+                                 prediction_max_abs_diff  n0_max_abs_diff  prediction_max_abs_diff_at_selected_beta  n0_max_abs_diff_at_selected_beta  beta_of_max_n0_diff
+structure sign_input sign_inter                                                                                                                                           
+S128      -1          1                     1.507689e-03     5.437207e-03                              4.884981e-15                      4.884981e-15         3.162278e-12
+S256      -1          1                     6.243164e-03     2.143234e-02                              1.310063e-14                      1.176836e-14         1.000000e-12
+T128      -1         -1                     0.000000e+00     0.000000e+00                              0.000000e+00                      0.000000e+00         1.000000e-12
+                      1                     7.084751e-06     3.310603e-05                              2.220446e-15                      1.110223e-15         3.162278e-07
+           1         -1                     7.084751e-06     3.310603e-05                              2.220446e-15                      1.110223e-15         3.162278e-07
+T128-both -1         -1                     8.013894e-03     1.308067e-02                              2.220446e-15                      2.442491e-15         3.162278e-12
+                      1                     8.013896e-03     1.308067e-02                              2.220446e-15                      2.442491e-15         3.162278e-12
+           1         -1                     9.255018e-09     2.128945e-08                              6.661338e-16                      4.440892e-16         3.162278e-12
+T128-tied -1         -1                     0.000000e+00     0.000000e+00                              0.000000e+00                      0.000000e+00         1.000000e-12
+                      1                     6.509617e-05     5.280715e-05                              1.665335e-15                      1.554312e-15         3.162278e-12
+           1         -1                     6.509617e-05     5.280715e-05                              1.665335e-15                      1.554312e-15         3.162278e-12

@@ -1,0 +1,54 @@
+{
+ "name": "pilot",
+ "description": "凍結した B1 pilot の設定（旧 experiments/reservoir_ca_b1/configs/pilot.json と同じ数値）。β は train 内の検証で選ぶ。",
+ "recordings": "data/recordings.csv",
+ "reservoir": {
+  "seed": 20261109,
+  "n_upstream": 100,
+  "n_voltage": 100,
+  "density": 0.2,
+  "spectral_radius": 0.9,
+  "input_scale": 0.1,
+  "inter_scale": 0.3,
+  "alpha_s": 0.05,
+  "alpha_v": 0.2
+ },
+ "readout": {
+  "beta_grid": [
+   1e-06,
+   1e-05,
+   0.0001,
+   0.001,
+   0.01,
+   0.1,
+   1.0,
+   10.0,
+   100.0
+  ]
+ },
+ "calcium": {
+  "bounds": {
+   "theta": [
+    -2,
+    6
+   ],
+   "sigma": [
+    0.05,
+    5
+   ],
+   "g0": [
+    0.001,
+    1000
+   ],
+   "tau_c": [
+    0.1,
+    30
+   ]
+  },
+  "n_starts": 16,
+  "start_seed": 0
+ },
+ "observation": {
+  "tau_k": 0.4
+ }
+}

@@ -1,0 +1,451 @@
+weighting,candidate,held_out,channel,reference,scope,n_settings,n_smaller_fig5,n_smaller_fig1d
+individual,gated,-9.0,calcium,nearest,T100 全 15 設定,15,15,13
+individual,gated,-9.0,calcium,nearest,T100 探索 1,5,5,4
+individual,gated,-9.0,calcium,nearest,T100 探索 2,5,5,4
+individual,gated,-9.0,calcium,nearest,T100 探索 3,5,5,5
+individual,gated,-9.0,calcium,nearest,B1,1,1,1
+individual,gated,-9.0,calcium,pooled_train3,T100 全 15 設定,15,15,15
+individual,gated,-9.0,calcium,pooled_train3,T100 探索 1,5,5,5
+individual,gated,-9.0,calcium,pooled_train3,T100 探索 2,5,5,5
+individual,gated,-9.0,calcium,pooled_train3,T100 探索 3,5,5,5
+individual,gated,-9.0,calcium,pooled_train3,B1,1,1,1
+individual,gated,-9.0,calcium,pooled_train3_individual,T100 全 15 設定,15,15,15
+individual,gated,-9.0,calcium,pooled_train3_individual,T100 探索 1,5,5,5
+individual,gated,-9.0,calcium,pooled_train3_individual,T100 探索 2,5,5,5
+individual,gated,-9.0,calcium,pooled_train3_individual,T100 探索 3,5,5,5
+individual,gated,-9.0,calcium,pooled_train3_individual,B1,1,1,1
+individual,gated,-9.0,calcium,zero,T100 全 15 設定,15,1,9
+individual,gated,-9.0,calcium,zero,T100 探索 1,5,0,3
+individual,gated,-9.0,calcium,zero,T100 探索 2,5,1,2
+individual,gated,-9.0,calcium,zero,T100 探索 3,5,0,4
+individual,gated,-9.0,calcium,zero,B1,1,0,1
+individual,direct,-9.0,calcium,nearest,T100 全 15 設定,15,0,6
+individual,direct,-9.0,calcium,nearest,T100 探索 1,5,0,2
+individual,direct,-9.0,calcium,nearest,T100 探索 2,5,0,1
+individual,direct,-9.0,calcium,nearest,T100 探索 3,5,0,3
+individual,direct,-9.0,calcium,nearest,B1,1,0,1
+individual,direct,-9.0,calcium,pooled_train3,T100 全 15 設定,15,15,15
+individual,direct,-9.0,calcium,pooled_train3,T100 探索 1,5,5,5
+individual,direct,-9.0,calcium,pooled_train3,T100 探索 2,5,5,5
+individual,direct,-9.0,calcium,pooled_train3,T100 探索 3,5,5,5
+individual,direct,-9.0,calcium,pooled_train3,B1,1,1,1
+individual,direct,-9.0,calcium,pooled_train3_individual,T100 全 15 設定,15,15,15
+individual,direct,-9.0,calcium,pooled_train3_individual,T100 探索 1,5,5,5
+individual,direct,-9.0,calcium,pooled_train3_individual,T100 探索 2,5,5,5
+individual,direct,-9.0,calcium,pooled_train3_individual,T100 探索 3,5,5,5
+individual,direct,-9.0,calcium,pooled_train3_individual,B1,1,1,1
+individual,direct,-9.0,calcium,zero,T100 全 15 設定,15,0,4
+individual,direct,-9.0,calcium,zero,T100 探索 1,5,0,1
+individual,direct,-9.0,calcium,zero,T100 探索 2,5,0,0
+individual,direct,-9.0,calcium,zero,T100 探索 3,5,0,3
+individual,direct,-9.0,calcium,zero,B1,1,0,0
+individual,gated,-8.0,calcium,nearest,T100 全 15 設定,15,14,15
+individual,gated,-8.0,calcium,nearest,T100 探索 1,5,4,5
+individual,gated,-8.0,calcium,nearest,T100 探索 2,5,5,5
+individual,gated,-8.0,calcium,nearest,T100 探索 3,5,5,5
+individual,gated,-8.0,calcium,nearest,B1,1,1,1
+individual,gated,-8.0,calcium,pooled_train3,T100 全 15 設定,15,15,15
+individual,gated,-8.0,calcium,pooled_train3,T100 探索 1,5,5,5
+individual,gated,-8.0,calcium,pooled_train3,T100 探索 2,5,5,5
+individual,gated,-8.0,calcium,pooled_train3,T100 探索 3,5,5,5
+individual,gated,-8.0,calcium,pooled_train3,B1,1,1,1
+individual,gated,-8.0,calcium,pooled_train3_individual,T100 全 15 設定,15,15,15
+individual,gated,-8.0,calcium,pooled_train3_individual,T100 探索 1,5,5,5
+individual,gated,-8.0,calcium,pooled_train3_individual,T100 探索 2,5,5,5
+individual,gated,-8.0,calcium,pooled_train3_individual,T100 探索 3,5,5,5
+individual,gated,-8.0,calcium,pooled_train3_individual,B1,1,1,1
+individual,gated,-8.0,calcium,interp,T100 全 15 設定,15,15,14
+individual,gated,-8.0,calcium,interp,T100 探索 1,5,5,4
+individual,gated,-8.0,calcium,interp,T100 探索 2,5,5,5
+individual,gated,-8.0,calcium,interp,T100 探索 3,5,5,5
+individual,gated,-8.0,calcium,interp,B1,1,1,1
+individual,gated,-8.0,calcium,zero,T100 全 15 設定,15,4,13
+individual,gated,-8.0,calcium,zero,T100 探索 1,5,0,3
+individual,gated,-8.0,calcium,zero,T100 探索 2,5,1,5
+individual,gated,-8.0,calcium,zero,T100 探索 3,5,3,5
+individual,gated,-8.0,calcium,zero,B1,1,0,1
+individual,direct,-8.0,calcium,nearest,T100 全 15 設定,15,4,10
+individual,direct,-8.0,calcium,nearest,T100 探索 1,5,2,3
+individual,direct,-8.0,calcium,nearest,T100 探索 2,5,1,3
+individual,direct,-8.0,calcium,nearest,T100 探索 3,5,1,4
+individual,direct,-8.0,calcium,nearest,B1,1,0,1
+individual,direct,-8.0,calcium,pooled_train3,T100 全 15 設定,15,15,15
+individual,direct,-8.0,calcium,pooled_train3,T100 探索 1,5,5,5
+individual,direct,-8.0,calcium,pooled_train3,T100 探索 2,5,5,5
+individual,direct,-8.0,calcium,pooled_train3,T100 探索 3,5,5,5
+individual,direct,-8.0,calcium,pooled_train3,B1,1,1,1
+individual,direct,-8.0,calcium,pooled_train3_individual,T100 全 15 設定,15,15,15
+individual,direct,-8.0,calcium,pooled_train3_individual,T100 探索 1,5,5,5
+individual,direct,-8.0,calcium,pooled_train3_individual,T100 探索 2,5,5,5
+individual,direct,-8.0,calcium,pooled_train3_individual,T100 探索 3,5,5,5
+individual,direct,-8.0,calcium,pooled_train3_individual,B1,1,1,1
+individual,direct,-8.0,calcium,interp,T100 全 15 設定,15,8,2
+individual,direct,-8.0,calcium,interp,T100 探索 1,5,3,0
+individual,direct,-8.0,calcium,interp,T100 探索 2,5,1,1
+individual,direct,-8.0,calcium,interp,T100 探索 3,5,4,1
+individual,direct,-8.0,calcium,interp,B1,1,1,0
+individual,direct,-8.0,calcium,zero,T100 全 15 設定,15,0,1
+individual,direct,-8.0,calcium,zero,T100 探索 1,5,0,0
+individual,direct,-8.0,calcium,zero,T100 探索 2,5,0,0
+individual,direct,-8.0,calcium,zero,T100 探索 3,5,0,1
+individual,direct,-8.0,calcium,zero,B1,1,0,0
+individual,gated,-6.0,calcium,nearest,T100 全 15 設定,15,13,13
+individual,gated,-6.0,calcium,nearest,T100 探索 1,5,4,4
+individual,gated,-6.0,calcium,nearest,T100 探索 2,5,5,5
+individual,gated,-6.0,calcium,nearest,T100 探索 3,5,4,4
+individual,gated,-6.0,calcium,nearest,B1,1,1,1
+individual,gated,-6.0,calcium,pooled_train3,T100 全 15 設定,15,11,13
+individual,gated,-6.0,calcium,pooled_train3,T100 探索 1,5,4,4
+individual,gated,-6.0,calcium,pooled_train3,T100 探索 2,5,4,5
+individual,gated,-6.0,calcium,pooled_train3,T100 探索 3,5,3,4
+individual,gated,-6.0,calcium,pooled_train3,B1,1,1,1
+individual,gated,-6.0,calcium,pooled_train3_individual,T100 全 15 設定,15,7,11
+individual,gated,-6.0,calcium,pooled_train3_individual,T100 探索 1,5,4,3
+individual,gated,-6.0,calcium,pooled_train3_individual,T100 探索 2,5,3,4
+individual,gated,-6.0,calcium,pooled_train3_individual,T100 探索 3,5,0,4
+individual,gated,-6.0,calcium,pooled_train3_individual,B1,1,1,1
+individual,gated,-6.0,calcium,interp,T100 全 15 設定,15,9,0
+individual,gated,-6.0,calcium,interp,T100 探索 1,5,4,0
+individual,gated,-6.0,calcium,interp,T100 探索 2,5,3,0
+individual,gated,-6.0,calcium,interp,T100 探索 3,5,2,0
+individual,gated,-6.0,calcium,interp,B1,1,1,0
+individual,gated,-6.0,calcium,zero,T100 全 15 設定,15,15,15
+individual,gated,-6.0,calcium,zero,T100 探索 1,5,5,5
+individual,gated,-6.0,calcium,zero,T100 探索 2,5,5,5
+individual,gated,-6.0,calcium,zero,T100 探索 3,5,5,5
+individual,gated,-6.0,calcium,zero,B1,1,1,1
+individual,direct,-6.0,calcium,nearest,T100 全 15 設定,15,15,15
+individual,direct,-6.0,calcium,nearest,T100 探索 1,5,5,5
+individual,direct,-6.0,calcium,nearest,T100 探索 2,5,5,5
+individual,direct,-6.0,calcium,nearest,T100 探索 3,5,5,5
+individual,direct,-6.0,calcium,nearest,B1,1,1,1
+individual,direct,-6.0,calcium,pooled_train3,T100 全 15 設定,15,15,15
+individual,direct,-6.0,calcium,pooled_train3,T100 探索 1,5,5,5
+individual,direct,-6.0,calcium,pooled_train3,T100 探索 2,5,5,5
+individual,direct,-6.0,calcium,pooled_train3,T100 探索 3,5,5,5
+individual,direct,-6.0,calcium,pooled_train3,B1,1,1,1
+individual,direct,-6.0,calcium,pooled_train3_individual,T100 全 15 設定,15,5,15
+individual,direct,-6.0,calcium,pooled_train3_individual,T100 探索 1,5,2,5
+individual,direct,-6.0,calcium,pooled_train3_individual,T100 探索 2,5,2,5
+individual,direct,-6.0,calcium,pooled_train3_individual,T100 探索 3,5,1,5
+individual,direct,-6.0,calcium,pooled_train3_individual,B1,1,0,1
+individual,direct,-6.0,calcium,interp,T100 全 15 設定,15,13,1
+individual,direct,-6.0,calcium,interp,T100 探索 1,5,4,1
+individual,direct,-6.0,calcium,interp,T100 探索 2,5,5,0
+individual,direct,-6.0,calcium,interp,T100 探索 3,5,4,0
+individual,direct,-6.0,calcium,interp,B1,1,1,0
+individual,direct,-6.0,calcium,zero,T100 全 15 設定,15,15,15
+individual,direct,-6.0,calcium,zero,T100 探索 1,5,5,5
+individual,direct,-6.0,calcium,zero,T100 探索 2,5,5,5
+individual,direct,-6.0,calcium,zero,T100 探索 3,5,5,5
+individual,direct,-6.0,calcium,zero,B1,1,1,1
+individual,gated,-5.0,calcium,nearest,T100 全 15 設定,15,0,11
+individual,gated,-5.0,calcium,nearest,T100 探索 1,5,0,2
+individual,gated,-5.0,calcium,nearest,T100 探索 2,5,0,4
+individual,gated,-5.0,calcium,nearest,T100 探索 3,5,0,5
+individual,gated,-5.0,calcium,nearest,B1,1,0,1
+individual,gated,-5.0,calcium,pooled_train3,T100 全 15 設定,15,5,15
+individual,gated,-5.0,calcium,pooled_train3,T100 探索 1,5,0,5
+individual,gated,-5.0,calcium,pooled_train3,T100 探索 2,5,1,5
+individual,gated,-5.0,calcium,pooled_train3,T100 探索 3,5,4,5
+individual,gated,-5.0,calcium,pooled_train3,B1,1,0,1
+individual,gated,-5.0,calcium,pooled_train3_individual,T100 全 15 設定,15,5,15
+individual,gated,-5.0,calcium,pooled_train3_individual,T100 探索 1,5,0,5
+individual,gated,-5.0,calcium,pooled_train3_individual,T100 探索 2,5,1,5
+individual,gated,-5.0,calcium,pooled_train3_individual,T100 探索 3,5,4,5
+individual,gated,-5.0,calcium,pooled_train3_individual,B1,1,0,1
+individual,gated,-5.0,calcium,zero,T100 全 15 設定,15,13,15
+individual,gated,-5.0,calcium,zero,T100 探索 1,5,3,5
+individual,gated,-5.0,calcium,zero,T100 探索 2,5,5,5
+individual,gated,-5.0,calcium,zero,T100 探索 3,5,5,5
+individual,gated,-5.0,calcium,zero,B1,1,1,1
+individual,direct,-5.0,calcium,nearest,T100 全 15 設定,15,0,15
+individual,direct,-5.0,calcium,nearest,T100 探索 1,5,0,5
+individual,direct,-5.0,calcium,nearest,T100 探索 2,5,0,5
+individual,direct,-5.0,calcium,nearest,T100 探索 3,5,0,5
+individual,direct,-5.0,calcium,nearest,B1,1,0,1
+individual,direct,-5.0,calcium,pooled_train3,T100 全 15 設定,15,15,15
+individual,direct,-5.0,calcium,pooled_train3,T100 探索 1,5,5,5
+individual,direct,-5.0,calcium,pooled_train3,T100 探索 2,5,5,5
+individual,direct,-5.0,calcium,pooled_train3,T100 探索 3,5,5,5
+individual,direct,-5.0,calcium,pooled_train3,B1,1,1,1
+individual,direct,-5.0,calcium,pooled_train3_individual,T100 全 15 設定,15,15,15
+individual,direct,-5.0,calcium,pooled_train3_individual,T100 探索 1,5,5,5
+individual,direct,-5.0,calcium,pooled_train3_individual,T100 探索 2,5,5,5
+individual,direct,-5.0,calcium,pooled_train3_individual,T100 探索 3,5,5,5
+individual,direct,-5.0,calcium,pooled_train3_individual,B1,1,1,1
+individual,direct,-5.0,calcium,zero,T100 全 15 設定,15,15,15
+individual,direct,-5.0,calcium,zero,T100 探索 1,5,5,5
+individual,direct,-5.0,calcium,zero,T100 探索 2,5,5,5
+individual,direct,-5.0,calcium,zero,T100 探索 3,5,5,5
+individual,direct,-5.0,calcium,zero,B1,1,1,1
+concentration,gated,-9.0,calcium,nearest,T100 全 15 設定,15,15,13
+concentration,gated,-9.0,calcium,nearest,T100 探索 1,5,5,4
+concentration,gated,-9.0,calcium,nearest,T100 探索 2,5,5,4
+concentration,gated,-9.0,calcium,nearest,T100 探索 3,5,5,5
+concentration,gated,-9.0,calcium,nearest,B1,1,1,1
+concentration,gated,-9.0,calcium,pooled_train3,T100 全 15 設定,15,15,15
+concentration,gated,-9.0,calcium,pooled_train3,T100 探索 1,5,5,5
+concentration,gated,-9.0,calcium,pooled_train3,T100 探索 2,5,5,5
+concentration,gated,-9.0,calcium,pooled_train3,T100 探索 3,5,5,5
+concentration,gated,-9.0,calcium,pooled_train3,B1,1,1,1
+concentration,gated,-9.0,calcium,pooled_train3_individual,T100 全 15 設定,15,15,15
+concentration,gated,-9.0,calcium,pooled_train3_individual,T100 探索 1,5,5,5
+concentration,gated,-9.0,calcium,pooled_train3_individual,T100 探索 2,5,5,5
+concentration,gated,-9.0,calcium,pooled_train3_individual,T100 探索 3,5,5,5
+concentration,gated,-9.0,calcium,pooled_train3_individual,B1,1,1,1
+concentration,gated,-9.0,calcium,zero,T100 全 15 設定,15,2,9
+concentration,gated,-9.0,calcium,zero,T100 探索 1,5,0,3
+concentration,gated,-9.0,calcium,zero,T100 探索 2,5,1,2
+concentration,gated,-9.0,calcium,zero,T100 探索 3,5,1,4
+concentration,gated,-9.0,calcium,zero,B1,1,0,1
+concentration,direct,-9.0,calcium,nearest,T100 全 15 設定,15,0,8
+concentration,direct,-9.0,calcium,nearest,T100 探索 1,5,0,3
+concentration,direct,-9.0,calcium,nearest,T100 探索 2,5,0,1
+concentration,direct,-9.0,calcium,nearest,T100 探索 3,5,0,4
+concentration,direct,-9.0,calcium,nearest,B1,1,0,1
+concentration,direct,-9.0,calcium,pooled_train3,T100 全 15 設定,15,15,15
+concentration,direct,-9.0,calcium,pooled_train3,T100 探索 1,5,5,5
+concentration,direct,-9.0,calcium,pooled_train3,T100 探索 2,5,5,5
+concentration,direct,-9.0,calcium,pooled_train3,T100 探索 3,5,5,5
+concentration,direct,-9.0,calcium,pooled_train3,B1,1,1,1
+concentration,direct,-9.0,calcium,pooled_train3_individual,T100 全 15 設定,15,15,15
+concentration,direct,-9.0,calcium,pooled_train3_individual,T100 探索 1,5,5,5
+concentration,direct,-9.0,calcium,pooled_train3_individual,T100 探索 2,5,5,5
+concentration,direct,-9.0,calcium,pooled_train3_individual,T100 探索 3,5,5,5
+concentration,direct,-9.0,calcium,pooled_train3_individual,B1,1,1,1
+concentration,direct,-9.0,calcium,zero,T100 全 15 設定,15,0,5
+concentration,direct,-9.0,calcium,zero,T100 探索 1,5,0,1
+concentration,direct,-9.0,calcium,zero,T100 探索 2,5,0,0
+concentration,direct,-9.0,calcium,zero,T100 探索 3,5,0,4
+concentration,direct,-9.0,calcium,zero,B1,1,0,0
+concentration,gated,-8.0,calcium,nearest,T100 全 15 設定,15,15,15
+concentration,gated,-8.0,calcium,nearest,T100 探索 1,5,5,5
+concentration,gated,-8.0,calcium,nearest,T100 探索 2,5,5,5
+concentration,gated,-8.0,calcium,nearest,T100 探索 3,5,5,5
+concentration,gated,-8.0,calcium,nearest,B1,1,1,1
+concentration,gated,-8.0,calcium,pooled_train3,T100 全 15 設定,15,15,15
+concentration,gated,-8.0,calcium,pooled_train3,T100 探索 1,5,5,5
+concentration,gated,-8.0,calcium,pooled_train3,T100 探索 2,5,5,5
+concentration,gated,-8.0,calcium,pooled_train3,T100 探索 3,5,5,5
+concentration,gated,-8.0,calcium,pooled_train3,B1,1,1,1
+concentration,gated,-8.0,calcium,pooled_train3_individual,T100 全 15 設定,15,15,15
+concentration,gated,-8.0,calcium,pooled_train3_individual,T100 探索 1,5,5,5
+concentration,gated,-8.0,calcium,pooled_train3_individual,T100 探索 2,5,5,5
+concentration,gated,-8.0,calcium,pooled_train3_individual,T100 探索 3,5,5,5
+concentration,gated,-8.0,calcium,pooled_train3_individual,B1,1,1,1
+concentration,gated,-8.0,calcium,interp,T100 全 15 設定,15,15,14
+concentration,gated,-8.0,calcium,interp,T100 探索 1,5,5,4
+concentration,gated,-8.0,calcium,interp,T100 探索 2,5,5,5
+concentration,gated,-8.0,calcium,interp,T100 探索 3,5,5,5
+concentration,gated,-8.0,calcium,interp,B1,1,1,1
+concentration,gated,-8.0,calcium,zero,T100 全 15 設定,15,2,14
+concentration,gated,-8.0,calcium,zero,T100 探索 1,5,0,4
+concentration,gated,-8.0,calcium,zero,T100 探索 2,5,0,5
+concentration,gated,-8.0,calcium,zero,T100 探索 3,5,2,5
+concentration,gated,-8.0,calcium,zero,B1,1,0,1
+concentration,direct,-8.0,calcium,nearest,T100 全 15 設定,15,3,10
+concentration,direct,-8.0,calcium,nearest,T100 探索 1,5,1,3
+concentration,direct,-8.0,calcium,nearest,T100 探索 2,5,1,2
+concentration,direct,-8.0,calcium,nearest,T100 探索 3,5,1,5
+concentration,direct,-8.0,calcium,nearest,B1,1,0,1
+concentration,direct,-8.0,calcium,pooled_train3,T100 全 15 設定,15,15,15
+concentration,direct,-8.0,calcium,pooled_train3,T100 探索 1,5,5,5
+concentration,direct,-8.0,calcium,pooled_train3,T100 探索 2,5,5,5
+concentration,direct,-8.0,calcium,pooled_train3,T100 探索 3,5,5,5
+concentration,direct,-8.0,calcium,pooled_train3,B1,1,1,1
+concentration,direct,-8.0,calcium,pooled_train3_individual,T100 全 15 設定,15,15,15
+concentration,direct,-8.0,calcium,pooled_train3_individual,T100 探索 1,5,5,5
+concentration,direct,-8.0,calcium,pooled_train3_individual,T100 探索 2,5,5,5
+concentration,direct,-8.0,calcium,pooled_train3_individual,T100 探索 3,5,5,5
+concentration,direct,-8.0,calcium,pooled_train3_individual,B1,1,1,1
+concentration,direct,-8.0,calcium,interp,T100 全 15 設定,15,7,3
+concentration,direct,-8.0,calcium,interp,T100 探索 1,5,2,1
+concentration,direct,-8.0,calcium,interp,T100 探索 2,5,1,1
+concentration,direct,-8.0,calcium,interp,T100 探索 3,5,4,1
+concentration,direct,-8.0,calcium,interp,B1,1,1,0
+concentration,direct,-8.0,calcium,zero,T100 全 15 設定,15,0,1
+concentration,direct,-8.0,calcium,zero,T100 探索 1,5,0,0
+concentration,direct,-8.0,calcium,zero,T100 探索 2,5,0,0
+concentration,direct,-8.0,calcium,zero,T100 探索 3,5,0,1
+concentration,direct,-8.0,calcium,zero,B1,1,0,0
+concentration,gated,-6.0,calcium,nearest,T100 全 15 設定,15,14,14
+concentration,gated,-6.0,calcium,nearest,T100 探索 1,5,5,5
+concentration,gated,-6.0,calcium,nearest,T100 探索 2,5,5,5
+concentration,gated,-6.0,calcium,nearest,T100 探索 3,5,4,4
+concentration,gated,-6.0,calcium,nearest,B1,1,1,1
+concentration,gated,-6.0,calcium,pooled_train3,T100 全 15 設定,15,11,14
+concentration,gated,-6.0,calcium,pooled_train3,T100 探索 1,5,5,5
+concentration,gated,-6.0,calcium,pooled_train3,T100 探索 2,5,4,5
+concentration,gated,-6.0,calcium,pooled_train3,T100 探索 3,5,2,4
+concentration,gated,-6.0,calcium,pooled_train3,B1,1,1,1
+concentration,gated,-6.0,calcium,pooled_train3_individual,T100 全 15 設定,15,4,11
+concentration,gated,-6.0,calcium,pooled_train3_individual,T100 探索 1,5,4,4
+concentration,gated,-6.0,calcium,pooled_train3_individual,T100 探索 2,5,0,3
+concentration,gated,-6.0,calcium,pooled_train3_individual,T100 探索 3,5,0,4
+concentration,gated,-6.0,calcium,pooled_train3_individual,B1,1,1,1
+concentration,gated,-6.0,calcium,interp,T100 全 15 設定,15,7,0
+concentration,gated,-6.0,calcium,interp,T100 探索 1,5,4,0
+concentration,gated,-6.0,calcium,interp,T100 探索 2,5,3,0
+concentration,gated,-6.0,calcium,interp,T100 探索 3,5,0,0
+concentration,gated,-6.0,calcium,interp,B1,1,1,0
+concentration,gated,-6.0,calcium,zero,T100 全 15 設定,15,15,15
+concentration,gated,-6.0,calcium,zero,T100 探索 1,5,5,5
+concentration,gated,-6.0,calcium,zero,T100 探索 2,5,5,5
+concentration,gated,-6.0,calcium,zero,T100 探索 3,5,5,5
+concentration,gated,-6.0,calcium,zero,B1,1,1,1
+concentration,direct,-6.0,calcium,nearest,T100 全 15 設定,15,15,15
+concentration,direct,-6.0,calcium,nearest,T100 探索 1,5,5,5
+concentration,direct,-6.0,calcium,nearest,T100 探索 2,5,5,5
+concentration,direct,-6.0,calcium,nearest,T100 探索 3,5,5,5
+concentration,direct,-6.0,calcium,nearest,B1,1,1,1
+concentration,direct,-6.0,calcium,pooled_train3,T100 全 15 設定,15,15,15
+concentration,direct,-6.0,calcium,pooled_train3,T100 探索 1,5,5,5
+concentration,direct,-6.0,calcium,pooled_train3,T100 探索 2,5,5,5
+concentration,direct,-6.0,calcium,pooled_train3,T100 探索 3,5,5,5
+concentration,direct,-6.0,calcium,pooled_train3,B1,1,1,1
+concentration,direct,-6.0,calcium,pooled_train3_individual,T100 全 15 設定,15,4,15
+concentration,direct,-6.0,calcium,pooled_train3_individual,T100 探索 1,5,1,5
+concentration,direct,-6.0,calcium,pooled_train3_individual,T100 探索 2,5,2,5
+concentration,direct,-6.0,calcium,pooled_train3_individual,T100 探索 3,5,1,5
+concentration,direct,-6.0,calcium,pooled_train3_individual,B1,1,0,1
+concentration,direct,-6.0,calcium,interp,T100 全 15 設定,15,13,0
+concentration,direct,-6.0,calcium,interp,T100 探索 1,5,4,0
+concentration,direct,-6.0,calcium,interp,T100 探索 2,5,5,0
+concentration,direct,-6.0,calcium,interp,T100 探索 3,5,4,0
+concentration,direct,-6.0,calcium,interp,B1,1,1,0
+concentration,direct,-6.0,calcium,zero,T100 全 15 設定,15,15,15
+concentration,direct,-6.0,calcium,zero,T100 探索 1,5,5,5
+concentration,direct,-6.0,calcium,zero,T100 探索 2,5,5,5
+concentration,direct,-6.0,calcium,zero,T100 探索 3,5,5,5
+concentration,direct,-6.0,calcium,zero,B1,1,1,1
+concentration,gated,-5.0,calcium,nearest,T100 全 15 設定,15,0,13
+concentration,gated,-5.0,calcium,nearest,T100 探索 1,5,0,3
+concentration,gated,-5.0,calcium,nearest,T100 探索 2,5,0,5
+concentration,gated,-5.0,calcium,nearest,T100 探索 3,5,0,5
+concentration,gated,-5.0,calcium,nearest,B1,1,0,1
+concentration,gated,-5.0,calcium,pooled_train3,T100 全 15 設定,15,7,15
+concentration,gated,-5.0,calcium,pooled_train3,T100 探索 1,5,0,5
+concentration,gated,-5.0,calcium,pooled_train3,T100 探索 2,5,3,5
+concentration,gated,-5.0,calcium,pooled_train3,T100 探索 3,5,4,5
+concentration,gated,-5.0,calcium,pooled_train3,B1,1,0,1
+concentration,gated,-5.0,calcium,pooled_train3_individual,T100 全 15 設定,15,9,15
+concentration,gated,-5.0,calcium,pooled_train3_individual,T100 探索 1,5,1,5
+concentration,gated,-5.0,calcium,pooled_train3_individual,T100 探索 2,5,4,5
+concentration,gated,-5.0,calcium,pooled_train3_individual,T100 探索 3,5,4,5
+concentration,gated,-5.0,calcium,pooled_train3_individual,B1,1,1,1
+concentration,gated,-5.0,calcium,zero,T100 全 15 設定,15,13,15
+concentration,gated,-5.0,calcium,zero,T100 探索 1,5,3,5
+concentration,gated,-5.0,calcium,zero,T100 探索 2,5,5,5
+concentration,gated,-5.0,calcium,zero,T100 探索 3,5,5,5
+concentration,gated,-5.0,calcium,zero,B1,1,1,1
+concentration,direct,-5.0,calcium,nearest,T100 全 15 設定,15,0,15
+concentration,direct,-5.0,calcium,nearest,T100 探索 1,5,0,5
+concentration,direct,-5.0,calcium,nearest,T100 探索 2,5,0,5
+concentration,direct,-5.0,calcium,nearest,T100 探索 3,5,0,5
+concentration,direct,-5.0,calcium,nearest,B1,1,0,1
+concentration,direct,-5.0,calcium,pooled_train3,T100 全 15 設定,15,15,15
+concentration,direct,-5.0,calcium,pooled_train3,T100 探索 1,5,5,5
+concentration,direct,-5.0,calcium,pooled_train3,T100 探索 2,5,5,5
+concentration,direct,-5.0,calcium,pooled_train3,T100 探索 3,5,5,5
+concentration,direct,-5.0,calcium,pooled_train3,B1,1,1,1
+concentration,direct,-5.0,calcium,pooled_train3_individual,T100 全 15 設定,15,15,15
+concentration,direct,-5.0,calcium,pooled_train3_individual,T100 探索 1,5,5,5
+concentration,direct,-5.0,calcium,pooled_train3_individual,T100 探索 2,5,5,5
+concentration,direct,-5.0,calcium,pooled_train3_individual,T100 探索 3,5,5,5
+concentration,direct,-5.0,calcium,pooled_train3_individual,B1,1,1,1
+concentration,direct,-5.0,calcium,zero,T100 全 15 設定,15,15,15
+concentration,direct,-5.0,calcium,zero,T100 探索 1,5,5,5
+concentration,direct,-5.0,calcium,zero,T100 探索 2,5,5,5
+concentration,direct,-5.0,calcium,zero,T100 探索 3,5,5,5
+concentration,direct,-5.0,calcium,zero,B1,1,1,1
+none,none,-9.0,voltage,nearest,T100 全 15 設定,15,7,15
+none,none,-9.0,voltage,nearest,T100 探索 1,5,2,5
+none,none,-9.0,voltage,nearest,T100 探索 2,5,4,5
+none,none,-9.0,voltage,nearest,T100 探索 3,5,1,5
+none,none,-9.0,voltage,nearest,B1,1,0,1
+none,none,-9.0,voltage,pooled_train3,T100 全 15 設定,15,14,15
+none,none,-9.0,voltage,pooled_train3,T100 探索 1,5,4,5
+none,none,-9.0,voltage,pooled_train3,T100 探索 2,5,5,5
+none,none,-9.0,voltage,pooled_train3,T100 探索 3,5,5,5
+none,none,-9.0,voltage,pooled_train3,B1,1,1,1
+none,none,-9.0,voltage,pooled_train3_individual,T100 全 15 設定,15,14,15
+none,none,-9.0,voltage,pooled_train3_individual,T100 探索 1,5,4,5
+none,none,-9.0,voltage,pooled_train3_individual,T100 探索 2,5,5,5
+none,none,-9.0,voltage,pooled_train3_individual,T100 探索 3,5,5,5
+none,none,-9.0,voltage,pooled_train3_individual,B1,1,1,1
+none,none,-9.0,voltage,zero,T100 全 15 設定,15,4,7
+none,none,-9.0,voltage,zero,T100 探索 1,5,2,3
+none,none,-9.0,voltage,zero,T100 探索 2,5,2,0
+none,none,-9.0,voltage,zero,T100 探索 3,5,0,4
+none,none,-9.0,voltage,zero,B1,1,0,1
+none,none,-8.0,voltage,nearest,T100 全 15 設定,15,12,15
+none,none,-8.0,voltage,nearest,T100 探索 1,5,3,5
+none,none,-8.0,voltage,nearest,T100 探索 2,5,5,5
+none,none,-8.0,voltage,nearest,T100 探索 3,5,4,5
+none,none,-8.0,voltage,nearest,B1,1,1,1
+none,none,-8.0,voltage,pooled_train3,T100 全 15 設定,15,15,15
+none,none,-8.0,voltage,pooled_train3,T100 探索 1,5,5,5
+none,none,-8.0,voltage,pooled_train3,T100 探索 2,5,5,5
+none,none,-8.0,voltage,pooled_train3,T100 探索 3,5,5,5
+none,none,-8.0,voltage,pooled_train3,B1,1,1,1
+none,none,-8.0,voltage,pooled_train3_individual,T100 全 15 設定,15,15,15
+none,none,-8.0,voltage,pooled_train3_individual,T100 探索 1,5,5,5
+none,none,-8.0,voltage,pooled_train3_individual,T100 探索 2,5,5,5
+none,none,-8.0,voltage,pooled_train3_individual,T100 探索 3,5,5,5
+none,none,-8.0,voltage,pooled_train3_individual,B1,1,1,1
+none,none,-8.0,voltage,interp,T100 全 15 設定,15,0,15
+none,none,-8.0,voltage,interp,T100 探索 1,5,0,5
+none,none,-8.0,voltage,interp,T100 探索 2,5,0,5
+none,none,-8.0,voltage,interp,T100 探索 3,5,0,5
+none,none,-8.0,voltage,interp,B1,1,0,1
+none,none,-8.0,voltage,zero,T100 全 15 設定,15,0,15
+none,none,-8.0,voltage,zero,T100 探索 1,5,0,5
+none,none,-8.0,voltage,zero,T100 探索 2,5,0,5
+none,none,-8.0,voltage,zero,T100 探索 3,5,0,5
+none,none,-8.0,voltage,zero,B1,1,0,1
+none,none,-6.0,voltage,nearest,T100 全 15 設定,15,15,15
+none,none,-6.0,voltage,nearest,T100 探索 1,5,5,5
+none,none,-6.0,voltage,nearest,T100 探索 2,5,5,5
+none,none,-6.0,voltage,nearest,T100 探索 3,5,5,5
+none,none,-6.0,voltage,nearest,B1,1,1,1
+none,none,-6.0,voltage,pooled_train3,T100 全 15 設定,15,0,15
+none,none,-6.0,voltage,pooled_train3,T100 探索 1,5,0,5
+none,none,-6.0,voltage,pooled_train3,T100 探索 2,5,0,5
+none,none,-6.0,voltage,pooled_train3,T100 探索 3,5,0,5
+none,none,-6.0,voltage,pooled_train3,B1,1,0,1
+none,none,-6.0,voltage,pooled_train3_individual,T100 全 15 設定,15,0,15
+none,none,-6.0,voltage,pooled_train3_individual,T100 探索 1,5,0,5
+none,none,-6.0,voltage,pooled_train3_individual,T100 探索 2,5,0,5
+none,none,-6.0,voltage,pooled_train3_individual,T100 探索 3,5,0,5
+none,none,-6.0,voltage,pooled_train3_individual,B1,1,0,1
+none,none,-6.0,voltage,interp,T100 全 15 設定,15,2,15
+none,none,-6.0,voltage,interp,T100 探索 1,5,2,5
+none,none,-6.0,voltage,interp,T100 探索 2,5,0,5
+none,none,-6.0,voltage,interp,T100 探索 3,5,0,5
+none,none,-6.0,voltage,interp,B1,1,0,1
+none,none,-6.0,voltage,zero,T100 全 15 設定,15,1,15
+none,none,-6.0,voltage,zero,T100 探索 1,5,1,5
+none,none,-6.0,voltage,zero,T100 探索 2,5,0,5
+none,none,-6.0,voltage,zero,T100 探索 3,5,0,5
+none,none,-6.0,voltage,zero,B1,1,0,1
+none,none,-5.0,voltage,nearest,T100 全 15 設定,15,11,15
+none,none,-5.0,voltage,nearest,T100 探索 1,5,2,5
+none,none,-5.0,voltage,nearest,T100 探索 2,5,5,5
+none,none,-5.0,voltage,nearest,T100 探索 3,5,4,5
+none,none,-5.0,voltage,nearest,B1,1,1,1
+none,none,-5.0,voltage,pooled_train3,T100 全 15 設定,15,0,15
+none,none,-5.0,voltage,pooled_train3,T100 探索 1,5,0,5
+none,none,-5.0,voltage,pooled_train3,T100 探索 2,5,0,5
+none,none,-5.0,voltage,pooled_train3,T100 探索 3,5,0,5
+none,none,-5.0,voltage,pooled_train3,B1,1,0,1
+none,none,-5.0,voltage,pooled_train3_individual,T100 全 15 設定,15,0,15
+none,none,-5.0,voltage,pooled_train3_individual,T100 探索 1,5,0,5
+none,none,-5.0,voltage,pooled_train3_individual,T100 探索 2,5,0,5
+none,none,-5.0,voltage,pooled_train3_individual,T100 探索 3,5,0,5
+none,none,-5.0,voltage,pooled_train3_individual,B1,1,0,1
+none,none,-5.0,voltage,zero,T100 全 15 設定,15,14,15
+none,none,-5.0,voltage,zero,T100 探索 1,5,4,5
+none,none,-5.0,voltage,zero,T100 探索 2,5,5,5
+none,none,-5.0,voltage,zero,T100 探索 3,5,5,5
+none,none,-5.0,voltage,zero,B1,1,1,1

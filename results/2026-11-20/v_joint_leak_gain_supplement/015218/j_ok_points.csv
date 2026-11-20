@@ -1,0 +1,3 @@
+id,series,structure,trial,seed_index,beta_index,beta_h,j_ratio_seed,j_ratio_mean_same_beta,j_ratio_mean_beta_h,seeds_both_same_beta,seeds_held_ok_same_beta,seeds_makes_same_beta
+5575,wide,S128,456,3,3,21,1.1756343841552734,2.4148471355438232,1.2803927659988403,1,1,2
+5951,wide,S128,832,9,5,25,1.1986870765686035,2.6324031352996826,1.2209224700927734,1,1,3

@@ -1,0 +1,15 @@
+/data/opt/conda_envs/awa_vca_tpe/lib/python3.9/site-packages/optuna/_experimental.py:31: ExperimentalWarning: Argument ``multivariate`` is an experimental feature. The interface can change in the future.
+  warnings.warn(
+結果フォルダ: results/2026-11-12/155550_v_search（並列 10、プロセスグループ 3188362）  開始 15:55:50
+フェーズ 1：Sobol ジョブ 30 本  15:55:50
+フェーズ 2：TPE ジョブ 30 本  19:36:36
+集約  22:53:36
+Traceback (most recent call last):
+  File "/data/Users/kuroki/awa-vca/v_search_collect.py", line 152, in <module>
+    main(args.folder, args.status)
+  File "/data/Users/kuroki/awa-vca/v_search_collect.py", line 136, in main
+    cols = [c for c in tables[name].columns if not c.startswith("param_") and c != "params"]
+  File "/data/Users/kuroki/awa-vca/v_search_collect.py", line 136, in <listcomp>
+    cols = [c for c in tables[name].columns if not c.startswith("param_") and c != "params"]
+AttributeError: 'int' object has no attribute 'startswith'
+終了（状態：完了）  22:54:15

@@ -1,0 +1,16 @@
+4a5
+> alembic==1.16.1
+26a28
+> colorlog==6.12.0
+46a49
+> greenlet==3.2.5
+82a86
+> Mako==1.3.12
+104a109
+> optuna==4.3.0
+156a162
+> SQLAlchemy==2.0.41
+176c182
+< typing_extensions @ file:///home/conda/feedstock_root/build_artifacts/typing_extensions_1678559861143/work
+---
+> typing_extensions==4.16.0

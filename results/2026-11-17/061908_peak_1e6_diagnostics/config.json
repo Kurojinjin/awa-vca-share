@@ -1,0 +1,61 @@
+{
+  "plan": "docs/peak_1e6_plan.md",
+  "search": "results/2026-11-12/155550_v_search",
+  "ledger": "results/2026-11-17/021459_v_stage_a_waveforms/candidates_ledger.csv",
+  "ledger_sha256": "c21207163edc507c2bff6089308e61e983a967c6c30d286bad5f6f5ebe9c0ee0",
+  "selection_seeds": [
+    20261109,
+    20261110,
+    20261111,
+    20261112,
+    20261113,
+    20261119,
+    20261120,
+    20261121,
+    20261122,
+    20261123
+  ],
+  "n_betas": 35,
+  "a_floor": 0.1025553013399771,
+  "concentrations": [
+    -9.0,
+    -8.0,
+    -6.0,
+    -5.0
+  ],
+  "peak_window_frames": [
+    200,
+    280
+  ],
+  "null_window_frames": [
+    60,
+    140
+  ],
+  "half_span_frames": 60,
+  "shift_max_frames": 40,
+  "n_bootstrap": 2000,
+  "bootstrap_seed": 20261117,
+  "n_subsample": 8,
+  "n_draws": 10000,
+  "subsample_seed": 20261118,
+  "mad_limit": 3.0,
+  "reproduce_peak_tolerance": 0.1,
+  "reproduce_width_tolerance_s": 0.25,
+  "reproduction_rtol": 1e-12,
+  "bases": [
+    "v_prime",
+    "raw"
+  ],
+  "candidates": [
+    "current S128",
+    "current S256",
+    "current T128-tied",
+    "current T128",
+    "current T128-both",
+    "wide S128",
+    "wide S256",
+    "wide T128-tied",
+    "wide T128",
+    "wide T128-both"
+  ]
+}

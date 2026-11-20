@@ -1,0 +1,9 @@
+channel,quantity,concentrations,n_concentrations,log_ratio_range,ci_lo,ci_hi,ci_status,undefined_fraction,undefined_reason
+voltage,peak,-8 -6 -5,3,0.6753014459913824,0.1500284322230758,1.394852408427493,区間あり,0.013,
+voltage,sustained,-8 -6 -5,3,2.3579598237825077,,,不安定,0.3675,
+voltage,auc,-8 -6 -5,3,1.1958929148593587,,,不安定,0.058,
+voltage,post,,0,,,,,,fewer_than_2_concentrations
+calcium,peak,-8 -6 -5,3,0.4697231558321366,,,不安定,0.124,
+calcium,sustained,-8 -6 -5,3,0.8214939381053348,,,不安定,0.145,
+calcium,auc,-8 -6 -5,3,0.8915194892863367,,,不安定,0.152,
+calcium,post,-6 -5,2,0.6464576182073999,0.034584948924424284,2.398017775816821,区間あり,0.0085,

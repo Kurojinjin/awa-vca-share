@@ -1,0 +1,40 @@
+{
+ "search_folder": "results/2026-11-12/155550_v_search",
+ "rescore_folder": "results/2026-11-13/000239_v_search_rescore",
+ "manifest": "results/2026-11-13/003609_v_final_eval_freeze/manifest.csv",
+ "manifest_sha256": "6f7e7e6d40fceb134af24b93608cb8cca3038d37040e07aeb9bbd88e4ce00ed5",
+ "final_evaluation_seeds": [
+  20261114,
+  20261115,
+  20261116,
+  20261117,
+  20261118
+ ],
+ "a_floor": 0.1025553013399771,
+ "arms": {
+  "main": 1.0,
+  "sensitivity": 1.3333333333333333
+ },
+ "references": [
+  "zero",
+  "train4_mean",
+  "adjacent_mean"
+ ],
+ "repro_rtol": 1e-12,
+ "max_rel_diff": 1.9960937409415582e-16,
+ "code_sha256": {
+  "v_final_eval.py": "f40efbb5c1939282ec853bff94517b40350131a406fd7d0d39cf6947e733be1e",
+  "v_search.py": "02fb471265c884f3ae2609ec9fb2ef81065d51d8cb833fb6cdf8ee44ddcd2ec7",
+  "v_metrics.py": "3d458f8355796f83b1424bf8841567b5184a3813260a19d88251e33e53090b69",
+  "structure_search_128.py": "37963e4e52dd3d3a19c3022bd63e26b1856e550b3de81cc1102f8ad9d93fc2ed",
+  "awa_vca/nested_selection.py": "1c1c70d010ec1675d2b1b76e84dc746e4698360b41c94afa049bf1c5d341aee6",
+  "awa_vca/train.py": "6d40bc2a6ee69a0ddc6df990235ecf8ef0725375ed554987df05f6e150cabc4b",
+  "awa_vca/reservoir.py": "fab4ed01455302aed1b6b24f1426f21987418ca5ccc5b7704cc6bf1e7ef6593e",
+  "awa_vca/single_reservoir.py": "82d761b207dd9c5dfe81fdc9a6d5f95f77acbe03433672d9d3b31f4131ceec94",
+  "awa_vca/data.py": "a86882c45eedabe602445f2ce8945131664ab841504280d8ed954e6f0dc27bdf",
+  "run.py": "a4e9be7e94163b3530a600bbebc034587eeca5e604b944fcb364b8d59064e237"
+ },
+ "predictions_sha256": "3ac271938be918d9d11406f72ec9c3e4ef1b79ef2461505f9805d4cdcbd7c58a",
+ "predictions_saved": "2026-11-13T02:01:54+09:00",
+ "test_loaded": "2026-11-13T02:01:55+09:00"
+}

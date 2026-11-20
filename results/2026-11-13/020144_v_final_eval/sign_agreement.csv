@@ -1,0 +1,11 @@
+series,comparison,sign_minus7,sign_loco_select,sign_loco_rescore
+current,S256 − S128,-1,-1,-1
+current,T128-tied − S128,-1,-1,1
+current,T128 − S128,-1,-1,-1
+current,T128-both − S128,-1,-1,-1
+current,T128-both − T128,1,-1,1
+wide,S256 − S128,-1,-1,-1
+wide,T128-tied − S128,-1,-1,-1
+wide,T128 − S128,-1,-1,-1
+wide,T128-both − S128,-1,-1,-1
+wide,T128-both − T128,-1,1,1

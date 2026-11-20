@@ -1,0 +1,35 @@
+{
+ "search_folder": "results/2026-11-11/150007_structure_search_svd_smoke",
+ "plan_sha256": "3450a736d70710353484e7ee262aeb8595abd1faa29474f9dcc9fa452f0e0655",
+ "structures": [
+  "T128",
+  "S256"
+ ],
+ "reps": [
+  1
+ ],
+ "folds": [
+  0,
+  1,
+  2,
+  3
+ ],
+ "budgets": [
+  12,
+  16
+ ],
+ "argv": [
+  "range_budget_diagnostics.py",
+  "results/2026-11-11/150007_structure_search_svd_smoke",
+  "--structures",
+  "T128",
+  "S256",
+  "--reps",
+  "1",
+  "--budgets",
+  "12",
+  "16",
+  "--name",
+  "range_budget_smoke"
+ ]
+}

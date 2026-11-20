@@ -1,0 +1,678 @@
+68f9b07fa00dbd9209a17cbd7aabb4c7cfd3f29430d85bd43e8adab7a12cdd7c  data/raw/external/liu2018/archives/AWA Calcium Imaging Raw Data.zip
+dd2b39cea5cc28f3c05c95d53cb628ade0e9b84fc4980d71a82225da45e98dbb  data/raw/external/liu2018/archives/Liu et al Figure 1.zip
+dea2b0497ae998b796b357c81171678053eea726998df0c5a29da1e5e719b510  data/raw/external/liu2018/archives/Liu et al Figure 2.zip
+f8807cec6798c65e5b8309661dbd2415e8baa311139712406b094eef07579a68  data/raw/external/liu2018/archives/Liu et al Figure 3.zip
+6c341d0c4ad892f650ad8b05dee3a674947941dd022dcfb6b13d85ec271ec0fb  data/raw/external/liu2018/archives/Liu et al Figure 4.zip
+a25ba2c32e557670e7268aa08026445aec69293e56a8661b848f09d448df53ba  data/raw/external/liu2018/archives/Liu et al Figure 5.zip
+9ad1ebb02796872ba40368e57a1ee61286e5a5a8e62afeecc179702a4d22982e  data/raw/external/liu2018/archives/Liu et al Figure 6.zip
+b60bece29a7a63732825906197b0a4c22e97352718914362cdd923c95f801423  data/raw/external/liu2018/archives/Liu et al Figure 7.zip
+d46f37d8c6c4de177dd4f91cc7e77c7fc389b6059f81f0e904c74d1736f354fe  data/raw/external/liu2018/archives/Liu et al Figure S1.zip
+570498e49928e8d4ae7e131dd7c82a70ddfa45fe9abf45d1581bc7792a61412c  data/raw/external/liu2018/archives/Liu et al Figure S2.zip
+24a24058dbcb496131d02c9da8924938cd9edf720cc93f0fabd7ca1218cad820  data/raw/external/liu2018/archives/Liu et al Figure S3.zip
+3695a138cd1c18ff92e28b2f8874da3a6199d7daa2afa0c5398d1eecbb55afe0  data/raw/external/liu2018/archives/Liu et al Figure S4.zip
+60217cc808709ae8018cb81fe8242d4a8d6a9a4259933faa8510c2575c4e3ac7  data/raw/external/liu2018/archives/Liu et al Figure S5.zip
+b30175e82e48d8aca46eb08857f9c94f3a0c312309884260abced4bf44d6f703  data/raw/external/liu2018/archives/Liu et al Figure S6.zip
+b29f505868a3b331c4a6bec2b603bd1f6ea8bb4a8e4f647f3332a4cf9498d021  data/raw/external/liu2018/archives/Liu et al Figure S7.zip
+282158272e4481ce61f2cc7bbf5668b6408193d85e3ebedcb16f380889deac8e  data/raw/external/liu2018/extracted/AWA Calcium Imaging Raw Data/AWA Calcium Imaging Raw Data/AWACalciumFluorescence_N2.txt
+8745a1e77612ee6814996472dae04f5a3ef779061b8ab6a6f6c169d258f85f0e  data/raw/external/liu2018/extracted/AWA Calcium Imaging Raw Data/AWA Calcium Imaging Raw Data/AWAcalciumFluorescence_shk-1.txt
+c1d59b626af484d26ca3d741782722392772118a61cf29b1cac12d199579fd0b  data/raw/external/liu2018/extracted/AWA Calcium Imaging Raw Data/AWA Calcium Imaging Raw Data/N2_videos/20170404_N2_an5_DA7_1.tif
+793830fb9134d01d7edcdc8129063ff0ec0c14c21f6035dfeefe4b82fc816e3b  data/raw/external/liu2018/extracted/AWA Calcium Imaging Raw Data/AWA Calcium Imaging Raw Data/N2_videos/20170404_N2_an5_DA7_2.tif
+ed2afd96362db3d0b281d7489560d222a7cb8c20ed2e99e9e2d5e7eafb8fec14  data/raw/external/liu2018/extracted/AWA Calcium Imaging Raw Data/AWA Calcium Imaging Raw Data/N2_videos/20170404_N2_an6_DA7_1.tif
+94e1d01e6c5cd8ba888d2c2ec977e9a1d475c5c05ba1412e6d20fe0666187980  data/raw/external/liu2018/extracted/AWA Calcium Imaging Raw Data/AWA Calcium Imaging Raw Data/N2_videos/20170404_N2_an6_DA7_2.tif
+f8640619717043a3430bc2e0f415c3db434784da276fff791d3cba1d2396a054  data/raw/external/liu2018/extracted/AWA Calcium Imaging Raw Data/AWA Calcium Imaging Raw Data/N2_videos/20170425_N2_an2_DA7_1.tif
+4d78689f650e0c8ae5331e9cf5ac6507c020c90088bd9b8e0c921ee81115c3b3  data/raw/external/liu2018/extracted/AWA Calcium Imaging Raw Data/AWA Calcium Imaging Raw Data/N2_videos/20170425_N2_an2_DA7_2.tif
+dd8124db4b7df8729478e7ec406c991af3f545a64ffa59304795f0693c69660d  data/raw/external/liu2018/extracted/AWA Calcium Imaging Raw Data/AWA Calcium Imaging Raw Data/N2_videos/20170425_N2_an3_DA7_1.tif
+a267f0a397084a6365db0a9bba797ffa97b49784fe59158c7b357e0037a9cc05  data/raw/external/liu2018/extracted/AWA Calcium Imaging Raw Data/AWA Calcium Imaging Raw Data/N2_videos/20170425_N2_an3_DA7_2.tif
+bcdadee12905574fa58e82851c57cac1b75967900931e6f476e6de790bed2fca  data/raw/external/liu2018/extracted/AWA Calcium Imaging Raw Data/AWA Calcium Imaging Raw Data/N2_videos/20170425_N2_an4_DA7_1.tif
+f68873013247e08a1484284d16086a181552f9aea869f90a98249984b151c481  data/raw/external/liu2018/extracted/AWA Calcium Imaging Raw Data/AWA Calcium Imaging Raw Data/N2_videos/20170425_N2_an4_DA7_2.tif
+bfe57467fec236750dc79facca41a1af9a184afbfda262f47c949e05f991bc7b  data/raw/external/liu2018/extracted/AWA Calcium Imaging Raw Data/AWA Calcium Imaging Raw Data/N2_videos/20170425_N2_an6_DA7_1.tif
+db62e0de576335009e1291985f0031d40d58ebdc1f080e412b9838c40af4f7e8  data/raw/external/liu2018/extracted/AWA Calcium Imaging Raw Data/AWA Calcium Imaging Raw Data/N2_videos/20170425_N2_an6_DA7_2.tif
+71b97e2aa561694fa0d2394b615bb00df0211c7ed0158f0a32252184323c81ec  data/raw/external/liu2018/extracted/AWA Calcium Imaging Raw Data/AWA Calcium Imaging Raw Data/N2_videos/20170425_N2_an8_DA7_1.tif
+0f084223006ace9d2fa49f1cc08a71ea1500b560111b478a2d1640af2bfbaa49  data/raw/external/liu2018/extracted/AWA Calcium Imaging Raw Data/AWA Calcium Imaging Raw Data/N2_videos/20170425_N2_an8_DA7_2.tif
+dcc6ab0e6bcd81f60fc66715c45b5ae49db6f1a5eed591213ea410da9c1a80dd  data/raw/external/liu2018/extracted/AWA Calcium Imaging Raw Data/AWA Calcium Imaging Raw Data/N2_videos/20170425_N2_an9_DA7_1.tif
+daddf482babec87c3c13c5924aa766d4ecc72662c2322161e9bcee78315a44fc  data/raw/external/liu2018/extracted/AWA Calcium Imaging Raw Data/AWA Calcium Imaging Raw Data/N2_videos/20170425_N2_an9_DA7_2.tif
+12a68dc77dac40ef89a327ec84476cef5809ba47befbd7bff78c1c0e441a03cf  data/raw/external/liu2018/extracted/AWA Calcium Imaging Raw Data/AWA Calcium Imaging Raw Data/N2_videos/20170426_N2_an1_DA7_1.tif
+9e9b0806dce97b91bc6330a4df279e199486cda07bafd91baada9658ab04283e  data/raw/external/liu2018/extracted/AWA Calcium Imaging Raw Data/AWA Calcium Imaging Raw Data/N2_videos/20170426_N2_an1_DA7_2.tif
+ee1891eea278e73f0c4eebbc7de56401ddbb829678c7ceaf3398b59c92f7639c  data/raw/external/liu2018/extracted/AWA Calcium Imaging Raw Data/AWA Calcium Imaging Raw Data/N2_videos/20170426_N2_an4_DA7_1.tif
+115da6874117ac227bf16e24b9a2e36ce050b719a1405f8dfeaacaa8fe3faf9f  data/raw/external/liu2018/extracted/AWA Calcium Imaging Raw Data/AWA Calcium Imaging Raw Data/N2_videos/20170426_N2_an4_DA7_2.tif
+632f767476c5bedb919ca7af189bd83f85630d37aed0cdf9dded8cd4a3070b33  data/raw/external/liu2018/extracted/AWA Calcium Imaging Raw Data/AWA Calcium Imaging Raw Data/N2_videos/20170426_N2_an5_DA7_1.tif
+c6b07f5459625bfc5be860cd0a34a70ea0411055b04906a6336afb835b6588ed  data/raw/external/liu2018/extracted/AWA Calcium Imaging Raw Data/AWA Calcium Imaging Raw Data/N2_videos/20170426_N2_an5_DA7_2.tif
+66b11e9e915e9da7cd8be787857eb80deb586e2483552e5419322e75cecfe6bb  data/raw/external/liu2018/extracted/AWA Calcium Imaging Raw Data/AWA Calcium Imaging Raw Data/N2_videos/20170510_N2_an1_DA7_1.tif
+1b159984f4fababe2cf884ec56a571fa4074ad26f006325f1dd6d0e7bb202c20  data/raw/external/liu2018/extracted/AWA Calcium Imaging Raw Data/AWA Calcium Imaging Raw Data/N2_videos/20170510_N2_an1_DA7_2.tif
+c592a73a063e715f9e3789d6ad35d75116e1c0d6729f92a04d7cc9db0155e758  data/raw/external/liu2018/extracted/AWA Calcium Imaging Raw Data/AWA Calcium Imaging Raw Data/N2_videos/20170515_N2_an1_DA7_1.tif
+b4a69ba6fa2cced66d416cb4c5f639343d41060e7f8d5f7b81529c2d45689a7e  data/raw/external/liu2018/extracted/AWA Calcium Imaging Raw Data/AWA Calcium Imaging Raw Data/N2_videos/20170515_N2_an1_DA7_2.tif
+78e594b02df780555cb44d3bd71ac905efd4cd1921e614750bee2f36b42bd4e7  data/raw/external/liu2018/extracted/AWA Calcium Imaging Raw Data/AWA Calcium Imaging Raw Data/N2_videos/20170515_N2_an2_DA7_1.tif
+498eb670d8fb95b2ac834dd61d325b49d4a12c47d49aa5535ab4a43da329d1d5  data/raw/external/liu2018/extracted/AWA Calcium Imaging Raw Data/AWA Calcium Imaging Raw Data/N2_videos/20170515_N2_an2_DA7_2.tif
+358270dd633f71ca4a6629ae56e0686d58ab561e046133843b5d72d7bdcec580  data/raw/external/liu2018/extracted/AWA Calcium Imaging Raw Data/AWA Calcium Imaging Raw Data/N2_videos/20170516_N2_an1_DA7_1.tif
+e5851ab54cc7c7cb0c4f860260773101146cda446c6eee8cb3fb9417b529f0b7  data/raw/external/liu2018/extracted/AWA Calcium Imaging Raw Data/AWA Calcium Imaging Raw Data/N2_videos/20170516_N2_an1_DA7_2.tif
+347c3959fdc5cf3bf7489018a02adc802a0ae67fb5af4ec24370148b34ad902d  data/raw/external/liu2018/extracted/AWA Calcium Imaging Raw Data/AWA Calcium Imaging Raw Data/N2_videos/20170516_N2_an2_DA7_1.tif
+e138be11ce87d1d23ba721eff4f83aa601c325843ea370ffc9ccf08adc04316b  data/raw/external/liu2018/extracted/AWA Calcium Imaging Raw Data/AWA Calcium Imaging Raw Data/N2_videos/20170516_N2_an2_DA7_2.tif
+ab58d238e46c60b4d4e7ea4046a191a5a206bac5f14098b1792984b51d6cdc57  data/raw/external/liu2018/extracted/AWA Calcium Imaging Raw Data/AWA Calcium Imaging Raw Data/N2_videos/20170516_N2_an3_DA7_1.tif
+c4724e1089db95967a3cf340a8adcc36b1807603761847e8d27017aefa9cfa42  data/raw/external/liu2018/extracted/AWA Calcium Imaging Raw Data/AWA Calcium Imaging Raw Data/N2_videos/20170516_N2_an3_DA7_2.tif
+e97d169940a9fc2751e26deb7c32e59099623b04559e46e9b53ea6d571e2ca55  data/raw/external/liu2018/extracted/AWA Calcium Imaging Raw Data/AWA Calcium Imaging Raw Data/N2_videos/20170516_N2_an4_DA7_1.tif
+8b111484a423a591fe5091a6b40a4deb37a7ea9f211667755b4df90c662793a7  data/raw/external/liu2018/extracted/AWA Calcium Imaging Raw Data/AWA Calcium Imaging Raw Data/N2_videos/20170516_N2_an4_DA7_2.tif
+dec06759f390320a93fc85af1df0e2b45101fbb5075ab2402b8376916b43915e  data/raw/external/liu2018/extracted/AWA Calcium Imaging Raw Data/AWA Calcium Imaging Raw Data/N2_videos/20170516_N2_an5_DA7_1.tif
+b841e4d3b781c3228617418471441a67e0ce56ec568ba18b6d018052a03ec5e7  data/raw/external/liu2018/extracted/AWA Calcium Imaging Raw Data/AWA Calcium Imaging Raw Data/N2_videos/20170516_N2_an5_DA7_2.tif
+9456b266202326c444f5360b9b35cd2f36e6c32bac76aa8e739f95f517915f61  data/raw/external/liu2018/extracted/AWA Calcium Imaging Raw Data/AWA Calcium Imaging Raw Data/N2_videos/20170516_N2_an6_DA7_1.tif
+498d9cbde9e3c55f3552d1e886b7f101fafdf9bfa61302fc145b7618608be806  data/raw/external/liu2018/extracted/AWA Calcium Imaging Raw Data/AWA Calcium Imaging Raw Data/N2_videos/20170516_N2_an6_DA7_2.tif
+eaa133a4215ccfa27270ea81f139ad103ef501777e0ab466f961e46485159416  data/raw/external/liu2018/extracted/AWA Calcium Imaging Raw Data/AWA Calcium Imaging Raw Data/shk-1_videos/20170324_SHK1_an12_DA7_1.tif
+0f70d1bc683e61415c3b57dd5674e78df44eeb30641a79521a5064c51967eb71  data/raw/external/liu2018/extracted/AWA Calcium Imaging Raw Data/AWA Calcium Imaging Raw Data/shk-1_videos/20170324_SHK1_an12_DA7_2.tif
+84f2a78becaaded1af40f6efc5e008a0670fd7e3a7055c41ccb85e0103922ca3  data/raw/external/liu2018/extracted/AWA Calcium Imaging Raw Data/AWA Calcium Imaging Raw Data/shk-1_videos/20170324_SHK1_an2_DA7_1.tif
+5f4ef47785ddaa4636f3ff4f5acca245ea2263bce7a51782085fa3f10d09f9b1  data/raw/external/liu2018/extracted/AWA Calcium Imaging Raw Data/AWA Calcium Imaging Raw Data/shk-1_videos/20170324_SHK1_an2_DA7_2.tif
+6bde4ec264481c1fdab620e04fbaf66de5dccc84588c3f828caf6c7ec8d41aa4  data/raw/external/liu2018/extracted/AWA Calcium Imaging Raw Data/AWA Calcium Imaging Raw Data/shk-1_videos/20170324_SHK1_an4_DA7_1.tif
+2b07959f282fa92fa68b1dffa6a8783efada39d419a76db45b395f7264f2e75b  data/raw/external/liu2018/extracted/AWA Calcium Imaging Raw Data/AWA Calcium Imaging Raw Data/shk-1_videos/20170324_SHK1_an4_DA7_2.tif
+86c670cef6988ecb478efbaa32c74d054cf5080911d1e9b6c3809781e35e88be  data/raw/external/liu2018/extracted/AWA Calcium Imaging Raw Data/AWA Calcium Imaging Raw Data/shk-1_videos/20170324_SHK1_an6_DA7_1.tif
+c8e83e10f3d1c4768fdefb572d958b20973eb87b400db80b6fcfa66931f2160c  data/raw/external/liu2018/extracted/AWA Calcium Imaging Raw Data/AWA Calcium Imaging Raw Data/shk-1_videos/20170324_SHK1_an6_DA7_2.tif
+00498fd4c9d93aeebf66ba9bdfa2f679495a8744738cbfe113315b82927b2f51  data/raw/external/liu2018/extracted/AWA Calcium Imaging Raw Data/AWA Calcium Imaging Raw Data/shk-1_videos/20170324_SHK1_an8_DA7_1.tif
+9a8c421e565515bc8426ef2bf5729cbd5f264d64998a008865dc6e32482f1af8  data/raw/external/liu2018/extracted/AWA Calcium Imaging Raw Data/AWA Calcium Imaging Raw Data/shk-1_videos/20170324_SHK1_an8_DA7_2.tif
+754c592c577d039124326d7013b00c494bb3b241e60483d56e4a9d22a3953e6a  data/raw/external/liu2018/extracted/AWA Calcium Imaging Raw Data/AWA Calcium Imaging Raw Data/shk-1_videos/20170404_SHK1_an2_DA7_1.tif
+ebd3b5ff3c107433a4c263961ee6daab155b4ecca9e0cc3770c52d5424b8beef  data/raw/external/liu2018/extracted/AWA Calcium Imaging Raw Data/AWA Calcium Imaging Raw Data/shk-1_videos/20170404_SHK1_an2_DA7_2.tif
+94ad8ae6ef9c1ae8084e10ceeb00d40e86add2b0f86bb1f7bdd857422af24f75  data/raw/external/liu2018/extracted/AWA Calcium Imaging Raw Data/AWA Calcium Imaging Raw Data/shk-1_videos/20170404_SHK1_an3_DA7_1.tif
+471132b90c07493180f640d684a76c93c77025d284c7fc95223bd832ff1ef47c  data/raw/external/liu2018/extracted/AWA Calcium Imaging Raw Data/AWA Calcium Imaging Raw Data/shk-1_videos/20170404_SHK1_an3_DA7_2.tif
+3a696d558df459d81a4889986987da4a2d8324672e3f9493254d4426381c2140  data/raw/external/liu2018/extracted/AWA Calcium Imaging Raw Data/AWA Calcium Imaging Raw Data/shk-1_videos/20170404_SHK1_an5_DA7_1.tif
+670e51b20940e52a114734f0bfbdac97336b771d2afcf193e519385758d982e9  data/raw/external/liu2018/extracted/AWA Calcium Imaging Raw Data/AWA Calcium Imaging Raw Data/shk-1_videos/20170404_SHK1_an5_DA7_2.tif
+5d1cddeeb31b85653bd9b23771fa23e56c0602fb91d103db87a40c6c2c0c6cfd  data/raw/external/liu2018/extracted/AWA Calcium Imaging Raw Data/AWA Calcium Imaging Raw Data/shk-1_videos/20170404_SHK1_an6_DA7_1.tif
+98439e5f6fbedaf9a883d616ba544f8efb23d80efbb861599cad622e9b738731  data/raw/external/liu2018/extracted/AWA Calcium Imaging Raw Data/AWA Calcium Imaging Raw Data/shk-1_videos/20170404_SHK1_an6_DA7_2.tif
+7d1fdaaa77859e9ffae3997e267ddf9fa49fcc7b26f28876eb20483cb5279055  data/raw/external/liu2018/extracted/AWA Calcium Imaging Raw Data/AWA Calcium Imaging Raw Data/shk-1_videos/20170404_SHK1_an7_DA7_1.tif
+98fc089bb62fca626b7b4e8bed181c874d770fc07ca5956bbc33d2dd617ec4e2  data/raw/external/liu2018/extracted/AWA Calcium Imaging Raw Data/AWA Calcium Imaging Raw Data/shk-1_videos/20170404_SHK1_an7_DA7_2.tif
+f3ca2cf9607ce325336b58d41469237159259d60dbdaba6f89bb6c1c6b7d2842  data/raw/external/liu2018/extracted/AWA Calcium Imaging Raw Data/AWA Calcium Imaging Raw Data/shk-1_videos/20170425_SHK1_an1_DA7_1.tif
+ff2539b4fec77e1311341766fa5cb7ca20c5f7975f34937cdfb270df8213e4b0  data/raw/external/liu2018/extracted/AWA Calcium Imaging Raw Data/AWA Calcium Imaging Raw Data/shk-1_videos/20170425_SHK1_an1_DA7_2.tif
+64939f3d20fd22bd758c27a858e0c53e09cb984a8a0eedd0fa517ba96d26c999  data/raw/external/liu2018/extracted/AWA Calcium Imaging Raw Data/AWA Calcium Imaging Raw Data/shk-1_videos/20170425_SHK1_an2_DA7_1.tif
+2934fa5882845f10e09cd57c522f6c99ed280e6156bc458636a0014cd8c7a324  data/raw/external/liu2018/extracted/AWA Calcium Imaging Raw Data/AWA Calcium Imaging Raw Data/shk-1_videos/20170425_SHK1_an2_DA7_2.tif
+ef1551b6c613167b46bb86743298f99ed5d21376739e79446ed019bead340d11  data/raw/external/liu2018/extracted/AWA Calcium Imaging Raw Data/AWA Calcium Imaging Raw Data/shk-1_videos/20170425_SHK1_an3_DA7_1.tif
+830c66b572e1aaf01ef339ec67993f17083311c6941c4446092650836d70396d  data/raw/external/liu2018/extracted/AWA Calcium Imaging Raw Data/AWA Calcium Imaging Raw Data/shk-1_videos/20170425_SHK1_an3_DA7_2.tif
+79548bebcfa53a921ee713b6b4234d50ac8b81e490871c8a42be334838c00ee4  data/raw/external/liu2018/extracted/AWA Calcium Imaging Raw Data/AWA Calcium Imaging Raw Data/shk-1_videos/20170425_SHK1_an5_DA7_1.tif
+e96f3fc483df24ce6fcb3e9014f96255848f533f9984365bc85c0c98ee24a067  data/raw/external/liu2018/extracted/AWA Calcium Imaging Raw Data/AWA Calcium Imaging Raw Data/shk-1_videos/20170425_SHK1_an5_DA7_2.tif
+9534e2674a2846bdb0367169bfd218f53c6e2b7aff930475db34cab0bfbe3555  data/raw/external/liu2018/extracted/AWA Calcium Imaging Raw Data/AWA Calcium Imaging Raw Data/shk-1_videos/20170425_SHK1_an6_DA7_1.tif
+a96ed2a0a44c2897777effb011d6df5095d1ccc3870fcc41e0cceb5de645f0d5  data/raw/external/liu2018/extracted/AWA Calcium Imaging Raw Data/AWA Calcium Imaging Raw Data/shk-1_videos/20170425_SHK1_an6_DA7_2.tif
+6d9bf5bf4c943c655d5de9ca7b63a8d3ad911e3f0e3225692a7ebddf9e317f91  data/raw/external/liu2018/extracted/AWA Calcium Imaging Raw Data/AWA Calcium Imaging Raw Data/shk-1_videos/20170425_SHK1_an7_DA7_1.tif
+e75bcc302a28f046cbc9c400835f9f69f7a13713e342a31784df049f2b9705de  data/raw/external/liu2018/extracted/AWA Calcium Imaging Raw Data/AWA Calcium Imaging Raw Data/shk-1_videos/20170425_SHK1_an7_DA7_2.tif
+87dba1e87143df5896ac7de4b5f6590926831c554b2f01cf0f7d4df0cebd8579  data/raw/external/liu2018/extracted/AWA Calcium Imaging Raw Data/AWA Calcium Imaging Raw Data/shk-1_videos/20170425_SHK1_an8_DA7_1.tif
+4d902e4df3547dd07ed4d22d28bd0b93bcdcc3bfdaa2527838459529f42f723c  data/raw/external/liu2018/extracted/AWA Calcium Imaging Raw Data/AWA Calcium Imaging Raw Data/shk-1_videos/20170425_SHK1_an8_DA7_2.tif
+0dd993766b1377a9586e789fb7349d04298920792abad27b538b8bd1684dbc35  data/raw/external/liu2018/extracted/AWA Calcium Imaging Raw Data/AWA Calcium Imaging Raw Data/shk-1_videos/20170426_SHK1_an1_DA7_1.tif
+98f1f44cf4d197827cf3e5934acdd47640604c3ca924d2b1f15ac5cdba9fbe48  data/raw/external/liu2018/extracted/AWA Calcium Imaging Raw Data/AWA Calcium Imaging Raw Data/shk-1_videos/20170426_SHK1_an1_DA7_2.tif
+494529c0aa6c1b0274b7ae4a73e8229fb858e3ec063c27416edea84f581ea08d  data/raw/external/liu2018/extracted/AWA Calcium Imaging Raw Data/AWA Calcium Imaging Raw Data/shk-1_videos/20170426_SHK1_an2_DA7_1.tif
+5b78029db37ed9e12f38f0d2c6db549a84c17dd415e1b15a3d2c8314f4ce3994  data/raw/external/liu2018/extracted/AWA Calcium Imaging Raw Data/AWA Calcium Imaging Raw Data/shk-1_videos/20170426_SHK1_an2_DA7_2.tif
+bb09870a4f630ab97f974a8919dec49ed0c429a6209294ae73a7b59024fe899f  data/raw/external/liu2018/extracted/AWA Calcium Imaging Raw Data/AWA Calcium Imaging Raw Data/shk-1_videos/20170426_SHK1_an4_DA7_1.tif
+a794765808424203424ddbe70dd2d160b66c881b7af5d0e452352a9e4f1bbc6b  data/raw/external/liu2018/extracted/AWA Calcium Imaging Raw Data/AWA Calcium Imaging Raw Data/shk-1_videos/20170426_SHK1_an4_DA7_2.tif
+e17f8f449c91ef9ed6fc5f28ee470cf2a4c00b74144aa066939264796fb92d30  data/raw/external/liu2018/extracted/AWA Calcium Imaging Raw Data/AWA Calcium Imaging Raw Data/shk-1_videos/20170426_SHK1_an6_DA7_1.tif
+309c3616cb7fcc9e016243284b564c86c50d194c6f13d7a1e89ee6afd3e37d75  data/raw/external/liu2018/extracted/AWA Calcium Imaging Raw Data/AWA Calcium Imaging Raw Data/shk-1_videos/20170426_SHK1_an6_DA7_2.tif
+80b70c1f21575f5354ee971c659a372fc41470139e9a425f0c0da8f4a9a5efbe  data/raw/external/liu2018/extracted/AWA Calcium Imaging Raw Data/AWA Calcium Imaging Raw Data/shk-1_videos/20170510_SHK1_an1_DA7_1.tif
+6b4e32e85307c4317a58e385043f6c3928d6c4944c1cb3fb4bdf024c67435184  data/raw/external/liu2018/extracted/AWA Calcium Imaging Raw Data/AWA Calcium Imaging Raw Data/shk-1_videos/20170510_SHK1_an1_DA7_2.tif
+d691ad48812d62cb7db9da4a8b75557bc7e9d32eaeaa6e2275d5641f4a03d6a6  data/raw/external/liu2018/extracted/AWA Calcium Imaging Raw Data/AWA Calcium Imaging Raw Data/shk-1_videos/20170515_SHK1_an2_DA7_1.tif
+791ba52cd970b158d45294e7d10898e2bed5e471cebd26dde33dc0d1f36591b1  data/raw/external/liu2018/extracted/AWA Calcium Imaging Raw Data/AWA Calcium Imaging Raw Data/shk-1_videos/20170515_SHK1_an2_DA7_2.tif
+e544fe89f75a393d9f69a830b0d351cc4d18b56c061afe2359cd94e2386465c1  data/raw/external/liu2018/extracted/AWA Calcium Imaging Raw Data/AWA Calcium Imaging Raw Data/shk-1_videos/20170516_SHK1_an1_DA7_1.tif
+e01ae3626d76992020d6a0c850e10c43ee1d4a29cb7c8b37a82363a9206812f8  data/raw/external/liu2018/extracted/AWA Calcium Imaging Raw Data/AWA Calcium Imaging Raw Data/shk-1_videos/20170516_SHK1_an1_DA7_2.tif
+fe8f2b71484f29f68be04e41762ebe61778223788a0a9868a880e96366b0b2c7  data/raw/external/liu2018/extracted/AWA Calcium Imaging Raw Data/AWA Calcium Imaging Raw Data/shk-1_videos/20170516_SHK1_an3_DA7_1.tif
+7532577338e9370eb0ba8b789a0de57399bc602b5a0d85f4a6b778982dceca82  data/raw/external/liu2018/extracted/AWA Calcium Imaging Raw Data/AWA Calcium Imaging Raw Data/shk-1_videos/20170516_SHK1_an3_DA7_2.tif
+ecf3f0f1c1fb212eb0bbbac84c07da0b1766911d609975a421af6906c70357e8  data/raw/external/liu2018/extracted/AWA Calcium Imaging Raw Data/AWA Calcium Imaging Raw Data/shk-1_videos/20170516_SHK1_an4_DA7_1.tif
+089cac67cb2d2278eec69f69d5cf63c690b212dbce59abaae2f74118814c8f93  data/raw/external/liu2018/extracted/AWA Calcium Imaging Raw Data/AWA Calcium Imaging Raw Data/shk-1_videos/20170516_SHK1_an4_DA7_2.tif
+c075510e14f6efa8d2229b9329e7aaa42e625a034b46ba73a0c83399027fae8c  data/raw/external/liu2018/extracted/AWA Calcium Imaging Raw Data/AWA Calcium Imaging Raw Data/shk-1_videos/20170516_SHK1_an5_DA7_1.tif
+617b3523b03d6b8499ed9b5d2c36b1bc4f3717293ffe92f0c9afbcd622fbc59a  data/raw/external/liu2018/extracted/AWA Calcium Imaging Raw Data/AWA Calcium Imaging Raw Data/shk-1_videos/20170516_SHK1_an5_DA7_2.tif
+19576852c10b261cd686f39ae6f2d57afaabaeaa13b18ce82f2409754ed8af97  data/raw/external/liu2018/extracted/AWA Calcium Imaging Raw Data/AWA Calcium Imaging Raw Data/shk-1_videos/20170516_SHK1_an6_DA7_1.tif
+3507fdf913403a658de3a1b5ac286ec91bd071fc6996003c4637e9e1e4ffc26a  data/raw/external/liu2018/extracted/AWA Calcium Imaging Raw Data/AWA Calcium Imaging Raw Data/shk-1_videos/20170516_SHK1_an6_DA7_2.tif
+33ee5560238ce9ffb76764e0a53eb0d15d9f838da4b13b0abc3d14a0794e7f8a  data/raw/external/liu2018/extracted/Liu et al Figure 1/Figure 1/Fig 1A_AFD Current-Clamp Trace.txt
+6cc2b98d3080e213b897b640b8dbb1becca2e9a00e8b4387307dba2ed6c31261  data/raw/external/liu2018/extracted/Liu et al Figure 1/Figure 1/Fig 1A_AIY Current-Clamp Trace.txt
+68f7ad6a35e69276e75ab1543905b245343ffe0a8056342170572e437d0a1e58  data/raw/external/liu2018/extracted/Liu et al Figure 1/Figure 1/Fig 1A_AWA Current-Clamp Trace.txt
+46004db089577c70f2b497b1bff5c221436ed503a25470df2821174d7925d303  data/raw/external/liu2018/extracted/Liu et al Figure 1/Figure 1/Fig 1A_RIM Current-Clamp Trace.txt
+96269315707def1b8da11e0c7bdca557269447e724a8919c82f721cf404c0f7f  data/raw/external/liu2018/extracted/Liu et al Figure 1/Figure 1/Fig 1B_AWA Current-Clamp Trace.txt
+d00c0eb6fd7d0cf0e1a3bdb2bdb0868b57d38c055511e2eea29fb603eb2c9086  data/raw/external/liu2018/extracted/Liu et al Figure 1/Figure 1/Fig 1C_WT2Ca_149spikes.txt
+f135f9a947ef574d07eeee446e7eb503c1d05582c4820607f51a8d3bbf632ff0  data/raw/external/liu2018/extracted/Liu et al Figure 1/Figure 1/Fig 1C_WT2CaAllSpikes_average.txt
+2cc24efe812431798753252441933914dacb03d54dcee76894cbc6a6e4388c7e  data/raw/external/liu2018/extracted/Liu et al Figure 1/Figure 1/Fig 1D_WT single spike traces Average.txt
+2c73003fd2d5ce2041cad9f70896a6c214c9183d31d8d14d18474281a17cc51c  data/raw/external/liu2018/extracted/Liu et al Figure 1/Figure 1/Fig 1D_WT single spike traces.txt
+5ab4fee51bc2de4bdffea48e7956f25abee7d9db083b4e3726333c78c6f407e2  data/raw/external/liu2018/extracted/Liu et al Figure 1/Figure 1/Fig 1E_WT2CaAllSpikes_peaks_bined & fitting.txt
+ed3eaa0e45e3fd800c36aacd10cbd778685290ab1c39a3085a87af39a1ead4ae  data/raw/external/liu2018/extracted/Liu et al Figure 1/Figure 1/Fig 1E_WT2CaAllSpikes_peaks_measured.txt
+eb79a0f369ffc9fc50526c72bd96cec1a87793008ffa5396b42033fc35f00eeb  data/raw/external/liu2018/extracted/Liu et al Figure 1/Figure 1/Fig 1F_Resting and Plateau membrane potential + stimulus.txt
+907f98d1a9de3f96d8f5799b0c79cf3636e2655f6cccb4f7cb0c822b7fc789cc  data/raw/external/liu2018/extracted/Liu et al Figure 1/Figure 1/Fig 1F_Resting membrane potential no stimulus.txt
+6fd1dcd0921f2a6fa15080d07f0cd99b6efe19a2306252409b8b4fb56082798f  data/raw/external/liu2018/extracted/Liu et al Figure 1/Figure 1/Fig 1G_WT AWA spiking probability Raw.txt
+0b5b4bd8e36706af546e0b4dc8f595dd1f16a4ef6a9e33197fb48623c62ba788  data/raw/external/liu2018/extracted/Liu et al Figure 1/Figure 1/Fig 1G_WT AWA spiking probability.txt
+f92f71b24990abece4ee43ff2e54688cec829637063735304c5a5e6df9d0381d  data/raw/external/liu2018/extracted/Liu et al Figure 1/Figure 1/Fig 1H_Spike counts - Stimulation.txt
+e52dac8f204948bcf1d8b532252c93647ffdbb1266ce35a2e9cbde8507cdb373  data/raw/external/liu2018/extracted/Liu et al Figure 1/Figure 1/Fig 1I_WT2CaAllSpikes_allspiketimes.txt
+4fc25b7e2e9aad8894924f70ce626465483f5080aa0822d1e7829a6859a1ba46  data/raw/external/liu2018/extracted/Liu et al Figure 1/Figure 1/Fig 1I_WT2CaAllSpikes_firstspiketimes.txt
+1e95f183ca55910f9ef3f27440cbafef5d7d4c306c98145a9a9c7bbfd32d6e23  data/raw/external/liu2018/extracted/Liu et al Figure 1/Figure 1/Fig 1J_1st spike latency - Stimjulation.txt
+b04f3e7548872da4708fa7497121db27a1efd7da664963d7ce03eb1749ed0a80  data/raw/external/liu2018/extracted/Liu et al Figure 1/Figure 1/Fig 1K_Trial counts - Burst size histogram.txt
+6cff38bda381c20d499d1ebc9c7be418b128a30ce03a92ac4c012628c4ccc7ed  data/raw/external/liu2018/extracted/Liu et al Figure 1/Figure 1/Fig 1K_Trial counts - Burst size (Manual count of trials with certain number of spikes per burst from raw traces).txt
+76145088b62998f8460379b0e93876cbe87fd6dc1f042ce1d41081a69daca04e  data/raw/external/liu2018/extracted/Liu et al Figure 2/Figure 2/Fig 2A, 2G, 3H, 5E_averaged spikes for all genotypes.txt
+bb343a1eaf099ec091f4ccf3814b06c13c018ee2cf9544c3d0105442f8502a0b  data/raw/external/liu2018/extracted/Liu et al Figure 2/Figure 2/Fig 2A_unc-13 traces by 2pA steps.txt
+ec55087522a5bd99500a23bf8dbfa576e5a11c363cd2b2a04f02959f7970724a  data/raw/external/liu2018/extracted/Liu et al Figure 2/Figure 2/Fig 2B_0Na traces by 2pA steps.txt
+34b9415228532b3cc0e0d99cc3cd69c6e5c822b07ca629ac967521c758abdf05  data/raw/external/liu2018/extracted/Liu et al Figure 2/Figure 2/Fig 2C_0Ca traces by 2pA steps.txt
+ea2035717425c6747a1e51e604de34df914efd62daac7851fd4bdc6a2d59dd97  data/raw/external/liu2018/extracted/Liu et al Figure 2/Figure 2/Fig 2D_WT spikes and averaged trace at 5mMCa.txt
+23fa73c9d670c9bc5042df974ff4479c155f22e144af1bfa4df1f529b6e10d65  data/raw/external/liu2018/extracted/Liu et al Figure 2/Figure 2/Fig 2D_WT spikes and averaged trace at 8mMCa.txt
+69a299c567efd99cd1d4b85c082427c9258725fdc4de62fe1043efcf8cbc3fe6  data/raw/external/liu2018/extracted/Liu et al Figure 2/Figure 2/Fig 2E_egl-19 traces by 2pA steps.txt
+7d8e75aaa744d64eddf8dd77c479b9a0bf136052c463bc03aab639b23289fd76  data/raw/external/liu2018/extracted/Liu et al Figure 2/Figure 2/Fig 2F_8Ca+NemadipineA traces by 2pA steps.txt
+ca100ea4dca29fad1c6023e3186212fd3f285efddcb5cb22de68eed19d13f877  data/raw/external/liu2018/extracted/Liu et al Figure 2/Figure 2/Fig 2H_osm-9 traces by 2pA steps.txt
+97a89870784402803d1719ef052d7b78b079dbf17b1272a2d2fe9b725f3ddb2d  data/raw/external/liu2018/extracted/Liu et al Figure 3/Figure 3/Fig 3A_Current-clamp traces at 0[K]i.txt
+eec1d602a7eb9d7e9c9e8c1018dce158b224c77c4ed67f0133362f43ab01aa91  data/raw/external/liu2018/extracted/Liu et al Figure 3/Figure 3/Fig 3B_WT+4AP Current-clamp traces .txt
+2fe64954148e3b3ca85b30e5c0930699392c6bd827667a9b253dbcf1961c4489  data/raw/external/liu2018/extracted/Liu et al Figure 3/Figure 3/Fig 3C_shk-1 traces.txt
+cfb3e98d4b526ce0a172ea386f7a54763942cd68235e5afb8c0d209eea9100fc  data/raw/external/liu2018/extracted/Liu et al Figure 3/Figure 3/Fig 3D_shk-1 averaged spike.txt
+d4210adec0488e43931a1bc94204ce97851c0309b7aaaedb1d5d71ae47e73047  data/raw/external/liu2018/extracted/Liu et al Figure 3/Figure 3/Fig 3D_shk-1 invidual spike traces.txt
+2dbc4ffcc70c04144b64547019fefe34d788ce39030120ae4a40ce65bc13f927  data/raw/external/liu2018/extracted/Liu et al Figure 3/Figure 3/Fig 3E_shk-1 AWA spiking probability Raw.txt
+2985835b4efb163ebd908b90472c336a298f9084244c51a65600c1d4d82e5d88  data/raw/external/liu2018/extracted/Liu et al Figure 3/Figure 3/Fig 3E_shk-1 AWA spiking probability.txt
+6e8a6ce8009fedb746bf114da0570355ef3796f56e7ce045610374a44f1b39cc  data/raw/external/liu2018/extracted/Liu et al Figure 3/Figure 3/Fig 3F_shk-1_peaks_bined & fitting.txt
+bcffda6c05d00ef654c5aa85ff77091f8e78d2420177ae599c7d3ff463229614  data/raw/external/liu2018/extracted/Liu et al Figure 3/Figure 3/Fig 3F_shk-1_peaks_measured.txt
+a7a38ee315ae7e2b9b03c10d8783c9f3bee69d2c470b6cd990ef09b88fc26b32  data/raw/external/liu2018/extracted/Liu et al Figure 3/Figure 3/Fig 3G_shk-1_allspikes_spiketimes.txt
+7355e5bef0858e5d273476752de866411eea25cb167a58d3ca0a456e23807cc7  data/raw/external/liu2018/extracted/Liu et al Figure 3/Figure 3/Fig 3H_shk-1 mutants_averaged spikes.txt
+9f146e2243f2fa6222ad0f3376659f806328702a1c86af8f6e7244492c71e39d  data/raw/external/liu2018/extracted/Liu et al Figure 4/Figure 4/Fig 4A_Voltage trace at 0[K]i.txt
+0fbb45cc259aa37cd50a9656f3b876f5c792bd1d57cf0a03cf397259ecd353be  data/raw/external/liu2018/extracted/Liu et al Figure 4/Figure 4/Fig 4B_IV curve at 0[K]i.txt
+64960a47e756a4b8037b7e4cd4b2124a38aa3b00057daa813c98b6eee5ca8319  data/raw/external/liu2018/extracted/Liu et al Figure 4/Figure 4/Fig 4C,E_extracted EGL-19 currents.txt
+697b704c6e4f9d861bd4cfcf6206d2932829c964ac09ddd54ca3cf319e65500a  data/raw/external/liu2018/extracted/Liu et al Figure 4/Figure 4/Fig 4D_fitting curve.txt
+9c10937acc47e46cc8bed1358d7e79fa95147b045422149b3e894d4dbb5e7022  data/raw/external/liu2018/extracted/Liu et al Figure 4/Figure 4/Fig 4D_IV curve.txt
+dd848b300723cb2eef83b7ec3d4506a4fe1f8c9f7f735c5535285a8fb08650fe  data/raw/external/liu2018/extracted/Liu et al Figure 4/Figure 4/Fig 4F_shk-1_0Ca trace.txt
+b9cbfbb740d3d85111a4ebb189b90aca43990114f1457105e1ae07961c873377  data/raw/external/liu2018/extracted/Liu et al Figure 4/Figure 4/Fig 4F_SHK-1 subtracted trace.txt
+e78b471cdc9f7270bf341aed8b10c16985b80c9cd10d0aea9b9ebf1768a4a87a  data/raw/external/liu2018/extracted/Liu et al Figure 4/Figure 4/Fig 4F_WT_0Ca trace.txt
+653a66643bbb39c51e7fdbb7820f0a823660806abdcdaa72d1b759c2f9ed7fd2  data/raw/external/liu2018/extracted/Liu et al Figure 4/Figure 4/Fig 4G_shk-1;shl-1_0Ca trace.txt
+f0773fde1917c145bc2c9085dd92259667222a4327e8ce7e6e38206bbd76ebba  data/raw/external/liu2018/extracted/Liu et al Figure 4/Figure 4/Fig 4G_SHL-1 subtracted trace.txt
+7fb797180b0046ff5791225ff971297f868c494c6b38cc3b8a3fabef8e9422cc  data/raw/external/liu2018/extracted/Liu et al Figure 4/Figure 4/Fig 4H_slo-2_2Ca trace.txt
+7fcdd5dce7b91e96b199874584a9de8a3a1f73dddba17f83011609d8926df5a6  data/raw/external/liu2018/extracted/Liu et al Figure 4/Figure 4/Fig 4H_SLO-2 subtracted trace.txt
+ce2e1e6b7ee92d205dd25ba7935e324a0239dd9262d3b8ad9744b0dc214bd0d8  data/raw/external/liu2018/extracted/Liu et al Figure 4/Figure 4/Fig 4H_WT_2Ca trace.txt
+d3ece50261929ac78db3c99758d59454e3464513e4081b35e1e840a050b8616c  data/raw/external/liu2018/extracted/Liu et al Figure 4/Figure 4/Fig 4I_slo-1_2Ca trace.txt
+11564f360d289eeb8c250090ad2a8d9a3240e3e5a44de2a8b570e3c754248a7d  data/raw/external/liu2018/extracted/Liu et al Figure 4/Figure 4/Fig 4I_SLO-1 subtracted trace.txt
+3db0501f3589e060e6d42559bc517119619822f9c7cc8911fed7f2c270068324  data/raw/external/liu2018/extracted/Liu et al Figure 4/Figure 4/Fig 4J_Kr subtracted trace.txt
+ab8aca740b4b4b389f42361b485aed8dbbc985a63844c2079408110f8686bb18  data/raw/external/liu2018/extracted/Liu et al Figure 4/Figure 4/Fig 4J_shk-1;slo-2_0Ca trace.txt
+7a2763b1be3cbe28025abcdad7500172e6afcf3a50d2e959e37fc0f1cedb598c  data/raw/external/liu2018/extracted/Liu et al Figure 4/Figure 4/Fig 4K_All normalized IV curves.txt
+4b7161f25966b3302ea036fc87664288aaa84131bfc53efa10998fde9251cbc5  data/raw/external/liu2018/extracted/Liu et al Figure 4/Figure 4/Fig 4K_fitting curves.txt
+a6ecda3a874696ae5da133b5b769c42b1a262e921e6aa9fa42df08ffc28d9f98  data/raw/external/liu2018/extracted/Liu et al Figure 5/Figure 5/Fig 5A_fitting curves.txt
+934d4faad24a0e59df11d45b3eab278ec62dd440dff8e621da01c5814f5438db  data/raw/external/liu2018/extracted/Liu et al Figure 5/Figure 5/Fig 5B_shk1 model.txt
+be13446b0fbb3c3e8c914afec8435361a7b8a21ddbaacebfe2e23140f42d4138  data/raw/external/liu2018/extracted/Liu et al Figure 5/Figure 5/Fig 5B_WT model.txt
+8cfc8160c8695ea7f7d982588d63defa400ce1bd1b7299f539a551aa902f482e  data/raw/external/liu2018/extracted/Liu et al Figure 5/Figure 5/Fig 5C_shk1 model averaged trace.txt
+931cf197e253f0f1e26b3beccdacdbd73faba892d93939a7fc78e987a44f20ed  data/raw/external/liu2018/extracted/Liu et al Figure 5/Figure 5/Fig 5C_WT model averaged trace.txt
+8e21f2aef658e4b83450225f2c55b6ee6ee1907377ea93e176bd9eef8cbc1627  data/raw/external/liu2018/extracted/Liu et al Figure 5/Figure 5/Fig 5D_WT and shk-1 model spiketimes.txt
+6d913460ece888f72f480d963dcc711494e5073cff681dc1f67671bd985e71df  data/raw/external/liu2018/extracted/Liu et al Figure 5/Figure 5/Fig 5E_egl-19(gf) trace.txt
+b7f0500b1a9ced8cd82772a53f5aca83d791d90fe29947c891618eedb404fb9d  data/raw/external/liu2018/extracted/Liu et al Figure 5/Figure 5/Fig 5F_egl-19(gf) spiketimes.txt
+65c17d3a684e16be8f4c4c46cf2c1e58d4b5b00457bc87cfa30365c3f3e8dbb6  data/raw/external/liu2018/extracted/Liu et al Figure 6/Figure 6/Fig 6A_WT_GCaMp-5sPulse.txt
+748956435cb9483ad0b13afd8bd7955da1bdb0a3e23d679bc4e946e5f8027f42  data/raw/external/liu2018/extracted/Liu et al Figure 6/Figure 6/Fig 6A_WT_GCaMp raw image_20160622gpa-6GC6fAWA_E3-4 gain 3-4x bin 2.tif
+7a55ad66d7759439c5a3bc08743f741d1b50c3b32f0745c75118c239a0e897b1  data/raw/external/liu2018/extracted/Liu et al Figure 6/Figure 6/Fig 6B_WT_GCaMp-5sPulse.txt
+7508cb586b287b8d5e8a7a2676714cb6f7e1bbde1cde6e939aa876d30e6e29fa  data/raw/external/liu2018/extracted/Liu et al Figure 6/Figure 6/Fig 6B_WT_GCaMp raw image_20160630_E2-1.tif
+234763dd5e8340088da7381a8f78e27ba2d348c1533a7e8c50682104d1f404fa  data/raw/external/liu2018/extracted/Liu et al Figure 6/Figure 6/Fig 6C_shk-1_GCaMp-5sPulse.txt
+97a75731aa823a2e4b30300f2f9cd76d54f65df9d76356fc2fb4bbda31b98ddc  data/raw/external/liu2018/extracted/Liu et al Figure 6/Figure 6/Fig 6C_shk-1_GCaMp raw image_20160908_E4-1.tif
+b188c024f454cd0c0f1f9b15807a1e6335de9b17a355b10f9b05f8d68ace12c5  data/raw/external/liu2018/extracted/Liu et al Figure 6/Figure 6/Fig 6D_shk-1_GCaMp-5sPulse_Black.txt
+6c11a40a5e1dbd18907f3545dc1f869b5749f70724922c4d25f8bd0d628111ba  data/raw/external/liu2018/extracted/Liu et al Figure 6/Figure 6/Fig 6D_shk-1_GCaMp-5sPulse_Blue.txt
+b3a6ad7cefd6e1276fd04ce8b67117e797f9feceef567b309b4d9f95849e50d5  data/raw/external/liu2018/extracted/Liu et al Figure 6/Figure 6/Fig 6D_shk-1_GCaMp-5sPulse_Magenta.txt
+d82c38a6a31c13a6d159353b43f8016c1c2984de302e5e233f2cb37be1d211f2  data/raw/external/liu2018/extracted/Liu et al Figure 6/Figure 6/Fig 6D_shk-1_GCaMp-5sPulse_Red.txt
+160236baea5c3fc36d85d5448737d2ab544f861080ea77e0b3d293cafbac0d2c  data/raw/external/liu2018/extracted/Liu et al Figure 6/Figure 6/Fig 6D_shk-1_GCaMp raw image_20160908_4pA(orange)_E2-2.tif
+b1b80d8e9c36f3ee5f6750b7c4f6059c2ac889bd6c0c89ffffc165ce7bcbe41e  data/raw/external/liu2018/extracted/Liu et al Figure 6/Figure 6/Fig 6D_shk-1_GCaMp raw image_20160908_5pA(black)_E2-1.tif
+df840b31d70d17bdf71ca7c7770d81115ced272bd84764d92c45d8942b23c4dc  data/raw/external/liu2018/extracted/Liu et al Figure 6/Figure 6/Fig 6D_shk-1_GCaMp raw image_20160908_6pA(blue)_E2-3.tif
+d1a6f349553f3551983b7cab2712da1e05fb7d3833e877acf8f2c2f1f9d0ecd5  data/raw/external/liu2018/extracted/Liu et al Figure 6/Figure 6/Fig 6D_shk-1_GCaMp raw image_20160908_7pA(pink)_E2-4.tif
+69d1b9b94e1d32df0fb1257c831b431965347b3e1b7422fa8a25ac943fe65bc6  data/raw/external/liu2018/extracted/Liu et al Figure 6/Figure 6/Fig 6E_shk-1 AWA GCaMP6f raw image.tif
+f4edbb30061592f9f5e8113da36021262afa6a26b4cf035e90a9b4b1acd812dd  data/raw/external/liu2018/extracted/Liu et al Figure 6/Figure 6/Fig 6E_shk-1_GCaMp-5sPulse_Cell body and Axon.txt
+08a69353caaa0b3c7a8382745428cffd313f7f6c64ce7ab3ccc604af86edc950  data/raw/external/liu2018/extracted/Liu et al Figure 6/Figure 6/Fig 6F,G_Filtered GCaMP6f traces.txt
+4a3beb4664124e997118d893e5a93d2d63f2af601ff7e47041d101af1ad266f9  data/raw/external/liu2018/extracted/Liu et al Figure 6/Figure 6/Fig 6F,G_Raw GCaMP6f traces.txt
+383e6f216bd380be269c9d8253c974ea9fb61ebd6692077a74c4e5d785556e6a  data/raw/external/liu2018/extracted/Liu et al Figure 7/Figure 7/Fig 7A_SineWave stimulus trace 0.1Hz.txt
+a2e056b657fed9cdaefe3fdbefdbd8b76d40734f972aea9833d690e4d5de7879  data/raw/external/liu2018/extracted/Liu et al Figure 7/Figure 7/Fig 7B_WT_ramp stimulus trace.txt
+f7647e5da1f060eee1c14e5f7344255981cf9718c4be5574ec41af0ea1915c74  data/raw/external/liu2018/extracted/Liu et al Figure 7/Figure 7/Fig 7C_Amplitude histogram under ramp stimuli fitting.txt
+ff73d94ecd06383cbd18c0e320831e66d4ee94e2f6c6c2ceab42f61c75c8a0ec  data/raw/external/liu2018/extracted/Liu et al Figure 7/Figure 7/Fig 7C_Amplitude histogram under ramp stimuli.txt
+176542d6b2d6b32abe2f6e4eb237fa790d193a292f768d795482f1f3cbe2da82  data/raw/external/liu2018/extracted/Liu et al Figure 7/Figure 7/Fig 7C_Spike count vs ramp slope.txt
+d51e4d80f799110636132e63fc6ce68efce5f7d49c838fb08e8087bfa738966d  data/raw/external/liu2018/extracted/Liu et al Figure 7/Figure 7/Fig 7D_WT_multi-steps trace.txt
+2a97b0bf391b0e056d79fc6964357bd94430a257c1f2571cbc7d304bbede564f  data/raw/external/liu2018/extracted/Liu et al Figure 7/Figure 7/Fig 7E_WT_multi-steps spiketimes histogram.txt
+7b4279c5166f9e5e44e492ca8ee6842cb9d85ba664b278c5711fb4cca70d439d  data/raw/external/liu2018/extracted/Liu et al Figure S1/Figure S1/Fig S1A_AFD Voltage-Clamp Trace.txt
+c37794e99b7f6ca1b42ce14302efac07a8a4c32ea07aed0b5f4a08dabb97688d  data/raw/external/liu2018/extracted/Liu et al Figure S1/Figure S1/Fig S1A_AIY Voltage-Clamp Trace.txt
+60d79a926ba8895e63f9bec40036ea2e248e579395c39bfdba6955a036357e44  data/raw/external/liu2018/extracted/Liu et al Figure S1/Figure S1/Fig S1A_AWA Voltage-Clamp Trace.txt
+65e65bb5a16e19ef6abcc0bf7644ad2dc4b746b6a07c198e934ccff0bbdac4dd  data/raw/external/liu2018/extracted/Liu et al Figure S1/Figure S1/Fig S1A_RIM Voltage-Clamp Trace.txt
+b8a80f4d1b0efd183bccdc082a751a63ab5bef57263b5949c14bfbe89063edad  data/raw/external/liu2018/extracted/Liu et al Figure S1/Figure S1/Fig S1B_IV curves AWA AFD RIM AIY.txt
+0ae9f3cebd0cea21d4f6c705ad6871265265cbc2778580b5f97651f5ff61867d  data/raw/external/liu2018/extracted/Liu et al Figure S1/Figure S1/Fig S1C_30s long pulse.txt
+d2f5a89a2596abfd9a044e56948e5877fd814a9b53790cb774fb7e971c830558  data/raw/external/liu2018/extracted/Liu et al Figure S1/Figure S1/Fig S1D_short pulses.txt
+7f3d5131ba96620d89fbfb8a3db911fabad63338f90cd4039b87165c894cfe4b  data/raw/external/liu2018/extracted/Liu et al Figure S1/Figure S1/Fig S1E_Variable Time.txt
+a33381fadbcf9e63fa2c8cb339ff811fbc756484c05f900b26945de8995a5144  data/raw/external/liu2018/extracted/Liu et al Figure S1/Figure S1/Fig S1F_AWA 27 spiking traces overlay.txt
+a673a62dd4ffe1371bb10458883b75dc0111c300c749f1adfc79cf9ecb4d7d9a  data/raw/external/liu2018/extracted/Liu et al Figure S1/Figure S1/Fig S1G_examples by 4,5 and 6pA stimulus.txt
+07365ac5616f41625923cb18dc41a1219ef1858184dc53ff06ce1fbe5ac2ea1b  data/raw/external/liu2018/extracted/Liu et al Figure S2/Figure S2/Fig S2A_5Ca trace.txt
+3482736a3fa56d9fa82ee4f4c1530b28553989dfc325e50390aac38aa8f5718e  data/raw/external/liu2018/extracted/Liu et al Figure S2/Figure S2/Fig S2A_8Ca trace.txt
+62c8994b25dc3727f301e146a10960ba00c384eedf207f17c9c7a6932c0e543f  data/raw/external/liu2018/extracted/Liu et al Figure S2/Figure S2/Fig S2B_cca-1 trace.txt
+c8a16fa485dc07856fff5b4fb382a4bb6b146f3c95cbbc1622991c173b961d32  data/raw/external/liu2018/extracted/Liu et al Figure S2/Figure S2/Fig S2B_nca-1;nca-2 trace.txt
+220bcf1fa98a7b8b389024896469236f0389c120a8d5d2c5d23898bd05ae3c22  data/raw/external/liu2018/extracted/Liu et al Figure S2/Figure S2/Fig S2B_unc-2 trace.txt
+dab4726f657db968dbecc2336578d3fd0d55d34cbc1a3dfcd25868ced3b56ee9  data/raw/external/liu2018/extracted/Liu et al Figure S3/Figure S3/Fig S3A_egl-2 trace.txt
+78d0362ed2fe2621d2fdacc57be6303d86bcb87f664855ce94c88da82e11b611  data/raw/external/liu2018/extracted/Liu et al Figure S3/Figure S3/Fig S3A_exp-3(gf) trace.txt
+0aa5d416cdd615665ceebf855c84e8c659224da9040630aaf1486bb520f77f79  data/raw/external/liu2018/extracted/Liu et al Figure S3/Figure S3/Fig S3A_kcnl-2 trace.txt
+8c38066bb6bb7c4bc56787b64ca107707a8161c7be58de6e4db5bc1134cab083  data/raw/external/liu2018/extracted/Liu et al Figure S3/Figure S3/Fig S3A_shl-1 trace.txt
+a31d3e211b38ddc976d6f97242e2fa6fb5d0efe49e02a602c3acb649998da440  data/raw/external/liu2018/extracted/Liu et al Figure S3/Figure S3/Fig S3A_shw-1 trace.txt
+3c1da9e6361cb628b88d50e386172e4218128eddf6e934b55ae3954d6e1aa4be  data/raw/external/liu2018/extracted/Liu et al Figure S3/Figure S3/Fig S3A_shw-2 trace.txt
+9c53f384e644be7dd0a448a5da11314c2cf4bb7b887091fb975b998136b9e3ab  data/raw/external/liu2018/extracted/Liu et al Figure S3/Figure S3/Fig S3A_slo-1 trace.txt
+35b33a288f39089024eb29b094caeb3437ee49adc44d6b46bde7d2a9bbc36b16  data/raw/external/liu2018/extracted/Liu et al Figure S3/Figure S3/Fig S3A_slo-2 trace.txt
+6fdea0b0b7f86409ca6a55040c6f4f5c557666f82d6349dce3362290da8b0ea4  data/raw/external/liu2018/extracted/Liu et al Figure S3/Figure S3/Fig S3B_egl-2;shk-1 trace.txt
+cfe71f3ac78108eddf0be99b8355d2d245f2b0a42b5bd052777c2e952c824c79  data/raw/external/liu2018/extracted/Liu et al Figure S3/Figure S3/Fig S3B_kcnl-2;shk-1 trace.txt
+827122c644fe00268e9d2a3c84bdc4b1db915d01b54b505a3a0638349c45f30f  data/raw/external/liu2018/extracted/Liu et al Figure S3/Figure S3/Fig S3B_kqt-3;shk-1 trace.txt
+ce6aec2dbeda6c83ed49f7df67d8eec2cd333ded215fa5019a630c21402f652d  data/raw/external/liu2018/extracted/Liu et al Figure S3/Figure S3/Fig S3B_shl-1;shk-1 trace.txt
+184d6e2cbd9f56acf3225b863843898ed44314d979fcd0b1be0f9e320f65a837  data/raw/external/liu2018/extracted/Liu et al Figure S3/Figure S3/Fig S3B_slo-1;shk-1 trace.txt
+e484389004c3a05042e8bb87622e7762db2882fd86e674fecdfef4e8701f1516  data/raw/external/liu2018/extracted/Liu et al Figure S3/Figure S3/Fig S3B_slo-1;slo-2;shk-1 trace.txt
+723ccd934111ed096ff00b8d43e76465e9d8f3a43a2011f8dfe2880189717665  data/raw/external/liu2018/extracted/Liu et al Figure S3/Figure S3/Fig S3B_slo-2;shk-1 trace.txt
+be4f4391796afe48925d9b3d4514252dbab9384fcf5dc48370e32dde066760ec  data/raw/external/liu2018/extracted/Liu et al Figure S3/Figure S3/Fig S3C_2mMBa trace.txt
+dfb34140466cb211cf5f84ddcf7db4d66d4dc770dd221a1fd3c57f790e7ad658  data/raw/external/liu2018/extracted/Liu et al Figure S4/Figure S4/Fig S4A_voltage clamp IV curve 0K+NemadipineA.txt
+7acf675eb8f43e3366fb8235d2ac96c55a0bc1ceff29a95b88426f07fee12240  data/raw/external/liu2018/extracted/Liu et al Figure S4/Figure S4/Fig S4A_voltage clamp trace 0K+NemadipineA.txt
+f181a077ae848de03e7569dbc2b762db847af4d2343298f20aadc1dd4bcfb66a  data/raw/external/liu2018/extracted/Liu et al Figure S4/Figure S4/Fig S4B,C_bifurcation_curve.txt
+031184979c433149ab3a19756a695547cca9d3c852343f96103da22e28907c91  data/raw/external/liu2018/extracted/Liu et al Figure S4/Figure S4/Fig S4B_model_spike_amplitudes.txt
+a93bc0846fb2a128d69b9d38cf77d7b48aaac6b0204420e98d132e9f2bbe7378  data/raw/external/liu2018/extracted/Liu et al Figure S4/Figure S4/Fig S4C_model_potassium conductances.txt
+7cb60fa2229a9ad8693635216e1a7f647816d51fc0f65b6a211d6e7c5919fe1e  data/raw/external/liu2018/extracted/Liu et al Figure S5/Figure S5/Fig S5A_WT SineWave stimulus trace 0.5Hz.txt
+0d0befcbf38839d9abed5c461d46dd651d84342f45915f3b13db91fc9cfecfe0  data/raw/external/liu2018/extracted/Liu et al Figure S5/Figure S5/Fig S5A_WT SineWave stimulus trace 1Hz.txt
+2f836d39e9f2090de052c80cadc9eb6b7dc4f654c919818981b492bfc909ea7b  data/raw/external/liu2018/extracted/Liu et al Figure S5/Figure S5/Fig S5A_WT SineWave stimulus trace 2Hz.txt
+083ce8719bed0678dd16af99a40a791447a16986fde3c443f14d6225e177db21  data/raw/external/liu2018/extracted/Liu et al Figure S5/Figure S5/Fig S5B_shk-1(-) ramp trace.txt
+5ad9967161ac5f731fd63dab94eb2140192c099b8b2e03f2e9195dad3b5b0245  data/raw/external/liu2018/extracted/Liu et al Figure S5/Figure S5/Fig S5C_WT fast ramp trace.txt
+82943ae988d0ae738e714b0ee6338ea55ae4227c8c834b759aba58e81710f61a  data/raw/external/liu2018/extracted/Liu et al Figure S5/Figure S5/Fig S5D_shk-1(-)_multi-steps spiketimes histogram.txt
+ebb54b06b8e5c5b6e7bfc9f2ea90f6e51df4b188ae0b7722847b1e8ad91337cc  data/raw/external/liu2018/extracted/Liu et al Figure S5/Figure S5/Fig S5D_shk-1(-)_multi-steps trace bottom.txt
+748ce460ad265375ed8d59df4305aa93c8b8e37a10ef9ad4d9cf1ed144249f19  data/raw/external/liu2018/extracted/Liu et al Figure S5/Figure S5/Fig S5D_shk-1(-)_multi-steps trace top.txt
+b391779c4f1821aa13b3ec76110588e71c47e0196758efcf6a9023f85ad38fdd  data/raw/external/liu2018/extracted/Liu et al Figure S6/Figure S6/Fig S6_WT 2Ca Raw traces/141015KyIs37AWA_10_CC-IV-5pA increment.txt
+342434cd9678a71f7f221f0534f5f134d2e864229a479457806d90a01a9e731a  data/raw/external/liu2018/extracted/Liu et al Figure S6/Figure S6/Fig S6_WT 2Ca Raw traces/141015KyIs37AWA_11_CC-IV-2pA increment.txt
+79dc52f9a831dd0fa62e7ea6c9d2b8de11e89ef3333f766fdf09d78382726ead  data/raw/external/liu2018/extracted/Liu et al Figure S6/Figure S6/Fig S6_WT 2Ca Raw traces/141015KyIs37AWA_12_CC-IV-1pA increment.txt
+7160ac2990074d0eb4fe02ca238343172732d90cd7ea8c65e25fa79dd4a98fbb  data/raw/external/liu2018/extracted/Liu et al Figure S6/Figure S6/Fig S6_WT 2Ca Raw traces/141020KyIs37AWA_17_CC-IV-positive 1pA.txt
+a5ea7f1acda27c9579032476980a85c9a1f3143e0ec5213b9da8c9e6ea22767c  data/raw/external/liu2018/extracted/Liu et al Figure S6/Figure S6/Fig S6_WT 2Ca Raw traces/141107KyIs37AWA_3_CC-IV.txt
+81b9ba16eddf6a06be89761e2588aabae5f047a19ec1e5eddba0dc482fdd1924  data/raw/external/liu2018/extracted/Liu et al Figure S6/Figure S6/Fig S6_WT 2Ca Raw traces/141107KyIs37AWA_6_CC-IV-2pA.txt
+a1a5d14747e06aaffd7a8c154c2355da33e5aa914513b956037fb1f85eb74817  data/raw/external/liu2018/extracted/Liu et al Figure S6/Figure S6/Fig S6_WT 2Ca Raw traces/141107KyIs37AWA_8_CC-IV.txt
+79596fea6599d1e69a9f953e8b6a8caf1c49bc87c609ffecef4f0618792486e9  data/raw/external/liu2018/extracted/Liu et al Figure S6/Figure S6/Fig S6_WT 2Ca Raw traces/141203KyIs37AWA_1_2_CC-IV-2pA.txt
+d61171c11ef2656ed2fb238987c791e17b4c37619c39314308cabf1c9f75d4d6  data/raw/external/liu2018/extracted/Liu et al Figure S6/Figure S6/Fig S6_WT 2Ca Raw traces/141203KyIs37AWA_1_8_CC-IV-1pA.txt
+95d6d04e2afcac8f187c4edcdac7d09158d8faa247bd17c2561d34d428dcc032  data/raw/external/liu2018/extracted/Liu et al Figure S6/Figure S6/Fig S6_WT 2Ca Raw traces/141203KyIs37AWA_3_1_CC-IV.txt
+2ea25f6f9ea60c019047932e126aaf357e5f72c52ec8839cc748d701d9dace86  data/raw/external/liu2018/extracted/Liu et al Figure S6/Figure S6/Fig S6_WT 2Ca Raw traces/141203KyIs37AWA_3_2_CC-IV-2pA.txt
+06d13e4eac4a5146c8babb13638710077a7c65c02e4674887db9b8ccdf283983  data/raw/external/liu2018/extracted/Liu et al Figure S6/Figure S6/Fig S6_WT 2Ca Raw traces/141203KyIs37AWA_4_9_CC-IV-2pA.txt
+a211c534b8bc832fb184ee4e7cf4636c927cda97d3c61b4e9f5326e120289d4d  data/raw/external/liu2018/extracted/Liu et al Figure S6/Figure S6/Fig S6_WT 2Ca Raw traces/150225KyIs37AWA_2_11_CC-IV-2pA.txt
+b8d01e64da885d66e41d9b7abd0c30b598070c8c617cc6c5b7d9ac1fe80b4d00  data/raw/external/liu2018/extracted/Liu et al Figure S6/Figure S6/Fig S6_WT 2Ca Raw traces/150225KyIs37AWA_2_14_CC-IV-2pA.txt
+ccd765f3d54afa54cb23aceea6ab2cc89a6b3e1329b69f43774421002a07783d  data/raw/external/liu2018/extracted/Liu et al Figure S6/Figure S6/Fig S6_WT 2Ca Raw traces/150225KyIs37AWA_2_2_CC-IV.txt
+cbd016de18e95b7344209c9af138050e1cab188404095b13c898a467321841bf  data/raw/external/liu2018/extracted/Liu et al Figure S6/Figure S6/Fig S6_WT 2Ca Raw traces/150225KyIs37AWA_2_3_CC-IV-1pA.txt
+e3aa95ced7508206ad18e3fa8e349ac88b1ef3133e9e68891b23d9aaf4b09458  data/raw/external/liu2018/extracted/Liu et al Figure S6/Figure S6/Fig S6_WT 2Ca Raw traces/150611AWA2_1_3_CC-IV-2pA.txt
+5c627bbc9baec855d015bbd52476e514ea5e9d2a5c135cd32a0a01c06b705ff7  data/raw/external/liu2018/extracted/Liu et al Figure S6/Figure S6/Fig S6_WT 2Ca Raw traces/150611AWA_2_13_CC-IV.txt
+6bf5440ab323549b5b049300117f00e5e88396ea6b84e65309de2f3b3f1902c8  data/raw/external/liu2018/extracted/Liu et al Figure S6/Figure S6/Fig S6_WT 2Ca Raw traces/150611AWA2_1_9_CC-IV.txt
+66bf2830a1370f2304b92d7878f092d3f6d5215db632a7c29954a9bb354f8a74  data/raw/external/liu2018/extracted/Liu et al Figure S6/Figure S6/Fig S6_WT 2Ca Raw traces/150611AWA_2_1_CC-IV-2pA.txt
+f3ff0cc06dae639657df0c6a46d07e4415c2efe19db70eb01022d727791be4e4  data/raw/external/liu2018/extracted/Liu et al Figure S6/Figure S6/Fig S6_WT 2Ca Raw traces/150611AWA_2_2_CC-IV.txt
+7c9a21f3e1a668baee850ca1f70b5fbf06bc4d84960440c2e0d7cb4b8731ff00  data/raw/external/liu2018/extracted/Liu et al Figure S6/Figure S6/Fig S6_WT 2Ca Raw traces/150611AWA_2_3_CC-IV_Predepo.txt
+06e85206c49c1d0f3b4d41ed962ef751fcf0fb3f7f64195566c2a84e64541d68  data/raw/external/liu2018/extracted/Liu et al Figure S6/Figure S6/Fig S6_WT 2Ca Raw traces/150611AWA_2_5_CC-IV_Predepo.txt
+900701f6844419782597f96a49146890fd6164a20c25358daf45f420fd1ebf9c  data/raw/external/liu2018/extracted/Liu et al Figure S6/Figure S6/Fig S6_WT 2Ca Raw traces/150611AWA_5_1_CC-IV.txt
+67ef3f7ba2bcd935243602efe99d226cdeaf892f2e69fde631db56bdffab0ab4  data/raw/external/liu2018/extracted/Liu et al Figure S6/Figure S6/Fig S6_WT 2Ca Raw traces/150611AWA_7_1_CC-IV-2pA.txt
+c6180cf6899305d53337b02210dd4572ab30e2fa0543f54579883b69cc28f592  data/raw/external/liu2018/extracted/Liu et al Figure S6/Figure S6/Fig S6_WT 2Ca Raw traces/150611AWA_7_4_CC-IV.txt
+9bf76438029bdd7016c05fc84bf068472116303edcf6ad17881edef40bf1222f  data/raw/external/liu2018/extracted/Liu et al Figure S6/Figure S6/Fig S6_WT 2Ca Raw traces/150612AWA_1_CC-IV-2pA.txt
+694aa129513be8c009200ceaa0d9de904c8e2ce614716a68d83b50d48f39c4a9  data/raw/external/liu2018/extracted/Liu et al Figure S6/Figure S6/Fig S6_WT 2Ca Raw traces/150612AWA_2_CC-IV.txt
+4e08e123c23281eb88f30e641ddb279b10ca6de3a4f94378faa4f39975ab9bd8  data/raw/external/liu2018/extracted/Liu et al Figure S6/Figure S6/Fig S6_WT 2Ca Raw traces/150612AWA_4_CC-IV-2pA.txt
+7e40cdeb9a73fbb77aa9799538bbe8b851b3ba4cd48d2c1c87ef127edbf3b58d  data/raw/external/liu2018/extracted/Liu et al Figure S6/Figure S6/Fig S6_WT 2Ca Raw traces/150612AWA_5_CC-IV-2pA.txt
+a72b12bb6205da42b14a37359cd26d1e2a42ba39afed934fe8909f2885782e3c  data/raw/external/liu2018/extracted/Liu et al Figure S6/Figure S6/Fig S6_WT 2Ca Raw traces/150616AWA_1_CC-IV-2pA.txt
+274350831494f07513b8ce30c2f42796251d5415a331a5b761687adb88d2c4e9  data/raw/external/liu2018/extracted/Liu et al Figure S6/Figure S6/Fig S6_WT 2Ca Raw traces/150616AWA_2E-1_1_CC-IV-2pA.txt
+6edcad697b175007aebdb284c1e8f8e996d7fed664afd1e577667c06cdb00333  data/raw/external/liu2018/extracted/Liu et al Figure S6/Figure S6/Fig S6_WT 2Ca Raw traces/150616AWA_4_CC-IV-2pA.txt
+83d4ce82912e3cc79b4ab4fba0baa803be4a7c4ab8dea78d0002213dc32e23e8  data/raw/external/liu2018/extracted/Liu et al Figure S6/Figure S6/Fig S6_WT 2Ca Raw traces/150619AWA_3_8_CC-IV.txt
+271aae199b0bba45f0a0894f161eafef9ebacc614b94327f477f7e80d6175bd2  data/raw/external/liu2018/extracted/Liu et al Figure S6/Figure S6/Fig S6_WT 2Ca Raw traces/150619AWA_Diacetyl_3_3_CC-IV-2pA.txt
+423e757f7331039941b19118b4e2d6e970e1c7d1ccce9e5137b7520fe0d3ceb9  data/raw/external/liu2018/extracted/Liu et al Figure S6/Figure S6/Fig S6_WT 2Ca Raw traces/150728KyIs37AWA_3_CCIV-5pA PrePulse.txt
+674a957deae12fbd4048498c9ed3b05a1a748eea3d83c76a1b81ae2684170d4d  data/raw/external/liu2018/extracted/Liu et al Figure S6/Figure S6/Fig S6_WT 2Ca Raw traces/150728KyIs37AWA_4_CCIV-5pA PrePulse.txt
+56441107fd0fe2db060737987713f6731de3c44d3f1db3ef5ee971ba992ba378  data/raw/external/liu2018/extracted/Liu et al Figure S6/Figure S6/Fig S6_WT 2Ca Raw traces/150728KyIs37AWA_5_CCIV-2pA PrePulse.txt
+9f6307d2157d060c24fbf25667f2029b619fa09a207e7c3e3b590c814961dd70  data/raw/external/liu2018/extracted/Liu et al Figure S6/Figure S6/Fig S6_WT 2Ca Raw traces/150728KyIs37AWA_6_CC-IV-1pA.txt
+27ab43892b68b413c9e21510d347b2568fd2030da440d661a4aca5277bb2109b  data/raw/external/liu2018/extracted/Liu et al Figure S6/Figure S6/Fig S6_WT 2Ca Raw traces/160122KyIs37_3_CCIV-1pA PrePulse.txt
+41e66fed224fd9022f6cf30b10386de529e4d668d08a11db0e1a618326c8c20c  data/raw/external/liu2018/extracted/Liu et al Figure S6/Figure S6/Fig S6_WT 2Ca Raw traces/160122KyIs37_4_CCIV-2pA PrePulse.txt
+595a9adc7ace64f8b16f97b04a0fabf96ca138a5df7f40688a2748efc0bdfc28  data/raw/external/liu2018/extracted/Liu et al Figure S6/Figure S6/Fig S6_WT 2Ca Raw traces/160126KyIs37_11_Sine_LowAmplitude 6pA.txt
+76c571bc390c7e02ef612c4276973162497f7c8eaee932bafa284330fef73b1b  data/raw/external/liu2018/extracted/Liu et al Figure S6/Figure S6/Fig S6_WT 2Ca Raw traces/160126KyIs37_2_CC-IV-2pA.txt
+7381d960f6abbf43a013a44686c57f04e204867eb8975102b98d600ee76f4f64  data/raw/external/liu2018/extracted/Liu et al Figure S6/Figure S6/Fig S6_WT 2Ca Raw traces/160126KyIs37_3_CCIV-1pA PrePulse.txt
+5d1ac9f468db2869e7a44f9679ac03d0a2ffa70778ea81e965d6344fc07aea05  data/raw/external/liu2018/extracted/Liu et al Figure S6/Figure S6/Fig S6_WT 2Ca Raw traces/160126KyIs37_3_CCIV-2pA PrePulse.txt
+b605cbbccd80ca12ab2e534c31a0861b59df18c82976bdea169f509181bf3205  data/raw/external/liu2018/extracted/Liu et al Figure S6/Figure S6/Fig S6_WT 2Ca Raw traces/160126KyIs37_6_CCIV-2pA PrePulse.txt
+f462cad3b442f3ea3ef1ea4e71983cc2cf6174684a60f0f6c27a8d11f3afb6a5  data/raw/external/liu2018/extracted/Liu et al Figure S6/Figure S6/Fig S6_WT 2Ca Raw traces/160128KyIs37_2_CCIV-2pA PrePulse.txt
+bb0ccad9ffa3019a23329dd2a92b5d7cc9213cfb6aead79fcb5d5a16eac1bc61  data/raw/external/liu2018/extracted/Liu et al Figure S6/Figure S6/Fig S6_WT 2Ca Raw traces/160229KyIs37_4_CCIV-2pA PrePulse.txt
+a851a99be8e40a3142cd02aac25005b1559e76a599a9e1a47c3d2567dba2ec20  data/raw/external/liu2018/extracted/Liu et al Figure S6/Figure S6/Fig S6_WT 2Ca Raw traces/160229KyIs37_4_CC-IV-2pA.txt
+1189a59ececb639c2be2b82e3648314cb22390267eeacc2a2b606517bc449c48  data/raw/external/liu2018/extracted/Liu et al Figure S6/Figure S6/Fig S6_WT 2Ca Raw traces/160615GPA-6GC6F_AWA_1_1_CCIV-2pA PrePulse.txt
+5f01066ed6829ee9b18cce64b82fb42a6d59eababa17887f0284cf830ec643f5  data/raw/external/liu2018/extracted/Liu et al Figure S6/Figure S6/Fig S6_WT 2Ca Raw traces/160615GPA-6GC6F_AWA_6_2_CCIV-1pA PrePulse.txt
+6998dd186fb98d7fd8999735b87eea3aabda325cd2f25ace237eee9eb3d26fb8  data/raw/external/liu2018/extracted/Liu et al Figure S6/Figure S6/Fig S6_WT 2Ca Raw traces/160615GPA-6GC6F_AWA_7_1_CCIV-2pA PrePulse.txt
+e386e930cbe640e8b3d364c2b0d7ca2665f5a0888b403b5c7cb7591fb016106e  data/raw/external/liu2018/extracted/Liu et al Figure S6/Figure S6/Fig S6_WT 2Ca Raw traces/160622GPA-6GC6F_AWA_1_4_GCaMp-5sPulse_4pA.txt
+e230247d0dfd98b3de1cc5c69e55f17bb0c90954fba1e8074476ecb417e1c3fc  data/raw/external/liu2018/extracted/Liu et al Figure S6/Figure S6/Fig S6_WT 2Ca Raw traces/160623GPA-6GC6F_AWA_EGTA_2_GCaMp-5sPulse_4pA.txt
+c82a20410e59920178e42182d552f6a6cc931b8271e46f11d06243726bf4036d  data/raw/external/liu2018/extracted/Liu et al Figure S6/Figure S6/Fig S6_WT 2Ca Raw traces/160623GPA-6GC6F_AWA_EGTA_3_GCaMp-5sPulse_4pA.txt
+fbab9d46d32c29ee5401c2b6b19cab0cf95a62673a74b25a9c42b7b913e66973  data/raw/external/liu2018/extracted/Liu et al Figure S6/Figure S6/Fig S6_WT 2Ca Raw traces/160623GPA-6GC6F_AWA_EGTA_5_GCaMp-5sPulse_3pA.txt
+a3c41ee20f0a1dc7cef0b086612f357ffebdde7ddb719efb1ef06a912393d9c8  data/raw/external/liu2018/extracted/Liu et al Figure S6/Figure S6/Fig S6_WT 2Ca Raw traces/160623GPA-6GC6F_AWA_EGTA_6_GCaMp-5sPulse_4pA.txt
+b424fb344d7f9ca9ccb2f0af4474652b6f1e7ced13a6f270e73cbc6f92b8cabe  data/raw/external/liu2018/extracted/Liu et al Figure S6/Figure S6/Fig S6_WT 2Ca Raw traces/160628GPA-6GC6F_AWA_2_1_GCaMp-5sPulse_6pA.txt
+2858df5658d2b0bd90a2297a0e540abc0ff0559b719e43a17fb49d650ad34f6b  data/raw/external/liu2018/extracted/Liu et al Figure S6/Figure S6/Fig S6_WT 2Ca Raw traces/160630GPA-6GC6F_AWA_2_1_GCaMp-5sPulse_5pA.txt
+c6a48fff868c8c6f9a1a1f5cad4efe9b1f214740692637fd3276d16389b0df9e  data/raw/external/liu2018/extracted/Liu et al Figure S6/Figure S6/Fig S6_WT 2Ca Raw traces/160630GPA-6GC6F_AWA_2_2_GCaMp-5sPulse_3pA.txt
+cafb3dd6076756c07f642da3655112e065b0bf72ab4bc885de63e4442590e039  data/raw/external/liu2018/extracted/Liu et al Figure S6/Figure S6/Fig S6_WT 2Ca Raw traces/160728AWAGC6fLine2_1_1_GCaMp-5sPulse_6pA.txt
+76e167b9ab6af83a562ac558a3af0c7f6ac59b82d7066b4181baf283abfd8abf  data/raw/external/liu2018/extracted/Liu et al Figure S6/Figure S6/Fig S6_WT 2Ca Raw traces/160728AWAGC6fLine2_1_2_GCaMp-5sPulse_4pA.txt
+c332163c90a1d4ff43b58323bcb31529aa11f872a5f763949216bbbda91df1fb  data/raw/external/liu2018/extracted/Liu et al Figure S6/Figure S6/Fig S6_WT 2Ca Raw traces/160728AWAGC6fLine2_1_3_GCaMp-5sPulse_5pA.txt
+37146b64ead8a87dcedfb75d00bb6f14ad6f3314fc4e0243713ac1144d35bd36  data/raw/external/liu2018/extracted/Liu et al Figure S6/Figure S6/Fig S6_WT 2Ca Raw traces/160728AWAGC6fLine2_5_1_GCaMp-5sPulse_6pA.txt
+e1fd87285ee6927c3322a66d05e37fc5f7da5482ce22aeaaa3f69444ed6ea5c1  data/raw/external/liu2018/extracted/Liu et al Figure S6/Figure S6/Fig S6_WT 2Ca Raw traces/180216KyIs37_2_CC-IV.txt
+3a2b455542590cf01c1c60345eddec2d7edf26b0c5e6b3097c8c9ef88f81a005  data/raw/external/liu2018/extracted/Liu et al Figure S6/Figure S6/Fig S6_WT 2Ca Raw traces/180216KyIs37_6_CCIV-2pA PrePulse.txt
+644f5b7c0d28927357ff698bfc99e391b32a777fa28057ea9f41428d23f10e08  data/raw/external/liu2018/extracted/Liu et al Figure S6/Figure S6/Fig S6_WT 2Ca Raw traces/180222KyIs37_1-1_CCIV-2pA PrePulse.txt
+ea1be6cacee67aa697f3fbdc338b38cad65078be4928d94c154be417b1ceb876  data/raw/external/liu2018/extracted/Liu et al Figure S6/Figure S6/Fig S6_WT 2Ca Raw traces/180222KyIs37_2-1_CCIV-2pA PrePulse.txt
+1ef6ebc19c79626e8b368bc82a0549d022f7484b72eba42854af58de339ba92a  data/raw/external/liu2018/extracted/Liu et al Figure S6/Figure S6/Fig S6_WT 2Ca Raw traces/180222KyIs37_6_CCIV-1pA PrePulse.txt
+6081141b67e045a4e7d1026c8b7c8e195f8db6e9a4f5724ec2b27b4aa9062a36  data/raw/external/liu2018/extracted/Liu et al Figure S6/Figure S6/Fig S6_WT 2Ca Raw traces/180222KyIs37_7_CCIV-2pA PrePulse.txt
+77e3ab3771f975a233d498b6f5834b49f1e89f1b10a0b89ffbb8372e9ecbe026  data/raw/external/liu2018/extracted/Liu et al Figure S6/Figure S6/WT 2Ca Trace selection list.rtf
+073e9e00bc0203b80c00d3a8c4f426f5871bfc014b669b60166d5ec8269416cb  data/raw/external/liu2018/extracted/Liu et al Figure S6/Figure S6/WT Spikes list (0.9-6s, Amp -0.022V, Witdh 0.022s).png
+c90caf6bdf66cffa1c935b8726135dfca7724613ee1cb8d0139cb3ff8bac472d  data/raw/external/liu2018/extracted/Liu et al Figure S7/Figure S7/Fig S7_shk-1 Raw traces/150109shk-1AWA_2_8_CC-IV.txt
+97d4b4c82f84cc96fabc92b07e1c8a30167c41c0f0d880f8d942c21a7d6793ad  data/raw/external/liu2018/extracted/Liu et al Figure S7/Figure S7/Fig S7_shk-1 Raw traces/150109shk-1AWA_2_9_CC-IV-2pA.txt
+833417e66976712c77d872296658194d3aed24ede00fd605808743362c786fbc  data/raw/external/liu2018/extracted/Liu et al Figure S7/Figure S7/Fig S7_shk-1 Raw traces/150112shk-1AWA_15_CC-IV-2pA.txt
+3c529bb32a855f9bcfcd4adc3898d0153d6b93295b940555302a85c993c21e80  data/raw/external/liu2018/extracted/Liu et al Figure S7/Figure S7/Fig S7_shk-1 Raw traces/150112shk-1AWA_2_CC-IV-2pA.txt
+1e369a6d1c22e85a9c3351d3efda715983e22364c21743090fffcda33a1e6f2b  data/raw/external/liu2018/extracted/Liu et al Figure S7/Figure S7/Fig S7_shk-1 Raw traces/150112shk-1AWA_3_CC-IV.txt
+da23cd24f96c4b87257f3be34a27e75faaf5f62b049c574102b14e2c0dc4ff14  data/raw/external/liu2018/extracted/Liu et al Figure S7/Figure S7/Fig S7_shk-1 Raw traces/150112shk-1AWA_6_CC-IV-1pA.txt
+bfbb2e0c4c7fbd78ad0bbc63e30aa9b8399716a21d7f25b55b60d918efddb11a  data/raw/external/liu2018/extracted/Liu et al Figure S7/Figure S7/Fig S7_shk-1 Raw traces/150724cx16803shk-1AWA_1_17_CC-IV-2pA.txt
+56666c9d1f2242949a2d388e2f4e76b3200bc6e17f1b3ff68f3e468f3c2668fa  data/raw/external/liu2018/extracted/Liu et al Figure S7/Figure S7/Fig S7_shk-1 Raw traces/150724cx16803shk-1AWA_1_2_CC-IV-2pA.txt
+05962a147a04037c90a1a4dca3eb3a5718c9c02ff444548b0a1dd6bf78aae709  data/raw/external/liu2018/extracted/Liu et al Figure S7/Figure S7/Fig S7_shk-1 Raw traces/150724cx16803shk-1AWA_1_3_CC-IV-2pA.txt
+2c83b1ecebdab15d35cf286af7770ff20d25ba2b5a96d4032692ba903ba190fe  data/raw/external/liu2018/extracted/Liu et al Figure S7/Figure S7/Fig S7_shk-1 Raw traces/150724cx16803shk-1AWA_2_3_CC-IV-2pA.txt
+a5d570fca276a1304d609fdd8d322bc22126c25e5eda6a8f220c47f330b0ce4d  data/raw/external/liu2018/extracted/Liu et al Figure S7/Figure S7/Fig S7_shk-1 Raw traces/150724cx16803shk-1AWA_3_4_CC-IV-2pA.txt
+0f66198ddbbec658e0d9038f47440b1aa61cb46551cdd824eeea5c8f799504c2  data/raw/external/liu2018/extracted/Liu et al Figure S7/Figure S7/Fig S7_shk-1 Raw traces/160908AWAGC6fLine3shk-1_1_5_GCaMp-5sPulse.txt
+71876e5879c3b3100e840dedeeefe140c3a85ff80e8455c7cbfdd1c882aed34b  data/raw/external/liu2018/extracted/Liu et al Figure S7/Figure S7/Fig S7_shk-1 Raw traces/160908AWAGC6fLine3shk-1_2_1-4_GCaMp-5sPulse.txt
+a89b0993e7a602f429b3aea937a27daf7b998c409ce07368f6cb85bd46e097f2  data/raw/external/liu2018/extracted/Liu et al Figure S7/Figure S7/Fig S7_shk-1 Raw traces/160908AWAGC6fLine3shk-1_2_5_CC-GCamp-1Pulse.txt
+5ae75576b8ed292fadfa161c6147ef1e71b9b6146aaf6f0017d88d98cd526f89  data/raw/external/liu2018/extracted/Liu et al Figure S7/Figure S7/Fig S7_shk-1 Raw traces/160908AWAGC6fLine3shk-1_4_2_GCaMp-5sPulse.txt
+a74382153b803d17e820993c9f0e500cf4cdac096289e9254c0049420133c37b  data/raw/external/liu2018/extracted/Liu et al Figure S7/Figure S7/Fig S7_shk-1 Raw traces/160911AWAGC6fLine3shk-1_1_2_GCaMp-5sPulse.txt
+c87db62b55c8ba4f48e035a796547ae37b24a1bdaf512142416453a1577a80ae  data/raw/external/liu2018/extracted/Liu et al Figure S7/Figure S7/Fig S7_shk-1 Raw traces/161207AWAGC6fshk-1Diacetyl_1_2,4_GCaMp-5sPulse.txt
+ac2424fdcae4da63efe758b53bd78f3d3e954ca361b14bc1513a310590e95c57  data/raw/external/liu2018/extracted/Liu et al Figure S7/Figure S7/Fig S7_shk-1 Raw traces/170331shk-1AWAGC6f_6_1_GCaMp-5sPulse.txt
+b2f28cfedd1605e675d9ae9d9b695b376b66a6b346ba720dd4c8ec8cf5577c2b  data/raw/external/liu2018/extracted/Liu et al Figure S7/Figure S7/shk-1 Spikes list (0.9-6s, Amp -0.0125V, Width 0.6s).png
+a5d86014f912f3ef67f627db499ac57832a7b9e8ca898aae187b4364f1455b03  data/raw/MANIFEST.csv
+64f6bd7187220adcd72c94cbfafcb0268a79b6504ced38aa3164511a239a93c8  data/raw/README.md
+6fb145626ef661a615f0ae37f881069a0ce17db845e6c80c1e63566c15f0911b  input/create_fig4_AC_json.py
+df37217e3fc1d0f9227111794b617abcb51f4c91eb938f6963b65dccc010ba84  input/data_0_N2_300.csv
+717c4c72806bd98073bee9965fb6c68760124bc90003cecdb12c7beedccd8c95  input/data_10-5_N2_300.csv
+3fc273538303f241ae0563a1cbeee1ed9d5bff02317c613fb2ee11b638dc0c98  input/data_10-6_N2_300.csv
+88a8e82e2f57ed6d4cb3b08067f50abdd8282f2825888d8b8beb5060fca1bee3  input/data_10-7_N2_300.csv
+407216d7785b5df59a7a7d3674b3acffcb9cc34de46bcaea981b8b078f29c92f  input/data_10-8_N2_300.csv
+01a7f4f6c2758f5dfa4eb7312be08887e5429f192dbc2a1c8f894dcffbbf91b2  input/data_10-9_N2_300.csv
+892a5d1056819b842145c9469e3284b7fc57730afb700d50657b2885ad3db8d9  input/data_all.json
+717c4c72806bd98073bee9965fb6c68760124bc90003cecdb12c7beedccd8c95  input/data.csv
+30c496579c4343bfcb70012bdbe762236b33f3ad28fab8a7330183af6eda8ce6  input/data_G/data_10-6_-6_-6_G_100_2450.csv
+df338bb5a75ed76c7937b6853607db71d9eed61f024283dda19a4b895f19ffcf  input/data_G/data_10-6_-6_-6_G_250_2450.csv
+41efe308ad250c84c712c44e772f85606609fef6a76c52505d09e952eb9eed74  input/data_G/data_10-6_-6_-6_G_500_2450.csv
+d4ff87ca2c5ef5570e296df8ee1b2b8900ae35db1c5e5fe805a3759c3ec10538  input/data_G/data_10-8_-7_-6,-6_-7_-8_G_100_2450.csv
+b7894052b254d2b871af1e6572a4b40454e151b86028f781b8e422275074771b  input/data_G/data_10-8_-7_-6,-6_-7_-8_G_250_2450.csv
+cb68fcf1125ec2aa7bf0ceaaeee8a72b351c263634029123a796fa8cd046a553  input/data_G/data_10-8_-7_-6,-6_-7_-8_G_500_2450.csv
+fc0cf6eaf8b90dac6bc6ffdb75e82235241107c142f3569d1d327158a143c529  input/data_G/data_G_before/data_10-6_-6_-6_G_100_2450.csv
+fc0cf6eaf8b90dac6bc6ffdb75e82235241107c142f3569d1d327158a143c529  input/data_G/data_G_before/data_10-6_-6_-6_G_250_2450.csv
+fc0cf6eaf8b90dac6bc6ffdb75e82235241107c142f3569d1d327158a143c529  input/data_G/data_G_before/data_10-6_-6_-6_G_500_2450.csv
+1c12db7744b12583ecba39ff1872455864b9934e3e6b05a21787c5dc78d26dba  input/data_G/data_G_before/data_10-8_-7_-6,-6_-7_-8_G_100_2450.csv
+1c12db7744b12583ecba39ff1872455864b9934e3e6b05a21787c5dc78d26dba  input/data_G/data_G_before/data_10-8_-7_-6,-6_-7_-8_G_250_2450.csv
+1c12db7744b12583ecba39ff1872455864b9934e3e6b05a21787c5dc78d26dba  input/data_G/data_G_before/data_10-8_-7_-6,-6_-7_-8_G_500_2450.csv
+8a1a0931ef7e4fd3e8b797646248b470fe551c16ecc83e35ac5fe7be6e82ddfb  input/data_G/data_G_before.zip
+fa1151187e0b66bf735cf7cf382f1046ef96a5fcd24bb2abd7a990aadc4dc761  input/data_G/data_G.zip
+d5c1f1246532260d1bf5bebc457a2a392b89f1b3c1564ecd0c340b3dee09394b  input/data_Q/210512graph-AWA_dia10-6_-6_-6.xlsx
+43fea2e1f5a7b64adbbc2598de4b38cf9798d27d793605ec3f0e4cb993828650  input/data_Q/210519graph-AWA_dia10-6_-6_-6.xlsx
+ddaa30a507b3e030f880db3da6c462ccc635181b835c9f0384201c31d5ea7208  input/data_Q/210525graph-AWA_dia10-8_-7_-6,-6_-7_-8.xlsx
+8f7ce711b301727591a2955449f4cd8607633bc414afdea100f92a75c4ed52f3  input/data_Q/210526graph-AWA_dia10-8_-7_-6,-6_-7_-8.xlsx
+00b946d51234768a486d294a41860aa061e873cea43f9a7d5a352e07024fb765  input/data_Q/data_10-6_-6_-6_Q_100_2450.csv
+10cb6eb1e4490edc8972597018a0d4677917e0fd0e117bffc9758bdab97b076a  input/data_Q/data_10-6_-6_-6_Q_250_2450.csv
+666e1aed0775c43d9ff852eb955de9200818681b2a1978884ff9e4271117209e  input/data_Q/data_10-6_-6_-6_Q_500_2450.csv
+145c98ee03e5437ee259e7c76c9fde40e7ccbf89f92009b09f8b599db5a66978  input/data_Q/data_10-8_-7_-6,-6_-7_-8_Q_100_2450.csv
+9da0ed9f1fb21c7039356828f4d1462517ea090288b3cd63404c1f81b6180ac9  input/data_Q/data_10-8_-7_-6,-6_-7_-8_Q_250_2450.csv
+f414157d136f460452a8b16ae89fc67a2e361ae01ea54fcdea6c8d687e38a41c  input/data_Q/data_10-8_-7_-6,-6_-7_-8_Q_500_2450.csv
+692caf3bf440f0ebb4b5132c2f2cf655818308e0443d2a5b317f62cbfc4ab21b  input/data_unveiled_fig1D.json
+3a2171b5b713b7209fa1cf5eef16cfc9a7dbcb4a8615845640248ab0441f5374  input/data_unveiled_fig2.json
+bc377394798ca3e7e3cf03faab40820078c3cea28f976919063cfc83edb2c832  input/data_unveiled_fig4_AC.json
+f7bee768d58c98f0505be4e8846c0f8c54f97119ee6691675ff0ec6e28f234a7  input/data_unveiled_fig4_A.json
+1acbc88ac7de12a177d80da999c0a346aa149521b2014bed0c7ed012649517f5  input/data_unveiled_fig5_ab.json
+8fba4c8ed55f6e1435a7d682c83fd47296779bb64cae817afca78e90e361ed6c  input/input_pattern.json
+2c4b8deaff9a79dedafc067459e0b917a2dd648456b263c0f199693a1e00ad76  input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-5.csv
+285a6f462b342263a5a8efe47c545e84f489afb8e9638403c90955a78158dc05  input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-6.csv
+5c868589bce5039dc5fbfd8d478e58f3dd49ee25e64eae43f4489229b411bda3  input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-7.csv
+2d6486ae8872685fb471c551daea4f9036dbd5f93fc345c8ef9d07a55034bc9c  input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-8.csv
+52dd1e6f2537b1de150af1d3951409415118744be705cee6d373e1afeb8926bf  input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-9.csv
+6a5f79f6b9e0b617259a083a2fe6d25e132d2c14b0ebf5b6994d51e9b348d945  input/Original_Data_csv/Figure1/Figure1D/paQuasAr3_dia10-5.csv
+047de6239dece6ba90e5a906c3390e86a146845b10394fa1c5312394b5f92c21  input/Original_Data_csv/Figure1/Figure1D/paQuasAr3_dia10-6.csv
+04f0a132ead76717fc69b57fa9f40cae9c5f68bb4194fa623deb14dd39a970ad  input/Original_Data_csv/Figure1/Figure1D/paQuasAr3_dia10-7.csv
+1b24ea580032e1e93d5cd601f295d1aeab02fd77253c1078cb18ea61cc8a4b7b  input/Original_Data_csv/Figure1/Figure1D/paQuasAr3_dia10-8.csv
+0d6babcb55fe3894636b639ea02ed68cb63dffdeeea18c9da106b45c29b5d1c2  input/Original_Data_csv/Figure1/Figure1D/paQuasAr3_dia10-9.csv
+2993afa63e998d0b03dfeabffca0a2a8d70539816b60b5805f6343d14c92c382  input/Original_Data_csv/Figure1/Figure1E/N2_GCaMP.csv
+82886aa01e027029f3c99e87c5b0edfff9225dc7cec768caf838a80268fdf224  input/Original_Data_csv/Figure1/Figure1E/N2_paQuasAr3.csv
+eae96293445dfb4e452599ca81afa5cf28a7accc97f1601a3fe8888442fad0ef  input/Original_Data_csv/Figure1/Figure1E/odr-10-GCaMP.csv
+dbcfa4caa17699a3b09313a683aa9d3c306041a54f0478eda8552c366f1563bb  input/Original_Data_csv/Figure1/Figure1E/odr-10_paQuasAr3.csv
+8050fba5c0fcabecf0c1a6a680c75a557ebc1e4e2c7b9bd1e6a1a67c642a0059  input/Original_Data_csv/Figure2/GCaMP_dia10-3.csv
+e6eff4a365f4e556134a01282a6cca073433966b3a493c43760b15a6953ddca5  input/Original_Data_csv/Figure2/GCaMP_dia10-4.csv
+1d77268949d9075db06fb8f62b69c3a1320dcf1a4845bf5ad2ff6baf3b487729  input/Original_Data_csv/Figure2/GCaMP_dia10-5.csv
+2fa95dc3ed119cab87f39ae1e3c35af506ec505a05da522fd1e51f2223a5fe77  input/Original_Data_csv/Figure2/GCaMP_dia10-6.csv
+d89445c3a947dad3f7d2d0237cc2d3ad136beaf4ec32436f4075e2a72fda4bb4  input/Original_Data_csv/Figure2/GCaMP_dia10-7.csv
+f6b00e43fbd9b8457a48a3d7d09c892b62f345333333dce639cdcc5de3cc7fc6  input/Original_Data_csv/Figure2/GCaMP_dia10-8.csv
+f4354fd9d9aec4d61b6918c30105000694d6cfcc18e49893da726af799e64ba8  input/Original_Data_csv/Figure2/GCaMP_dia10-9.csv
+939effde9e05bad198d8d3d662f0c495d97a0e9af1a265ab017da73f16f92d43  input/Original_Data_csv/Figure2/paQuasAr3_dia10-3.csv
+9cdbe2d57c50007bdb362a098f92e4df08f1878e5d3b0ad7a2269550f19c249c  input/Original_Data_csv/Figure2/paQuasAr3_dia10-4.csv
+0e85246e9db4c6d2b63afe00a4882801b841b435fcb987e891f9c85575903dac  input/Original_Data_csv/Figure2/paQuasAr3_dia10-5.csv
+747073f83132fd50b56c9cbb189f48dcf4fe8d6bc3f3b2ffaea7df315ebfa771  input/Original_Data_csv/Figure2/paQuasAr3_dia10-6.csv
+b4408ea8a81b009fbfcaec671f96bb6c71435ca7708cf8081d69db65b43c9d1d  input/Original_Data_csv/Figure2/paQuasAr3_dia10-7.csv
+873bcc4e0b103bf1b23c2f6acd8a9594129819853592f062b2413658118382ea  input/Original_Data_csv/Figure2/paQuasAr3_dia10-8.csv
+fa42e36219e360bf9bed1d0e6b655abb3b2f1bfbeedc7943fab9a553dacfd46b  input/Original_Data_csv/Figure2/paQuasAr3_dia10-9.csv
+0eb59cdcbe48b18b4e0b0965dfa53a54cc1a6d81054a77033022acce4b1cebc9  input/Original_Data_csv/Figure3/GCaMP_dia10-6_-6_-6.csv
+f76c5bacb523a5b4401478d32eab5e3ac3e86468d5e8672c942638d7f2777fe6  input/Original_Data_csv/Figure3/GCaMP_dia10-6_-7_-8.csv
+176ba99f64e3d6badc36c72c4967118dbdec6fb98a064aa469fda8e09554fd3c  input/Original_Data_csv/Figure3/GCaMP_dia10-8_-7_-6.csv
+031da6ce775a64c1662d3346a10110b6b63e05168350c2d25605804f5140eaec  input/Original_Data_csv/Figure3/paQuasAr3_dia10-6_-6_-6.csv
+61aa2a265e4309bed50146f871e0535873126b7233996ca266a54068bf276a65  input/Original_Data_csv/Figure3/paQuasAr3_dia10-6_-7_-8.csv
+6e164b1080400129547cce3a5b7943202d7e4efcb26ce21deb5c6cc5ea42c2c5  input/Original_Data_csv/Figure3/paQuasAr3_dia10-8_-7_-6.csv
+5c722851b34dcf3596ff829a9b934bc1be34839fd438e09c774e936c783feb91  input/Original_Data_csv/Figure4/Figure4A/GCaMP_egl-19.csv
+143a579b9d3a2317ba8ee24b9bb74abba270afe344afd5ac68728bc8cc8adfb6  input/Original_Data_csv/Figure4/Figure4A/GCaMP_N2.csv
+a9ad6b3bfaafb181d4e48efeeeb229ce3eb923daea0c8c32b64e759cdb8aee44  input/Original_Data_csv/Figure4/Figure4A/paQuasAr3_egl-19.csv
+5b5173001e8f3b20f30d920313d9367f5a805df7b27ad6c64180ba7fbc0ea155  input/Original_Data_csv/Figure4/Figure4A/paQuasAr3_N2.csv
+9aaf5971cad0dad9a5037b145965cf9d38715b34663be908cc32f4c97a880be4  input/Original_Data_csv/Figure4/Figure4B/GCaMP_N2.csv
+297c8c5acbc3ab43d47561c3aa72a4ab7694ecdd09069ad0169501eab8b7771f  input/Original_Data_csv/Figure4/Figure4B/GCaMP_unc-2.csv
+442cf67499446cc856105b87018ccc4c00c011c687e90a4826a991ffbebd1f9a  input/Original_Data_csv/Figure4/Figure4B/paQuasAr3_N2.csv
+32f6bef10bca8fb682a7f776a22de5678fe800a530a9137510c367f31c107da3  input/Original_Data_csv/Figure4/Figure4B/paQuasAr3_unc-2.csv
+01043bce758a4695d458792e1fdb327a3ca633298bd3b33323c3874fdd5a5809  input/Original_Data_csv/Figure4/Figure4C/GCaMP_N2.csv
+3956dc9747929aff6ec3e25d0c455fbecfef304795047381821a23291feb54f0  input/Original_Data_csv/Figure4/Figure4C/GCaMP_osm-9.csv
+1b3683882d060de21e702d56691579901729399d3d7d90b8b9a593a9dafb9aef  input/Original_Data_csv/Figure4/Figure4C/paQuasAr3_N2.csv
+20c2023892f3a43cac8b3ea92a896f7b4f28c88a5d8a4b52f50939fb29d21c09  input/Original_Data_csv/Figure4/Figure4C/paQuasAr3_osm-9.csv
+59d69d232327fa25b73e38c5e934a67fb1161cb0c0e52795a87145d0c47938b6  input/Original_Data_csv/Figure5/Figure5AB/GCaMP_N2_dia0.csv
+ef97dcc7407e7dbd7df682e3d324e1af2fb7910d047806835fc26083c3fe92dd  input/Original_Data_csv/Figure5/Figure5AB/GCaMP_N2_dia10-5.csv
+ef50ca6219ad185b29d46eba9dd506a04365cb57d6ce8948487a7385d7a31ae2  input/Original_Data_csv/Figure5/Figure5AB/GCaMP_N2_dia10-6.csv
+0f66075cee4cdae32f6051f1daa69ac75d603dbbc96da1bbdce5565681b100b5  input/Original_Data_csv/Figure5/Figure5AB/GCaMP_N2_dia10-7.csv
+e01785c3a7a0e8d095cbf3d8406883a38cb763269fca2e86bdfc52a594ae76e9  input/Original_Data_csv/Figure5/Figure5AB/GCaMP_N2_dia10-8.csv
+d3bd09c8fe2fde7525c02e4d6b87c78969b325659db0563d3339b7e213250af9  input/Original_Data_csv/Figure5/Figure5AB/GCaMP_N2_dia10-9.csv
+06ba2ed91d7fb8c70985917f8d517b2c35904ebffe76f35295ac50529bf57917  input/Original_Data_csv/Figure5/Figure5AB/GCaMP_odr-3_dia0.csv
+68578e17144360348619e7919ff3bb99782dbc647e360ce404074f7f4de2d704  input/Original_Data_csv/Figure5/Figure5AB/GCaMP_odr-3_dia10-5.csv
+6c40a5f94f57c6c0143c97cb2e801a942da3b0e10ee35c30d5263ec1a381cd65  input/Original_Data_csv/Figure5/Figure5AB/GCaMP_odr-3_dia10-6.csv
+cb1cba59732bb50adfe18bf1c6e02995aca980572108a47bb895753da635061a  input/Original_Data_csv/Figure5/Figure5AB/GCaMP_odr-3_dia10-7.csv
+470ba9ed80a76e4955ef9ba5dd053e9e6a199b8d9957721800d1caa5b9dcae86  input/Original_Data_csv/Figure5/Figure5AB/GCaMP_odr-3_dia10-8.csv
+1128720494dd807de9328e7731029ad79bebc4e7d2285de64439e7fe7edc3be4  input/Original_Data_csv/Figure5/Figure5AB/GCaMP_odr-3_dia10-9.csv
+2443b9516306f22577961271e076963712b7d2f65400ef3b28fffba1ef3b56ff  input/Original_Data_csv/Figure5/Figure5AB/paQuasAr3_N2_dia0.csv
+8d47eb44efb0d67ba021a8b37b397fe0cc5beb1f44c223f510075864a63f51ce  input/Original_Data_csv/Figure5/Figure5AB/paQuasAr3_N2_dia10-5.csv
+d04285ad1efd7b4041f507fae68d22f91e487b657e2a3e03a30c65c298c29dc1  input/Original_Data_csv/Figure5/Figure5AB/paQuasAr3_N2_dia10-6.csv
+727cb6bf01586adf745f77550a3c38ae8b3932b5b258409fe24788a3ae7c42bb  input/Original_Data_csv/Figure5/Figure5AB/paQuasAr3_N2_dia10-7.csv
+98c8e12ee36c5b7a336a30c971d936d338343cafd10e11baf64e3d6df1d23be6  input/Original_Data_csv/Figure5/Figure5AB/paQuasAr3_N2_dia10-8.csv
+636457ae6e54164f7f7ca5b2acefa17c98ddbea7efa7f466821e80ffb9478b28  input/Original_Data_csv/Figure5/Figure5AB/paQuasAr3_N2_dia10-9.csv
+ce6fd2c8544b02b80674aeeb98927be723c4778f06e8e01b6662f8e84ab6d18a  input/Original_Data_csv/Figure5/Figure5AB/paQuasAr3_odr-3_dia0.csv
+a07e2a7799e629b85a09e8cf789c7ff53cec13d7fc5b44e1fd81153b440aec51  input/Original_Data_csv/Figure5/Figure5AB/paQuasAr3_odr-3_dia10-5.csv
+e9168fd650e6ed9b7a5dcd79d7107378eee196f0be03ddd144a9eec955d0b769  input/Original_Data_csv/Figure5/Figure5AB/paQuasAr3_odr-3_dia10-6.csv
+8c28ba9d50d6e48695468efbe7c30b159283487d07cf078f248720db1cb52008  input/Original_Data_csv/Figure5/Figure5AB/paQuasAr3_odr-3_dia10-7.csv
+32587db03ae1a731963b00514413820412f5e4bf7e977738b3ef7aeb3f7ab5b4  input/Original_Data_csv/Figure5/Figure5AB/paQuasAr3_odr-3_dia10-8.csv
+8af82c1b5b46fb3fe9eb4e6de2a1fbbdeeed93c8a95a9b5006238bfa900bb9bb  input/Original_Data_csv/Figure5/Figure5AB/paQuasAr3_odr-3_dia10-9.csv
+c8ea8f139a00bfcae7563339d8ef6e63281a4244bb4e5dd31a3524e719ae2407  input/Original_Data_csv/Figure5/Figure5C/GCaMP_Peak_odr3_dia0.csv
+81b2264ed85d5343aba142c9bc3f36652b8c06485f9e58598b41c0a9e48ee210  input/Original_Data_csv/Figure5/Figure5C/GCaMP_Peak_odr3_dia-5.csv
+0d06df85760308d008fc24f17d102cb27df152e153b1f267d8ffa2d6bb77dac9  input/Original_Data_csv/Figure5/Figure5C/GCaMP_Peak_odr3_dia-6.csv
+5fd8ace176113362de79ce35fff230570694ce7e67709fc9c08a2e6867041094  input/Original_Data_csv/Figure5/Figure5C/GCaMP_Peak_odr3_dia-7.csv
+b21e863bd43f10a0b053cce29df99c1c827471c184bbabd489c67eca1b8da6ad  input/Original_Data_csv/Figure5/Figure5C/GCaMP_Peak_odr3_dia-8.csv
+177f5d7f34bc1e5f0e785aabe15bda105272c33b3af7b96eb7f7eca0ec9242f8  input/Original_Data_csv/Figure5/Figure5C/GCaMP_Peak_odr3_dia-9.csv
+bef5a11824c55102292a3018a8fea44fdd35ebe30122b15e55c2c127b91cbae3  input/Original_Data_csv/Figure5/Figure5C/paQuasAr3_Peak_odr3_dia0.csv
+17e8e892546f8e5cda5bf3c9e1f77c3169e9d92ac34c0c7ce2aaaaac2809b8fa  input/Original_Data_csv/Figure5/Figure5C/paQuasAr3_Peak_odr3_dia-5.csv
+eab51af34cfcae844982dce933264a065556dfbf8167bcd17b5d39efb3451790  input/Original_Data_csv/Figure5/Figure5C/paQuasAr3_Peak_odr3_dia-6.csv
+fab29043b080cea13a59504a05a1a8aaaca9f6c94af7842d180d624719b3a7ba  input/Original_Data_csv/Figure5/Figure5C/paQuasAr3_Peak_odr3_dia-7.csv
+9a9687bfbececf7a82a9f413561444f2a3107662c70637bdb641bc727a30e21f  input/Original_Data_csv/Figure5/Figure5C/paQuasAr3_Peak_odr3_dia-8.csv
+b5ec13dfadc23243baae0e61077e18e12cd4f6351643d20c78cbd2385e21a6b4  input/Original_Data_csv/Figure5/Figure5C/paQuasAr3_Peak_odr3_dia-9.csv
+9064133bca81dd7f5f88276d591949152616e4b0fbc9ec9eb83745676ca1afb0  input/Original_Data/Figure1/Figure1D/GCaMP_dia10-5.xlsx
+50d5ee43ff81e1fb81754612e898889f51521d5f4810b9e29a2ee9aadbeb93f7  input/Original_Data/Figure1/Figure1D/GCaMP_dia10-6.xlsx
+4d8ace5f9b0bb86a62baa20481ba0c9bb7454f4926641c781b194a68f55d16a7  input/Original_Data/Figure1/Figure1D/GCaMP_dia10-7.xlsx
+0eb7454c4a4cc0b4624572f908b687bc3acb14b2c1f2565cfe07d0cdd2a4e3c1  input/Original_Data/Figure1/Figure1D/GCaMP_dia10-8.xlsx
+8f59bf8d0f6923b284dece31ad5496bbf5da1d6dc9ae67dd96adc9fd6999e5fa  input/Original_Data/Figure1/Figure1D/GCaMP_dia10-9.xlsx
+6bbaf93a3bdf1965a7be65b308889633f97dd20f7cb4a18b4fd60c43d161f9aa  input/Original_Data/Figure1/Figure1D/paQuasAr3_dia10-5.xlsx
+485d7e137c387fbe28c2b0ccb681edac7130f17788bdb8e6fd6b8a09a2a0efe7  input/Original_Data/Figure1/Figure1D/paQuasAr3_dia10-6.xlsx
+c144112120d800f1a5f24100be1e812deea9212a80f7e81baf1fa674f524dabf  input/Original_Data/Figure1/Figure1D/paQuasAr3_dia10-7.xlsx
+48a94cd46b858d7e456c6e83728b6e4aa00e1f6ebd5fb7fea481999baeaec5a4  input/Original_Data/Figure1/Figure1D/paQuasAr3_dia10-8.xlsx
+4e3923ef2a471537ef0fbf84ab72a0ae210e468fb8f9031de208b88c63369bdd  input/Original_Data/Figure1/Figure1D/paQuasAr3_dia10-9.xlsx
+a9682ebd7839e1aca39484dab3eb7d7a7153ba4328ab5c6b01f2ad3a8b0cb0e9  input/Original_Data/Figure1/Figure1E/N2_GCaMP.xlsx
+7fe055d866584409cf64b67695f55ab33b69041878c0edf92da4566e4196c2f1  input/Original_Data/Figure1/Figure1E/N2_paQuasAr3.xlsx
+695a2e7024e4e1325ae0de5edc627bc33f1518752274466fcf510ce2603ae589  input/Original_Data/Figure1/Figure1E/odr-10-GCaMP.xlsx
+acb69d3a6ac704cac774ac64b54e267226db5bccb76d58c6735a1f439c69b833  input/Original_Data/Figure1/Figure1E/odr-10_paQuasAr3.xlsx
+5d1646581806bad3bcee0d80a2d90abc11573f0a4f3d12d7497541250b08a32d  input/Original_Data/Figure2/GCaMP_dia10-3.xlsx
+a00573fde4fb38605373ea94ca02349428d68b5810133fa4ed49486183bdeefb  input/Original_Data/Figure2/GCaMP_dia10-4.xlsx
+3d1c9fe59974e0e15d732bf98c3b99f0ae0416ce394f1397c0bcb611725b32d1  input/Original_Data/Figure2/GCaMP_dia10-5.xlsx
+d572ca402b2845e641fa59a1e592047448d0735f775c2d214ff613aa8ae517a3  input/Original_Data/Figure2/GCaMP_dia10-6.xlsx
+4cb991a5cbcafc3d32ce7d98dfc50af06ada63ffbb103055169d3a738034e748  input/Original_Data/Figure2/GCaMP_dia10-7.xlsx
+b250b62cbc4c12115e0d2889d9b6c9b6bd668c808cf082dc2560bf86474694a7  input/Original_Data/Figure2/GCaMP_dia10-8.xlsx
+29e3e7e08d50caddb9152ed02572fe08d957c32e03adb6f6b68bf2b86deaa6a5  input/Original_Data/Figure2/GCaMP_dia10-9.xlsx
+f9d1fe93a679656083ba1e4b36520155c65c32400cd722194461b0664f7a83bb  input/Original_Data/Figure2/paQuasAr3_dia10-3.xlsx
+3b58e0841dda728083b74d242bb71115e098b97bbeaca0400c8784966c63d1d7  input/Original_Data/Figure2/paQuasAr3_dia10-4.xlsx
+a12e6d94f5a54bd4ab6406fb6e41f659c49e9b1fb1403012f0aefac2b8d4e8c2  input/Original_Data/Figure2/paQuasAr3_dia10-5.xlsx
+15d2670e5c7bac5e2e1d89de04939a22981a76f68cf8091c3554b6b745d43098  input/Original_Data/Figure2/paQuasAr3_dia10-6.xlsx
+949afc92f6e8dc3a79fa22ec182ee0ff3d63e679151ba1f440501d38779e9577  input/Original_Data/Figure2/paQuasAr3_dia10-7.xlsx
+69ef2a32208a94fc8f46df61f8a30177d01ac77fa4f7475ec7b5077cd8bd3c70  input/Original_Data/Figure2/paQuasAr3_dia10-8.xlsx
+f5639796671fc240266c56c5f39214999d3cc9eb07092c9d8cb523feed97cffe  input/Original_Data/Figure2/paQuasAr3_dia10-9.xlsx
+fbe4d939881eeec44d60e677ac63c9d5525652dff7a2c33d7e1e3787b59c3e8e  input/Original_Data/Figure3/GCaMP_dia10-6_-6_-6.xlsx
+3fee7e2d56b99542260a8853b935c591f78875036f2fd8271306f4da012037ec  input/Original_Data/Figure3/GCaMP_dia10-6_-7_-8.xlsx
+baa54c8723cef7d696f391cd28728719573a98c47cda88802bde087aee80fb66  input/Original_Data/Figure3/GCaMP_dia10-8_-7_-6.xlsx
+91e52883e32a225b37d1f8ea825551e1466f2e1acb8b64f4665346e61e51b14b  input/Original_Data/Figure3/paQuasAr3_dia10-6_-6_-6.xlsx
+8664d20c8d1c51d44e09a75ba422e3b270b9d77c54f6a6363dbe6899a3da7bbd  input/Original_Data/Figure3/paQuasAr3_dia10-6_-7_-8.xlsx
+39c0d7cab008d01984936fc415b70af88163f8f9b735a42d86d5fbadc28701e1  input/Original_Data/Figure3/paQuasAr3_dia10-8_-7_-6.xlsx
+e020292cb4dd591049ad1a1abf4c9583c537ce2cb7164465665c099834699149  input/Original_Data/Figure4/Figure4A/GCaMP-egl-19.xlsx
+211fd5894ac03456d52216ce46093b9c906e2e2fbb90104a2832c8a4f89f2c5d  input/Original_Data/Figure4/Figure4A/GCaMP-N2.xlsx
+16ea233fb3f443b9fcc620fe8e47cfa37ab71541a9ccbdaac8706a68f754a89e  input/Original_Data/Figure4/Figure4A/paQuasAr3-egl-19.xlsx
+101d70141ec8a0bde85a462ebc2da1ec3b1deef65357a44b9e0a1995c986f765  input/Original_Data/Figure4/Figure4A/paQuasAr3-N2.xlsx
+a19bebfd262f538147c8fb8d3251d81b1238bf4931040e5101cee57a7783ae2e  input/Original_Data/Figure4/Figure4B/GCaMP_N2.xlsx
+891d64a570f6581ae358652cc6213cb538428eb30f505c55cb22bf1777d51907  input/Original_Data/Figure4/Figure4B/GCaMP_unc-2.xlsx
+c335fcc1b55e192e2ab0313fb816ad4eb4d63803266dba16eac506f4bc91d37c  input/Original_Data/Figure4/Figure4B/paQuasAr3_N2.xlsx
+7cd021062deaedb4fe40f644fd8d596c8d5b79d779712df7aef5d17717d4b09b  input/Original_Data/Figure4/Figure4B/paQuasAr3_unc-2.xlsx
+2ead4613da52a67e976be275ac35a9ad10742dcd2ecb8404f03f8ee4075314d4  input/Original_Data/Figure4/Figure4C/GCaMP_N2.xlsx
+8992da0cec04f6d5bfdbdacb6e65d73f80a1f93e4f186d76fb6e8cc5311bfa75  input/Original_Data/Figure4/Figure4C/GCaMP_osm-9.xlsx
+c98880d8230d0c0683b06f59234af067fb6367b717af9e2699448b25bf6df6b4  input/Original_Data/Figure4/Figure4C/paQuasAr3_N2.xlsx
+1d398405d7f571cb2f12a8e774dc63fb02cb44d2363c5663ac66c2bc0c9c01e1  input/Original_Data/Figure4/Figure4C/paQuasAr3_osm-9.xlsx
+dfb6c90bf430cf938d4694e6813c4299487c2d81188d10b43fc566691c49ebf1  input/Original_Data/Figure5/Figure5AB/GCaMP_N2_dia0.xlsx
+71f30f2cb618841709b994d6586914cb6bbb5c50a6fa9157c91a100681a895f6  input/Original_Data/Figure5/Figure5AB/GCaMP_N2_dia10-5.xlsx
+c91632f682f344378aaa6192a16d483ea4f6fb39eeec0399855a96608f273334  input/Original_Data/Figure5/Figure5AB/GCaMP_N2_dia10-6.xlsx
+47e6abe5716264af8c095f4fcf5e66cc86fe4bfd37993609d455b82c78ba9c8a  input/Original_Data/Figure5/Figure5AB/GCaMP_N2_dia10-7.xlsx
+66855e25404bbd8e460da746817f96e1fde92cb9d171619f5b956064a34c6540  input/Original_Data/Figure5/Figure5AB/GCaMP_N2_dia10-8.xlsx
+b50e4cab6fd881b22cbf32d794a4c16a7c963459d7ef29b63e6a079829c204a5  input/Original_Data/Figure5/Figure5AB/GCaMP_N2_dia10-9.xlsx
+9f46c11779cac2396546ab103deee226eaf42ef125bda2b9ad104450bcd110ec  input/Original_Data/Figure5/Figure5AB/GCaMP_odr-3_dia0.xlsx
+6297c09f7e6a1a184f7095a1b933ab441263120e50e4da69b559aa2983b9ccc2  input/Original_Data/Figure5/Figure5AB/GCaMP_odr-3_dia10-5.xlsx
+b34a2b813cae78188880af4bc877aa5d372c4965686455ed5043820acbac8562  input/Original_Data/Figure5/Figure5AB/GCaMP_odr-3_dia10-6.xlsx
+d8cdff02a776f2dd19f49cd870c240816d279b844dcdcf19a7070f0c2ca94ee5  input/Original_Data/Figure5/Figure5AB/GCaMP_odr-3_dia10-7.xlsx
+9091ffac614eb2bb07a2c40cd08aaa7b57e3dce09b65743bd666eb8e17166c7e  input/Original_Data/Figure5/Figure5AB/GCaMP_odr-3_dia10-8.xlsx
+0a8ceab7bd33d30a8886917b364d492cabed750a747e9b861d7ddff0bf25a70e  input/Original_Data/Figure5/Figure5AB/GCaMP_odr-3_dia10-9.xlsx
+0460b1669a051d20e7d9a54a2a4ed9d8100955a2873ed3f6bc2f0153ceccb8de  input/Original_Data/Figure5/Figure5AB/paQuasAr3_N2_dia0.xlsx
+a7cdc20e7b21fde761161b9eaeab42aff12b1a0c5befa8dac8cec5d343526966  input/Original_Data/Figure5/Figure5AB/paQuasAr3_N2_dia10-5.xlsx
+e9f804e333c8d8624ceae90b2e0fd6494aefaa9d9f9b81eb69b3e50a29bde3df  input/Original_Data/Figure5/Figure5AB/paQuasAr3_N2_dia10-6.xlsx
+f64cdeb207ab514ae11c9e4fe8910bda01820d37479c5667b567e23284fd3f88  input/Original_Data/Figure5/Figure5AB/paQuasAr3_N2_dia10-7.xlsx
+a627873e6ab12c070c76d5f1a67d2c4dea18453f2f6ed786cbefa6ce8356dfc1  input/Original_Data/Figure5/Figure5AB/paQuasAr3_N2_dia10-8.xlsx
+c9c59100ee5ed7fd8929daa85f8ed0e67643563dff8fbd1d355bdc5424e74a3d  input/Original_Data/Figure5/Figure5AB/paQuasAr3_N2_dia10-9.xlsx
+0f0cd34e90e7a1b1bd985602200d1a7c09634e9d606d62922a46178b12bbf921  input/Original_Data/Figure5/Figure5AB/paQuasAr3_odr-3_dia0.xlsx
+6b09ab1bbf4b10fc8bdc8907b87741e3bd61d741e17d3eca08f43b1691842d53  input/Original_Data/Figure5/Figure5AB/paQuasAr3_odr-3_dia10-5.xlsx
+8788c7fb773dff9ac40a70499b33ac6cabc281e939f971ee2b14c76fe2fda1d8  input/Original_Data/Figure5/Figure5AB/paQuasAr3_odr-3_dia10-6.xlsx
+f6377bcd325c6a878b01765c5ee57ad45d2a69c86e065f23227af0069daa69ec  input/Original_Data/Figure5/Figure5AB/paQuasAr3_odr-3_dia10-7.xlsx
+6e906e4a8c1670dea7cc2b2c94c093510aea99a1e914de0b71802b258671528d  input/Original_Data/Figure5/Figure5AB/paQuasAr3_odr-3_dia10-8.xlsx
+3df9ad34080a95851d3d0f556750d972a9974be67f1a899d3cc790d87cee535e  input/Original_Data/Figure5/Figure5AB/paQuasAr3_odr-3_dia10-9.xlsx
+32367ece296ec162398264b361f569a664ba7f488a01acb5628dff1872699884  input/Original_Data/Figure5/Figure5C/GCaMP_Peak_odr3_dia0.xlsx
+1efe4b4d7ffecabe14245d757262edd934ae1edf587b27724806f100c6c35ba8  input/Original_Data/Figure5/Figure5C/GCaMP_Peak_odr3_dia-5.xlsx
+f97418ae9175ec89c86968774145644fbd6456f2babd1d324b33e1d9242df713  input/Original_Data/Figure5/Figure5C/GCaMP_Peak_odr3_dia-6.xlsx
+aa6dcc2fc3fe85074e095d0e8136e8d4ce9cece0aac68dedc14357e604cdf3b4  input/Original_Data/Figure5/Figure5C/GCaMP_Peak_odr3_dia-7.xlsx
+cd6b6683cff962d4514f830b8532cb52c130c1542a3e1374618b1f3a1fba58a1  input/Original_Data/Figure5/Figure5C/GCaMP_Peak_odr3_dia-8.xlsx
+d6760912654964c2e6cca869b3812ce3e83f90f001b379c0c97881d45d6b9982  input/Original_Data/Figure5/Figure5C/GCaMP_Peak_odr3_dia-9.xlsx
+1956a6f7c74ca01ccf2bc521e5a20771f5e1c108988705c7090fb5a8716297ed  input/Original_Data/Figure5/Figure5C/paQuasAr3_Peak_odr3_dia0.xlsx
+8f4838c1edc92246db2ba24a00dd890956c8120e26e1b7e8bb75980a785e6163  input/Original_Data/Figure5/Figure5C/paQuasAr3_Peak_odr3_dia-5.xlsx
+36c727c94a8d7bcd31da5852ee90222d3816c81e6771d7d9423096ee86c04094  input/Original_Data/Figure5/Figure5C/paQuasAr3_Peak_odr3_dia-6.xlsx
+4200b91752d7126df27abfc9b60ab4245edd292582055d6f3e127b012c0bbaad  input/Original_Data/Figure5/Figure5C/paQuasAr3_Peak_odr3_dia-7.xlsx
+41288fa67479ddc7b20075ea2d3e8dc8ab4f53995e525e1a1ee2b6b467ee0c0f  input/Original_Data/Figure5/Figure5C/paQuasAr3_Peak_odr3_dia-8.xlsx
+a3e34ccca924cc75741ecd7345385160f62056c9adc36993897564f1c9409e0b  input/Original_Data/Figure5/Figure5C/paQuasAr3_Peak_odr3_dia-9.xlsx
+c0ef690e8c080c84a3a27cd253eaf94e28588a48118cc61e4d5f348895042f82  input/QIR_7183604/42003_2024_6778_MOESM1_ESM.pdf
+bf6d6c93c8fd4efc2207f2ca822c41be60876bdf9f0e0fd186c4402784826f5c  input/QIR_7183604/7183604.zip
+032e4fa03e9b8a4e3cf7b11f2ed91deeaa3b4964cd1f965f6aa4e61e5242c997  input/QIR_7183604/extracted/Simultaneous imaging GEVI and GECI/Matlab code/peakM.cpp
+9f8d9176841e0152f45b4d9b353cdd0b5eaabba154d88cc8a2a43772523d077b  input/QIR_7183604/extracted/Simultaneous imaging GEVI and GECI/Matlab code/peakM.mexw64
+a21b1cb22260e102721126085b677cb2072718c96fe0447fba7fb87222a22a32  input/QIR_7183604/extracted/Simultaneous imaging GEVI and GECI/Matlab code/RegistrationROI.m
+e7ecd61c9905f5b2a1ff9d891ede2ce4b160a2284f1579ed4204f3f3b63a638a  input/QIR_7183604/extracted/Simultaneous imaging GEVI and GECI/Matlab code/ROIdefinition.m
+d180bd8a1e82723cc04ff6721ca37be6d403b443000d7d9adad28c2445e68832  input/QIR_7183604/extracted/Simultaneous imaging GEVI and GECI/Matlab code/ssa.m
+e2db3d47f0711d95fd5f0cce7e2f1cc6be774e6e1b58df8a84079f071df6ce58  input/QIR_7183604/extracted/Simultaneous imaging GEVI and GECI/Matlab code/TrackingImage.m
+82b226666128d2de3ec79ee7e74600cf95b4b5d3d085460e0145f23b412962dd  input/QIR_7183604/extracted/Simultaneous imaging GEVI and GECI/Matlab code/xAve.m
+9064133bca81dd7f5f88276d591949152616e4b0fbc9ec9eb83745676ca1afb0  input/QIR_7183604/extracted/Simultaneous imaging GEVI and GECI/Original Data/Figure1/Figure1D/GCaMP_dia10-5.xlsx
+50d5ee43ff81e1fb81754612e898889f51521d5f4810b9e29a2ee9aadbeb93f7  input/QIR_7183604/extracted/Simultaneous imaging GEVI and GECI/Original Data/Figure1/Figure1D/GCaMP_dia10-6.xlsx
+4d8ace5f9b0bb86a62baa20481ba0c9bb7454f4926641c781b194a68f55d16a7  input/QIR_7183604/extracted/Simultaneous imaging GEVI and GECI/Original Data/Figure1/Figure1D/GCaMP_dia10-7.xlsx
+0eb7454c4a4cc0b4624572f908b687bc3acb14b2c1f2565cfe07d0cdd2a4e3c1  input/QIR_7183604/extracted/Simultaneous imaging GEVI and GECI/Original Data/Figure1/Figure1D/GCaMP_dia10-8.xlsx
+8f59bf8d0f6923b284dece31ad5496bbf5da1d6dc9ae67dd96adc9fd6999e5fa  input/QIR_7183604/extracted/Simultaneous imaging GEVI and GECI/Original Data/Figure1/Figure1D/GCaMP_dia10-9.xlsx
+6bbaf93a3bdf1965a7be65b308889633f97dd20f7cb4a18b4fd60c43d161f9aa  input/QIR_7183604/extracted/Simultaneous imaging GEVI and GECI/Original Data/Figure1/Figure1D/paQuasAr3_dia10-5.xlsx
+485d7e137c387fbe28c2b0ccb681edac7130f17788bdb8e6fd6b8a09a2a0efe7  input/QIR_7183604/extracted/Simultaneous imaging GEVI and GECI/Original Data/Figure1/Figure1D/paQuasAr3_dia10-6.xlsx
+c144112120d800f1a5f24100be1e812deea9212a80f7e81baf1fa674f524dabf  input/QIR_7183604/extracted/Simultaneous imaging GEVI and GECI/Original Data/Figure1/Figure1D/paQuasAr3_dia10-7.xlsx
+48a94cd46b858d7e456c6e83728b6e4aa00e1f6ebd5fb7fea481999baeaec5a4  input/QIR_7183604/extracted/Simultaneous imaging GEVI and GECI/Original Data/Figure1/Figure1D/paQuasAr3_dia10-8.xlsx
+4e3923ef2a471537ef0fbf84ab72a0ae210e468fb8f9031de208b88c63369bdd  input/QIR_7183604/extracted/Simultaneous imaging GEVI and GECI/Original Data/Figure1/Figure1D/paQuasAr3_dia10-9.xlsx
+a9682ebd7839e1aca39484dab3eb7d7a7153ba4328ab5c6b01f2ad3a8b0cb0e9  input/QIR_7183604/extracted/Simultaneous imaging GEVI and GECI/Original Data/Figure1/Figure1E/N2_GCaMP.xlsx
+7fe055d866584409cf64b67695f55ab33b69041878c0edf92da4566e4196c2f1  input/QIR_7183604/extracted/Simultaneous imaging GEVI and GECI/Original Data/Figure1/Figure1E/N2_paQuasAr3.xlsx
+695a2e7024e4e1325ae0de5edc627bc33f1518752274466fcf510ce2603ae589  input/QIR_7183604/extracted/Simultaneous imaging GEVI and GECI/Original Data/Figure1/Figure1E/odr-10-GCaMP.xlsx
+acb69d3a6ac704cac774ac64b54e267226db5bccb76d58c6735a1f439c69b833  input/QIR_7183604/extracted/Simultaneous imaging GEVI and GECI/Original Data/Figure1/Figure1E/odr-10_paQuasAr3.xlsx
+51c831857144346c4378a5d1e68c6f2e37a48fb1076f724481b82c21f18b0436  input/QIR_7183604/extracted/Simultaneous imaging GEVI and GECI/Original Data/Figure1/Figure1F/GCaMP6f.xlsx
+b82f428757b5931449ac28e03e0242ad993d11dcf0238bfb13ff4d691a9faa07  input/QIR_7183604/extracted/Simultaneous imaging GEVI and GECI/Original Data/Figure1/Figure1F/paQuasAr3.xlsx
+5d1646581806bad3bcee0d80a2d90abc11573f0a4f3d12d7497541250b08a32d  input/QIR_7183604/extracted/Simultaneous imaging GEVI and GECI/Original Data/Figure2/GCaMP_dia10-3.xlsx
+a00573fde4fb38605373ea94ca02349428d68b5810133fa4ed49486183bdeefb  input/QIR_7183604/extracted/Simultaneous imaging GEVI and GECI/Original Data/Figure2/GCaMP_dia10-4.xlsx
+3d1c9fe59974e0e15d732bf98c3b99f0ae0416ce394f1397c0bcb611725b32d1  input/QIR_7183604/extracted/Simultaneous imaging GEVI and GECI/Original Data/Figure2/GCaMP_dia10-5.xlsx
+d572ca402b2845e641fa59a1e592047448d0735f775c2d214ff613aa8ae517a3  input/QIR_7183604/extracted/Simultaneous imaging GEVI and GECI/Original Data/Figure2/GCaMP_dia10-6.xlsx
+4cb991a5cbcafc3d32ce7d98dfc50af06ada63ffbb103055169d3a738034e748  input/QIR_7183604/extracted/Simultaneous imaging GEVI and GECI/Original Data/Figure2/GCaMP_dia10-7.xlsx
+b250b62cbc4c12115e0d2889d9b6c9b6bd668c808cf082dc2560bf86474694a7  input/QIR_7183604/extracted/Simultaneous imaging GEVI and GECI/Original Data/Figure2/GCaMP_dia10-8.xlsx
+29e3e7e08d50caddb9152ed02572fe08d957c32e03adb6f6b68bf2b86deaa6a5  input/QIR_7183604/extracted/Simultaneous imaging GEVI and GECI/Original Data/Figure2/GCaMP_dia10-9.xlsx
+f9d1fe93a679656083ba1e4b36520155c65c32400cd722194461b0664f7a83bb  input/QIR_7183604/extracted/Simultaneous imaging GEVI and GECI/Original Data/Figure2/paQuasAr3_dia10-3.xlsx
+3b58e0841dda728083b74d242bb71115e098b97bbeaca0400c8784966c63d1d7  input/QIR_7183604/extracted/Simultaneous imaging GEVI and GECI/Original Data/Figure2/paQuasAr3_dia10-4.xlsx
+a12e6d94f5a54bd4ab6406fb6e41f659c49e9b1fb1403012f0aefac2b8d4e8c2  input/QIR_7183604/extracted/Simultaneous imaging GEVI and GECI/Original Data/Figure2/paQuasAr3_dia10-5.xlsx
+15d2670e5c7bac5e2e1d89de04939a22981a76f68cf8091c3554b6b745d43098  input/QIR_7183604/extracted/Simultaneous imaging GEVI and GECI/Original Data/Figure2/paQuasAr3_dia10-6.xlsx
+949afc92f6e8dc3a79fa22ec182ee0ff3d63e679151ba1f440501d38779e9577  input/QIR_7183604/extracted/Simultaneous imaging GEVI and GECI/Original Data/Figure2/paQuasAr3_dia10-7.xlsx
+69ef2a32208a94fc8f46df61f8a30177d01ac77fa4f7475ec7b5077cd8bd3c70  input/QIR_7183604/extracted/Simultaneous imaging GEVI and GECI/Original Data/Figure2/paQuasAr3_dia10-8.xlsx
+f5639796671fc240266c56c5f39214999d3cc9eb07092c9d8cb523feed97cffe  input/QIR_7183604/extracted/Simultaneous imaging GEVI and GECI/Original Data/Figure2/paQuasAr3_dia10-9.xlsx
+fbe4d939881eeec44d60e677ac63c9d5525652dff7a2c33d7e1e3787b59c3e8e  input/QIR_7183604/extracted/Simultaneous imaging GEVI and GECI/Original Data/Figure3/GCaMP_dia10-6_-6_-6.xlsx
+3fee7e2d56b99542260a8853b935c591f78875036f2fd8271306f4da012037ec  input/QIR_7183604/extracted/Simultaneous imaging GEVI and GECI/Original Data/Figure3/GCaMP_dia10-6_-7_-8.xlsx
+baa54c8723cef7d696f391cd28728719573a98c47cda88802bde087aee80fb66  input/QIR_7183604/extracted/Simultaneous imaging GEVI and GECI/Original Data/Figure3/GCaMP_dia10-8_-7_-6.xlsx
+91e52883e32a225b37d1f8ea825551e1466f2e1acb8b64f4665346e61e51b14b  input/QIR_7183604/extracted/Simultaneous imaging GEVI and GECI/Original Data/Figure3/paQuasAr3_dia10-6_-6_-6.xlsx
+8664d20c8d1c51d44e09a75ba422e3b270b9d77c54f6a6363dbe6899a3da7bbd  input/QIR_7183604/extracted/Simultaneous imaging GEVI and GECI/Original Data/Figure3/paQuasAr3_dia10-6_-7_-8.xlsx
+39c0d7cab008d01984936fc415b70af88163f8f9b735a42d86d5fbadc28701e1  input/QIR_7183604/extracted/Simultaneous imaging GEVI and GECI/Original Data/Figure3/paQuasAr3_dia10-8_-7_-6.xlsx
+e020292cb4dd591049ad1a1abf4c9583c537ce2cb7164465665c099834699149  input/QIR_7183604/extracted/Simultaneous imaging GEVI and GECI/Original Data/Figure4/Figure4A/GCaMP-egl-19.xlsx
+211fd5894ac03456d52216ce46093b9c906e2e2fbb90104a2832c8a4f89f2c5d  input/QIR_7183604/extracted/Simultaneous imaging GEVI and GECI/Original Data/Figure4/Figure4A/GCaMP-N2.xlsx
+16ea233fb3f443b9fcc620fe8e47cfa37ab71541a9ccbdaac8706a68f754a89e  input/QIR_7183604/extracted/Simultaneous imaging GEVI and GECI/Original Data/Figure4/Figure4A/paQuasAr3-egl-19.xlsx
+101d70141ec8a0bde85a462ebc2da1ec3b1deef65357a44b9e0a1995c986f765  input/QIR_7183604/extracted/Simultaneous imaging GEVI and GECI/Original Data/Figure4/Figure4A/paQuasAr3-N2.xlsx
+a19bebfd262f538147c8fb8d3251d81b1238bf4931040e5101cee57a7783ae2e  input/QIR_7183604/extracted/Simultaneous imaging GEVI and GECI/Original Data/Figure4/Figure4B/GCaMP_N2.xlsx
+891d64a570f6581ae358652cc6213cb538428eb30f505c55cb22bf1777d51907  input/QIR_7183604/extracted/Simultaneous imaging GEVI and GECI/Original Data/Figure4/Figure4B/GCaMP_unc-2.xlsx
+c335fcc1b55e192e2ab0313fb816ad4eb4d63803266dba16eac506f4bc91d37c  input/QIR_7183604/extracted/Simultaneous imaging GEVI and GECI/Original Data/Figure4/Figure4B/paQuasAr3_N2.xlsx
+7cd021062deaedb4fe40f644fd8d596c8d5b79d779712df7aef5d17717d4b09b  input/QIR_7183604/extracted/Simultaneous imaging GEVI and GECI/Original Data/Figure4/Figure4B/paQuasAr3_unc-2.xlsx
+2ead4613da52a67e976be275ac35a9ad10742dcd2ecb8404f03f8ee4075314d4  input/QIR_7183604/extracted/Simultaneous imaging GEVI and GECI/Original Data/Figure4/Figure4C/GCaMP_N2.xlsx
+8992da0cec04f6d5bfdbdacb6e65d73f80a1f93e4f186d76fb6e8cc5311bfa75  input/QIR_7183604/extracted/Simultaneous imaging GEVI and GECI/Original Data/Figure4/Figure4C/GCaMP_osm-9.xlsx
+c98880d8230d0c0683b06f59234af067fb6367b717af9e2699448b25bf6df6b4  input/QIR_7183604/extracted/Simultaneous imaging GEVI and GECI/Original Data/Figure4/Figure4C/paQuasAr3_N2.xlsx
+1d398405d7f571cb2f12a8e774dc63fb02cb44d2363c5663ac66c2bc0c9c01e1  input/QIR_7183604/extracted/Simultaneous imaging GEVI and GECI/Original Data/Figure4/Figure4C/paQuasAr3_osm-9.xlsx
+dfb6c90bf430cf938d4694e6813c4299487c2d81188d10b43fc566691c49ebf1  input/QIR_7183604/extracted/Simultaneous imaging GEVI and GECI/Original Data/Figure5/Figure5A,B/GCaMP_N2_dia0.xlsx
+71f30f2cb618841709b994d6586914cb6bbb5c50a6fa9157c91a100681a895f6  input/QIR_7183604/extracted/Simultaneous imaging GEVI and GECI/Original Data/Figure5/Figure5A,B/GCaMP_N2_dia10-5.xlsx
+c91632f682f344378aaa6192a16d483ea4f6fb39eeec0399855a96608f273334  input/QIR_7183604/extracted/Simultaneous imaging GEVI and GECI/Original Data/Figure5/Figure5A,B/GCaMP_N2_dia10-6.xlsx
+47e6abe5716264af8c095f4fcf5e66cc86fe4bfd37993609d455b82c78ba9c8a  input/QIR_7183604/extracted/Simultaneous imaging GEVI and GECI/Original Data/Figure5/Figure5A,B/GCaMP_N2_dia10-7.xlsx
+66855e25404bbd8e460da746817f96e1fde92cb9d171619f5b956064a34c6540  input/QIR_7183604/extracted/Simultaneous imaging GEVI and GECI/Original Data/Figure5/Figure5A,B/GCaMP_N2_dia10-8.xlsx
+b50e4cab6fd881b22cbf32d794a4c16a7c963459d7ef29b63e6a079829c204a5  input/QIR_7183604/extracted/Simultaneous imaging GEVI and GECI/Original Data/Figure5/Figure5A,B/GCaMP_N2_dia10-9.xlsx
+9f46c11779cac2396546ab103deee226eaf42ef125bda2b9ad104450bcd110ec  input/QIR_7183604/extracted/Simultaneous imaging GEVI and GECI/Original Data/Figure5/Figure5A,B/GCaMP_odr-3_dia0.xlsx
+6297c09f7e6a1a184f7095a1b933ab441263120e50e4da69b559aa2983b9ccc2  input/QIR_7183604/extracted/Simultaneous imaging GEVI and GECI/Original Data/Figure5/Figure5A,B/GCaMP_odr-3_dia10-5.xlsx
+b34a2b813cae78188880af4bc877aa5d372c4965686455ed5043820acbac8562  input/QIR_7183604/extracted/Simultaneous imaging GEVI and GECI/Original Data/Figure5/Figure5A,B/GCaMP_odr-3_dia10-6.xlsx
+d8cdff02a776f2dd19f49cd870c240816d279b844dcdcf19a7070f0c2ca94ee5  input/QIR_7183604/extracted/Simultaneous imaging GEVI and GECI/Original Data/Figure5/Figure5A,B/GCaMP_odr-3_dia10-7.xlsx
+9091ffac614eb2bb07a2c40cd08aaa7b57e3dce09b65743bd666eb8e17166c7e  input/QIR_7183604/extracted/Simultaneous imaging GEVI and GECI/Original Data/Figure5/Figure5A,B/GCaMP_odr-3_dia10-8.xlsx
+0a8ceab7bd33d30a8886917b364d492cabed750a747e9b861d7ddff0bf25a70e  input/QIR_7183604/extracted/Simultaneous imaging GEVI and GECI/Original Data/Figure5/Figure5A,B/GCaMP_odr-3_dia10-9.xlsx
+0460b1669a051d20e7d9a54a2a4ed9d8100955a2873ed3f6bc2f0153ceccb8de  input/QIR_7183604/extracted/Simultaneous imaging GEVI and GECI/Original Data/Figure5/Figure5A,B/paQuasAr3_N2_dia0.xlsx
+a7cdc20e7b21fde761161b9eaeab42aff12b1a0c5befa8dac8cec5d343526966  input/QIR_7183604/extracted/Simultaneous imaging GEVI and GECI/Original Data/Figure5/Figure5A,B/paQuasAr3_N2_dia10-5.xlsx
+e9f804e333c8d8624ceae90b2e0fd6494aefaa9d9f9b81eb69b3e50a29bde3df  input/QIR_7183604/extracted/Simultaneous imaging GEVI and GECI/Original Data/Figure5/Figure5A,B/paQuasAr3_N2_dia10-6.xlsx
+f64cdeb207ab514ae11c9e4fe8910bda01820d37479c5667b567e23284fd3f88  input/QIR_7183604/extracted/Simultaneous imaging GEVI and GECI/Original Data/Figure5/Figure5A,B/paQuasAr3_N2_dia10-7.xlsx
+a627873e6ab12c070c76d5f1a67d2c4dea18453f2f6ed786cbefa6ce8356dfc1  input/QIR_7183604/extracted/Simultaneous imaging GEVI and GECI/Original Data/Figure5/Figure5A,B/paQuasAr3_N2_dia10-8.xlsx
+c9c59100ee5ed7fd8929daa85f8ed0e67643563dff8fbd1d355bdc5424e74a3d  input/QIR_7183604/extracted/Simultaneous imaging GEVI and GECI/Original Data/Figure5/Figure5A,B/paQuasAr3_N2_dia10-9.xlsx
+0f0cd34e90e7a1b1bd985602200d1a7c09634e9d606d62922a46178b12bbf921  input/QIR_7183604/extracted/Simultaneous imaging GEVI and GECI/Original Data/Figure5/Figure5A,B/paQuasAr3_odr-3_dia0.xlsx
+6b09ab1bbf4b10fc8bdc8907b87741e3bd61d741e17d3eca08f43b1691842d53  input/QIR_7183604/extracted/Simultaneous imaging GEVI and GECI/Original Data/Figure5/Figure5A,B/paQuasAr3_odr-3_dia10-5.xlsx
+8788c7fb773dff9ac40a70499b33ac6cabc281e939f971ee2b14c76fe2fda1d8  input/QIR_7183604/extracted/Simultaneous imaging GEVI and GECI/Original Data/Figure5/Figure5A,B/paQuasAr3_odr-3_dia10-6.xlsx
+f6377bcd325c6a878b01765c5ee57ad45d2a69c86e065f23227af0069daa69ec  input/QIR_7183604/extracted/Simultaneous imaging GEVI and GECI/Original Data/Figure5/Figure5A,B/paQuasAr3_odr-3_dia10-7.xlsx
+6e906e4a8c1670dea7cc2b2c94c093510aea99a1e914de0b71802b258671528d  input/QIR_7183604/extracted/Simultaneous imaging GEVI and GECI/Original Data/Figure5/Figure5A,B/paQuasAr3_odr-3_dia10-8.xlsx
+3df9ad34080a95851d3d0f556750d972a9974be67f1a899d3cc790d87cee535e  input/QIR_7183604/extracted/Simultaneous imaging GEVI and GECI/Original Data/Figure5/Figure5A,B/paQuasAr3_odr-3_dia10-9.xlsx
+32367ece296ec162398264b361f569a664ba7f488a01acb5628dff1872699884  input/QIR_7183604/extracted/Simultaneous imaging GEVI and GECI/Original Data/Figure5/Figure5C/GCaMP_Peak_odr3_dia0.xlsx
+1efe4b4d7ffecabe14245d757262edd934ae1edf587b27724806f100c6c35ba8  input/QIR_7183604/extracted/Simultaneous imaging GEVI and GECI/Original Data/Figure5/Figure5C/GCaMP_Peak_odr3_dia-5.xlsx
+f97418ae9175ec89c86968774145644fbd6456f2babd1d324b33e1d9242df713  input/QIR_7183604/extracted/Simultaneous imaging GEVI and GECI/Original Data/Figure5/Figure5C/GCaMP_Peak_odr3_dia-6.xlsx
+aa6dcc2fc3fe85074e095d0e8136e8d4ce9cece0aac68dedc14357e604cdf3b4  input/QIR_7183604/extracted/Simultaneous imaging GEVI and GECI/Original Data/Figure5/Figure5C/GCaMP_Peak_odr3_dia-7.xlsx
+cd6b6683cff962d4514f830b8532cb52c130c1542a3e1374618b1f3a1fba58a1  input/QIR_7183604/extracted/Simultaneous imaging GEVI and GECI/Original Data/Figure5/Figure5C/GCaMP_Peak_odr3_dia-8.xlsx
+d6760912654964c2e6cca869b3812ce3e83f90f001b379c0c97881d45d6b9982  input/QIR_7183604/extracted/Simultaneous imaging GEVI and GECI/Original Data/Figure5/Figure5C/GCaMP_Peak_odr3_dia-9.xlsx
+1956a6f7c74ca01ccf2bc521e5a20771f5e1c108988705c7090fb5a8716297ed  input/QIR_7183604/extracted/Simultaneous imaging GEVI and GECI/Original Data/Figure5/Figure5C/paQuasAr3_Peak_odr3_dia0.xlsx
+8f4838c1edc92246db2ba24a00dd890956c8120e26e1b7e8bb75980a785e6163  input/QIR_7183604/extracted/Simultaneous imaging GEVI and GECI/Original Data/Figure5/Figure5C/paQuasAr3_Peak_odr3_dia-5.xlsx
+36c727c94a8d7bcd31da5852ee90222d3816c81e6771d7d9423096ee86c04094  input/QIR_7183604/extracted/Simultaneous imaging GEVI and GECI/Original Data/Figure5/Figure5C/paQuasAr3_Peak_odr3_dia-6.xlsx
+4200b91752d7126df27abfc9b60ab4245edd292582055d6f3e127b012c0bbaad  input/QIR_7183604/extracted/Simultaneous imaging GEVI and GECI/Original Data/Figure5/Figure5C/paQuasAr3_Peak_odr3_dia-7.xlsx
+41288fa67479ddc7b20075ea2d3e8dc8ab4f53995e525e1a1ee2b6b467ee0c0f  input/QIR_7183604/extracted/Simultaneous imaging GEVI and GECI/Original Data/Figure5/Figure5C/paQuasAr3_Peak_odr3_dia-8.xlsx
+a3e34ccca924cc75741ecd7345385160f62056c9adc36993897564f1c9409e0b  input/QIR_7183604/extracted/Simultaneous imaging GEVI and GECI/Original Data/Figure5/Figure5C/paQuasAr3_Peak_odr3_dia-9.xlsx
+575f88d9cb0332dbf87030e3323bcf30a6e53b53c1b10d5ae53e548366f4f75a  input/QIR_7183604/extracted/Simultaneous imaging GEVI and GECI/Original Data/Figure5/Figure5D/N2_odr-3_summary.xlsx
+a3b0ef5d04786120bf0597bc83f12028ed4aef779a153dd53ef8e5938f3c9606  input/QIR_7183604/extracted/Simultaneous imaging GEVI and GECI/Original Data/Supplemental Figure1/Supplemental Figure1A/Rawdata_SSA.xlsx
+b85d428a424133c8ab26082ac99416c297cf527147fc901e2597d42f9e7b73be  input/QIR_7183604/extracted/Simultaneous imaging GEVI and GECI/Original Data/Supplemental Figure1/Supplemental Figure1B/Filter control.xlsx
+56464155b7bcac2ea1156c8f0cf907854c295bf8b1c640c17a81169336dd9095  input/QIR_7183604/extracted/Simultaneous imaging GEVI and GECI/Original Data/Supplemental Figure1/Supplemental Figure1C/Chemotaxis.xlsx
+45380fd3360a8faea90e2c1a03dd9025d5457c2d50b6d7b21ad6b13b00381564  input/QIR_7183604/extracted/Simultaneous imaging GEVI and GECI/Original Data/Supplemental Figure2/Supplemental Figure2A/GCaMP-adp-dia10-5.xlsx
+84afe73a2208fc9eddd9c6c8c9df8b730fc267b21ed2ea38b9ad609b0ebd89d7  input/QIR_7183604/extracted/Simultaneous imaging GEVI and GECI/Original Data/Supplemental Figure2/Supplemental Figure2A/GCaMP-adp-dia10-6.xlsx
+55d4b7232fe9ff92a1130b95b7024677c90174255ea2f7c44a24c7cf54950097  input/QIR_7183604/extracted/Simultaneous imaging GEVI and GECI/Original Data/Supplemental Figure2/Supplemental Figure2A/GCaMP-adp-dia10-7.xlsx
+0e53b443923ed0684f9ea5ec1861c974eadc6c7ec51ef53e39cb0b2489dcb582  input/QIR_7183604/extracted/Simultaneous imaging GEVI and GECI/Original Data/Supplemental Figure2/Supplemental Figure2A/GCaMP-adp-dia10-8.xlsx
+50a40222b991116e3e2b9d1dae8996f8460b704bd225697aadd0ca003c043ebe  input/QIR_7183604/extracted/Simultaneous imaging GEVI and GECI/Original Data/Supplemental Figure2/Supplemental Figure2A/paQuasAr3-adp-dia10-5.xlsx
+24df32b9b1dfb039d77c63be983049cb5f8f314b13bd599378ef0b25b7088278  input/QIR_7183604/extracted/Simultaneous imaging GEVI and GECI/Original Data/Supplemental Figure2/Supplemental Figure2A/paQuasAr3-adp-dia10-6.xlsx
+034e422868d1cc9e909021b3aa6d50b8773c02827aeb5f9ebfd2ef01ab8c9ad4  input/QIR_7183604/extracted/Simultaneous imaging GEVI and GECI/Original Data/Supplemental Figure2/Supplemental Figure2A/paQuasAr3-adp-dia10-7.xlsx
+fb4269d58b5caa6834867dc36003e142ac677d03851a3a2f269fa8054de7cb6f  input/QIR_7183604/extracted/Simultaneous imaging GEVI and GECI/Original Data/Supplemental Figure2/Supplemental Figure2A/paQuasAr3-adp-dia10-8.xlsx
+ad2a57033fafcfab9eda771476dce647fba9dd3d7a39e340c16737f076818106  input/QIR_7183604/extracted/Simultaneous imaging GEVI and GECI/Original Data/Supplemental Figure2/Supplemental Figure2B/GCaMP_PZ10_5.xlsx
+1779491872cd4cf8fcac5e4b957d5a0fca7d50997d2fa3320ac3edbd8ceb698d  input/QIR_7183604/extracted/Simultaneous imaging GEVI and GECI/Original Data/Supplemental Figure2/Supplemental Figure2B/GCaMP_PZ10_6.xlsx
+9622ff099e094afa2ea9bfad15e390bc42d62cf830ac893a9bc4ff12aa25410d  input/QIR_7183604/extracted/Simultaneous imaging GEVI and GECI/Original Data/Supplemental Figure2/Supplemental Figure2B/GCaMP_PZ10_7.xlsx
+01aef84ebbaaaf625861426cd696909d4baeb7e59492bcc355698d17dd94e7ce  input/QIR_7183604/extracted/Simultaneous imaging GEVI and GECI/Original Data/Supplemental Figure2/Supplemental Figure2B/GCaMP_PZ10_8.xlsx
+8f436c8911d930a54a73e9cb0dd806b0e0b398a732f3cd5d0fc67334b79f17e1  input/QIR_7183604/extracted/Simultaneous imaging GEVI and GECI/Original Data/Supplemental Figure2/Supplemental Figure2B/paQuasAr3_PZ10_5.xlsx
+0a7e6f476a74965c139fe8bc741f804f3e961d59f92c8e8327ce675d4264764d  input/QIR_7183604/extracted/Simultaneous imaging GEVI and GECI/Original Data/Supplemental Figure2/Supplemental Figure2B/paQuasAr3_PZ10_6.xlsx
+03e13233e4d2e50fa525ef0de9405f8c33f461fd44fec7dd3d5aa1ac5136fe74  input/QIR_7183604/extracted/Simultaneous imaging GEVI and GECI/Original Data/Supplemental Figure2/Supplemental Figure2B/paQuasAr3_PZ10_7.xlsx
+15c5fc75b5dd1d67ff339440e3126d0a0298cff7d5f539b7c66e57c4c4bbb7a2  input/QIR_7183604/extracted/Simultaneous imaging GEVI and GECI/Original Data/Supplemental Figure2/Supplemental Figure2B/paQuasAr3_PZ10_8.xlsx
+d05f0817f0ac86f50ea7d3f98aab614d6da494a90f710551c7df7f79c289ce79  input/QIR_7183604/extracted/Simultaneous imaging GEVI and GECI/Original Data/Supplemental Figure3/Supplemental Figure3B/GCaMP_Dia10-3_Raw.xlsx
+113b809cfb45ee6b60be7d78f751e7db2c8b101745e88fffb07aa7af8c9261d9  input/QIR_7183604/extracted/Simultaneous imaging GEVI and GECI/Original Data/Supplemental Figure3/Supplemental Figure3B/GCaMP_Dia10-4_Raw.xlsx
+178fc0fbab314f89e91c7578aa0c314b1b64f1c95de0bb3e82a433cac25aac47  input/QIR_7183604/extracted/Simultaneous imaging GEVI and GECI/Original Data/Supplemental Figure3/Supplemental Figure3B/GCaMP_Dia10-5_Raw.xlsx
+74119fb028072aa9b11457c2514b6934ccf1a5d2a34a8cfa89b140ec24901461  input/QIR_7183604/extracted/Simultaneous imaging GEVI and GECI/Original Data/Supplemental Figure3/Supplemental Figure3B/GCaMP_Dia10-6_Raw.xlsx
+ff3d6167cd5e194ade0025aa10139f864fe71b575e15e1730fe04aa71afb53dc  input/QIR_7183604/extracted/Simultaneous imaging GEVI and GECI/Original Data/Supplemental Figure3/Supplemental Figure3B/GCaMP_Dia10-7_Raw.xlsx
+dfeee8f8cee368ab9c5fca91e9a990f948da27e76a9b0ec4bc1a35d986f75241  input/QIR_7183604/extracted/Simultaneous imaging GEVI and GECI/Original Data/Supplemental Figure3/Supplemental Figure3B/GCaMP_Dia10-8_Raw.xlsx
+e9e4bf800d8ad7ca59ce39d0296923f2fadf31e8441c78fcb03ec2c2e00e7b3f  input/QIR_7183604/extracted/Simultaneous imaging GEVI and GECI/Original Data/Supplemental Figure3/Supplemental Figure3B/GCaMP_Dia10-9_Raw.xlsx
+069bb00449ccf888780f43a07b44777e785da126da868fe0f5e040acc8652c44  input/QIR_7183604/extracted/Simultaneous imaging GEVI and GECI/Original Data/Supplemental Figure3/Supplemental Figure3B/paQuasAr3_Dia10-3_Raw.xlsx
+140ddc2910457749a606272f3777ce837a96d957bee64b2f7b0662ef622be563  input/QIR_7183604/extracted/Simultaneous imaging GEVI and GECI/Original Data/Supplemental Figure3/Supplemental Figure3B/paQuasAr3_Dia10-4_Raw.xlsx
+b4a7f99612f0b2711c8e7c141085700794c4427efcd02d18e222da9951079483  input/QIR_7183604/extracted/Simultaneous imaging GEVI and GECI/Original Data/Supplemental Figure3/Supplemental Figure3B/paQuasAr3_Dia10-5_Raw.xlsx
+17f6a8338a9acb27fbd84be54b01bf91cc42eb139c03e79ad41c173909cb81c4  input/QIR_7183604/extracted/Simultaneous imaging GEVI and GECI/Original Data/Supplemental Figure3/Supplemental Figure3B/paQuasAr3_Dia10-6_Raw.xlsx
+459bb93da0b4bcb52600c5e761792c1128961123ce3102720836afde22dae6fa  input/QIR_7183604/extracted/Simultaneous imaging GEVI and GECI/Original Data/Supplemental Figure3/Supplemental Figure3B/paQuasAr3_Dia10-7_Raw.xlsx
+d9dab3739c96d94d60dfb5056b943105b0cdef745934d2602f06efb6154d5a57  input/QIR_7183604/extracted/Simultaneous imaging GEVI and GECI/Original Data/Supplemental Figure3/Supplemental Figure3B/paQuasAr3_Dia10-8_Raw.xlsx
+d7d300f7d20096b943e4ec8d74b048fc70ab344821970931b56c4e5b8320c743  input/QIR_7183604/extracted/Simultaneous imaging GEVI and GECI/Original Data/Supplemental Figure3/Supplemental Figure3B/paQuasAr3_Dia10-9_Raw.xlsx
+214ee48014ac3f2dd307e8a09bcf4f748d4e294aa3b21520f3d5780d80f57f09  input/QIR_7183604/extracted/Simultaneous imaging GEVI and GECI/Original Data/Supplemental Figure3/Supplemental Figure3C/PEAKplot.xlsx
+5e95437cc59fd018b06997a92046d3718ae19c772634b2f96a1b795c0eb96311  input/QIR_7183604/extracted/Simultaneous imaging GEVI and GECI/Original Data/Supplemetnal Figure5/Supplemental Figure5B/Normalized control response.xlsx
+3db7621c1bf65d49744e460d8456f88134f38ba0d1abaaeec4085db7921ecea4  input/QIR_7183604/extracted/Simultaneous imaging GEVI and GECI/Original Data/Supplemetnal Figure5/Supplemental Figure5C/GCaMP_N2_-stim.xlsx
+a5582e218050430048360833aacb2cd653c434b476d299815216215c86dd3424  input/QIR_7183604/extracted/Simultaneous imaging GEVI and GECI/Original Data/Supplemetnal Figure5/Supplemental Figure5C/GCaMP_odr-3_-stim.xlsx
+14580615e2137ff68f61dd16a3f0e6e2ee58d76871bb4f84faebe3760075e35a  input/メモ_Q_膜電位_G_カルシウム.txt

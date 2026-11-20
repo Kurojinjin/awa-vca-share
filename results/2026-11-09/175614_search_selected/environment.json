@@ -1,0 +1,10 @@
+{
+ "python": "3.9.20 | packaged by conda-forge | (main, Sep 30 2024, 17:49:10) \n[GCC 13.3.0]",
+ "platform": "Linux-6.8.0-146-generic-x86_64-with-glibc2.39",
+ "numpy": "1.26.4",
+ "scipy": "1.13.1",
+ "pandas": "2.2.3",
+ "git_commit": "HEAD",
+ "git_status": "?? .gitignore\n?? README.md\n?? awa_vca/\n?? configs/\n?? legacy/\n?? pyproject.toml\n?? results/\n?? run.py\n?? tests/",
+ "command": "python run.py configs/search_selected.json"
+}

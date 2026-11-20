@@ -1,0 +1,2 @@
+candidate,beta,S1,S1_seed_se,saved_candidate,saved_beta,saved_S1,second_best_S1,second_best_candidate,second_best_beta,n_near_optimal,n_pairs,n_nan,n_candidates_best_beta_at_grid_edge
+1,10.0,0.03208602248972643,0.0011335014220877706,1,10.0,0.03208602248972643,0.033353654525093604,94,10.0,1,2560,0,4

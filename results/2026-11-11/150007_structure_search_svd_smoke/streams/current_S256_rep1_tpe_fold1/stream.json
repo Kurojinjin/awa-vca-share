@@ -1,0 +1,42 @@
+{
+ "n_init": 8,
+ "beta_grid_sha256": "3ac9abbb2da8cf046a467bb88e383f4022ee583f428a2abe667dbe6abde74567",
+ "study_name": "current_S256_rep1_fold1",
+ "sec_register_initial": 0.007925775018520653,
+ "sampler": {
+  "n_startup_trials": 0,
+  "n_ei_candidates": 48,
+  "multivariate": true,
+  "group": false,
+  "constant_liar": false,
+  "warn_independent_sampling": true,
+  "consider_prior": true,
+  "prior_weight": 1.0,
+  "consider_magic_clip": true,
+  "consider_endpoints": false,
+  "weights": "default_weights",
+  "gamma": "min(ceil(0.2 n), 50)",
+  "gamma_values": {
+   "1": 1,
+   "5": 1,
+   "10": 2,
+   "128": 26,
+   "129": 26,
+   "250": 50,
+   "256": 50,
+   "300": 50,
+   "512": 50
+  },
+  "optuna": "4.3.0"
+ },
+ "registered_j": [
+  0.07350964348200555,
+  0.07314319318026812,
+  0.07380218841081262,
+  0.06488478853687396,
+  0.07799146862167147,
+  0.08077358210598919,
+  0.11118714660196564,
+  0.06766408363466786
+ ]
+}

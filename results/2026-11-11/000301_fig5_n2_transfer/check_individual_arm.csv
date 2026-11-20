@@ -1,0 +1,5 @@
+candidate,n_rows,max_abs_diff,passed
+direct,64,0.0,True
+exp,64,0.0,True
+gated,64,0.0,True
+linear,64,0.0,True

@@ -1,0 +1,17 @@
+pair,role,held_out,mean_delta_search1,mean_delta_search2,mean_delta_search3,n_negative,n_positive,n_total,tag,fold_kind
+direct − gated（individual、unadjusted）,主,-9.0,3.894021196791968,3.5968692443556223,1.882395027401926,0,15,15,3 探索・seed で同じ符号,外挿の fold
+direct − gated（individual、unadjusted）,主,-8.0,1.1021787397710638,1.4427121065123214,1.1139586268558475,0,15,15,3 探索・seed で同じ符号,内側の fold
+direct − gated（individual、unadjusted）,主,-6.0,-1.9024742748648964,-0.4201468230895641,-2.8668971915029524,8,7,15,3 探索で同じ符号,内側の fold
+direct − gated（individual、unadjusted）,主,-5.0,-21.356570803987562,-9.871743410556217,-4.021792615157972,14,1,15,3 探索・seed で同じ符号,外挿の fold
+direct − gated（individual、calibrated）,主,-9.0,1.9821983957403746,1.8552073839354868,0.9605394031875001,0,15,15,3 探索・seed で同じ符号,外挿の fold
+direct − gated（individual、calibrated）,主,-8.0,0.4791991781908379,0.6441793427496756,0.4695636797875114,0,15,15,3 探索・seed で同じ符号,内側の fold
+direct − gated（individual、calibrated）,主,-6.0,-3.02159931229929,-0.23642836876720522,-2.0574055724645826,10,5,15,3 探索で同じ符号,内側の fold
+direct − gated（individual、calibrated）,主,-5.0,-11.907915511036288,-7.131791830512567,-2.801595906397653,15,0,15,3 探索・seed で同じ符号,外挿の fold
+direct − gated（concentration、unadjusted）,主,-9.0,3.7119292309934435,5.081734829753209,1.400469633250451,0,15,15,3 探索・seed で同じ符号,外挿の fold
+direct − gated（concentration、unadjusted）,主,-8.0,1.22669794374234,1.725762336230953,1.0090352298666374,0,15,15,3 探索・seed で同じ符号,内側の fold
+direct − gated（concentration、unadjusted）,主,-6.0,0.2317332113171428,-0.769915775531509,-3.127593411376485,10,5,15,探索によって変わる,内側の fold
+direct − gated（concentration、unadjusted）,主,-5.0,-16.1045196682428,-6.898903154584334,-3.1229835956367626,14,1,15,3 探索・seed で同じ符号,外挿の fold
+direct − gated（concentration、calibrated）,主,-9.0,1.9141843141267052,2.595969859647077,0.7248052200685152,0,15,15,3 探索・seed で同じ符号,外挿の fold
+direct − gated（concentration、calibrated）,主,-8.0,0.5569779554052977,0.7980271363230547,0.43595055722420933,0,15,15,3 探索・seed で同じ符号,内側の fold
+direct − gated（concentration、calibrated）,主,-6.0,-0.5353226617263604,-0.18945009663012904,-2.035181725490803,9,6,15,3 探索で同じ符号,内側の fold
+direct − gated（concentration、calibrated）,主,-5.0,-8.82876624734259,-5.531389948143961,-2.445250556715516,15,0,15,3 探索・seed で同じ符号,外挿の fold

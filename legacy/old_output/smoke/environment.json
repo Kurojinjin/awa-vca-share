@@ -1,0 +1,23 @@
+{
+ "python": "3.9.20 | packaged by conda-forge | (main, Sep 30 2024, 17:49:10) \n[GCC 13.3.0]",
+ "platform": "Linux-6.8.0-146-generic-x86_64-with-glibc2.39",
+ "numpy": "1.26.4",
+ "scipy": "1.13.1",
+ "pandas": "2.2.3",
+ "dtype": "float64",
+ "device": "CPU",
+ "base_commit": "ada9f22dcf3944eecbf23da2152dd8e438c35d14",
+ "branch": "feature/mechanistic-model",
+ "tracked_changes": "",
+ "code_sha256": {
+  "awa/vca/__init__.py": "01281ef45efed3d8e976c54d82ca9bd6bd40ab45d13910595b1146f5b35d1308",
+  "awa/vca/ca_dynamics.py": "aef0f4b7d61c35d143266a07cf71a89b8c05c8de1dbe3fc7e55ecce92df94c53",
+  "awa/vca/data.py": "0496812be3852f4dfaf381bf23f3bd52ead329ab4476a112d84d49275dfb9574",
+  "awa/vca/evaluate.py": "8b62c401a24432a308ab3487b77905aeda2736a8a00cc7451f52b0eddbdfd2ef",
+  "awa/vca/model.py": "4f384fb64432d44d45b191f9f7d5abbb78d35802a32d0ff18047790a37834b22",
+  "awa/vca/observation.py": "844a39de6960363670ba5349c67df58913b34b20ee98865c935da5b78a4aaf0d",
+  "awa/vca/reservoir.py": "338fc6a7a7bc21c797ba4d3c9d77d993f4dc63767fb54339ac0da743e1fd03ec",
+  "awa/vca/train.py": "e3b614e46ed3c8adf184323c68af7d7c53e0a820a420581633d3f99c45134111",
+  "experiments/reservoir_ca_b1/run.py": "197ff19944bcac104beb9f2a91c5fbc9edf16bc20ccd524ef4c46d802db50b27"
+ }
+}

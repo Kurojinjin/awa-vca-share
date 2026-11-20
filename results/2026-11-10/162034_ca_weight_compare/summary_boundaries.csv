@@ -1,0 +1,49 @@
+weighting,candidate,model,held_out,n,at_bound,n_sigma_lower
+concentration,exp,B1,-9.0,1,{'なし': 1},0
+concentration,exp,B1,-8.0,1,{'なし': 1},0
+concentration,exp,B1,-6.0,1,{'なし': 1},0
+concentration,exp,B1,-5.0,1,{'なし': 1},0
+concentration,exp,T100,-9.0,15,{'なし': 15},0
+concentration,exp,T100,-8.0,15,{'なし': 15},0
+concentration,exp,T100,-6.0,15,"{'なし': 14, 'sigma': 1}",1
+concentration,exp,T100,-5.0,15,{'なし': 15},0
+concentration,gated,B1,-9.0,1,{'g0': 1},0
+concentration,gated,B1,-8.0,1,{'g0': 1},0
+concentration,gated,B1,-6.0,1,{'g0': 1},0
+concentration,gated,B1,-5.0,1,{'g0': 1},0
+concentration,gated,T100,-9.0,15,"{'g0': 13, 'なし': 1, 'sigma': 1}",1
+concentration,gated,T100,-8.0,15,"{'g0': 13, 'sigma': 2}",2
+concentration,gated,T100,-6.0,15,"{'g0': 14, 'sigma;g0': 1}",1
+concentration,gated,T100,-5.0,15,{'g0': 15},0
+concentration,linear,B1,-9.0,1,{'なし': 1},0
+concentration,linear,B1,-8.0,1,{'なし': 1},0
+concentration,linear,B1,-6.0,1,{'なし': 1},0
+concentration,linear,B1,-5.0,1,{'なし': 1},0
+concentration,linear,T100,-9.0,15,{'なし': 15},0
+concentration,linear,T100,-8.0,15,{'なし': 15},0
+concentration,linear,T100,-6.0,15,{'なし': 15},0
+concentration,linear,T100,-5.0,15,{'なし': 15},0
+individual,exp,B1,-9.0,1,{'なし': 1},0
+individual,exp,B1,-8.0,1,{'なし': 1},0
+individual,exp,B1,-6.0,1,{'なし': 1},0
+individual,exp,B1,-5.0,1,{'なし': 1},0
+individual,exp,T100,-9.0,15,{'なし': 15},0
+individual,exp,T100,-8.0,15,{'なし': 15},0
+individual,exp,T100,-6.0,15,"{'なし': 11, 'sigma': 4}",4
+individual,exp,T100,-5.0,15,{'なし': 15},0
+individual,gated,B1,-9.0,1,{'g0': 1},0
+individual,gated,B1,-8.0,1,{'g0': 1},0
+individual,gated,B1,-6.0,1,{'g0': 1},0
+individual,gated,B1,-5.0,1,{'g0': 1},0
+individual,gated,T100,-9.0,15,{'g0': 15},0
+individual,gated,T100,-8.0,15,"{'g0': 11, 'sigma': 4}",4
+individual,gated,T100,-6.0,15,"{'g0': 13, 'sigma;g0': 2}",2
+individual,gated,T100,-5.0,15,{'g0': 15},0
+individual,linear,B1,-9.0,1,{'なし': 1},0
+individual,linear,B1,-8.0,1,{'なし': 1},0
+individual,linear,B1,-6.0,1,{'なし': 1},0
+individual,linear,B1,-5.0,1,{'なし': 1},0
+individual,linear,T100,-9.0,15,{'なし': 15},0
+individual,linear,T100,-8.0,15,{'なし': 15},0
+individual,linear,T100,-6.0,15,{'なし': 15},0
+individual,linear,T100,-5.0,15,{'なし': 15},0

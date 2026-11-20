@@ -1,0 +1,107 @@
+{
+ "plan": "docs/v_structure_extension_plan.md（第 3 版・確定）",
+ "scale": "main",
+ "series": [
+  "current",
+  "wide"
+ ],
+ "budgets": [
+  128,
+  256,
+  512,
+  1024
+ ],
+ "reps": [
+  1,
+  2,
+  3
+ ],
+ "methods": [
+  "sobol",
+  "tpe"
+ ],
+ "n_init": 128,
+ "models": [
+  "S128",
+  "S256",
+  "T128-tied",
+  "T128",
+  "T128-both",
+  "P128"
+ ],
+ "delay_models": [
+  "DL",
+  "NL"
+ ],
+ "train_concentrations": [
+  -9.0,
+  -8.0,
+  -6.0,
+  -5.0
+ ],
+ "selection_seeds": [
+  20261109,
+  20261110,
+  20261111,
+  20261112,
+  20261113,
+  20261119,
+  20261120,
+  20261121,
+  20261122,
+  20261123
+ ],
+ "outer_seeds": [
+  20261134,
+  20261135,
+  20261136,
+  20261137,
+  20261138,
+  20261139,
+  20261140,
+  20261141,
+  20261142,
+  20261143
+ ],
+ "seed_halves": {
+  "half_a": [
+   20261134,
+   20261135,
+   20261136,
+   20261137,
+   20261138
+  ],
+  "half_b": [
+   20261139,
+   20261140,
+   20261141,
+   20261142,
+   20261143
+  ]
+ },
+ "arms": {
+  "main": 1.0,
+  "sensitivity": 1.5
+ },
+ "floor_factors": {
+  "n0": 1.0,
+  "n0_floor_half": 0.5,
+  "n0_floor_double": 2.0
+ },
+ "primary_comparisons": [
+  "Q1：T128-both − P128",
+  "Q2：内側の J で 6 構造から選ぶ手順 − NL（主条件で選んだ構造・h・β* を感度条件でも使う）"
+ ],
+ "scale_choice": {
+  "rule": "主案の実測にもとづく見積りが 36.0 時間以内なら主案",
+  "estimate_h": 17.0822592066496,
+  "timing_folder": "results/2026-11-13/183349_v_nested_timing",
+  "note": "見積りは完了時刻の保証ではない。共有の計算機の負荷で延びうる（測定中の負荷の平均は 20 コアに対して 27〜30）。36 時間の規則は開始前の規模の選択だけに使い、実行中に長引いても縮小案へ変えない"
+ },
+ "synthetic_check": "results/2026-11-13/193018_v_nested_synthetic_check",
+ "order": "全ての探索と、各予算の時点での内側の情報による選択を確定してから、実データの外側の評価へ進む",
+ "command_scope": {
+  "run": "bash run_v_nested_compare.sh v_nested_compare main <manifest.csv> <sha256> 10：manifest の照合 → 結果フォルダの作成 → Sobol ジョブ 36 本 → TPE ジョブ 144 本 → 探索の完全性の確認（--check-search）。外側の評価はしない",
+  "outer": "python v_nested_compare.py --outer <結果フォルダ>：manifest と探索の完全性を照合してから、外側の評価・DL と NL・表。開始の判断を別に受ける"
+ }
+}

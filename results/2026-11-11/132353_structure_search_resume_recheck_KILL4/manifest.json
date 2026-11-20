@@ -1,0 +1,67 @@
+{
+ "A": {
+  "per_structure_rep": {
+   "series": "AB",
+   "evaluations": "1..256",
+   "sobol_points": 256,
+   "tpe_new_points_per_fold": 248,
+   "shared_initial_points": 8,
+   "sobol_records": 1024,
+   "tpe_records": 992,
+   "records": 2016,
+   "unique_h": 1248,
+   "state_generations": 1248,
+   "reservoir_runs": 20000
+  },
+  "total_sobol_records": 15360,
+  "total_tpe_records": 14880,
+  "total_records": 30240,
+  "total_unique_h": 18720,
+  "total_state_generations": 18720,
+  "total_reservoir_runs": 300000
+ },
+ "B": {
+  "per_structure_rep": {
+   "series": "AB",
+   "evaluations": "257..512",
+   "sobol_points": 256,
+   "tpe_new_points_per_fold": 256,
+   "shared_initial_points": 0,
+   "sobol_records": 1024,
+   "tpe_records": 1024,
+   "records": 2048,
+   "unique_h": 1280,
+   "state_generations": 1280,
+   "reservoir_runs": 20480
+  },
+  "total_sobol_records": 15360,
+  "total_tpe_records": 15360,
+  "total_records": 30720,
+  "total_unique_h": 19200,
+  "total_state_generations": 19200,
+  "total_reservoir_runs": 307200
+ },
+ "C": {
+  "per_structure_rep": {
+   "series": "C",
+   "evaluations": "1..256",
+   "sobol_points": 256,
+   "tpe_new_points_per_fold": 248,
+   "shared_initial_points": 8,
+   "sobol_records": 1024,
+   "tpe_records": 992,
+   "records": 2016,
+   "unique_h": 1248,
+   "state_generations": 1248,
+   "reservoir_runs": 20000
+  },
+  "total_sobol_records": 15360,
+  "total_tpe_records": 14880,
+  "total_records": 30240,
+  "total_unique_h": 18720,
+  "total_state_generations": 18720,
+  "total_reservoir_runs": 300000
+ },
+ "total_records": 91200,
+ "note": "per_structure_rep は 1 構造 × 1 反復（外側 4 fold）あたり。total は 5 構造 × 3 反復。reservoir_runs は 1 評価の選択用 seed 5 つ × 濃度（Sobol は 4、TPE は train3 の 3）の状態の実行回数。共有の初期点（n_init）は、各 fold の TPE の study に登録するが、記録は Sobol の stream にあり、TPE の記録には数えない。B は A の続き。"
+}

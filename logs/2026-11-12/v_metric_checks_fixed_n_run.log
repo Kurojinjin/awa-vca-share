@@ -1,0 +1,43 @@
+results/2026-11-12/041157_v_metric_checks_fixed_n
+{
+ "config": "configs/v_metric_checks.json",
+ "config_sha256": "2b4db4041609686ad0c4de5e7a60d96be23766e40085e9ab143aadbbfb88ca85",
+ "original": "results/2026-11-12/040117_v_metric_checks",
+ "a_floor": 0.1025553013399771,
+ "code_sha256": {
+  "metric_checks_fixed_n.py": "4fbe731d20f3f1b0d5b2382ce163dbb8411b251270fef97610e1800660c60bb1",
+  "metric_checks.py": "4902e8887a61f5f606f85e7b6c25ea0589aa8a21e89bffe46c3e81927f2d2d90",
+  "v_metrics.py": "3d458f8355796f83b1424bf8841567b5184a3813260a19d88251e33e53090b69"
+ },
+ "m_unchanged": {
+  "curves_m_rows": 1280,
+  "single_cases_m_rows": 24,
+  "mdd_m_rows": 40
+ },
+ "n_rows_compared": 1304,
+ "n_detected_differs": 0,
+ "max_abs_fraction_diff": 0.0
+}
+	Command being timed: "/data/opt/conda_envs/awa_vca_tpe/bin/python metric_checks_fixed_n.py configs/v_metric_checks.json results/2026-11-12/040117_v_metric_checks"
+	User time (seconds): 27.64
+	System time (seconds): 6.30
+	Percent of CPU this job got: 112%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:30.20
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 226196
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 2127229
+	Voluntary context switches: 78
+	Involuntary context switches: 17723
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 336
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

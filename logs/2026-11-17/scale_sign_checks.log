@@ -1,0 +1,27 @@
+current S128
+current S256
+current T128-tied
+current T128
+current T128-both
+wide S128
+wide S256
+wide T128-tied
+wide T128
+wide T128-both
+results/2026-11-17/052252_scale_sign_checks/sweep_input_scale.png
+results/2026-11-17/052252_scale_sign_checks/sweep_input_scale.pdf
+results/2026-11-17/052252_scale_sign_checks/sweep_inter_scale.png
+results/2026-11-17/052252_scale_sign_checks/sweep_inter_scale.pdf
+                                 x_flip_max_abs  prediction_max_abs_diff  prediction_max_abs  n0_max_abs_diff  xS_flip_max_abs  xV_flip_max_abs
+structure sign_input sign_inter                                                                                                                
+S128      -1          1                     0.0             1.507689e-03        30382.487034     5.437207e-03              NaN              NaN
+S256      -1          1                     0.0             6.243164e-03        10052.287150     2.143234e-02              NaN              NaN
+T128      -1         -1                     NaN             0.000000e+00         4004.978479     0.000000e+00              0.0              0.0
+                      1                     NaN             7.084751e-06         4004.978479     3.310603e-05              0.0              0.0
+           1         -1                     NaN             7.084751e-06         4004.978479     3.310603e-05              0.0              0.0
+T128-both -1         -1                     NaN             8.013894e-03        27534.456205     1.308067e-02              0.0              0.0
+                      1                     NaN             8.013896e-03        27534.456205     1.308067e-02              0.0              0.0
+           1         -1                     NaN             9.255018e-09        27534.456205     2.128945e-08              0.0              0.0
+T128-tied -1         -1                     NaN             0.000000e+00         8734.793092     0.000000e+00              0.0              0.0
+                      1                     NaN             6.509617e-05         8734.793092     5.280715e-05              0.0              0.0
+           1         -1                     NaN             6.509617e-05         8734.793092     5.280715e-05              0.0              0.0

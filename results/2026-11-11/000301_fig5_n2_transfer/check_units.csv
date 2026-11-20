@@ -1,0 +1,5 @@
+panel,channel,n_recordings,max_abs_diff,max_abs_diff_round_trip_read,passed
+Fig1D,voltage,48,0.0,2.220446049250313e-14,True
+Fig1D,calcium,48,0.0,2.842170943040401e-14,True
+Fig5AB,voltage,96,0.0,2.220446049250313e-14,True
+Fig5AB,calcium,96,0.0,2.4868995751603507e-14,True

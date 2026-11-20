@@ -1,0 +1,3 @@
+compared_with,max_abs_diff,theta_range,sigma_range,g0_range,tau_c_range
+旧 generative_pilot,8.881784197001252e-16,-1.94〜5.88,0.065〜4.47,0.00191〜471,0.1〜22.9
+旧 final_seed20261109,8.881784197001252e-16,-1.94〜5.88,0.065〜4.47,0.00191〜471,0.1〜22.9

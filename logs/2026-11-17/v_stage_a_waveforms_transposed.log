@@ -1,0 +1,12 @@
+照合 OK：current S128（最大相対差 0.00e+00）
+照合 OK：current S256（最大相対差 0.00e+00）
+照合 OK：current T128-tied（最大相対差 0.00e+00）
+照合 OK：current T128（最大相対差 0.00e+00）
+照合 OK：current T128-both（最大相対差 0.00e+00）
+照合 OK：wide S128（最大相対差 0.00e+00）
+照合 OK：wide S256（最大相対差 0.00e+00）
+照合 OK：wide T128-tied（最大相対差 0.00e+00）
+照合 OK：wide T128（最大相対差 0.00e+00）
+照合 OK：wide T128-both（最大相対差 0.00e+00）
+results/2026-11-17/v_stage_a_waveforms/071715
+{"n_compared": 400, "n_mismatch": 0, "max_abs_diff": 0.0, "max_rel_diff": 0.0, "rtol": 1e-12, "tolerance_basis": "v_final_eval・v_structure_report の再現の基準（相対 1e-12）", "first_checked": "current S128", "n_candidates": 10, "a_floor": 0.1025553013399771, "frames": 600, "command": "/data/opt/conda_envs/awa_vca_tpe/bin/python v_stage_a_waveforms.py"}

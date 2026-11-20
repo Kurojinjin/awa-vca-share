@@ -1,0 +1,26 @@
+{
+ "python": "3.9.20 | packaged by conda-forge | (main, Sep 30 2024, 17:49:10) \n[GCC 13.3.0]",
+ "executable": "/home/kuroki/mambaforge/envs/py311_ts213/bin/python",
+ "platform": "Linux-6.8.0-146-generic-x86_64-with-glibc2.39",
+ "numpy": "1.26.4",
+ "scipy": "1.13.1",
+ "pandas": "2.2.3",
+ "threadpool": [
+  {
+   "user_api": "blas",
+   "internal_api": "openblas",
+   "num_threads": 1,
+   "prefix": "libopenblas",
+   "filepath": "/home/kuroki/mambaforge/envs/py311_ts213/lib/libopenblasp-r0.3.28.so",
+   "version": "0.3.28",
+   "threading_layer": "pthreads",
+   "architecture": "SkylakeX"
+  }
+ ],
+ "thread_env": {
+  "OMP_NUM_THREADS": "1",
+  "OPENBLAS_NUM_THREADS": "1",
+  "MKL_NUM_THREADS": "1"
+ },
+ "numpy_config": "Build Dependencies:\n  blas:\n    detection method: pkgconfig\n    found: true\n    include directory: /home/kuroki/mambaforge/envs/py311_ts213/include\n    lib directory: /home/kuroki/mambaforge/envs/py311_ts213/lib\n    name: blas\n    openblas configuration: unknown\n    pc file directory: /home/kuroki/mambaforge/envs/py311_ts213/lib/pkgconfig\n    version: 3.9.0\n  lapack:\n    detection method: internal\n    found: true\n    include directory: unknown\n    lib directory: unknown\n    name: dep139741143095568\n    openblas configuration: unknown\n    pc file directory: unknown\n    version: 1.26.4\nCompilers:\n  c:\n    args: -march=nocona, -mtune=haswell, -ftree-vectorize, -fPIC, -fstack-protector-strong,\n      -fno-plt, -O2, -ffunction-sections, -pipe, -isystem, /home/kuroki/mambaforge/envs/py311_ts213/include,\n      -fdebug-prefix-map=/home/conda/feedstock_root/build_artifacts/numpy_1707225342954/work=/usr/local/src/conda/numpy-1.26.4,\n      -fdebug-prefix-map=/home/kuroki/mambaforge/envs/py311_ts213=/usr/local/src/conda-prefix,\n      -DNDEBUG, -D_FORTIFY_SOURCE=2, -O2, -isystem, /home/kuroki/mambaforge/envs/py311_ts213/include\n    commands: /home/conda/feedstock_root/build_artifacts/numpy_1707225342954/_build_env/bin/x86_64-conda-linux-gnu-cc\n    linker: ld.bfd\n    linker args: -Wl,-O2, -Wl,--sort-common, -Wl,--as-needed, -Wl,-z,relro, -Wl,-z,now,\n      -Wl,--disable-new-dtags, -Wl,--gc-sections, -Wl,--allow-shlib-undefined, -Wl,-rpath,/home/kuroki/mambaforge/envs/py311_ts213/lib,\n      -Wl,-rpath-link,/home/kuroki/mambaforge/envs/py311_ts213/lib, -L/home/kuroki/mambaforge/envs/py311_ts213/lib,\n      -march=nocona, -mtune=haswell, -ftree-vectorize, -fPIC, -fstack-protector-strong,\n      -fno-plt, -O2, -ffunction-sections, -pipe, -isystem, /home/kuroki/mambaforge/envs/py311_ts213/include,\n      -fdebug-prefix-map=/home/conda/feedstock_root/build_artifacts/numpy_1707225342954/work=/usr/local/src/conda/numpy-1.26.4,\n      -fdebug-prefix-map=/home/kuroki/mambaforge/envs/py311_ts213=/usr/local/src/conda-prefix,\n      -DNDEBUG, -D_FORTIFY_SOURCE=2, -O2, -isystem, /home/kuroki/mambaforge/envs/py311_ts213/include\n    name: gcc\n    version: 12.3.0\n  c++:\n    args: -fvisibility-inlines-hidden, -fmessage-length=0, -march=nocona, -mtune=haswell,\n      -ftree-vectorize, -fPIC, -fstack-protector-strong, -fno-plt, -O2, -ffunction-sections,\n      -pipe, -isystem, /home/kuroki/mambaforge/envs/py311_ts213/include, -fdebug-prefix-map=/home/conda/feedstock_root/build_artifacts/numpy_1707225342954/work=/usr/local/src/conda/numpy-1.26.4,\n      -fdebug-prefix-map=/home/kuroki/mambaforge/envs/py311_ts213=/usr/local/src/conda-prefix,\n      -DNDEBUG, -D_FORTIFY_SOURCE=2, -O2, -isystem, /home/kuroki/mambaforge/envs/py311_ts213/include\n    commands: /home/conda/feedstock_root/build_artifacts/numpy_1707225342954/_build_env/bin/x86_64-conda-linux-gnu-c++\n    linker: ld.bfd\n    linker args: -Wl,-O2, -Wl,--sort-common, -Wl,--as-needed, -Wl,-z,relro, -Wl,-z,now,\n      -Wl,--disable-new-dtags, -Wl,--gc-sections, -Wl,--allow-shlib-undefined, -Wl,-rpath,/home/kuroki/mambaforge/envs/py311_ts213/lib,\n      -Wl,-rpath-link,/home/kuroki/mambaforge/envs/py311_ts213/lib, -L/home/kuroki/mambaforge/envs/py311_ts213/lib,\n      -fvisibility-inlines-hidden, -fmessage-length=0, -march=nocona, -mtune=haswell,\n      -ftree-vectorize, -fPIC, -fstack-protector-strong, -fno-plt, -O2, -ffunction-sections,\n      -pipe, -isystem, /home/kuroki/mambaforge/envs/py311_ts213/include, -fdebug-prefix-map=/home/conda/feedstock_root/build_artifacts/numpy_1707225342954/work=/usr/local/src/conda/numpy-1.26.4,\n      -fdebug-prefix-map=/home/kuroki/mambaforge/envs/py311_ts213=/usr/local/src/conda-prefix,\n      -DNDEBUG, -D_FORTIFY_SOURCE=2, -O2, -isystem, /home/kuroki/mambaforge/envs/py311_ts213/include\n    name: gcc\n    version: 12.3.0\n  cython:\n    commands: cython\n    linker: cython\n    name: cython\n    version: 3.0.8\nMachine Information:\n  build:\n    cpu: x86_64\n    endian: little\n    family: x86_64\n    system: linux\n  host:\n    cpu: x86_64\n    endian: little\n    family: x86_64\n    system: linux\nPython Information:\n  path: /home/kuroki/mambaforge/envs/py311_ts213/bin/python\n  version: '3.9'\nSIMD Extensions:\n  baseline:\n  - SSE\n  - SSE2\n  - SSE3\n  found:\n  - SSSE3\n  - SSE41\n  - POPCNT\n  - SSE42\n  - AVX\n  - F16C\n  - FMA3\n  - AVX2\n  - AVX512F\n  - AVX512CD\n  - AVX512_SKX\n  not found:\n  - AVX512_KNL\n  - AVX512_KNM\n  - AVX512_CLX\n  - AVX512_CNL\n  - AVX512_ICL\n  - AVX512_SPR\n\n"
+}

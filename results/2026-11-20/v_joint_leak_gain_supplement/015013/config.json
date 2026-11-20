@@ -1,0 +1,16 @@
+{
+ "run": "results/2026-11-19/v_joint_leak_gain/100358",
+ "collect": "results/2026-11-19/v_joint_leak_gain_collect/104105",
+ "band": [
+  2.2379708701254235,
+  2.765537129835071
+ ],
+ "zero_n0": 0.9567178039627988,
+ "star_orig": {
+  "S128": 25,
+  "S256": 24,
+  "T128": 28,
+  "T128-both": 27,
+  "T128-tied": 27
+ }
+}

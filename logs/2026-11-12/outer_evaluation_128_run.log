@@ -1,0 +1,24 @@
+results/2026-11-12/011325_outer_evaluation_128
+	Command being timed: "/data/opt/conda_envs/awa_vca_tpe/bin/python outer_evaluation_128.py results/2026-11-11/153312_structure_search_128 results/2026-11-12/005716_outer_freeze_manifest/manifest.csv --manifest-sha256 7da67a384c92549ce351836c75f3eac70a8bff6b4632c104e76db235a1da0c90 --inner-deltas results/2026-11-12/005226_inner_fold_deltas/inner_fold_delta.csv --workers 8"
+	User time (seconds): 388.39
+	System time (seconds): 20.38
+	Percent of CPU this job got: 745%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:54.83
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 244284
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 5968478
+	Voluntary context switches: 2238
+	Involuntary context switches: 134830
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 12704
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

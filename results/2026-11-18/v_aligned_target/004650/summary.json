@@ -1,0 +1,24 @@
+{
+ "t_start": 45,
+ "t_end": 549,
+ "n_permutations": 1000,
+ "permutation_seed": "SeedSequence(20261117) child 5",
+ "seeds": [
+  20261109,
+  20261110,
+  20261111,
+  20261112,
+  20261113,
+  20261119,
+  20261120,
+  20261121,
+  20261122,
+  20261123
+ ],
+ "a_floor": 0.1025553013399771,
+ "percentile": 95,
+ "min_candidates": 8,
+ "n_pass": 0,
+ "consistent": false,
+ "plan": "docs/v_aligned_target_plan.md 第 2 版"
+}

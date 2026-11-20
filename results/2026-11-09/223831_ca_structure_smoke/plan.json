@@ -1,0 +1,58 @@
+{
+ "plan": "docs/ca_structure_plan.md 第 2 版",
+ "models": [
+  "T100",
+  "S200"
+ ],
+ "searches": [
+  1
+ ],
+ "fresh_seeds": [
+  20261114,
+  20261115
+ ],
+ "tau_k": 0.4,
+ "bounds": {
+  "theta": [
+   -2,
+   6
+  ],
+  "sigma": [
+   0.05,
+   5
+  ],
+  "g0": [
+   0.001,
+   1000
+  ],
+  "tau_c": [
+   0.1,
+   30
+  ]
+ },
+ "n_starts": 16,
+ "start_seed": 0,
+ "nmse_window": [
+  10,
+  30
+ ],
+ "run_order": "B1 の照合 → 候補 × 探索 × seed × fold（held の昇順）",
+ "solver": {
+  "method": "trf",
+  "ftol": 1e-08,
+  "xtol": 1e-08,
+  "gtol": 1e-08,
+  "max_nfev": "既定（100 × 変数の数 = 400）",
+  "jac": "2-point",
+  "scipy": "1.13.1",
+  "numpy": "1.26.4"
+ },
+ "selection_seeds_not_used": [
+  20261109,
+  20261110,
+  20261111,
+  20261112,
+  20261113
+ ],
+ "adoption_rule": "train の MSE が最小の開始点（同値は番号の小さい点）"
+}

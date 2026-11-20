@@ -1,0 +1,19 @@
+{
+ "config": "configs/v_metric_checks.json",
+ "config_sha256": "2b4db4041609686ad0c4de5e7a60d96be23766e40085e9ab143aadbbfb88ca85",
+ "original": "results/2026-11-12/040117_v_metric_checks",
+ "a_floor": 0.1025553013399771,
+ "code_sha256": {
+  "metric_checks_fixed_n.py": "4fbe731d20f3f1b0d5b2382ce163dbb8411b251270fef97610e1800660c60bb1",
+  "metric_checks.py": "4902e8887a61f5f606f85e7b6c25ea0589aa8a21e89bffe46c3e81927f2d2d90",
+  "v_metrics.py": "3d458f8355796f83b1424bf8841567b5184a3813260a19d88251e33e53090b69"
+ },
+ "m_unchanged": {
+  "curves_m_rows": 1280,
+  "single_cases_m_rows": 24,
+  "mdd_m_rows": 40
+ },
+ "n_rows_compared": 1304,
+ "n_detected_differs": 0,
+ "max_abs_fraction_diff": 0.0
+}

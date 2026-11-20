@@ -1,0 +1,37 @@
+{
+ "frozen": "output/reservoir_ca_b1/generative_pilot",
+ "data": "train only (10^-9, -8, -6, -5); test 10^-7 not loaded",
+ "G0_grid": [
+  10,
+  30,
+  100,
+  300,
+  1000,
+  3000,
+  10000.0,
+  100000.0
+ ],
+ "bounds": {
+  "theta": [
+   -2,
+   6
+  ],
+  "sigma": [
+   0.05,
+   5
+  ],
+  "tauC": [
+   0.1,
+   30
+  ]
+ },
+ "starts": "Sobol 16 (scramble, seed 0) in (theta, log sigma, log tauC)",
+ "optimizer": "scipy.optimize.least_squares(method='trf'), default ftol/xtol/gtol 1e-8",
+ "frozen_ca": {
+  "theta": 3.392314216079809,
+  "sigma": 0.44715920544554466,
+  "G0": 999.999998580228,
+  "tauC": 2.853864781580643
+ },
+ "note": "記述的な診断。判定は付けない。G0 の上限は変更しない"
+}

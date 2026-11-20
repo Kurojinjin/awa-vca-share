@@ -1,0 +1,22 @@
+{
+ "config": "configs/v_metric_checks.json",
+ "config_sha256": "2b4db4041609686ad0c4de5e7a60d96be23766e40085e9ab143aadbbfb88ca85",
+ "code_sha256": {
+  "metric_checks.py": "4902e8887a61f5f606f85e7b6c25ea0589aa8a21e89bffe46c3e81927f2d2d90",
+  "v_metrics.py": "7a3ec628a92e0412662400147bb894ca3a63e71953b8105afc14dcd113c82675",
+  "structure_search_128.py": "37963e4e52dd3d3a19c3022bd63e26b1856e550b3de81cc1102f8ad9d93fc2ed",
+  "awa_vca/data.py": "a86882c45eedabe602445f2ce8945131664ab841504280d8ed954e6f0dc27bdf"
+ },
+ "python": "3.9.20",
+ "numpy": "1.26.4",
+ "scipy": "1.13.1",
+ "pandas": "2.2.3",
+ "a_floor": 0.1025553013399771,
+ "n_records": 48,
+ "concentrations": [
+  -9.0,
+  -8.0,
+  -6.0,
+  -5.0
+ ]
+}

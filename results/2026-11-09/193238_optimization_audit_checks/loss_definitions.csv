@@ -1,0 +1,11 @@
+model,saved_name,saved_value,definition,n_residuals,recomputed,diff
+pilot,calcium_starts.csv: loss（最小）,14.557456182244124,SSE = Σ r²,28800,419254.73804863077,419240.1805924485
+pilot,calcium_starts.csv: loss（最小）,14.557456182244124,MSE = Σ r² / 残差数,28800,14.557456182244124,0.0
+pilot,calcium_starts.csv: loss（最小）,14.557456182244124,RMSE = √MSE,28800,3.8154234604096207,-10.742032721834503
+pilot,calcium_starts.csv: loss（最小）,14.557456182244124,scipy cost = ½ Σ r²,28800,209627.36902431538,209612.81156813313
+pilot,calcium_starts.csv: loss（最小）,14.557456182244124,平均波形の損失 Σ_c n_c‖ȳ_c − ŷ_c‖² / 残差数,28800,1.9765267843865169,-12.580929397857608
+search_selected,calcium_starts.csv: loss（最小）,14.331344557030194,SSE = Σ r²,28800,412742.7232424696,412728.39189791254
+search_selected,calcium_starts.csv: loss（最小）,14.331344557030194,MSE = Σ r² / 残差数,28800,14.331344557030194,0.0
+search_selected,calcium_starts.csv: loss（最小）,14.331344557030194,RMSE = √MSE,28800,3.7856762351038675,-10.545668321926327
+search_selected,calcium_starts.csv: loss（最小）,14.331344557030194,scipy cost = ½ Σ r²,28800,206371.3616212348,206357.03027667777
+search_selected,calcium_starts.csv: loss（最小）,14.331344557030194,平均波形の損失 Σ_c n_c‖ȳ_c − ŷ_c‖² / 残差数,28800,1.7504151591725854,-12.58092939785761

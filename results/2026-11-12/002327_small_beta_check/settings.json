@@ -1,0 +1,29 @@
+{
+ "search_folder": "results/2026-11-11/153312_structure_search_128",
+ "threshold": 1e-10,
+ "tolerance": 1e-06,
+ "precisions": [
+  50,
+  100
+ ],
+ "selection_seeds": [
+  20261109,
+  20261110,
+  20261111,
+  20261112,
+  20261113
+ ],
+ "evaluation_seeds": [
+  20261114,
+  20261115,
+  20261116,
+  20261117,
+  20261118
+ ],
+ "workers": 8,
+ "wall_seconds": 42.75407145393547,
+ "wave_ok": true,
+ "mse_ok": true,
+ "recorded_ok": true,
+ "passed": true
+}

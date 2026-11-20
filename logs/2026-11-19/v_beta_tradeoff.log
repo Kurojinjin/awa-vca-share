@@ -1,0 +1,14 @@
+候補 1/10 current S128
+候補 2/10 current S256
+候補 3/10 current T128-tied
+候補 4/10 current T128
+候補 5/10 current T128-both
+候補 6/10 wide S128
+候補 7/10 wide S256
+候補 8/10 wide T128-tied
+候補 9/10 wide T128
+候補 10/10 wide T128-both
+062052 との照合 OK：{'rows': 2800.0, 'max_rel_peak': 8.846988007193258e-11, 'max_rel_n0': 5.570514501073504e-11, 'rtol': 1e-08}
+/data/Users/kuroki/awa-vca/v_beta_tradeoff.py:248: DeprecationWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.
+  out["seeds_held_n0_ge_zero"] = g.apply(lambda p: int((p.held_n0 >= p.zero_n0).sum())).values
+results/2026-11-19/v_beta_tradeoff/051654

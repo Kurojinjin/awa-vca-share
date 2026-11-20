@@ -1,0 +1,2 @@
+series,structure,rep,method,fold,budget,best_j,extension_gain,extension_gain_below_1pct,extension_note,boundary_any_upper,boundary_any_lower,boundary_n_top,boundary_upper_alpha_s,boundary_upper_alpha_v,boundary_upper_input_scale,boundary_upper_inter_scale
+AB,T128,1,sobol,1,136,0.054481649856190154,0.12583340237506105,False,,1,4,10,0,0,0,1

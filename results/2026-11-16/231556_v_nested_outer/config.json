@@ -1,0 +1,25 @@
+{
+ "search_folder": "results/2026-11-13/195108_v_nested_compare",
+ "plan_sha256": "1752a546f86ea39f01a7807587310fd9b84fe72bf60cebb892de6d1e08fd76ec",
+ "outer_seeds": [
+  20261134,
+  20261135,
+  20261136,
+  20261137,
+  20261138,
+  20261139,
+  20261140,
+  20261141,
+  20261142,
+  20261143
+ ],
+ "arms": {
+  "main": 1.0,
+  "sensitivity": 1.5
+ },
+ "floor_factors": {
+  "n0": 1.0,
+  "n0_floor_half": 0.5,
+  "n0_floor_double": 2.0
+ }
+}

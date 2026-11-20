@@ -1,0 +1,22 @@
+{
+ "plan": "docs/v_beta_fine_grid_plan.md \u7b2c 3 \u7248",
+ "source": "results/2026-11-19/v_beta_tradeoff/051654",
+ "divisions": 100,
+ "step_decades": 0.005,
+ "seeds": [
+  20261109,
+  20261110,
+  20261111,
+  20261112,
+  20261113,
+  20261119,
+  20261120,
+  20261121,
+  20261122,
+  20261123
+ ],
+ "sacrifice": 1.2,
+ "j_factor": 1.2,
+ "near": 1.1,
+ "a_floor": 0.1025553013399771
+}

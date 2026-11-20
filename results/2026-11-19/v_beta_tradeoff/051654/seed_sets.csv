@@ -1,0 +1,201 @@
+structure,focal,seed,makes_1.2_n,makes_1.2_runs,makes_1.2_touches_edge,both_1.2_n,both_1.2_runs,both_1.2_touches_edge,makes_1.1_n,makes_1.1_runs,makes_1.1_touches_edge,both_1.1_n,both_1.1_runs,both_1.1_touches_edge,makes_1.5_n,makes_1.5_runs,makes_1.5_touches_edge,both_1.5_n,both_1.5_runs,both_1.5_touches_edge,held_class_in_makes,held_large_over_in_makes,held_n0_ge_zero_in_makes
+S128,-9.0,20261109,15,0-10 17-19 27,True,0,,False,14,0-10 17-19,True,0,,False,16,0-10 17-19 27-28,True,0,,False,in:1 over:14,14,15
+S128,-9.0,20261110,8,0-5 17-18,True,0,,False,8,0-5 17-18,True,0,,False,10,0-5 17-18 28-29,True,0,,False,in:1 over:7,7,8
+S128,-9.0,20261111,14,0-10 16-18,True,0,,False,14,0-10 16-18,True,0,,False,16,0-10 16-18 28-29,True,0,,False,over:11 under:3,11,14
+S128,-9.0,20261112,12,0-7 16-18 26,True,0,,False,11,0-7 16-18,True,0,,False,14,0-7 16-18 26-28,True,0,,False,in:1 over:5 under:6,5,12
+S128,-9.0,20261113,10,0-3 9 15-19,True,0,,False,10,0-3 9 15-19,True,0,,False,12,0-3 9 15-19 27-28,True,0,,False,in:5 over:5,5,10
+S128,-9.0,20261119,15,0-11 16-18,True,0,,False,15,0-11 16-18,True,0,,False,17,0-11 16-18 27-28,True,0,,False,in:1 over:14,14,15
+S128,-9.0,20261120,17,0-10 16-19 26-27,True,0,,False,16,0-10 16-19 26,True,0,,False,19,0-10 16-19 26-29,True,0,,False,in:2 over:15,15,17
+S128,-9.0,20261121,14,0-10 16-18,True,0,,False,14,0-10 16-18,True,0,,False,17,0-10 16-18 27-29,True,0,,False,over:8 under:6,8,14
+S128,-9.0,20261122,16,0-11 17-19 27,True,0,,False,15,0-11 17-19,True,0,,False,18,0-11 17-19 27-29,True,0,,False,in:3 over:4 under:9,4,16
+S128,-9.0,20261123,15,0-11 17-19,True,0,,False,15,0-11 17-19,True,0,,False,17,0-11 17-19 27-28,True,0,,False,in:4 over:11,11,15
+S128,-8.0,20261109,3,0-2,True,0,,False,3,0-2,True,0,,False,3,0-2,True,0,,False,over:1 under:2,1,3
+S128,-8.0,20261110,8,0-7,True,0,,False,8,0-7,True,0,,False,8,0-7,True,0,,False,over:8,8,8
+S128,-8.0,20261111,5,0-4,True,0,,False,5,0-4,True,0,,False,5,0-4,True,0,,False,over:5,5,5
+S128,-8.0,20261112,5,0-4,True,0,,False,5,0-4,True,0,,False,5,0-4,True,0,,False,over:5,5,5
+S128,-8.0,20261113,5,0-4,True,0,,False,5,0-4,True,0,,False,5,0-4,True,0,,False,over:5,5,5
+S128,-8.0,20261119,4,0-3,True,0,,False,4,0-3,True,0,,False,4,0-3,True,0,,False,over:4,4,4
+S128,-8.0,20261120,5,0-4,True,0,,False,5,0-4,True,0,,False,5,0-4,True,0,,False,over:5,5,5
+S128,-8.0,20261121,4,0-3,True,0,,False,4,0-3,True,0,,False,4,0-3,True,0,,False,under:4,0,4
+S128,-8.0,20261122,5,0-4,True,0,,False,5,0-4,True,0,,False,5,0-4,True,0,,False,over:5,5,5
+S128,-8.0,20261123,4,0-3,True,0,,False,4,0-3,True,0,,False,4,0-3,True,0,,False,over:2 under:2,2,4
+S128,-6.0,20261109,3,0-2,True,0,,False,3,0-2,True,0,,False,3,0-2,True,0,,False,over:3,3,3
+S128,-6.0,20261110,6,0-5,True,0,,False,6,0-5,True,0,,False,6,0-5,True,0,,False,over:6,6,6
+S128,-6.0,20261111,5,0-4,True,0,,False,5,0-4,True,0,,False,5,0-4,True,0,,False,over:5,5,5
+S128,-6.0,20261112,4,0-3,True,0,,False,4,0-3,True,0,,False,4,0-3,True,0,,False,over:3 under:1,3,4
+S128,-6.0,20261113,3,0-2,True,0,,False,3,0-2,True,0,,False,3,0-2,True,0,,False,in:1 over:2,2,3
+S128,-6.0,20261119,4,0-3,True,0,,False,4,0-3,True,0,,False,4,0-3,True,0,,False,over:4,4,4
+S128,-6.0,20261120,6,0-5,True,0,,False,6,0-5,True,0,,False,6,0-5,True,0,,False,over:3 under:3,3,6
+S128,-6.0,20261121,3,0-2,True,0,,False,3,0-2,True,0,,False,3,0-2,True,0,,False,over:3,3,3
+S128,-6.0,20261122,5,0-4,True,0,,False,5,0-4,True,0,,False,5,0-4,True,0,,False,over:2 under:3,2,5
+S128,-6.0,20261123,3,0-2,True,0,,False,3,0-2,True,0,,False,3,0-2,True,0,,False,over:3,3,3
+S128,-5.0,20261109,2,12-13,False,0,,False,2,12-13,False,0,,False,2,12-13,False,0,,False,over:2,2,2
+S128,-5.0,20261110,1,11,False,0,,False,1,11,False,0,,False,1,11,False,0,,False,over:1,1,1
+S128,-5.0,20261111,2,11-12,False,0,,False,2,11-12,False,0,,False,2,11-12,False,0,,False,over:2,2,2
+S128,-5.0,20261112,4,8-11,False,0,,False,4,8-11,False,0,,False,4,8-11,False,0,,False,over:4,4,4
+S128,-5.0,20261113,4,9-12,False,0,,False,4,9-12,False,0,,False,4,9-12,False,0,,False,over:4,4,4
+S128,-5.0,20261119,2,11-12,False,0,,False,2,11-12,False,0,,False,2,11-12,False,0,,False,over:2,2,2
+S128,-5.0,20261120,3,12-14,False,0,,False,3,12-14,False,0,,False,3,12-14,False,0,,False,in:1 over:1 under:1,0,3
+S128,-5.0,20261121,0,,False,0,,False,0,,False,0,,False,0,,False,0,,False,,0,0
+S128,-5.0,20261122,4,10-13,False,0,,False,4,10-13,False,0,,False,4,10-13,False,0,,False,over:4,4,4
+S128,-5.0,20261123,4,9-12,False,0,,False,4,9-12,False,0,,False,4,9-12,False,0,,False,over:4,4,4
+S256,-9.0,20261109,13,0-6 8-10 16-18,True,0,,False,13,0-6 8-10 16-18,True,0,,False,14,0-6 8-10 16-18 26,True,0,,False,over:11 under:2,11,13
+S256,-9.0,20261110,9,0-6 17-18,True,0,,False,9,0-6 17-18,True,0,,False,9,0-6 17-18,True,0,,False,in:2 over:4 under:3,3,9
+S256,-9.0,20261111,10,0-6 17-19,True,0,,False,10,0-6 17-19,True,0,,False,11,0-6 17-19 26,True,0,,False,in:1 over:9,8,10
+S256,-9.0,20261112,9,0-5 8-9 17,True,0,,False,9,0-5 8-9 17,True,0,,False,11,0-5 8-9 17 26-27,True,0,,False,over:9,9,9
+S256,-9.0,20261113,13,0-7 9-10 17-19,True,0,,False,13,0-7 9-10 17-19,True,0,,False,13,0-7 9-10 17-19,True,0,,False,over:13,13,13
+S256,-9.0,20261119,8,0-5 17-18,True,0,,False,8,0-5 17-18,True,0,,False,9,0-5 17-18 27,True,0,,False,in:2 over:6,6,8
+S256,-9.0,20261120,10,0-4 8-9 16-18,True,0,,False,10,0-4 8-9 16-18,True,0,,False,10,0-4 8-9 16-18,True,0,,False,over:10,10,10
+S256,-9.0,20261121,12,0-5 8-10 16-18,True,0,,False,12,0-5 8-10 16-18,True,0,,False,13,0-5 8-10 16-18 27,True,0,,False,in:2 over:10,9,12
+S256,-9.0,20261122,11,0-5 8-10 17-18,True,0,,False,11,0-5 8-10 17-18,True,0,,False,11,0-5 8-10 17-18,True,0,,False,in:2 over:9,9,11
+S256,-9.0,20261123,6,0-5,True,0,,False,6,0-5,True,0,,False,8,0-5 26-27,True,0,,False,over:4 under:2,4,6
+S256,-8.0,20261109,15,0-14,True,0,,False,15,0-14,True,0,,False,15,0-14,True,0,,False,over:13 under:2,13,15
+S256,-8.0,20261110,12,0-11,True,0,,False,12,0-11,True,0,,False,12,0-11,True,0,,False,over:12,12,12
+S256,-8.0,20261111,11,0-10,True,0,,False,11,0-10,True,0,,False,11,0-10,True,0,,False,in:1 over:10,8,11
+S256,-8.0,20261112,11,0-10,True,0,,False,11,0-10,True,0,,False,11,0-10,True,0,,False,over:6 under:5,6,11
+S256,-8.0,20261113,11,0-10,True,0,,False,11,0-10,True,0,,False,11,0-10,True,0,,False,over:7 under:4,5,11
+S256,-8.0,20261119,12,0-11,True,0,,False,12,0-11,True,0,,False,12,0-11,True,0,,False,in:1 over:5 under:6,5,12
+S256,-8.0,20261120,13,0-12,True,0,,False,13,0-12,True,0,,False,13,0-12,True,0,,False,over:13,13,13
+S256,-8.0,20261121,12,0-11,True,0,,False,12,0-11,True,0,,False,12,0-11,True,0,,False,in:1 over:5 under:6,2,12
+S256,-8.0,20261122,11,0-10,True,0,,False,11,0-10,True,0,,False,11,0-10,True,0,,False,over:10 under:1,10,11
+S256,-8.0,20261123,14,0-13,True,0,,False,14,0-13,True,0,,False,14,0-13,True,0,,False,over:9 under:5,9,14
+S256,-6.0,20261109,10,0-9,True,0,,False,10,0-9,True,0,,False,10,0-9,True,0,,False,over:8 under:2,8,10
+S256,-6.0,20261110,11,0-10,True,0,,False,11,0-10,True,0,,False,11,0-10,True,0,,False,over:6 under:5,6,11
+S256,-6.0,20261111,10,0-9,True,0,,False,10,0-9,True,0,,False,10,0-9,True,0,,False,over:10,9,10
+S256,-6.0,20261112,10,0-9,True,0,,False,10,0-9,True,0,,False,10,0-9,True,0,,False,in:1 over:8 under:1,6,10
+S256,-6.0,20261113,11,0-10,True,0,,False,11,0-10,True,0,,False,11,0-10,True,0,,False,over:9 under:2,9,11
+S256,-6.0,20261119,11,0-10,True,0,,False,11,0-10,True,0,,False,11,0-10,True,0,,False,over:10 under:1,10,11
+S256,-6.0,20261120,10,0-9,True,0,,False,10,0-9,True,0,,False,10,0-9,True,0,,False,in:1 over:6 under:3,6,10
+S256,-6.0,20261121,10,0-9,True,0,,False,10,0-9,True,0,,False,10,0-9,True,0,,False,over:7 under:3,6,10
+S256,-6.0,20261122,10,0-9,True,0,,False,10,0-9,True,0,,False,10,0-9,True,0,,False,over:7 under:3,7,10
+S256,-6.0,20261123,11,0-10,True,0,,False,11,0-10,True,0,,False,11,0-10,True,0,,False,over:8 under:3,7,11
+S256,-5.0,20261109,12,0-2 13-21,True,0,,False,12,0-2 13-21,True,0,,False,12,0-2 13-21,True,0,,False,over:12,5,6
+S256,-5.0,20261110,13,0-3 13-21,True,0,,False,13,0-3 13-21,True,0,,False,13,0-3 13-21,True,0,,False,in:1 over:10 under:2,4,7
+S256,-5.0,20261111,12,0-3 14-21,True,0,,False,12,0-3 14-21,True,0,,False,12,0-3 14-21,True,0,,False,over:11 under:1,4,5
+S256,-5.0,20261112,10,0-1 13-20,True,0,,False,10,0-1 13-20,True,0,,False,10,0-1 13-20,True,0,,False,over:6 under:4,2,6
+S256,-5.0,20261113,12,0-3 14-21,True,0,,False,12,0-3 14-21,True,0,,False,12,0-3 14-21,True,0,,False,over:6 under:6,1,7
+S256,-5.0,20261119,12,0-3 14-21,True,0,,False,12,0-3 14-21,True,0,,False,12,0-3 14-21,True,0,,False,over:12,7,8
+S256,-5.0,20261120,12,0-2 13-21,True,0,,False,12,0-2 13-21,True,0,,False,12,0-2 13-21,True,0,,False,over:12,3,4
+S256,-5.0,20261121,12,0-2 13-21,True,0,,False,12,0-2 13-21,True,0,,False,12,0-2 13-21,True,0,,False,over:12,3,8
+S256,-5.0,20261122,12,0-3 14-21,True,0,,False,12,0-3 14-21,True,0,,False,12,0-3 14-21,True,0,,False,over:12,4,9
+S256,-5.0,20261123,14,0-4 14-22,True,0,,False,14,0-4 14-22,True,0,,False,14,0-4 14-22,True,0,,False,over:9 under:5,0,5
+T128,-9.0,20261109,1,29,False,0,,False,0,,False,0,,False,2,29-30,False,0,,False,in:1,0,1
+T128,-9.0,20261110,0,,False,0,,False,0,,False,0,,False,0,,False,0,,False,,0,0
+T128,-9.0,20261111,0,,False,0,,False,0,,False,0,,False,1,30,False,0,,False,,0,0
+T128,-9.0,20261112,0,,False,0,,False,0,,False,0,,False,1,30,False,0,,False,,0,0
+T128,-9.0,20261113,0,,False,0,,False,0,,False,0,,False,1,30,False,0,,False,,0,0
+T128,-9.0,20261119,0,,False,0,,False,0,,False,0,,False,1,30,False,0,,False,,0,0
+T128,-9.0,20261120,2,13-14,False,0,,False,2,13-14,False,0,,False,3,13-14 30,False,0,,False,over:2,2,2
+T128,-9.0,20261121,0,,False,0,,False,0,,False,0,,False,1,30,False,0,,False,,0,0
+T128,-9.0,20261122,11,0-10,True,0,,False,11,0-10,True,0,,False,12,0-10 30,True,0,,False,over:11,11,11
+T128,-9.0,20261123,0,,False,0,,False,0,,False,0,,False,1,30,False,0,,False,,0,0
+T128,-8.0,20261109,22,0-21,True,0,,False,22,0-21,True,0,,False,22,0-21,True,0,,False,in:2 over:16 under:4,15,22
+T128,-8.0,20261110,17,0-16,True,0,,False,17,0-16,True,0,,False,17,0-16,True,0,,False,under:17,0,17
+T128,-8.0,20261111,23,0-22,True,0,,False,23,0-22,True,0,,False,23,0-22,True,0,,False,in:1 over:16 under:6,14,23
+T128,-8.0,20261112,22,0-18 21-23,True,0,,False,22,0-18 21-23,True,0,,False,22,0-18 21-23,True,0,,False,over:20 under:2,18,19
+T128,-8.0,20261113,28,0-24 27-29,True,2,28-29,False,27,0-24 27-28,True,1,28,False,28,0-24 27-29,True,2,28-29,False,in:2 over:16 under:10,10,22
+T128,-8.0,20261119,27,0-23 27-29,True,3,27-29,False,26,0-23 27-28,True,2,27-28,False,28,0-23 27-30,True,4,27-30,False,in:3 over:24,22,22
+T128,-8.0,20261120,23,0-22,True,0,,False,23,0-22,True,0,,False,23,0-22,True,0,,False,in:1 over:10 under:12,9,23
+T128,-8.0,20261121,18,0-17,True,0,,False,18,0-17,True,0,,False,18,0-17,True,0,,False,over:12 under:6,12,18
+T128,-8.0,20261122,23,0-22,True,0,,False,23,0-22,True,0,,False,23,0-22,True,0,,False,in:1 over:16 under:6,13,21
+T128,-8.0,20261123,23,0-22,True,0,,False,23,0-22,True,0,,False,23,0-22,True,0,,False,over:13 under:10,11,23
+T128,-6.0,20261109,14,0-13,True,0,,False,14,0-13,True,0,,False,14,0-13,True,0,,False,over:9 under:5,8,14
+T128,-6.0,20261110,15,0-14,True,0,,False,15,0-14,True,0,,False,15,0-14,True,0,,False,over:9 under:6,9,15
+T128,-6.0,20261111,16,0-15,True,0,,False,16,0-15,True,0,,False,16,0-15,True,0,,False,in:1 over:14 under:1,11,16
+T128,-6.0,20261112,16,0-15,True,0,,False,16,0-15,True,0,,False,16,0-15,True,0,,False,in:1 over:5 under:10,5,16
+T128,-6.0,20261113,16,0-15,True,0,,False,16,0-15,True,0,,False,16,0-15,True,0,,False,over:16,16,16
+T128,-6.0,20261119,16,0-15,True,0,,False,16,0-15,True,0,,False,16,0-15,True,0,,False,over:13 under:3,12,16
+T128,-6.0,20261120,16,0-15,True,0,,False,16,0-15,True,0,,False,16,0-15,True,0,,False,in:1 over:8 under:7,7,16
+T128,-6.0,20261121,15,0-14,True,0,,False,15,0-14,True,0,,False,15,0-14,True,0,,False,over:9 under:6,8,15
+T128,-6.0,20261122,16,0-15,True,0,,False,16,0-15,True,0,,False,16,0-15,True,0,,False,over:15 under:1,14,16
+T128,-6.0,20261123,15,0-14,True,0,,False,15,0-14,True,0,,False,15,0-14,True,0,,False,over:12 under:3,11,15
+T128,-5.0,20261109,24,0-23,True,0,,False,24,0-23,True,0,,False,24,0-23,True,0,,False,over:23 under:1,16,20
+T128,-5.0,20261110,24,0-23,True,0,,False,24,0-23,True,0,,False,24,0-23,True,0,,False,over:17 under:7,9,19
+T128,-5.0,20261111,23,0-16 18-23,True,0,,False,23,0-16 18-23,True,0,,False,23,0-16 18-23,True,0,,False,in:2 over:18 under:3,14,19
+T128,-5.0,20261112,25,0-24,True,0,,False,25,0-24,True,0,,False,25,0-24,True,0,,False,over:25,17,18
+T128,-5.0,20261113,26,0-25,True,1,25,False,26,0-25,True,1,25,False,26,0-25,True,1,25,False,in:1 over:25,19,20
+T128,-5.0,20261119,25,0-24,True,0,,False,25,0-24,True,0,,False,25,0-24,True,0,,False,over:25,17,21
+T128,-5.0,20261120,25,0-24,True,0,,False,25,0-24,True,0,,False,25,0-24,True,0,,False,in:5 over:20,14,20
+T128,-5.0,20261121,20,0-12 17-23,True,0,,False,20,0-12 17-23,True,0,,False,20,0-12 17-23,True,0,,False,over:14 under:6,7,18
+T128,-5.0,20261122,20,0-11 16-23,True,0,,False,20,0-11 16-23,True,0,,False,20,0-11 16-23,True,0,,False,over:17 under:3,10,16
+T128,-5.0,20261123,26,0-25,True,1,25,False,26,0-25,True,1,25,False,26,0-25,True,1,25,False,in:1 over:25,17,20
+T128-both,-9.0,20261109,8,0-7,True,0,,False,8,0-7,True,0,,False,10,0-7 29-30,True,0,,False,over:8,8,8
+T128-both,-9.0,20261110,9,0-8,True,0,,False,9,0-8,True,0,,False,10,0-8 30,True,0,,False,over:8 under:1,8,9
+T128-both,-9.0,20261111,10,0-9,True,0,,False,10,0-9,True,0,,False,12,0-9 29-30,True,0,,False,over:10,10,10
+T128-both,-9.0,20261112,9,0-8,True,0,,False,9,0-8,True,0,,False,9,0-8,True,0,,False,over:9,9,9
+T128-both,-9.0,20261113,9,0-8,True,0,,False,9,0-8,True,0,,False,9,0-8,True,0,,False,in:2 over:4 under:3,3,9
+T128-both,-9.0,20261119,9,0-8,True,0,,False,9,0-8,True,0,,False,10,0-8 29,True,0,,False,over:9,9,9
+T128-both,-9.0,20261120,9,0-8,True,0,,False,9,0-8,True,0,,False,10,0-8 29,True,0,,False,over:9,9,9
+T128-both,-9.0,20261121,9,0-8,True,0,,False,9,0-8,True,0,,False,10,0-8 29,True,0,,False,over:9,8,9
+T128-both,-9.0,20261122,9,0-8,True,0,,False,9,0-8,True,0,,False,9,0-8,True,0,,False,over:9,9,9
+T128-both,-9.0,20261123,8,0-7,True,0,,False,8,0-7,True,0,,False,8,0-7,True,0,,False,over:6 under:2,6,8
+T128-both,-8.0,20261109,23,0-22,True,0,,False,23,0-22,True,0,,False,23,0-22,True,0,,False,over:18 under:5,18,23
+T128-both,-8.0,20261110,23,0-22,True,0,,False,23,0-22,True,0,,False,23,0-22,True,0,,False,over:18 under:5,12,21
+T128-both,-8.0,20261111,24,0-23,True,0,,False,24,0-23,True,0,,False,24,0-23,True,0,,False,over:8 under:16,6,24
+T128-both,-8.0,20261112,24,0-23,True,0,,False,24,0-23,True,0,,False,24,0-23,True,0,,False,in:1 over:20 under:3,18,22
+T128-both,-8.0,20261113,25,0-24,True,0,,False,25,0-24,True,0,,False,25,0-24,True,0,,False,over:24 under:1,19,21
+T128-both,-8.0,20261119,24,0-22 28,True,1,28,False,23,0-22,True,0,,False,25,0-22 28-29,True,2,28-29,False,in:1 over:20 under:3,19,21
+T128-both,-8.0,20261120,23,0-21 25,True,0,,False,23,0-21 25,True,0,,False,23,0-21 25,True,0,,False,over:12 under:11,11,22
+T128-both,-8.0,20261121,22,0-21,True,0,,False,22,0-21,True,0,,False,22,0-21,True,0,,False,over:22,19,22
+T128-both,-8.0,20261122,22,0-21,True,0,,False,22,0-21,True,0,,False,22,0-21,True,0,,False,over:22,22,22
+T128-both,-8.0,20261123,22,0-21,True,0,,False,22,0-21,True,0,,False,22,0-21,True,0,,False,in:1 over:18 under:3,17,22
+T128-both,-6.0,20261109,15,0-14,True,0,,False,15,0-14,True,0,,False,15,0-14,True,0,,False,in:2 over:12 under:1,11,15
+T128-both,-6.0,20261110,15,0-14,True,0,,False,15,0-14,True,0,,False,15,0-14,True,0,,False,over:15,14,15
+T128-both,-6.0,20261111,15,0-14,True,0,,False,15,0-14,True,0,,False,15,0-14,True,0,,False,over:10 under:5,9,15
+T128-both,-6.0,20261112,16,0-15,True,0,,False,16,0-15,True,0,,False,16,0-15,True,0,,False,over:13 under:3,12,16
+T128-both,-6.0,20261113,15,0-14,True,0,,False,15,0-14,True,0,,False,15,0-14,True,0,,False,in:1 over:14,13,15
+T128-both,-6.0,20261119,15,0-14,True,0,,False,15,0-14,True,0,,False,15,0-14,True,0,,False,over:12 under:3,12,15
+T128-both,-6.0,20261120,16,0-15,True,0,,False,16,0-15,True,0,,False,16,0-15,True,0,,False,in:3 over:9 under:4,7,16
+T128-both,-6.0,20261121,16,0-15,True,0,,False,16,0-15,True,0,,False,16,0-15,True,0,,False,over:14 under:2,12,16
+T128-both,-6.0,20261122,16,0-15,True,0,,False,16,0-15,True,0,,False,16,0-15,True,0,,False,over:14 under:2,12,16
+T128-both,-6.0,20261123,16,0-15,True,0,,False,16,0-15,True,0,,False,16,0-15,True,0,,False,over:15 under:1,12,16
+T128-both,-5.0,20261109,25,0-24,True,0,,False,25,0-24,True,0,,False,25,0-24,True,0,,False,in:1 over:24,16,18
+T128-both,-5.0,20261110,25,0-24,True,0,,False,25,0-24,True,0,,False,25,0-24,True,0,,False,over:22 under:3,11,18
+T128-both,-5.0,20261111,25,0-24,True,0,,False,25,0-24,True,0,,False,25,0-24,True,0,,False,over:16 under:9,10,19
+T128-both,-5.0,20261112,25,0-24,True,0,,False,25,0-24,True,0,,False,25,0-24,True,0,,False,over:25,16,20
+T128-both,-5.0,20261113,25,0-24,True,0,,False,25,0-24,True,0,,False,25,0-24,True,0,,False,over:16 under:9,10,20
+T128-both,-5.0,20261119,21,0-11 16-24,True,0,,False,21,0-11 16-24,True,0,,False,21,0-11 16-24,True,0,,False,over:21,12,15
+T128-both,-5.0,20261120,25,0-24,True,0,,False,25,0-24,True,0,,False,25,0-24,True,0,,False,in:1 over:19 under:5,9,21
+T128-both,-5.0,20261121,18,0-10 17-23,True,1,17,False,18,0-10 17-23,True,1,17,False,18,0-10 17-23,True,1,17,False,in:1 over:16 under:1,10,11
+T128-both,-5.0,20261122,24,0-23,True,0,,False,24,0-23,True,0,,False,24,0-23,True,0,,False,over:18 under:6,10,22
+T128-both,-5.0,20261123,26,0-25,True,0,,False,26,0-25,True,0,,False,26,0-25,True,0,,False,over:21 under:5,10,19
+T128-tied,-9.0,20261109,0,,False,0,,False,0,,False,0,,False,1,29,False,0,,False,,0,0
+T128-tied,-9.0,20261110,0,,False,0,,False,0,,False,0,,False,1,30,False,0,,False,,0,0
+T128-tied,-9.0,20261111,0,,False,0,,False,0,,False,0,,False,0,,False,0,,False,,0,0
+T128-tied,-9.0,20261112,0,,False,0,,False,0,,False,0,,False,0,,False,0,,False,,0,0
+T128-tied,-9.0,20261113,1,28,False,0,,False,0,,False,0,,False,2,28-29,False,0,,False,in:1,0,1
+T128-tied,-9.0,20261119,0,,False,0,,False,0,,False,0,,False,1,29,False,0,,False,,0,0
+T128-tied,-9.0,20261120,0,,False,0,,False,0,,False,0,,False,2,29-30,False,0,,False,,0,0
+T128-tied,-9.0,20261121,0,,False,0,,False,0,,False,0,,False,2,29-30,False,0,,False,,0,0
+T128-tied,-9.0,20261122,0,,False,0,,False,0,,False,0,,False,1,30,False,0,,False,,0,0
+T128-tied,-9.0,20261123,0,,False,0,,False,0,,False,0,,False,1,30,False,0,,False,,0,0
+T128-tied,-8.0,20261109,25,0-24,True,1,20,False,25,0-24,True,1,20,False,25,0-24,True,1,20,False,in:2 over:23,18,20
+T128-tied,-8.0,20261110,20,0-18 20,True,0,,False,20,0-18 20,True,0,,False,20,0-18 20,True,0,,False,over:12 under:8,12,20
+T128-tied,-8.0,20261111,21,0-18 21 28,True,1,28,False,20,0-18 21,True,0,,False,22,0-18 21 28-29,True,2,28-29,False,in:3 over:18,18,20
+T128-tied,-8.0,20261112,24,0-23,True,0,,False,24,0-23,True,0,,False,24,0-23,True,0,,False,over:20 under:4,16,22
+T128-tied,-8.0,20261113,23,0-22,True,2,21-22,False,23,0-22,True,2,21-22,False,24,0-22 29,True,3,21-22 29,False,in:2 over:21,19,20
+T128-tied,-8.0,20261119,23,0-22,True,0,,False,23,0-22,True,0,,False,24,0-22 29,True,1,29,False,over:19 under:4,18,23
+T128-tied,-8.0,20261120,25,0-24,True,0,,False,25,0-24,True,0,,False,25,0-24,True,0,,False,over:19 under:6,13,20
+T128-tied,-8.0,20261121,24,0-23,True,1,20,False,24,0-23,True,1,20,False,25,0-23 29,True,2,20 29,False,in:2 over:7 under:15,4,20
+T128-tied,-8.0,20261122,24,0-23,True,0,,False,24,0-23,True,0,,False,24,0-23,True,0,,False,over:23 under:1,22,24
+T128-tied,-8.0,20261123,23,0-22,True,0,,False,23,0-22,True,0,,False,23,0-22,True,0,,False,in:1 over:21 under:1,16,21
+T128-tied,-6.0,20261109,19,0-18,True,0,,False,19,0-18,True,0,,False,19,0-18,True,0,,False,over:14 under:5,12,16
+T128-tied,-6.0,20261110,16,0-15,True,0,,False,16,0-15,True,0,,False,16,0-15,True,0,,False,in:1 over:14 under:1,14,16
+T128-tied,-6.0,20261111,17,0-16,True,0,,False,17,0-16,True,0,,False,17,0-16,True,0,,False,in:2 over:15,14,17
+T128-tied,-6.0,20261112,16,0-15,True,0,,False,16,0-15,True,0,,False,16,0-15,True,0,,False,over:15 under:1,14,16
+T128-tied,-6.0,20261113,17,0-16,True,0,,False,17,0-16,True,0,,False,17,0-16,True,0,,False,over:8 under:9,7,17
+T128-tied,-6.0,20261119,18,0-17,True,0,,False,18,0-17,True,0,,False,18,0-17,True,0,,False,in:1 over:8 under:9,6,18
+T128-tied,-6.0,20261120,18,0-17,True,0,,False,18,0-17,True,0,,False,18,0-17,True,0,,False,over:17 under:1,16,16
+T128-tied,-6.0,20261121,17,0-16,True,0,,False,17,0-16,True,0,,False,17,0-16,True,0,,False,over:17,15,17
+T128-tied,-6.0,20261122,17,0-16,True,1,16,False,17,0-16,True,1,16,False,17,0-16,True,1,16,False,in:1 over:16,14,16
+T128-tied,-6.0,20261123,18,0-17,True,0,,False,18,0-17,True,0,,False,18,0-17,True,0,,False,under:18,0,16
+T128-tied,-5.0,20261109,27,0-26,True,0,,False,27,0-26,True,0,,False,27,0-26,True,0,,False,over:24 under:3,12,20
+T128-tied,-5.0,20261110,22,0-13 18-25,True,0,,False,22,0-13 18-25,True,0,,False,22,0-13 18-25,True,0,,False,over:22,14,14
+T128-tied,-5.0,20261111,25,0-15 18-26,True,1,26,False,25,0-15 18-26,True,1,26,False,25,0-15 18-26,True,1,26,False,in:1 over:13 under:11,5,16
+T128-tied,-5.0,20261112,27,0-26,True,1,26,False,27,0-26,True,1,26,False,27,0-26,True,1,26,False,in:1 over:24 under:2,14,19
+T128-tied,-5.0,20261113,27,0-26,True,0,,False,27,0-26,True,0,,False,27,0-26,True,0,,False,over:27,16,18
+T128-tied,-5.0,20261119,24,0-17 21-26,True,0,,False,24,0-17 21-26,True,0,,False,24,0-17 21-26,True,0,,False,over:24,17,18
+T128-tied,-5.0,20261120,27,0-26,True,0,,False,27,0-26,True,0,,False,27,0-26,True,0,,False,in:1 over:18 under:8,10,21
+T128-tied,-5.0,20261121,21,0-14 21-26,True,0,,False,21,0-14 21-26,True,0,,False,21,0-14 21-26,True,0,,False,in:2 over:16 under:3,9,15
+T128-tied,-5.0,20261122,25,0-15 18-26,True,0,,False,25,0-15 18-26,True,0,,False,25,0-15 18-26,True,0,,False,over:22 under:3,13,16
+T128-tied,-5.0,20261123,24,0-17 21-26,True,0,,False,24,0-17 21-26,True,0,,False,24,0-17 21-26,True,0,,False,over:24,18,18

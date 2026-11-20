@@ -1,0 +1,5 @@
+structure_b,current・sobol・256,current・sobol・512,current・tpe・256,current・tpe・512,wide・sobol・256,wide・sobol・512,wide・tpe・256,wide・tpe・512
+S256,-1,-1,1,1,-1,-1,-1,-1
+T128,-1,-1,-1,-1,-1,-1,-1,-1
+T128-both,-1,-1,-1,-1,-1,-1,-1,-1
+T128-tied,-1,-1,-1,-1,-1,-1,-1,-1

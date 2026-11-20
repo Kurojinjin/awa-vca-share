@@ -1,0 +1,2 @@
+check,max_rel_diff_start_loss,max_rel_diff_ca_waveform,refit_theta,refit_sigma,refit_g0,refit_tau_c,saved_theta,saved_sigma,saved_g0,saved_tau_c,passed
+B1 search_selected の Ca の推定し直し（train 4 濃度）,3.8480330033507926e-13,0.0,3.2306997484512556,0.39835046107602595,999.99999990119,3.2674477461003355,3.2306997484512556,0.39835046107602595,999.99999990119,3.2674477461003355,True

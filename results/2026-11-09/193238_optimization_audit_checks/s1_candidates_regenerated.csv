@@ -1,0 +1,2 @@
+keys,max_rel_diff_regenerated_vs_stored,pilot_in_candidates,nearest_candidate_to_pilot,nearest_normalized_log_distance
+alphaS;alphaV;input_scale;inter_scale,0.0,False,214,0.1648137868103321

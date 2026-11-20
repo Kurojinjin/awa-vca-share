@@ -1,0 +1,17 @@
+{
+ "python": "3.9.20 | packaged by conda-forge | (main, Sep 30 2024, 17:49:10) \n[GCC 13.3.0]",
+ "executable": "/data/opt/conda_envs/awa_vca_tpe/bin/python",
+ "platform": "Linux-6.8.0-146-generic-x86_64-with-glibc2.39",
+ "packages": {
+  "numpy": "1.26.4",
+  "scipy": "1.13.1",
+  "pandas": "2.2.3",
+  "matplotlib": "3.9.2",
+  "optuna": "4.3.0"
+ },
+ "threads": {
+  "OMP_NUM_THREADS": "1",
+  "OPENBLAS_NUM_THREADS": "1",
+  "MKL_NUM_THREADS": "1"
+ }
+}

@@ -1,0 +1,7 @@
+reference,arm,reference_nrmse,n_smaller,n_larger,n_equal,case
+zero,main,1.0,10,0,0,全候補で小さい
+zero,sensitivity,1.0,10,0,0,全候補で小さい
+train4_mean,main,0.4673858991725033,10,0,0,全候補で小さい
+train4_mean,sensitivity,0.4673858991725033,10,0,0,全候補で小さい
+adjacent_mean,main,0.45695162237461834,10,0,0,全候補で小さい
+adjacent_mean,sensitivity,0.45695162237461834,10,0,0,全候補で小さい

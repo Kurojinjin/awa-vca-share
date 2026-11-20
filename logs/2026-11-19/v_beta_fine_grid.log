@@ -1,0 +1,23 @@
+区間 217、組 50、新しい点 21483（計算の前に保存した）
+組 10/50
+組 20/50
+組 30/50
+組 40/50
+組 50/50
+051654 との照合 OK：{'rows': 7060.0, 'max_rel_peak': 5.6119676028316806e-12, 'max_rel_n0': 3.465134268225792e-13, 'rtol': 1e-08}
+/data/Users/kuroki/awa-vca/v_beta_fine_grid.py:260: UserWarning: Glyph 8315 (\N{SUPERSCRIPT MINUS}) missing from font(s) TakaoPGothic.
+  fig.tight_layout()
+/data/Users/kuroki/awa-vca/v_beta_fine_grid.py:260: UserWarning: Glyph 8310 (\N{SUPERSCRIPT SIX}) missing from font(s) TakaoPGothic.
+  fig.tight_layout()
+/data/Users/kuroki/awa-vca/v_beta_fine_grid.py:261: UserWarning: Glyph 8315 (\N{SUPERSCRIPT MINUS}) missing from font(s) TakaoPGothic.
+  fig.savefig(os.path.join(folder, "fine_paths.png"), dpi=130)
+/data/Users/kuroki/awa-vca/v_beta_fine_grid.py:261: UserWarning: Glyph 8310 (\N{SUPERSCRIPT SIX}) missing from font(s) TakaoPGothic.
+  fig.savefig(os.path.join(folder, "fine_paths.png"), dpi=130)
+   structure  n_pairs  seeds_peak_pass  seeds_both_any  seeds_both_new  seeds_both_adjacent  seeds_both_j_ok  seeds_unresolved  seeds_near_n0
+0       S128       10               10               0               0                    0                0                 5              0
+1       S256       10               10               0               0                    0                0                 4              0
+2       T128       10               10               0               0                    0                0                 3              0
+3  T128-both       10               10               0               0                    0                0                 0              0
+4  T128-tied       10                9               2               2                    2                0                 2              1
+5         合計       50               49               2               2                    2                0                14              1
+results/2026-11-19/v_beta_fine_grid/094324

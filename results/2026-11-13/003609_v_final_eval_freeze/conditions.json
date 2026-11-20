@@ -1,0 +1,66 @@
+{
+ "plan": "docs/v_final_eval_plan.md（第 3 版・確定）",
+ "search_folder": "results/2026-11-12/155550_v_search",
+ "rescore_folder": "results/2026-11-13/000239_v_search_rescore",
+ "check_folder": "results/2026-11-13/002510_v_final_eval_check",
+ "arms": {
+  "main": "β*",
+  "sensitivity": "β* × 4/3"
+ },
+ "arm_factors": {
+  "main": 1.0,
+  "sensitivity": 1.3333333333333333
+ },
+ "final_evaluation_seeds": [
+  20261114,
+  20261115,
+  20261116,
+  20261117,
+  20261118
+ ],
+ "train_concentrations": [
+  -9.0,
+  -8.0,
+  -6.0,
+  -5.0
+ ],
+ "test_concentration": -7.0,
+ "state_concentrations": [
+  -9.0,
+  -8.0,
+  -7.0,
+  -6.0,
+  -5.0
+ ],
+ "references": {
+  "zero": "ŷ = 0",
+  "train4_mean": "基準補正した train 4 濃度の個体平均を等しい重みで平均",
+  "adjacent_mean": "(ȳ′₋₈ ＋ ȳ′₋₆) ÷ 2（各濃度の個体平均を作ってから等しい重みで平均）"
+ },
+ "order": {
+  "series": [
+   "current",
+   "wide"
+  ],
+  "structures": [
+   "S128",
+   "S256",
+   "T128-tied",
+   "T128",
+   "T128-both"
+  ]
+ },
+ "comparisons": [
+  "S256 − S128",
+  "T128-tied − S128",
+  "T128 − S128",
+  "T128-both − S128",
+  "T128-both − T128"
+ ],
+ "repro_rtol": 1e-12,
+ "a_floor": 0.1025553013399771,
+ "primary_metric_sha256": "bc7e536d2f9573d882a2df8a28348ce25e6cabe969f5d26b34267be5a54ad83b",
+ "beta_grid_sha256": "3ac9abbb2da8cf046a467bb88e383f4022ee583f428a2abe667dbe6abde74567",
+ "n_test_records": 16,
+ "command": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 /data/opt/conda_envs/awa_vca_tpe/bin/python v_final_eval.py evaluate results/2026-11-12/155550_v_search --rescore results/2026-11-13/000239_v_search_rescore --manifest <この凍結フォルダ>/manifest.csv --manifest-sha256 <manifest の sha256>"
+}

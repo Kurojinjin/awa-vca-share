@@ -1,0 +1,5 @@
+path,bytes,sha256,source
+data/source/input/Original_Data_csv/Figure1/Figure1D/paQuasAr3_dia10-5.csv,180596,6a5f79f6b9e0b617259a083a2fe6d25e132d2c14b0ebf5b6994d51e9b348d945,data/source_manifest.csv の既存の記録（ここでは開いていない）
+data/source/input/Original_Data_csv/Figure1/Figure1D/paQuasAr3_dia10-6.csv,90250,047de6239dece6ba90e5a906c3390e86a146845b10394fa1c5312394b5f92c21,data/source_manifest.csv の既存の記録（ここでは開いていない）
+data/source/input/Original_Data_csv/Figure1/Figure1D/paQuasAr3_dia10-8.csv,180528,1b24ea580032e1e93d5cd601f295d1aeab02fd77253c1078cb18ea61cc8a4b7b,data/source_manifest.csv の既存の記録（ここでは開いていない）
+data/source/input/Original_Data_csv/Figure1/Figure1D/paQuasAr3_dia10-9.csv,90390,0d6babcb55fe3894636b639ea02ed68cb63dffdeeea18c9da106b45c29b5d1c2,data/source_manifest.csv の既存の記録（ここでは開いていない）

@@ -1,0 +1,7 @@
+{
+ "python": "3.9.20",
+ "env": "/data/opt/conda_envs/awa_vca_tpe",
+ "pip_freeze_sha256": "43177ad44976d29fdaa5751e511fe1fd0af709757398ef9bc45ea1541690eb1b",
+ "beta_grid_sha256": "3ac9abbb2da8cf046a467bb88e383f4022ee583f428a2abe667dbe6abde74567",
+ "beta_grid_file_sha256": "b80b57dce885d4fdcd190ad947fdcf8a484656734f0b5b1706cd5bcd8773b8f1"
+}

@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/data/Users/kuroki/awa-vca/v_final_eval.py", line 446, in <module>
+    main_check(args.search_folder)
+  File "/data/Users/kuroki/awa-vca/v_final_eval.py", line 397, in main_check
+    plan, seeds, voltage, log10_c, candidates, reproduction = precheck(search_folder)
+  File "/data/Users/kuroki/awa-vca/v_final_eval.py", line 118, in precheck
+    candidates = representative_candidates(search_folder)
+  File "/data/Users/kuroki/awa-vca/v_final_eval.py", line 85, in representative_candidates
+    raise ValueError(f"代表候補が記録から再現しない: {series} {structure}")
+ValueError: 代表候補が記録から再現しない: current T128-tied

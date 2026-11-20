@@ -1,0 +1,10 @@
+[project]
+name = "awa-vca"
+version = "0.1.0"
+requires-python = ">=3.9"
+dependencies = ["numpy==1.26.4", "scipy==1.13.1", "pandas==2.2.3", "matplotlib==3.9.2", "scikit-learn==1.5.2"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-p no:cacheprovider"

@@ -1,0 +1,13 @@
+{
+ "n_intervals": 217,
+ "n_pairs": 50,
+ "n_new_points": 21483,
+ "n_points_total": 21836,
+ "by_rule": {
+  "class_change": 133,
+  "in_endpoint": 76,
+  "makes_change": 50,
+  "n0_change": 50
+ },
+ "makes_endpoint_intervals": 121
+}

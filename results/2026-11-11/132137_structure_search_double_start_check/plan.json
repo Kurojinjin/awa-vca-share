@@ -1,0 +1,273 @@
+{
+ "plan": "docs/structure_search_128_plan.md",
+ "name": "structure_search_double_start_check",
+ "purpose": "128 ノード基準の構造・探索の探索（系列 ['AB']、構造 ['S128', 'S256', 'T128-tied', 'T128', 'T128-both']、反復 [1, 2, 3]、fold [0, 1, 2, 3]、n_init 8）",
+ "conditions": "N2・Fig1D・train 4 濃度・密度 0.2・スペクトル半径 0.9・128 ノード基準・入れ子の濃度 LOCO",
+ "n_init": 8,
+ "series": {
+  "AB": {
+   "extended": false,
+   "scramble_seed": "0 + 反復番号",
+   "budgets": [
+    256,
+    512
+   ]
+  },
+  "C": {
+   "extended": true,
+   "scramble_seed": "100 + 反復番号",
+   "budgets": [
+    256
+   ]
+  }
+ },
+ "structures": {
+  "S128": {
+   "kind": "single",
+   "n_nodes": 128
+  },
+  "S256": {
+   "kind": "single",
+   "n_nodes": 256
+  },
+  "T128-tied": {
+   "kind": "tied",
+   "n_nodes": 128
+  },
+  "T128": {
+   "kind": "two",
+   "n_nodes": 128
+  },
+  "T128-both": {
+   "kind": "both",
+   "n_nodes": 128
+  }
+ },
+ "spaces": {
+  "AB": {
+   "S128": {
+    "alpha": [
+     0.01,
+     1.0
+    ],
+    "input_scale": [
+     0.01,
+     1.0
+    ]
+   },
+   "S256": {
+    "alpha": [
+     0.01,
+     1.0
+    ],
+    "input_scale": [
+     0.01,
+     1.0
+    ]
+   },
+   "T128-tied": {
+    "alpha": [
+     0.01,
+     1.0
+    ],
+    "input_scale": [
+     0.01,
+     1.0
+    ],
+    "inter_scale": [
+     0.03,
+     1.0
+    ]
+   },
+   "T128": {
+    "alpha_s": [
+     0.01,
+     1.0
+    ],
+    "alpha_v": [
+     0.01,
+     1.0
+    ],
+    "input_scale": [
+     0.01,
+     1.0
+    ],
+    "inter_scale": [
+     0.03,
+     1.0
+    ]
+   },
+   "T128-both": {
+    "alpha_s": [
+     0.01,
+     1.0
+    ],
+    "alpha_v": [
+     0.01,
+     1.0
+    ],
+    "input_scale": [
+     0.01,
+     1.0
+    ],
+    "inter_scale": [
+     0.03,
+     1.0
+    ]
+   }
+  },
+  "C": {
+   "S128": {
+    "alpha": [
+     0.01,
+     1.0
+    ],
+    "input_scale": [
+     0.01,
+     3.0
+    ]
+   },
+   "S256": {
+    "alpha": [
+     0.01,
+     1.0
+    ],
+    "input_scale": [
+     0.01,
+     3.0
+    ]
+   },
+   "T128-tied": {
+    "alpha": [
+     0.01,
+     1.0
+    ],
+    "input_scale": [
+     0.01,
+     3.0
+    ],
+    "inter_scale": [
+     0.03,
+     3.0
+    ]
+   },
+   "T128": {
+    "alpha_s": [
+     0.01,
+     1.0
+    ],
+    "alpha_v": [
+     0.01,
+     1.0
+    ],
+    "input_scale": [
+     0.01,
+     3.0
+    ],
+    "inter_scale": [
+     0.03,
+     3.0
+    ]
+   },
+   "T128-both": {
+    "alpha_s": [
+     0.01,
+     1.0
+    ],
+    "alpha_v": [
+     0.01,
+     1.0
+    ],
+    "input_scale": [
+     0.01,
+     3.0
+    ],
+    "inter_scale": [
+     0.03,
+     3.0
+    ]
+   }
+  }
+ },
+ "reps": [
+  1,
+  2,
+  3
+ ],
+ "betas": [
+  1e-06,
+  1e-05,
+  0.0001,
+  0.001,
+  0.01,
+  0.1,
+  1.0,
+  10.0,
+  100.0,
+  1000.0
+ ],
+ "selection_seeds": [
+  20261109,
+  20261110,
+  20261111,
+  20261112,
+  20261113
+ ],
+ "evaluation_seeds_not_used_here": [
+  20261114,
+  20261115,
+  20261116,
+  20261117,
+  20261118
+ ],
+ "density": 0.2,
+ "spectral_radius": 0.9,
+ "tie_rule": "β：J(h, β) 最小、同値なら大きい β。h：J(h) 最小、同値なら試行番号の小さい方",
+ "diagnostics_thresholds": {
+  "top_points": 10,
+  "edge": 0.95,
+  "last_evaluations": 64,
+  "near_tied_log10": 0.05,
+  "low_variance_ratio": 0.01
+ },
+ "tpe": {
+  "sampler": {
+   "n_startup_trials": 0,
+   "n_ei_candidates": 48,
+   "multivariate": true,
+   "group": false,
+   "constant_liar": false,
+   "warn_independent_sampling": true,
+   "consider_prior": true,
+   "prior_weight": 1.0,
+   "consider_magic_clip": true,
+   "consider_endpoints": false,
+   "weights": "default_weights",
+   "gamma": "min(ceil(0.2 n), 50)",
+   "gamma_values": {
+    "1": 1,
+    "5": 1,
+    "10": 2,
+    "128": 26,
+    "129": 26,
+    "250": 50,
+    "256": 50,
+    "300": 50,
+    "512": 50
+   },
+   "optuna": "4.3.0"
+  },
+  "proposal_rule": "論理評価番号 n の提案の直前に、seed = 基本 seed + n の新しい TPESampler を作って study.sampler に設定する（基本 seed は tpe_seeds.csv）",
+  "seed_scheme": {
+   "formula": "論理評価番号 n の提案の直前に、seed = 基本 seed + n の新しい TPESampler を作って study.sampler に設定する（基本 seed は tpe_seeds.csv）",
+   "logical_evaluation": "その方法の系列での評価の位置 1..budget。1..n_init は Sobol の共有点（TPE の study には完了した試行として登録）、n_init + 1 以降が TPE の提案。記録の trial = logical_evaluation。予算・選択の snapshot（256・512）は、COMPLETE の記録の数（論理評価番号）で数える",
+   "optuna_trial_number": "登録した点は trial.number = n − 1。提案後・記録前に止まった試行（記録の無い RUNNING）は、再開のときに FAIL にする。FAIL があると、その後の trial.number は n − 1 より大きくなる（記録の optuna_trial_number に残す）。記録の後・tell の前に止まった試行（記録のある RUNNING）は、params の一致を確かめて記録の J で tell し、COMPLETE にする（trial.number はずれない）",
+   "order": "提案 → 評価 → 記録を追記（fsync）→ tell。停止の位置に依らず、再開で止めずに走らせた場合と同じ結果に戻る",
+   "fail_handling": "FAIL・実行中の試行は、sampler が見る履歴（COMPLETE・PRUNED）に入らず、論理評価番号・seed・予算・snapshot に数えない。再試行は同じ論理評価番号・同じ seed・同じ履歴なので同じ提案になる",
+   "history": "各提案は、完了済みの全履歴（登録した n_init 点と、それ以降の完了試行、計 n − 1 件）に基づく。提案の直前に件数を確かめ、complete_before_ask として保存する",
+   "difference": "optuna 標準の、1 つの sampler を study の全期間で使い続ける方式（内部の乱数が試行ごとに進む）とは違う。止めて再開しても、止めずに走らせた場合と同じ提案になることを優先した"
+  },
+  "base_seed_formula": "100000000 + (((系列 code × 5 + 構造の番号) × 10 + 反復) × 10 + fold) × 1000"
+ },
+ "run_order": "Sobol ジョブ → TPE ジョブ（独立なジョブは別プロセスで並列にしてよい）"
+}

@@ -1,0 +1,38 @@
+{
+ "n_init": 4,
+ "beta_grid_sha256": "3ac9abbb2da8cf046a467bb88e383f4022ee583f428a2abe667dbe6abde74567",
+ "study_name": "wide_P128_rep3_fold3",
+ "sec_register_initial": 0.005352027015760541,
+ "sampler": {
+  "n_startup_trials": 0,
+  "n_ei_candidates": 48,
+  "multivariate": true,
+  "group": false,
+  "constant_liar": false,
+  "warn_independent_sampling": true,
+  "consider_prior": true,
+  "prior_weight": 1.0,
+  "consider_magic_clip": true,
+  "consider_endpoints": false,
+  "weights": "default_weights",
+  "gamma": "min(ceil(0.2 n), 50)",
+  "gamma_values": {
+   "1": 1,
+   "5": 1,
+   "10": 2,
+   "128": 26,
+   "129": 26,
+   "250": 50,
+   "256": 50,
+   "300": 50,
+   "512": 50
+  },
+  "optuna": "4.3.0"
+ },
+ "registered_j": [
+  0.34914756333237346,
+  0.7309604643779294,
+  0.2852114874699296,
+  0.588243571551058
+ ]
+}

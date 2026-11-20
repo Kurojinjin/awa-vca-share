@@ -1,0 +1,32 @@
+{
+ "search_folder": "results/2026-11-12/155550_v_search",
+ "freeze_manifest": "results/2026-11-12/045914_v_search_freeze/manifest.csv",
+ "freeze_manifest_sha256": "ffde0f9b1e5e83e8263c6e49ad6dd8af80ea8b6896c31c91746d28458a31ce04",
+ "n_streams": 60,
+ "n_stream_dirs": 60,
+ "n_records": 57600,
+ "n_records_expected": 57600,
+ "n_logical": 61440,
+ "n_logical_expected": 61440,
+ "n_evaluations_csv": 57600,
+ "record_problems": {
+  "count": [],
+  "numbering": [],
+  "hash": [],
+  "nonfinite": [],
+  "tpe_seed": []
+ },
+ "journal_fail": {},
+ "register_mismatch": [],
+ "n_snapshots": 180,
+ "snapshot_mismatch": [],
+ "n_representatives": 10,
+ "representative_mismatch": [],
+ "n_job_logs": 60,
+ "logs_with_error": {},
+ "n_invocations": 60,
+ "readme_status": "実行中",
+ "report_md_exists": false,
+ "n_files_checked": 42,
+ "n_files_mismatch": 0
+}

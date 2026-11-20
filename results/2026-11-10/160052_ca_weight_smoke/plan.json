@@ -1,0 +1,138 @@
+{
+ "plan": "docs/ca_weight_plan.md（1〜11 節。10・11 節が前の節を置き換える）",
+ "candidates": [
+  "gated",
+  "exp",
+  "linear",
+  "direct"
+ ],
+ "n_params": {
+  "gated": 4,
+  "exp": 3,
+  "linear": 2,
+  "direct": 100
+ },
+ "searches": [
+  1
+ ],
+ "fresh_seeds": [
+  20261114,
+  20261115
+ ],
+ "with_b1": true,
+ "refit_check": true,
+ "tau_k": 0.4,
+ "weights": "q_c = N_train / (m n_c)（浮動小数）。direct の内側 fold は残る 2 濃度で q' = N_inner / (2 n_c) を計算し直す",
+ "bounds": {
+  "gated": {
+   "theta": [
+    -2,
+    6
+   ],
+   "sigma": [
+    0.05,
+    5
+   ],
+   "g0": [
+    0.001,
+    1000
+   ],
+   "tau_c": [
+    0.1,
+    30
+   ]
+  },
+  "exp": {
+   "log_a": [
+    -40.0,
+    6.907755278982137
+   ],
+   "sigma": [
+    0.05,
+    5
+   ],
+   "tau_c": [
+    0.1,
+    30
+   ]
+  },
+  "linear": {
+   "a": [
+    0.001,
+    1000
+   ],
+   "tau_c": [
+    0.1,
+    30
+   ]
+  }
+ },
+ "beta_grid": [
+  1e-06,
+  9.999999999999999e-06,
+  9.999999999999999e-05,
+  0.001,
+  0.01,
+  0.09999999999999999,
+  1.0,
+  10.0,
+  100.0,
+  1000.0,
+  10000.0
+ ],
+ "n_starts": 16,
+ "start_seed": 0,
+ "pairs": [
+  [
+   "exp",
+   "gated",
+   "主"
+  ],
+  [
+   "linear",
+   "gated",
+   "主"
+  ],
+  [
+   "direct",
+   "gated",
+   "主"
+  ],
+  [
+   "direct",
+   "linear",
+   "補助"
+  ]
+ ],
+ "previous": "results/2026-11-10/030740_ca_pathway_compare",
+ "tolerance": 1e-09,
+ "near_factor": 1.01,
+ "v_check_tolerance": 1e-10,
+ "pathway_check_tolerance": 1e-09,
+ "sign_tags": {
+  "written": false,
+  "rule": "3 探索の seed 平均が同符号かつ 15 個中 12 個以上が同符号",
+  "note": "符号の記述だけに使う。主の単位は fold（15 設定は独立でない）"
+ },
+ "run_order": "旧解の再計算と照合（全状態）→ T100：探索 × seed × fold（held の昇順）→ B1 → 集計・図",
+ "solver": {
+  "method": "trf",
+  "ftol": 1e-08,
+  "xtol": 1e-08,
+  "gtol": 1e-08,
+  "max_nfev": "既定（100 × 変数の数）",
+  "jac": "2-point",
+  "scipy": "1.13.1",
+  "numpy": "1.26.4"
+ },
+ "adoption_rule": "重み付きの train loss が最小の開始点（同値は番号の小さい点）。direct は内側 3 fold（q' で解く）の平均波形の MSE が最小の β（同値は大きい β）",
+ "v_readout": "各 fold の train3 で β* 固定・個体の重みのまま（両方の腕で同じ）",
+ "selection_seeds_not_used_in_main": [
+  20261109,
+  20261110,
+  20261111,
+  20261112,
+  20261113
+ ],
+ "test_read": false
+}

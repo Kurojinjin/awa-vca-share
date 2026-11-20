@@ -1,0 +1,7 @@
+structure,n_pairs,seeds_peak_pass,seeds_both_any,seeds_both_new,seeds_both_adjacent,seeds_both_j_ok,seeds_unresolved,seeds_near_n0
+S128,10,10,0,0,0,0,5,0
+S256,10,10,0,0,0,0,4,0
+T128,10,10,0,0,0,0,3,0
+T128-both,10,10,0,0,0,0,0,0
+T128-tied,10,9,2,2,2,0,2,1
+合計,50,49,2,2,2,0,14,1

@@ -1,0 +1,9 @@
+folder,n_ref,n_got,exact_fields_mismatch,selections_equal,sobol_equal,final_selection,optuna_trial_number_shifted,failed_without_record,completed_from_record,stale_journal_lock_removed
+043639_structure_search_resume_check_TERM3,16,16,なし,True,True,"{""16"": 2, ""24"": 17}",13,[11],[],False
+043709_structure_search_resume_check_KILL6,16,16,なし,True,True,"{""16"": 2, ""24"": 17}",7,[17],[],True
+132107_structure_search_resume_check_TERM9,16,16,なし,True,True,"{""16"": 2, ""24"": 17}",3,[21],[],False
+132137_structure_search_double_start_check,16,16,なし,True,True,"{""16"": 2, ""24"": 17}",0,[],[],False
+132353_structure_search_resume_recheck_KILL4,16,16,なし,True,True,"{""16"": 2, ""24"": 17}",11,[13],[],False
+132421_structure_search_resume_recheck_KILL8,16,16,なし,True,True,"{""16"": 2, ""24"": 17}",4,[20],[],False
+132450_structure_search_resume_recheck_TERM9,16,16,なし,True,True,"{""16"": 2, ""24"": 17}",2,[22],[],False
+132518_structure_search_double_start_recheck,16,16,なし,True,True,"{""16"": 2, ""24"": 17}",0,[],[],False

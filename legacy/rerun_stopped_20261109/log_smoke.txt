@@ -1,0 +1,45 @@
+{
+ "beta": 10.0,
+ "theta": 1.3915783427338912,
+ "sigma": 0.3567617673098552,
+ "G0": 27.362409042929205,
+ "tauC": 0.9929479011758132,
+ "tauK": 0.4,
+ "n_good_ca_solutions": 4,
+ "good_ca_range": {
+  "theta": [
+   1.391497301735442,
+   1.3918854768443447
+  ],
+  "sigma": [
+   0.3567298179668575,
+   0.35686486148934626
+  ],
+  "G0": [
+   27.358289058194373,
+   27.373616517141397
+  ],
+  "tauC": [
+   0.9929479011758132,
+   0.9930831350183967
+  ]
+ },
+ "best_at_bound": [],
+ "C_rest": 0.5387429849661353,
+ "phi_rest": 0.019829001020782736,
+ "reload_identical": true
+}
+{
+ "beta": 10.0,
+ "solver": "scipy.linalg.solve(assume_a='pos')",
+ "check": "scipy.linalg.lstsq on augmented system",
+ "rel_diff_solve_vs_lstsq": 2.2573360066026607e-14,
+ "cond_A": 438.7535432371204,
+ "beta_at_grid_edge": true
+}
+ log10_c split channel  n  rmse_median  rmse_to_mean  floor_rmse_median  peak_obs_mean  peak_pred  sustained_obs_mean  sustained_pred  auc_obs_mean  auc_pred  post_obs_mean  post_pred
+  -8.000 train       V  4        0.564         0.281              0.530          1.129      0.703               0.156           0.114         2.421     2.331         -0.233     -0.278
+  -8.000 train      Ca  4        1.849         1.077              1.716          3.352      1.868               2.355           0.376        20.379     6.286          0.222     -0.220
+  -5.000 train       V  4        0.932         0.391              0.813          2.760      1.601               0.973           0.940        10.551     9.924         -0.207     -0.204
+  -5.000 train      Ca  4        3.218         1.397              2.932         13.078     11.392               5.660           5.895        59.734    59.889          2.074      0.835
+0.7 s

@@ -1,0 +1,30 @@
+{
+ "search_folder": "results/2026-11-11/153312_structure_search_128",
+ "plan_sha256": "8b966954d978ca057f72744c5168dc96b8f0bccf221e09f840734a047343945d",
+ "structures": [
+  "S128",
+  "S256",
+  "T128-tied",
+  "T128",
+  "T128-both"
+ ],
+ "reps": [
+  1,
+  2,
+  3
+ ],
+ "folds": [
+  0,
+  1,
+  2,
+  3
+ ],
+ "budgets": [
+  256,
+  512
+ ],
+ "argv": [
+  "range_budget_diagnostics.py",
+  "results/2026-11-11/153312_structure_search_128"
+ ]
+}

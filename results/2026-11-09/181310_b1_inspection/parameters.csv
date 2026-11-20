@@ -1,0 +1,59 @@
+model,group,name,value,unit,note
+pilot,fixed,seed,20261109,,
+pilot,fixed,"NS, NV","100, 100",,
+pilot,fixed,density,0.2,,
+pilot,fixed,spectral_radius,0.9,,
+pilot,fixed,tau_k,0.4,s,pilot 用の近似、出典未確認
+pilot,fixed,dt,0.05,s,
+pilot,fixed,alpha_s,0.05,,pilot で固定
+pilot,fixed,alpha_v,0.2,,pilot で固定
+pilot,fixed,input_scale,0.1,,pilot で固定
+pilot,fixed,inter_scale,0.3,,pilot で固定
+pilot,selected,beta,1.0,,"train 内で濃度を 1 つ外す検証で選択（候補 [1e-06, 1e-05, 0.0001, 0.001, 0.01, 0.1, 1.0, 10.0, 100.0]）"
+pilot,selected,time_constant_S = dt/αS,1.0,s,漏れの時定数（線形近似）
+pilot,selected,time_constant_V = dt/αV,0.25,s,漏れの時定数（線形近似）
+pilot,estimated,|wV|,8.760079780719545,,V の読み出しのノルム（リッジ）
+pilot,estimated,theta,3.392314301954425,%ΔF/F0,"範囲 [-2, 6]、位置 0.674"
+pilot,estimated,sigma,0.44715922713499956,%ΔF/F0,"範囲 [0.05, 5]、位置 0.476"
+pilot,estimated,g0,999.9999985774843,任意単位/s,"範囲 [0.001, 1000]、位置 1.000 上限に到達"
+pilot,estimated,tau_c,2.8538646643601226,s,"範囲 [0.1, 30]、位置 0.588"
+pilot,estimated,開始点の終了状態,16 点中 16 点が境界,,g0
+pilot,derived,基礎ゲート φ(0),0.0005070632254726294,,V = 0 のとき
+pilot,derived,基礎流入 J_rest = G0 φ(0),0.507063224751324,任意単位/s,
+pilot,derived,基礎 Ca  C_rest = y_rest = τC J_rest,1.4470898197142987,任意単位,
+pilot,derived,θ − σ ln G0,0.3034477908031503,%ΔF/F0,裾近似 J ≈ exp((V − (θ − σ ln G0))/σ)
+pilot,derived,G0 exp(−θ/σ),0.5073204683043306,任意単位/s,裾近似で決まる量
+pilot,derived,φ の最大（10^-9）,0.0008628620714633927,,ゲートがどこまで開くか
+pilot,derived,φ の最大（10^-8）,0.001673916158262966,,ゲートがどこまで開くか
+pilot,derived,φ の最大（10^-7）,0.003710319273128003,,ゲートがどこまで開くか
+pilot,derived,φ の最大（10^-6）,0.008593966914353043,,ゲートがどこまで開くか
+pilot,derived,φ の最大（10^-5）,0.020059292422202456,,ゲートがどこまで開くか
+search_selected,fixed,seed,20261109,,
+search_selected,fixed,"NS, NV","100, 100",,
+search_selected,fixed,density,0.2,,
+search_selected,fixed,spectral_radius,0.9,,
+search_selected,fixed,tau_k,0.4,s,pilot 用の近似、出典未確認
+search_selected,fixed,dt,0.05,s,
+search_selected,selected,alpha_s,0.05635714433992446,,旧リポジトリの探索で選択
+search_selected,selected,alpha_v,0.13540352744786494,,旧リポジトリの探索で選択
+search_selected,selected,input_scale,0.18708871108966918,,旧リポジトリの探索で選択
+search_selected,selected,inter_scale,0.7667541249046534,,旧リポジトリの探索で選択
+search_selected,selected,beta,10.0,,探索で選んだ値で固定
+search_selected,selected,time_constant_S = dt/αS,0.8871989627157006,s,漏れの時定数（線形近似）
+search_selected,selected,time_constant_V = dt/αV,0.3692665984588307,s,漏れの時定数（線形近似）
+search_selected,estimated,|wV|,2.1905626163100216,,V の読み出しのノルム（リッジ）
+search_selected,estimated,theta,3.2306997484512556,%ΔF/F0,"範囲 [-2, 6]、位置 0.654"
+search_selected,estimated,sigma,0.39835046107602595,%ΔF/F0,"範囲 [0.05, 5]、位置 0.451"
+search_selected,estimated,g0,999.99999990119,任意単位/s,"範囲 [0.001, 1000]、位置 1.000 上限に到達"
+search_selected,estimated,tau_c,3.2674477461003355,s,"範囲 [0.1, 30]、位置 0.611"
+search_selected,estimated,開始点の終了状態,16 点中 16 点が境界,,g0; sigma
+search_selected,derived,基礎ゲート φ(0),0.0003003701560179825,,V = 0 のとき
+search_selected,derived,基礎流入 J_rest = G0 φ(0),0.3003701559883029,任意単位/s,
+search_selected,derived,基礎 Ca  C_rest = y_rest = τC J_rest,0.9814437891797866,任意単位,
+search_selected,derived,θ − σ ln G0,0.4789922481077302,%ΔF/F0,裾近似 J ≈ exp((V − (θ − σ ln G0))/σ)
+search_selected,derived,G0 exp(−θ/σ),0.30046040532712825,任意単位/s,裾近似で決まる量
+search_selected,derived,φ の最大（10^-9）,0.0003003701560179825,,ゲートがどこまで開くか
+search_selected,derived,φ の最大（10^-8）,0.0012363807099396533,,ゲートがどこまで開くか
+search_selected,derived,φ の最大（10^-7）,0.004634137296040259,,ゲートがどこまで開くか
+search_selected,derived,φ の最大（10^-6）,0.011632478693307422,,ゲートがどこまで開くか
+search_selected,derived,φ の最大（10^-5）,0.020279181796646024,,ゲートがどこまで開くか

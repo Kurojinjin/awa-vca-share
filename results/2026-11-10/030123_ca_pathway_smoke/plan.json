@@ -1,0 +1,133 @@
+{
+ "plan": "docs/ca_pathway_plan.md 第 2 版",
+ "candidates": [
+  "gated",
+  "exp",
+  "linear",
+  "direct"
+ ],
+ "n_params": {
+  "gated": 4,
+  "exp": 3,
+  "linear": 2,
+  "direct": 100
+ },
+ "searches": [
+  1
+ ],
+ "fresh_seeds": [
+  20261114,
+  20261115
+ ],
+ "with_b1": true,
+ "b1_seed_is_selection_seed": true,
+ "tau_k": 0.4,
+ "bounds": {
+  "gated": {
+   "theta": [
+    -2,
+    6
+   ],
+   "sigma": [
+    0.05,
+    5
+   ],
+   "g0": [
+    0.001,
+    1000
+   ],
+   "tau_c": [
+    0.1,
+    30
+   ]
+  },
+  "exp": {
+   "log_a": [
+    -40.0,
+    6.907755278982137
+   ],
+   "sigma": [
+    0.05,
+    5
+   ],
+   "tau_c": [
+    0.1,
+    30
+   ]
+  },
+  "linear": {
+   "a": [
+    0.001,
+    1000
+   ],
+   "tau_c": [
+    0.1,
+    30
+   ]
+  }
+ },
+ "beta_grid": [
+  1e-06,
+  9.999999999999999e-06,
+  9.999999999999999e-05,
+  0.001,
+  0.01,
+  0.09999999999999999,
+  1.0,
+  10.0,
+  100.0,
+  1000.0,
+  10000.0
+ ],
+ "n_starts": 16,
+ "start_seed": 0,
+ "pairs": [
+  [
+   "exp",
+   "gated",
+   "主"
+  ],
+  [
+   "linear",
+   "gated",
+   "主"
+  ],
+  [
+   "direct",
+   "gated",
+   "主"
+  ],
+  [
+   "direct",
+   "linear",
+   "補助"
+  ]
+ ],
+ "sign_tags": {
+  "written": false,
+  "rule": "3 探索の seed 平均が同符号かつ 15 個中 12 個以上が同符号",
+  "note": "探索 1 2 3 × fresh seed 5 つがそろわない実行では出さない。符号の記述だけに使う"
+ },
+ "check_tolerance": 1e-09,
+ "v_check_tolerance": 1e-10,
+ "run_order": "T100：探索 × seed × fold（held の昇順）→ B1 → 集計・図",
+ "solver": {
+  "method": "trf",
+  "ftol": 1e-08,
+  "xtol": 1e-08,
+  "gtol": 1e-08,
+  "max_nfev": "既定（100 × 変数の数）",
+  "jac": "2-point",
+  "scipy": "1.13.1",
+  "numpy": "1.26.4"
+ },
+ "adoption_rule": "train の MSE が最小の開始点（同値は番号の小さい点）。direct は内側 3 fold の平均波形の MSE が最小の β（同値は大きい β）",
+ "selection_seeds_not_used_in_main": [
+  20261109,
+  20261110,
+  20261111,
+  20261112,
+  20261113
+ ],
+ "test_read": false
+}

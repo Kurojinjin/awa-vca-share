@@ -1,0 +1,21 @@
+/data/Users/kuroki/awa-vca/fig3_audit.py:202: UserWarning: Glyph 8315 (\N{SUPERSCRIPT MINUS}) missing from font(s) TakaoPGothic.
+  fig.tight_layout()
+/data/Users/kuroki/awa-vca/fig3_audit.py:202: UserWarning: Glyph 8310 (\N{SUPERSCRIPT SIX}) missing from font(s) TakaoPGothic.
+  fig.tight_layout()
+/data/Users/kuroki/awa-vca/fig3_audit.py:202: UserWarning: Glyph 8312 (\N{SUPERSCRIPT EIGHT}) missing from font(s) TakaoPGothic.
+  fig.tight_layout()
+/data/Users/kuroki/awa-vca/fig3_audit.py:202: UserWarning: Glyph 8311 (\N{SUPERSCRIPT SEVEN}) missing from font(s) TakaoPGothic.
+  fig.tight_layout()
+/data/Users/kuroki/awa-vca/fig3_audit.py:203: UserWarning: Glyph 8315 (\N{SUPERSCRIPT MINUS}) missing from font(s) TakaoPGothic.
+  fig.savefig(os.path.join(folder, "fig3_mean_traces.png"), dpi=130)
+/data/Users/kuroki/awa-vca/fig3_audit.py:203: UserWarning: Glyph 8310 (\N{SUPERSCRIPT SIX}) missing from font(s) TakaoPGothic.
+  fig.savefig(os.path.join(folder, "fig3_mean_traces.png"), dpi=130)
+/data/Users/kuroki/awa-vca/fig3_audit.py:203: UserWarning: Glyph 8312 (\N{SUPERSCRIPT EIGHT}) missing from font(s) TakaoPGothic.
+  fig.savefig(os.path.join(folder, "fig3_mean_traces.png"), dpi=130)
+/data/Users/kuroki/awa-vca/fig3_audit.py:203: UserWarning: Glyph 8311 (\N{SUPERSCRIPT SEVEN}) missing from font(s) TakaoPGothic.
+  fig.savefig(os.path.join(folder, "fig3_mean_traces.png"), dpi=130)
+results/2026-11-16/231131_fig3_audit
+
+real	0m7.419s
+user	0m9.494s
+sys	0m0.512s

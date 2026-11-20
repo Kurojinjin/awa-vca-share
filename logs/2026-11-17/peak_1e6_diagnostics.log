@@ -1,0 +1,19 @@
+A0 完了
+A1 完了。10⁻⁶ で除いた後の山が 10⁻⁵ の区間の上端を下回る組：43
+A2 完了
+A3 完了
+A4 完了
+  候補 1/10 current S128
+  候補 2/10 current S256
+  候補 3/10 current T128-tied
+  候補 4/10 current T128
+  候補 5/10 current T128-both
+  候補 6/10 wide S128
+  候補 7/10 wide S256
+  候補 8/10 wide T128-tied
+  候補 9/10 wide T128
+  候補 10/10 wide T128-both
+照合（10 件の j）が通った
+B1・B2・B5 完了
+B3・B4 完了
+results/2026-11-17/062052_peak_1e6_diagnostics

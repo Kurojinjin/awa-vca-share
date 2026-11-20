@@ -1,0 +1,35 @@
+{
+ "plan": "docs/fig5_transfer_plan.md",
+ "plan_sha256": "c81721ee129381043dc88696daa3fb90ec93b4f794c8e7f16770181004fb8a72",
+ "started_jst": "2026-11-11 00:02:43",
+ "tables": {
+  "Fig1D": "data/recordings.csv（role = train）",
+  "Fig5AB": "data/fig5_recordings.csv",
+  "no_stimulus": "data/fig5_no_stimulus.csv"
+ },
+ "n_recordings": {
+  "Fig1D": 48,
+  "Fig5AB": 96,
+  "no_stimulus": 19
+ },
+ "concentrations": [
+  -9.0,
+  -8.0,
+  -6.0,
+  -5.0
+ ],
+ "bootstrap": {
+  "n": 2000,
+  "seed": 20261110,
+  "generator": "numpy.random.default_rng",
+  "interval": "百分位 (2.5, 97.5)",
+  "unit": "パネル × 濃度の中の個体の列の復元抽出（V と Ca は同じ列）。パネルは別々に引く",
+  "draw_order": "各回、濃度の昇順 → パネル（Fig1D、Fig5AB）の順に n 個を引く",
+  "unstable_rule": "未定義の割合が 0.05 を超えたら区間を出さず「不安定」",
+  "assumptions": "列は互いに独立な個体、パネルも独立。個体 ID・記録日なし。Fig1D の n = 8 の濃度は目安"
+ },
+ "ratio": "Fig5 ÷ Fig1D（平均波形の特徴量）。分母が低応答か 0 以下なら未定義。量 ['peak', 'sustained', 'auc', 'post']",
+ "low_response": "ピーク < 3.0 × 雑音（平均波形は SEM の時間平均、個体は刺激前の SD）。ピーク ≤ 0 も低応答",
+ "log_ratio_range": "比が定義された濃度の log 比の最大 − 最小と bootstrap の百分位区間。比が一定か濃度依存かの判定はしない",
+ "test_read": false
+}

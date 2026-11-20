@@ -1,0 +1,7 @@
+S128 2926716 pgid=
+S256 2926722 pgid=
+T128-both 2926728 pgid=
+# 訂正：最初の行の PID は setsid が fork した後に終わった親。実際のジョブのプロセスグループ（セッション）は次のとおり（ps で確認）
+2926720 /usr/bin/time -v /data/opt/conda_envs/awa_vca_tpe/bin/python v_search.py --resume results/2026-11-12/043434_v_search_timing --series wide --structures S128 --reps 1 --method sobol tpe
+2926725 /usr/bin/time -v /data/opt/conda_envs/awa_vca_tpe/bin/python v_search.py --resume results/2026-11-12/043434_v_search_timing --series wide --structures S256 --reps 1 --method sobol tpe
+2926732 /usr/bin/time -v /data/opt/conda_envs/awa_vca_tpe/bin/python v_search.py --resume results/2026-11-12/043434_v_search_timing --series wide --structures T128-both --reps 1 --method sobol tpe

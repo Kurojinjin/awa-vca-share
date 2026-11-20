@@ -1,0 +1,3 @@
+.......                                                                  [100%]
+- generated xml file: /data/Users/kuroki/awa-vca/results/2026-11-09/225259_ca_structure_pretest/tests_junit.xml -
+7 passed in 4.27s

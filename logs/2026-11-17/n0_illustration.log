@@ -1,0 +1,6 @@
+/data/Users/kuroki/awa-vca/n0_illustration.py:203: UserWarning: Glyph 375 (\N{LATIN SMALL LETTER Y WITH CIRCUMFLEX}) missing from font(s) TakaoPGothic.
+  fig.savefig(path, **kw)
+Font 'default' does not have a glyph for '\u0177' [U+177], substituting with a dummy symbol.
+Font 'default' does not have a glyph for '\u0177' [U+177], substituting with a dummy symbol.
+results/2026-11-17/043108_n0_illustration/n0_illustration.png
+results/2026-11-17/043108_n0_illustration/n0_illustration.pdf

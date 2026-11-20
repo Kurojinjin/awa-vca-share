@@ -1,0 +1,123 @@
+{
+ "run_mode": "generative_pilot",
+ "data": {
+  "panel": "Fig1D",
+  "genotype": "N2",
+  "use_concentrations": [
+   -9,
+   -8,
+   -7,
+   -6,
+   -5
+  ],
+  "individuals_per_concentration": null
+ },
+ "split": {
+  "test": [
+   -7
+  ],
+  "train": [
+   -9,
+   -8,
+   -6,
+   -5
+  ],
+  "validation": "inner_leave_one_concentration_out_within_train"
+ },
+ "reservoir": {
+  "seed": 20261109,
+  "NS": 100,
+  "NV": 100,
+  "density": 0.2,
+  "weight_dist": "uniform(-1,1)",
+  "spectral_radius": 0.9,
+  "input_scale": 0.1,
+  "inter_scale": 0.3,
+  "alphaS": 0.05,
+  "alphaV": 0.2,
+  "bias": "none",
+  "matrix_generation": "numpy SeedSequence(seed).spawn(4) -> WS, WV, Win, WVS; WS/WV: uniform(-1,1) * Bernoulli(density), scaled by max|eigvals| to spectral_radius; Win (NS x 1) uniform(-input_scale, input_scale); WVS (NV x NS) dense uniform(-inter_scale, inter_scale)"
+ },
+ "input": {
+  "encoding": "log10c_plus_10",
+  "pattern": "p2_nominal",
+  "stim_frames": [
+   200,
+   399
+  ]
+ },
+ "readout": {
+  "intercept": false,
+  "skip": false,
+  "beta_grid": [
+   1e-06,
+   1e-05,
+   0.0001,
+   0.001,
+   0.01,
+   0.1,
+   1.0,
+   10.0,
+   100.0
+  ],
+  "weights": "every train individual and frame equal",
+  "tie_break": "larger beta",
+  "solver": "scipy.linalg.solve(assume_a='pos'); check: scipy.linalg.lstsq on [X; sqrt(beta) I]"
+ },
+ "ca": {
+  "bounds": {
+   "theta": [
+    -2,
+    6
+   ],
+   "sigma": [
+    0.05,
+    5
+   ],
+   "G0": [
+    0.001,
+    1000
+   ],
+   "tauC": [
+    0.1,
+    30
+   ]
+  },
+  "space": "theta, log sigma, log G0, log tauC",
+  "starts": {
+   "method": "sobol_scrambled",
+   "n": 16,
+   "seed": 0
+  },
+  "optimizer": "scipy.optimize.least_squares(method='trf')",
+  "input_V": "stage-A prediction (in-sample on train)",
+  "weights": "every train individual and frame equal",
+  "select": "lowest train loss"
+ },
+ "obs": {
+  "K": "first_order_lowpass",
+  "tauK": 0.4,
+  "tauK_status": "pilot approximation; source unverified (REPORT_A 10.2)",
+  "dc_gain": 1,
+  "scale": "percent_dF_F0 = (F/F0 - 1) * 100",
+  "prediction": "y - y_rest"
+ },
+ "init": {
+  "reservoir": "zero (fixed point for u = 0)",
+  "ca": "analytic steady state C_rest = y_rest = tauC * G0 * sigmoid(-theta/sigma)",
+  "warmup": "none needed (state starts at the u = 0 fixed point); frames 0-199 have u = 0"
+ },
+ "sensitivity": {
+  "tauK": [
+   0.2,
+   0.6
+  ],
+  "reservoir_seeds": [
+   20261110,
+   20261111,
+   20261112,
+   20261113
+  ]
+ },
+ "dtype": "float64"
+}

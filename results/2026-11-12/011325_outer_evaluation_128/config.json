@@ -1,0 +1,16 @@
+{
+ "search_folder": "results/2026-11-11/153312_structure_search_128",
+ "manifest": "results/2026-11-12/005716_outer_freeze_manifest/manifest.csv",
+ "manifest_sha256": "7da67a384c92549ce351836c75f3eac70a8bff6b4632c104e76db235a1da0c90",
+ "inner_deltas": "results/2026-11-12/005226_inner_fold_deltas/inner_fold_delta.csv",
+ "evaluation_seeds": [
+  20261114,
+  20261115,
+  20261116,
+  20261117,
+  20261118
+ ],
+ "n_snapshots": 480,
+ "workers": 8,
+ "wall_seconds": 51.337875507888384
+}

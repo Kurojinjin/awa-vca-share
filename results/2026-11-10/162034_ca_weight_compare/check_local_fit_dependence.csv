@@ -1,0 +1,2 @@
+candidate,model,search,fresh_seed,held_out,delta,transition,n_negative,n_positive,n_negative_if_flipped,n_positive_if_flipped,search3_mean_delta,search3_mean_delta_others
+gated,T100,3,20261114,-8.0,-0.36228899713632373,sigma_lower→interior,13,2,12,3,-0.06735222721927497,0.006381965259987223

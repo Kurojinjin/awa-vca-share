@@ -1,0 +1,54 @@
+{
+ "plan": "docs/v_gain_scaling_plan.md \u7b2c 2 \u7248",
+ "source": "results/2026-11-19/v_beta_tradeoff/051654",
+ "factors": [
+  0.25,
+  0.5,
+  2.0,
+  4.0
+ ],
+ "both_factors": [
+  0.5,
+  2.0,
+  4.0
+ ],
+ "seeds": [
+  20261109,
+  20261110,
+  20261111,
+  20261112,
+  20261113,
+  20261119,
+  20261120,
+  20261121,
+  20261122,
+  20261123
+ ],
+ "sacrifice": 1.2,
+ "j_factor": 1.2,
+ "saturation": 2.0,
+ "matrix_max_rel": 0.0,
+ "a_floor": 0.1025553013399771,
+ "absolute_scales": {
+  "S128": {
+   "input_scale": 0.5116555840589873,
+   "inter_scale": null
+  },
+  "S256": {
+   "input_scale": 0.2462657751265214,
+   "inter_scale": null
+  },
+  "T128-tied": {
+   "input_scale": 0.07566517217823064,
+   "inter_scale": 0.9972221959895258
+  },
+  "T128": {
+   "input_scale": 0.2620547944094535,
+   "inter_scale": 0.4640232190884035
+  },
+  "T128-both": {
+   "input_scale": 0.26771833245250626,
+   "inter_scale": 0.4081905313647254
+  }
+ }
+}

@@ -1,0 +1,13 @@
+{
+ "sobol_points_shared_state": 36864,
+ "sobol_records_by_fold": 147456,
+ "tpe_added_evaluations": 129024,
+ "search_records": 276480,
+ "streams": 288,
+ "selections": 1152,
+ "outer_candidates": 336,
+ "outer_seed_rows": 7040,
+ "comparison_rows": 152,
+ "q2_rows": 8,
+ "note": "Sobol の点は状態を共有する単位で、fold 別の記録とは別の単位。探索の記録 = fold 別の Sobol の記録 ＋ TPE の追加評価（TPE の共有の初期点は TPE の stream に重複して保存しない）"
+}

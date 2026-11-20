@@ -1,0 +1,99 @@
+{
+ "selection": "output/reservoir_ca_b1/search_v/selection.json",
+ "selected": {
+  "candidate": 1,
+  "beta": 10.0,
+  "params": {
+   "alphaS": 0.05635714433992446,
+   "alphaV": 0.13540352744786494,
+   "input_scale": 0.18708871108966918,
+   "inter_scale": 0.7667541249046534
+  },
+  "S1": 0.03208602248972643,
+  "S1_seed_se": 0.0011335014220877706,
+  "S1_per_seed": [
+   0.02943367522289021,
+   0.030587124919833474,
+   0.03139284432605176,
+   0.033059069323895,
+   0.0359573986559617
+  ],
+  "S1_per_fold": {
+   "-9.0": 0.029834094920852955,
+   "-8.0": 0.017988238044938383,
+   "-6.0": 0.042232817456365354,
+   "-5.0": 0.03828893953674903
+  },
+  "beta_at_grid_edge": false,
+  "params_at_range_edge": [],
+  "best_beta_per_seed_for_selected_candidate": [
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0
+  ]
+ },
+ "conditions": [
+  {
+   "name": "selected"
+  },
+  {
+   "name": "tauK_0.2",
+   "tauK": 0.2
+  },
+  {
+   "name": "tauK_0.6",
+   "tauK": 0.6
+  },
+  {
+   "name": "delay_0.6s",
+   "delay": 0.6
+  },
+  {
+   "name": "delay_1.2s",
+   "delay": 1.2
+  },
+  {
+   "name": "nodes_50",
+   "n_nodes": 50
+  },
+  {
+   "name": "nodes_200",
+   "n_nodes": 200
+  },
+  {
+   "name": "skip_RS_to_V",
+   "features": "xV+xS"
+  },
+  {
+   "name": "control_u_direct_V",
+   "features": "xV+u"
+  },
+  {
+   "name": "frozen_pilot_hparams",
+   "h": {
+    "alphaS": 0.05,
+    "alphaV": 0.2,
+    "input_scale": 0.1,
+    "inter_scale": 0.3
+   },
+   "beta": 1.0
+  }
+ ],
+ "seeds": [
+  20261109,
+  20261110,
+  20261111,
+  20261112,
+  20261113
+ ],
+ "pool": 8,
+ "threads": {
+  "OMP_NUM_THREADS": "1",
+  "OPENBLAS_NUM_THREADS": "1",
+  "MKL_NUM_THREADS": "1"
+ },
+ "ca_fit": "Sobol 16 (scramble, seed 0), least_squares trf default tolerances, bounds as frozen pilot",
+ "seconds": 81.9
+}

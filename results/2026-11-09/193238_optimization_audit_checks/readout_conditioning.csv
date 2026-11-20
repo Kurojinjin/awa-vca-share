@@ -1,0 +1,3 @@
+model,beta,beta_grid_size,n_rows_stacked,cond_gram,rank_gram,cond_gram_plus_beta,rel_diff_saved_wV_vs_lstsq,dtype
+pilot,1.0,9,28800,145990063088261.38,98,214790.82808013016,7.081455517898403e-12,float64
+search_selected,10.0,1,28800,632576915470.2961,100,60258.38628497261,1.881526484815375e-12,float64

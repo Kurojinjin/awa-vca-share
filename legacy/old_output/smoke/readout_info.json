@@ -1,0 +1,8 @@
+{
+ "beta": 10.0,
+ "solver": "scipy.linalg.solve(assume_a='pos')",
+ "check": "scipy.linalg.lstsq on augmented system",
+ "rel_diff_solve_vs_lstsq": 2.2573360066026607e-14,
+ "cond_A": 438.7535432371204,
+ "beta_at_grid_edge": true
+}

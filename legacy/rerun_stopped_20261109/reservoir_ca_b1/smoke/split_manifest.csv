@@ -1,0 +1,9 @@
+recording_id,log10_concentration,split,V_source_file,V_source_column
+Fig1D_N2_c-5_col00,-5,train,input/Original_Data_csv/Figure1/Figure1D/paQuasAr3_dia10-5.csv,0
+Fig1D_N2_c-5_col01,-5,train,input/Original_Data_csv/Figure1/Figure1D/paQuasAr3_dia10-5.csv,1
+Fig1D_N2_c-5_col02,-5,train,input/Original_Data_csv/Figure1/Figure1D/paQuasAr3_dia10-5.csv,2
+Fig1D_N2_c-5_col03,-5,train,input/Original_Data_csv/Figure1/Figure1D/paQuasAr3_dia10-5.csv,3
+Fig1D_N2_c-8_col00,-8,train,input/Original_Data_csv/Figure1/Figure1D/paQuasAr3_dia10-8.csv,0
+Fig1D_N2_c-8_col01,-8,train,input/Original_Data_csv/Figure1/Figure1D/paQuasAr3_dia10-8.csv,1
+Fig1D_N2_c-8_col02,-8,train,input/Original_Data_csv/Figure1/Figure1D/paQuasAr3_dia10-8.csv,2
+Fig1D_N2_c-8_col03,-8,train,input/Original_Data_csv/Figure1/Figure1D/paQuasAr3_dia10-8.csv,3

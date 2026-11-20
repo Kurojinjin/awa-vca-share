@@ -1,0 +1,182 @@
+[
+ {
+  "order": 1,
+  "series": "current",
+  "structure": "S128",
+  "rep": 1,
+  "method": "tpe",
+  "trial": 862,
+  "j_search": 0.6372101838707447,
+  "params": {
+   "alpha": 0.05531005647646633,
+   "input_scale": 0.5116555840589873
+  },
+  "beta_star": 3.1622776601683795,
+  "sensitivity_factor": "4/3",
+  "sensitivity_factor_value": 1.3333333333333333,
+  "beta_sensitivity": 4.216370213557839
+ },
+ {
+  "order": 2,
+  "series": "current",
+  "structure": "S256",
+  "rep": 3,
+  "method": "tpe",
+  "trial": 500,
+  "j_search": 0.6162041973870985,
+  "params": {
+   "alpha": 0.10876936728093924,
+   "input_scale": 0.2462657751265214
+  },
+  "beta_star": 1.0,
+  "sensitivity_factor": "4/3",
+  "sensitivity_factor_value": 1.3333333333333333,
+  "beta_sensitivity": 1.3333333333333333
+ },
+ {
+  "order": 3,
+  "series": "current",
+  "structure": "T128-tied",
+  "rep": 2,
+  "method": "tpe",
+  "trial": 273,
+  "j_search": 0.6024602051225615,
+  "params": {
+   "alpha": 0.11840616905957341,
+   "input_scale": 0.07566517217823064,
+   "inter_scale": 0.9972221959895258
+  },
+  "beta_star": 31.622776601683793,
+  "sensitivity_factor": "4/3",
+  "sensitivity_factor_value": 1.3333333333333333,
+  "beta_sensitivity": 42.16370213557839
+ },
+ {
+  "order": 4,
+  "series": "current",
+  "structure": "T128",
+  "rep": 3,
+  "method": "tpe",
+  "trial": 911,
+  "j_search": 0.5639600539900533,
+  "params": {
+   "alpha_s": 0.04008348359474924,
+   "alpha_v": 0.3039373168169642,
+   "input_scale": 0.2620547944094535,
+   "inter_scale": 0.4640232190884035
+  },
+  "beta_star": 100.0,
+  "sensitivity_factor": "4/3",
+  "sensitivity_factor_value": 1.3333333333333333,
+  "beta_sensitivity": 133.33333333333331
+ },
+ {
+  "order": 5,
+  "series": "current",
+  "structure": "T128-both",
+  "rep": 2,
+  "method": "tpe",
+  "trial": 416,
+  "j_search": 0.5561978387355014,
+  "params": {
+   "alpha_s": 0.046305069911506055,
+   "alpha_v": 0.22014796822900295,
+   "input_scale": 0.26771833245250626,
+   "inter_scale": 0.4081905313647254
+  },
+  "beta_star": 31.622776601683793,
+  "sensitivity_factor": "4/3",
+  "sensitivity_factor_value": 1.3333333333333333,
+  "beta_sensitivity": 42.16370213557839
+ },
+ {
+  "order": 6,
+  "series": "wide",
+  "structure": "S128",
+  "rep": 2,
+  "method": "tpe",
+  "trial": 696,
+  "j_search": 0.6384209924065745,
+  "params": {
+   "alpha": 0.05315202790998487,
+   "input_scale": 0.5394977393560366
+  },
+  "beta_star": 3.1622776601683795,
+  "sensitivity_factor": "4/3",
+  "sensitivity_factor_value": 1.3333333333333333,
+  "beta_sensitivity": 4.216370213557839
+ },
+ {
+  "order": 7,
+  "series": "wide",
+  "structure": "S256",
+  "rep": 2,
+  "method": "tpe",
+  "trial": 773,
+  "j_search": 0.616226868335796,
+  "params": {
+   "alpha": 0.10755168233147015,
+   "input_scale": 0.2532666339498739
+  },
+  "beta_star": 1.0,
+  "sensitivity_factor": "4/3",
+  "sensitivity_factor_value": 1.3333333333333333,
+  "beta_sensitivity": 1.3333333333333333
+ },
+ {
+  "order": 8,
+  "series": "wide",
+  "structure": "T128-tied",
+  "rep": 2,
+  "method": "tpe",
+  "trial": 636,
+  "j_search": 0.6003007267001602,
+  "params": {
+   "alpha": 0.11315158799928625,
+   "input_scale": 0.035595646257644636,
+   "inter_scale": 3.6195093169765746
+  },
+  "beta_star": 316.22776601683796,
+  "sensitivity_factor": "4/3",
+  "sensitivity_factor_value": 1.3333333333333333,
+  "beta_sensitivity": 421.63702135578393
+ },
+ {
+  "order": 9,
+  "series": "wide",
+  "structure": "T128",
+  "rep": 1,
+  "method": "tpe",
+  "trial": 751,
+  "j_search": 0.5798953529348759,
+  "params": {
+   "alpha_s": 0.09131529314968742,
+   "alpha_v": 0.6624645200604602,
+   "input_scale": 0.09328976590238933,
+   "inter_scale": 0.6677830334310129
+  },
+  "beta_star": 31.622776601683793,
+  "sensitivity_factor": "4/3",
+  "sensitivity_factor_value": 1.3333333333333333,
+  "beta_sensitivity": 42.16370213557839
+ },
+ {
+  "order": 10,
+  "series": "wide",
+  "structure": "T128-both",
+  "rep": 1,
+  "method": "tpe",
+  "trial": 737,
+  "j_search": 0.587297020420017,
+  "params": {
+   "alpha_s": 0.08188891215101422,
+   "alpha_v": 0.7241322069404064,
+   "input_scale": 0.09653863654982157,
+   "inter_scale": 0.8561278076423652
+  },
+  "beta_star": 31.622776601683793,
+  "sensitivity_factor": "4/3",
+  "sensitivity_factor_value": 1.3333333333333333,
+  "beta_sensitivity": 42.16370213557839
+ }
+]
