@@ -1,0 +1,251 @@
+{
+ "design": "段階 0.5（第 4.0 版）の実行のコードが作った境界（docs/ca_record_cv_plan_v4.md 2.3・5 節）。以後変えない。主 = 旧来の初期値（θ_g だけ V̂ の範囲を含める）、感度 = 1 桁広げた版。",
+ "split_set": 1,
+ "outer_fold": 1,
+ "arm": "A",
+ "tau_k": 0.4,
+ "source_run": "results/2026-11-29/ca_prior_sensitivity_v4/203639",
+ "plans": {
+  "v35": "4ad6d9e082c7c7e4fc1ffa2ad098acc789ba30b031f90a08e6ff130fe2e52b46",
+  "v4": "ebaca1ff70b7128bca9522ccf5c8230cbdbe13be49a52d9469d73285074401a6",
+  "appendix": "e09330dcb8e6c306ebdb81eb194ec864102421a0a8ac70206b7f149ee6551ebb",
+  "appendix_b": "88c15da2d0cb688d28e782b8043e563df20f41abed4dde415ef4fdc805b41b41",
+  "appendix_c": "9a0242f6469ec57df74d7d63556e0a205aece50046d38299953f26e7aebb4c97"
+ },
+ "rules": {
+  "diagnosis": {
+   "n_true_points": 32,
+   "n_realizations": 10,
+   "rho_max": 1.0,
+   "r_threshold": 0.1,
+   "note": "r_threshold は、r ≤ 0.1 を満たす割合を併記するためだけの値（診断の判定には使わない、2.2 節）"
+  },
+  "identification": {
+   "main_width": 0.5,
+   "widths": [
+    0.3,
+    0.5,
+    0.7
+   ],
+   "min_points": 16,
+   "min_usable": 5,
+   "bound_tolerance": 0.001
+  },
+  "seeds": {
+   "true_points": 20261221,
+   "diagnosis_noise": 20261222,
+   "equivalent": 20261223,
+   "power": 20261224,
+   "false_positive": 20261225,
+   "note": "すべて第 4 版で新しくした seed。開始点の seed（starts.seed = 20261129）と max_nfev は第 3.4 版と同じ（変えない）。乱数は (seed, セット, fold, 用途, 組) のローカルの Generator。"
+  },
+  "starts": {
+   "n_starts": 16,
+   "seed": 20261129
+  },
+  "fit": {
+   "ftol": 1e-08,
+   "xtol": 1e-08,
+   "gtol": 1e-06,
+   "tol_opt": 1e-06,
+   "max_nfev": 800,
+   "jac": "3-point",
+   "x_scale": "jac",
+   "continuation": {
+    "ftol": null,
+    "xtol": null,
+    "gtol": 1e-06,
+    "max_nfev": 800
+   },
+   "note": "max_nfev = 800 は、時間測定 results/2026-11-28/ca_prior_sensitivity/035535 で一次最適性の基準を満たした終点の nfev の最大（ゲートつき 391、線形 37。exp は測定の上限に達して未測定）の 2 倍を 100 の倍数に切り上げた値。全候補・継続の段に同じ値（計画 第 3.3 版 6.2.1 節）。jac・x_scale は計画に無いので設定に出した値。"
+  },
+  "regions": {
+   "note": "初期の想定領域（6.1 節の表、全 fold 共通）。log A の上限は log 1000。",
+   "linear": {
+    "a": [
+     0.001,
+     1000.0
+    ],
+    "tau_c": [
+     0.1,
+     30.0
+    ]
+   },
+   "gated": {
+    "theta_g": [
+     -2.0,
+     6.0
+    ],
+    "s_g": [
+     0.05,
+     5.0
+    ],
+    "g_g": [
+     0.001,
+     1000.0
+    ],
+    "tau_c": [
+     0.1,
+     30.0
+    ]
+   },
+   "exp": {
+    "log_a": [
+     -40.0,
+     6.907755278982137
+    ],
+    "s_e": [
+     0.05,
+     5.0
+    ],
+    "tau_c": [
+     0.1,
+     30.0
+    ]
+   }
+  }
+ },
+ "candidates": {
+  "linear": {
+   "a": {
+    "main": [
+     0.001,
+     1000.0
+    ],
+    "sensitivity": [
+     0.0001,
+     10000.0
+    ],
+    "initial": [
+     0.001,
+     1000.0
+    ],
+    "widened_by_v_range": false
+   },
+   "tau_c": {
+    "main": [
+     0.1,
+     30.0
+    ],
+    "sensitivity": [
+     0.01,
+     300.0
+    ],
+    "initial": [
+     0.1,
+     30.0
+    ],
+    "widened_by_v_range": false
+   }
+  },
+  "gated": {
+   "theta_g": {
+    "main": [
+     -2.0,
+     6.0
+    ],
+    "sensitivity": [
+     -10.0,
+     14.0
+    ],
+    "initial": [
+     -2.0,
+     6.0
+    ],
+    "widened_by_v_range": false
+   },
+   "s_g": {
+    "main": [
+     0.05,
+     5.0
+    ],
+    "sensitivity": [
+     0.005,
+     50.0
+    ],
+    "initial": [
+     0.05,
+     5.0
+    ],
+    "widened_by_v_range": false
+   },
+   "g_g": {
+    "main": [
+     0.001,
+     1000.0
+    ],
+    "sensitivity": [
+     0.0001,
+     10000.0
+    ],
+    "initial": [
+     0.001,
+     1000.0
+    ],
+    "widened_by_v_range": false
+   },
+   "tau_c": {
+    "main": [
+     0.1,
+     30.0
+    ],
+    "sensitivity": [
+     0.01,
+     300.0
+    ],
+    "initial": [
+     0.1,
+     30.0
+    ],
+    "widened_by_v_range": false
+   }
+  },
+  "exp": {
+   "log_a": {
+    "main": [
+     -40.0,
+     6.907755278982137
+    ],
+    "sensitivity": [
+     -86.90775527898214,
+     53.815510557964274
+    ],
+    "initial": [
+     -40.0,
+     6.907755278982137
+    ],
+    "widened_by_v_range": false
+   },
+   "s_e": {
+    "main": [
+     0.05,
+     5.0
+    ],
+    "sensitivity": [
+     0.005,
+     50.0
+    ],
+    "initial": [
+     0.05,
+     5.0
+    ],
+    "widened_by_v_range": false
+   },
+   "tau_c": {
+    "main": [
+     0.1,
+     30.0
+    ],
+    "sensitivity": [
+     0.01,
+     300.0
+    ],
+    "initial": [
+     0.1,
+     30.0
+    ],
+    "widened_by_v_range": false
+   }
+  }
+ }
+}

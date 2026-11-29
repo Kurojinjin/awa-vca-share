@@ -1,0 +1,12 @@
+{
+  "purpose": "Ca 計画（docs/ca_record_cv_plan.md 第 2 版）の摂動 V̂ の腕（診断）。判定・「向きが同じ」の数には入れない。2026-11-28 に固定。",
+  "base_arm": "A",
+  "frame_dt_s": 0.05,
+  "arms": [
+    {"name": "A_amp0.8", "kind": "amplitude", "factor": 0.8},
+    {"name": "A_amp1.2", "kind": "amplitude", "factor": 1.2},
+    {"name": "A_delay+0.5s", "kind": "shift", "frames": 10, "pad": "zero_at_start"},
+    {"name": "A_delay-0.5s", "kind": "shift", "frames": -10, "pad": "repeat_last_at_end"}
+  ],
+  "rule": "振幅は V̂ 全体に掛ける。時間のずらしは V̂[k] → V̂[k − frames]。遅らせる側は先頭の 10 フレームを 0（刺激前の V̂ は 0）、早める側は末尾の 10 フレームを V̂[599] で埋める。内側・外側の学習と評価の V̂ すべてに同じ摂動を掛ける。"
+}

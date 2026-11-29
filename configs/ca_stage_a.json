@@ -1,0 +1,232 @@
+{
+ "design": "Ca 計画の段階 A（docs/ca_stage_a_scope.md の範囲、2026-11-30 合意）：凍結の段（予測を作り、凍結の台帳に残す）と、採点の段（凍結の照合の後で外側評価の Ca を読む）。規則の正本は docs/ca_record_cv_plan.md 第 3.5 版、docs/ca_record_cv_plan_v4.md 第 4.0 版、付録 A〜D。凍結の段は外側評価の Ca を読まない。",
+ "plans": {
+  "v35": "docs/ca_record_cv_plan.md",
+  "v4": "docs/ca_record_cv_plan_v4.md",
+  "v4_sha256": "ebaca1ff70b7128bca9522ccf5c8230cbdbe13be49a52d9469d73285074401a6",
+  "appendix": "docs/ca_record_cv_plan_v4_appendix.md",
+  "appendix_sha256": "e09330dcb8e6c306ebdb81eb194ec864102421a0a8ac70206b7f149ee6551ebb",
+  "appendix_b": "docs/ca_record_cv_plan_v4_appendix_b.md",
+  "appendix_b_sha256": "88c15da2d0cb688d28e782b8043e563df20f41abed4dde415ef4fdc805b41b41",
+  "appendix_c": "docs/ca_record_cv_plan_v4_appendix_c.md",
+  "appendix_c_sha256": "9a0242f6469ec57df74d7d63556e0a205aece50046d38299953f26e7aebb4c97",
+  "appendix_d": "docs/ca_record_cv_plan_v4_appendix_d.md",
+  "appendix_d_sha256": "49b3da7abbc127632b18e3d477bd0d3f44e0822fbe8dfec9821b2517ac583192",
+  "note": "第 4.0 版・付録 A〜D は固定の値と違えば止まる。第 3.5 版は sha256 を記録するだけ（段階 0.5 の v4 と同じ扱い）。"
+ },
+ "recordings": "data/recordings.csv",
+ "record_cv": {
+  "folder": "data/record_cv",
+  "manifest_sha256": "b22d30e22886d67501774519758c22f6efcadc88c084a91386e8d80b1137c9e9"
+ },
+ "frozen": {
+  "fold_1_1_score_folder": "results/2026-11-23/record_cv_outer_score/104237",
+  "score_index": "results/2026-11-25/record_cv_expansion_score/115529/score_index.json",
+  "model_arms": [
+   "A",
+   "B",
+   "D1",
+   "D2"
+  ],
+  "note": "凍結 V̂ は採点フォルダの meta.json → refit_folder の frozen/predictions.npz（freeze_manifest と sha256 を照合）。段階 0.5 の v4 と同じ入力。"
+ },
+ "log10_concentrations": [
+  -9,
+  -8,
+  -7,
+  -6,
+  -5
+ ],
+ "bounds": {
+  "folder": "configs/ca_bounds_v4",
+  "manifest_sha256": "a4d979cf93c5227d31a84e5fce1e67ee6a4f37447595850725ad7bc92a16fb74",
+  "note": "manifest.json の sha256 と、manifest に載った 20 組の各 sha256 を照合する。主 = main、広げた境界 = sensitivity。"
+ },
+ "perturbation": {
+  "path": "configs/ca_perturbation_arms.json",
+  "sha256": "04bde11accb2c4494af1549018199b424f16bd144f7b090a2b12448eb62f8927"
+ },
+ "fixing": {
+  "path": "results/2026-11-29/ca_prior_sensitivity_v4/203639/fixing.csv",
+  "sha256": "7d0bc1d5a701b2aef04439b6ffe33cf1b06a0660753bd26ab0d0f6b253cdac7d",
+  "note": "段階 0.5 の fold ごとの固定（付録 D5）。fixed に載った係数を想定領域（主の境界）の中央に固定する。全係数が識別されない・識別されない係数が無い候補・fold は固定しない。"
+ },
+ "denominators": {
+  "w2_coefficient": 0.5,
+  "w3_ratio": 100.0,
+  "note": "d_c^T は record_cv_objective.denominators（V と同じ関数）。W2・W3 は警告の印だけ。"
+ },
+ "starts": {
+  "n_starts": 16,
+  "seed": 20261129
+ },
+ "fit": {
+  "ftol": 1e-08,
+  "xtol": 1e-08,
+  "gtol": 1e-06,
+  "tol_opt": 1e-06,
+  "max_nfev": 800,
+  "jac": "3-point",
+  "x_scale": "jac",
+  "continuation": {
+   "ftol": null,
+   "xtol": null,
+   "gtol": 1e-06,
+   "max_nfev": 800
+  },
+  "note": "段階 0.5（第 4.0 版）と同じ当てはめの設定（開始点 20261129、max_nfev 800、継続 1 回）。"
+ },
+ "tolerances": {
+  "boundary": 0.01,
+  "tie_relative": 0.01,
+  "note": "boundary：係数が範囲の幅の相対 1 % 以内（座標 u が 0.01 以下か 0.99 以上）のとき境界解（第 3.5 版 5.5 節）。tie_relative：σ の入れ替えで、主と入れ替えた解の学習損失の相対差（主の損失に対する）が 1 % 以内のとき「同点」と記録する（同点でも主の採用規則は変えない）。"
+ },
+ "arms": [
+  "A",
+  "B",
+  "D1",
+  "D2",
+  "obs_mean",
+  "obs_records",
+  "A_amp0.8",
+  "A_amp1.2",
+  "A_delay+0.5s",
+  "A_delay-0.5s"
+ ],
+ "rows": {
+  "main": {
+   "tau_k": 0.4,
+   "bounds": "main",
+   "free_coefficients": "all",
+   "candidates": [
+    "direct",
+    "linear",
+    "gated",
+    "exp",
+    "linear_relu"
+   ]
+  },
+  "tau_k_0.2": {
+   "tau_k": 0.2,
+   "bounds": "main",
+   "free_coefficients": "all",
+   "candidates": [
+    "direct",
+    "linear",
+    "gated",
+    "exp",
+    "linear_relu"
+   ]
+  },
+  "tau_k_0.8": {
+   "tau_k": 0.8,
+   "bounds": "main",
+   "free_coefficients": "all",
+   "candidates": [
+    "direct",
+    "linear",
+    "gated",
+    "exp",
+    "linear_relu"
+   ]
+  },
+  "wide_bounds": {
+   "tau_k": 0.4,
+   "bounds": "sensitivity",
+   "free_coefficients": "all",
+   "candidates": [
+    "linear",
+    "gated",
+    "exp",
+    "linear_relu"
+   ]
+  },
+  "fixed": {
+   "tau_k": 0.4,
+   "bounds": "main",
+   "free_coefficients": "not_fixed_by_table",
+   "candidates": [
+    "linear",
+    "gated",
+    "exp"
+   ]
+  }
+ },
+ "sigma_swap": {
+  "source_row": "main",
+  "candidates": [
+   "gated",
+   "exp"
+  ]
+ },
+ "pairs": {
+  "classified": [
+   [
+    "direct",
+    "gated"
+   ]
+  ],
+  "numbers_only": [
+   [
+    "direct",
+    "linear"
+   ],
+   [
+    "linear",
+    "gated"
+   ],
+   [
+    "direct",
+    "exp"
+   ],
+   [
+    "linear",
+    "exp"
+   ],
+   [
+    "gated",
+    "exp"
+   ],
+   [
+    "direct",
+    "linear_relu"
+   ],
+   [
+    "linear",
+    "linear_relu"
+   ],
+   [
+    "gated",
+    "linear_relu"
+   ]
+  ],
+  "note": "分類（第 3.5 版 8.1 節）は直接 − ゲートつきの対だけに当てる（付録 D2）。他の対は ΔJ_Ca = J_前者 − J_後者 の数値だけ。"
+ },
+ "processes": 4,
+ "time_guard": {
+  "after_folds": 4,
+  "max_hours": 10,
+  "note": "最初の 4 fold が終わった時点の、この実行の全体の見込みが 10 時間を超えたら止める（段階 0.5 と同じ）。"
+ },
+ "timing": {
+  "limit_seconds": 300,
+  "condition3_hours": 30,
+  "standard_arm": "A",
+  "records_arm": "obs_records",
+  "note": "standard_arm・records_arm：当てはめの時間を測る腕（観測 V（各記録）は予測が記録数に比例して重いので別に測る）。時間測定は 1 fold・5 分以内。条件 3（4 並列で 30 時間超なら開かない）を実測で判定し直す（付録 D6）。内側 V̂ の学び直しの分は含めない（実装しない）。"
+ },
+ "exclusions": [
+  {
+   "row": "wide_bounds",
+   "arm": "obs_records",
+   "candidate": "exp",
+   "reason": "exp の指数が倍精度の上限を超えうる（境界の中での log A + V/s_e の最大：各記録の V′ の最大約 5.9 で約 1237 > 709.78、学習・評価とも）。利用者の決定 2026-11-30、計画からの逸脱として記録"
+  },
+  {
+   "row": "wide_bounds",
+   "arm": "obs_mean",
+   "candidate": "exp",
+   "reason": "exp の指数が倍精度の上限を超えうる（境界の中での log A + V/s_e の最大：外側評価の V′ の濃度別平均の最大 3.65 で約 784 > 709.78、20 fold 中 7 fold の評価側。学習側は最大 648）。規則で溢れうると判定した組は全 fold で当てない（利用者の決定 2026-11-30）。計画からの逸脱として記録"
+  }
+ ]
+}
