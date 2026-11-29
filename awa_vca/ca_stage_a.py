@@ -21,7 +21,7 @@ from awa_vca import record_cv_objective as ro
 from awa_vca import record_cv_scoring as rs
 from awa_vca import train
 
-MODEL_ARMS = ("A", "B", "D1", "D2")
+MODEL_ARMS = ("A", "B", "C", "D1", "D2")
 BASE_MODEL = dict(linear="linear", linear_relu="linear", gated="gated", exp="exp")
 SIGMA = dict(gated="s_g", exp="s_e")
 ZERO, TRAIN_MEAN = "reference:zero", "reference:train_mean"
@@ -29,7 +29,7 @@ MET, UNMET = "基準を満たした", "未達のみ"
 
 
 def key_of(row: str, arm: str, candidate: str) -> str:
-    """予測の名前。直接 Ca は上流の腕（A・B・D1・D2）だけに持つ（観測 V・摂動の腕は A と共有）。"""
+    """予測の名前。直接 Ca は上流の腕（A・B・C・D1・D2）だけに持つ（観測 V・摂動の腕は A と共有）。"""
     return f"{row}:{arm}:{candidate}"
 
 
@@ -206,7 +206,7 @@ def direct_unit(z_states: dict, records: np.ndarray, log10_c: np.ndarray, inner:
 
 
 def direct_step(ctx: dict, row: str, arm: str) -> dict:
-    """上流の腕 arm（A・B・D1・D2）の直接 Ca。観測 V・摂動の腕は、この腕 A の予測を共有する。"""
+    """上流の腕 arm（A・B・C・D1・D2。C は C 自身の上流の状態 x、付録 E）の直接 Ca。観測 V・摂動の腕は、この腕 A の予測を共有する。"""
     fold, config = ctx["fold"], ctx["config"]
     tau_k = config["rows"][row]["tau_k"]
     started = time.perf_counter()
@@ -277,7 +277,7 @@ def fold_context(fold: dict, config: dict, perturbations: list, fixing: dict) ->
 
 
 def units(config: dict) -> list:
-    """処理する (行, 腕, 候補) の順。直接 Ca は上流の腕（A・B・D1・D2）だけ。設定の exclusions に載った組は除く（計画からの逸脱として記録）。"""
+    """処理する (行, 腕, 候補) の順。直接 Ca は上流の腕（A・B・C・D1・D2）だけ。設定の exclusions に載った組は除く（計画からの逸脱として記録）。"""
     excluded = {(e["row"], e["arm"], e["candidate"]) for e in config["exclusions"]}
     return [(row, arm, candidate) for row, spec in config["rows"].items() for arm in config["arms"] for candidate in spec["candidates"]
             if (candidate != "direct" or arm in MODEL_ARMS) and (row, arm, candidate) not in excluded]

@@ -12,7 +12,9 @@
   "appendix_c_sha256": "9a0242f6469ec57df74d7d63556e0a205aece50046d38299953f26e7aebb4c97",
   "appendix_d": "docs/ca_record_cv_plan_v4_appendix_d.md",
   "appendix_d_sha256": "49b3da7abbc127632b18e3d477bd0d3f44e0822fbe8dfec9821b2517ac583192",
-  "note": "第 4.0 版・付録 A〜D は固定の値と違えば止まる。第 3.5 版は sha256 を記録するだけ（段階 0.5 の v4 と同じ扱い）。"
+  "note": "第 4.0 版・付録 A〜E は固定の値と違えば止まる。第 3.5 版は sha256 を記録するだけ（段階 0.5 の v4 と同じ扱い）。",
+  "appendix_e": "docs/ca_record_cv_plan_v4_appendix_e.md",
+  "appendix_e_sha256": "19208644bba42248da0d581fb4826729776ff8c1beb8100a2b20b4d94c26577c"
  },
  "recordings": "data/recordings.csv",
  "record_cv": {
@@ -25,6 +27,7 @@
   "model_arms": [
    "A",
    "B",
+   "C",
    "D1",
    "D2"
   ],
@@ -84,6 +87,7 @@
  "arms": [
   "A",
   "B",
+  "C",
   "D1",
   "D2",
   "obs_mean",
@@ -218,15 +222,73 @@
  "exclusions": [
   {
    "row": "wide_bounds",
-   "arm": "obs_records",
+   "arm": "A",
    "candidate": "exp",
-   "reason": "exp の指数が倍精度の上限を超えうる（境界の中での log A + V/s_e の最大：各記録の V′ の最大約 5.9 で約 1237 > 709.78、学習・評価とも）。利用者の決定 2026-11-30、計画からの逸脱として記録"
+   "reason": "付録 E の (a)：広げた境界 × exp は全腕・全 fold で当てない（境界の中での指数の最大が限界 300 を超えうる）"
+  },
+  {
+   "row": "wide_bounds",
+   "arm": "B",
+   "candidate": "exp",
+   "reason": "付録 E の (a)：広げた境界 × exp は全腕・全 fold で当てない（境界の中での指数の最大が限界 300 を超えうる）"
+  },
+  {
+   "row": "wide_bounds",
+   "arm": "C",
+   "candidate": "exp",
+   "reason": "付録 E の (a)：広げた境界 × exp は全腕・全 fold で当てない（境界の中での指数の最大が限界 300 を超えうる）"
+  },
+  {
+   "row": "wide_bounds",
+   "arm": "D1",
+   "candidate": "exp",
+   "reason": "付録 E の (a)：広げた境界 × exp は全腕・全 fold で当てない（境界の中での指数の最大が限界 300 を超えうる）"
+  },
+  {
+   "row": "wide_bounds",
+   "arm": "D2",
+   "candidate": "exp",
+   "reason": "付録 E の (a)：広げた境界 × exp は全腕・全 fold で当てない（境界の中での指数の最大が限界 300 を超えうる）"
   },
   {
    "row": "wide_bounds",
    "arm": "obs_mean",
    "candidate": "exp",
-   "reason": "exp の指数が倍精度の上限を超えうる（境界の中での log A + V/s_e の最大：外側評価の V′ の濃度別平均の最大 3.65 で約 784 > 709.78、20 fold 中 7 fold の評価側。学習側は最大 648）。規則で溢れうると判定した組は全 fold で当てない（利用者の決定 2026-11-30）。計画からの逸脱として記録"
+   "reason": "付録 E の (a)：広げた境界 × exp は全腕・全 fold で当てない（境界の中での指数の最大が限界 300 を超えうる）"
+  },
+  {
+   "row": "wide_bounds",
+   "arm": "obs_records",
+   "candidate": "exp",
+   "reason": "付録 E の (a)：広げた境界 × exp は全腕・全 fold で当てない（境界の中での指数の最大が限界 300 を超えうる）"
+  },
+  {
+   "row": "wide_bounds",
+   "arm": "A_amp0.8",
+   "candidate": "exp",
+   "reason": "付録 E の (a)：広げた境界 × exp は全腕・全 fold で当てない（境界の中での指数の最大が限界 300 を超えうる）"
+  },
+  {
+   "row": "wide_bounds",
+   "arm": "A_amp1.2",
+   "candidate": "exp",
+   "reason": "付録 E の (a)：広げた境界 × exp は全腕・全 fold で当てない（境界の中での指数の最大が限界 300 を超えうる）"
+  },
+  {
+   "row": "wide_bounds",
+   "arm": "A_delay+0.5s",
+   "candidate": "exp",
+   "reason": "付録 E の (a)：広げた境界 × exp は全腕・全 fold で当てない（境界の中での指数の最大が限界 300 を超えうる）"
+  },
+  {
+   "row": "wide_bounds",
+   "arm": "A_delay-0.5s",
+   "candidate": "exp",
+   "reason": "付録 E の (a)：広げた境界 × exp は全腕・全 fold で当てない（境界の中での指数の最大が限界 300 を超えうる）"
   }
- ]
+ ],
+ "exp_overflow": {
+  "limit": 300.0,
+  "note": "付録 E：exp の指数 log A + V/s_e の境界の中での最大の限界。log(float max) ≈ 709.78 の半分 354.9 は二乗で溢れない限界だが、trf の中に二乗を超える経路が無いことを確かめきれないので 300 にした（利用者の指示）。主の境界での最大は約 125。"
+ }
 }

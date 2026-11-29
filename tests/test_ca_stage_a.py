@@ -65,7 +65,7 @@ def stage_fold(seed: int = 1, outer_fold: int = 1) -> dict:
     """read_fold_inputs の返り値と同じ形の合成の fold（小さい上流 P = 6）。境界は本番の fold 1-1 の設定ファイル（読むだけ）。"""
     base = base_fold(seed, outer_fold)
     v, rng = synthetic_voltage(), np.random.default_rng(seed + 100)
-    v_hat = {"A": v, "B": 1.2 * v, "D1": 0.9 * v, "D2": 1.1 * v}
+    v_hat = {"A": v, "B": 1.2 * v, "C": 1.05 * v, "D1": 0.9 * v, "D2": 1.1 * v}
     states = {arm: dict(x=rct.single_states(3 + i, 6, 0.5, 0.9, 0.2, 0.1, CONCENTRATIONS), state_sha256="s", phi=dict(h=i), betas=base["betas"]) for i, arm in enumerate(v_hat)}
     log10_c = base["log10_c"]
     train_v = np.array([v[CONCENTRATIONS.index(int(c))] for c in log10_c]) + 0.05 * rng.standard_normal((48, 600))
@@ -113,12 +113,12 @@ def tiny():
 def test_plan_sha_mismatch_stops_the_run(tmp_path):
     config = script.load_config(CONFIG_PATH)
     record = inp.plan_record(config)
-    assert set(record) == {"v35", "v4", "appendix", "appendix_b", "appendix_c", "appendix_d"}
+    assert set(record) == {"v35", "v4", "appendix", "appendix_b", "appendix_c", "appendix_d", "appendix_e"}
     assert record["appendix_d"]["sha256"] == "49b3da7abbc127632b18e3d477bd0d3f44e0822fbe8dfec9821b2517ac583192"
     assert record["v4"]["sha256"] == "ebaca1ff70b7128bca9522ccf5c8230cbdbe13be49a52d9469d73285074401a6"
     altered = tmp_path / "plan.md"
     altered.write_text("変えた計画書")
-    for name in ("v4", "appendix", "appendix_b", "appendix_c", "appendix_d"):
+    for name in ("v4", "appendix", "appendix_b", "appendix_c", "appendix_d", "appendix_e"):
         wrong = copy.deepcopy(config)
         wrong["plans"][name] = str(altered)
         with pytest.raises(ValueError, match="固定の値と違う"):
@@ -291,7 +291,7 @@ def test_perturbations_follow_the_fixed_rules():
     config = script.load_config(CONFIG_PATH)
     v = synthetic_voltage()
     arms = {spec["name"]: inp.perturb(v, spec) for spec in inp.load_perturbations(config)}
-    assert list(arms) == config["arms"][6:]
+    assert list(arms) == config["arms"][7:]
     np.testing.assert_allclose(arms["A_amp0.8"], 0.8 * v)
     np.testing.assert_allclose(arms["A_amp1.2"], 1.2 * v)
     np.testing.assert_array_equal(arms["A_delay+0.5s"][:, :10], 0.0)
@@ -307,7 +307,7 @@ def test_arm_inputs_follow_the_scope_table():
     fold = stage_fold()
     arms = sa.arm_inputs(fold, inp.load_perturbations(config), config["arms"], CONCENTRATIONS)
     assert list(arms) == config["arms"]
-    for name in ("A", "B", "D1", "D2"):
+    for name in ("A", "B", "C", "D1", "D2"):
         assert arms[name]["train"] is arms[name]["evaluation"] and arms[name]["upstream"] == name and arms[name]["groups"] is None
     assert arms["obs_mean"]["train"].shape == (5, 600) and arms["obs_mean"]["upstream"] == "A"
     np.testing.assert_array_equal(arms["obs_mean"]["evaluation"], fold["observed"]["evaluation_mean"])
@@ -383,7 +383,7 @@ def test_tiny_fold_produces_the_planned_units_and_tables(tiny):
     direct_fits = fits[fits.candidate == "direct"]
     assert {"beta", "beta_index", "at_grid_end", "trace", "inner_j"} <= set(direct_fits.columns) and direct_fits.trace.notna().all()
     assert set(t["denominators"].scope) == {"outer", "inner1", "inner2", "inner3"}
-    assert set(t["arm_differences"].arm) == {"B", "D1", "D2"} and set(t["perturbation_size"].arm) == {"A_amp0.8"} and set(t["voltage_error"].arm) == {"A", "B", "D1", "D2"}
+    assert set(t["arm_differences"].arm) == {"B", "C", "D1", "D2"} and set(t["perturbation_size"].arm) == {"A_amp0.8"} and set(t["voltage_error"].arm) == {"A", "B", "C", "D1", "D2"}
     assert {"fraction"} <= set(t["voltage_negative"].columns) and {"frac_negative_window", "min_window", "max_abs_pre_stimulus"} <= set(t["prediction_summary"].columns)
     obs_pre = t["prediction_summary"].query("row == 'main' and arm == 'obs_mean'").max_abs_pre_stimulus
     assert (obs_pre > 0).any()                                                                       # 観測 V の腕は刺激前の V′ が揺れる
@@ -464,7 +464,7 @@ def test_timing_steps_cover_every_unit_kind_and_the_projection_is_a_formula(tiny
         function()
         measured.append(name)
     assert measured[:3] == ["context", "description", "direct"]
-    assert {n for n in measured[3:]} == {f"{b}:{k}:{c}" for b in ("main", "sensitivity") for k in ("standard", "records") for c in ("linear", "linear_relu", "gated", "exp")} - {"sensitivity:records:exp"}
+    assert {n for n in measured[3:]} == {f"{b}:{k}:{c}" for b in ("main", "sensitivity") for k in ("standard", "records") for c in ("linear", "linear_relu", "gated", "exp")} - {"sensitivity:standard:exp", "sensitivity:records:exp"}
     seconds = {"load": 1.0, "context": 2.0, "description": 3.0, "direct": 5.0, **{n: 10.0 for n in measured[3:]}}
     fractions = dict(linear=0.0, gated=1.0, exp=0.5)
     n_direct = len([u for u in sa.units(config) if u[2] == "direct"])
@@ -500,7 +500,7 @@ def test_run_timing_writes_units_a_projection_and_the_condition_3_verdict(monkey
     config = small_config()
     script.run_timing(config, CONFIG_PATH, "1-1", 300.0)
     units = pd.read_csv(out / "units.csv")
-    assert units.unit.iloc[0] == "load" and {"context", "description", "direct", "main:records:exp", "sensitivity:standard:exp"} <= set(units.unit) and "sensitivity:records:exp" not in set(units.unit)
+    assert units.unit.iloc[0] == "load" and {"context", "description", "direct", "main:records:exp", "sensitivity:standard:gated"} <= set(units.unit) and not {"sensitivity:standard:exp", "sensitivity:records:exp"} & set(units.unit)
     timing = json.load(open(out / "timing.json"))
     assert not timing["limit_reached"] and timing["projection"]["wall_hours"] > 0 and timing["projection"]["processes"] == 4 and timing["projection"]["condition3_hours"] == 30
     report = open(out / "REPORT.md").read()
@@ -516,14 +516,14 @@ def test_run_timing_keeps_the_measured_units_when_a_unit_fails(monkeypatch, tmp_
     original = sa.nonlinear_step
 
     def failing(ctx, row, arm, candidate, done):
-        if row == "wide_bounds" and arm == "A" and candidate == "exp":
+        if row == "wide_bounds" and arm == "A" and candidate == "gated":
             raise ValueError("exp が有限でない")
         return original(ctx, row, arm, candidate, done)
 
     monkeypatch.setattr(sa, "nonlinear_step", failing)
     with pytest.raises(ValueError, match="exp が有限でない"):                                       # 例外は止めずに上げる
         script.run_timing(small_config(), CONFIG_PATH, "1-1", 300.0)
-    assert {"main:records:exp", "sensitivity:standard:gated"} <= set(pd.read_csv(out / "units.csv").unit)
+    assert {"main:records:exp", "sensitivity:standard:linear_relu"} <= set(pd.read_csv(out / "units.csv").unit)
 
 
 # ---------------------------------------------------------------- 凍結の台帳と採点の段
@@ -714,9 +714,9 @@ def test_agreement_categories_follow_section_8_2():
     def result(label, mean, n_front, n_back):
         return dict(label=label, mean_delta=mean, n_front=n_front, n_back=n_back)
     strong = {arm: result(cps.FRONT_LOWER, -0.1, 18, 2) for arm in sc.MODEL_ARMS}
-    assert sc.agreement(strong)["category"] == sc.STRONG and sc.agreement(strong)["n_directional"] == 4
+    assert sc.agreement(strong)["category"] == sc.STRONG and sc.agreement(strong)["n_directional"] == 5
     same = dict(strong, B=result(cps.NO_DIRECTION, -0.01, 12, 8))
-    assert sc.agreement(same)["category"] == sc.SAME and sc.agreement(same)["n_directional"] == 3          # 各腕が「向きなし」でも当たりうる
+    assert sc.agreement(same)["category"] == sc.SAME and sc.agreement(same)["n_directional"] == 4          # 各腕が「向きなし」でも当たりうる
     no_majority = dict(strong, D1=result(cps.NO_DIRECTION, -0.01, 10, 10))
     assert sc.agreement(no_majority)["category"] == sc.DIVERGENT                                                # 多数側なしの腕がある
     opposite = dict(strong, D2=result(cps.BACK_LOWER, 0.1, 2, 18))
@@ -814,44 +814,52 @@ def test_record_arm_evaluation_averages_the_per_record_predictions():
 
 
 def test_excluded_unit_is_not_run_and_is_recorded_as_a_deviation():
-    """exp × 広げた境界 × 観測 V（各記録）だけを除き（利用者の決定 2026-11-30）、逸脱として run_info に残す。"""
+    """付録 E の (a)：広げた境界 × exp は、全腕・全 fold で当てない。逸脱（腕 C の追加・E を入れていないことを含む）を run_info に残す。"""
     config = script.load_config(CONFIG_PATH)
     units = sa.units(config)
-    assert ("wide_bounds", "obs_records", "exp") not in units
-    assert ("wide_bounds", "obs_records", "linear") in units and ("main", "obs_records", "exp") in units and ("wide_bounds", "A", "exp") in units
-    assert [(e["row"], e["arm"], e["candidate"]) for e in config["exclusions"]] == [("wide_bounds", "obs_records", "exp"), ("wide_bounds", "obs_mean", "exp")]
-    assert ("wide_bounds", "obs_mean", "exp") not in units and ("wide_bounds", "obs_mean", "gated") in units
+    assert not [u for u in units if u[0] == "wide_bounds" and u[2] == "exp"]
+    assert ("wide_bounds", "obs_records", "linear") in units and ("main", "obs_records", "exp") in units and ("main", "C", "exp") in units and ("wide_bounds", "C", "gated") in units
+    assert {(e["row"], e["candidate"]) for e in config["exclusions"]} == {("wide_bounds", "exp")} and [e["arm"] for e in config["exclusions"]] == config["arms"]
+    assert config["exp_overflow"]["limit"] == 300.0
     items = [d["item"] for d in script.DEVIATIONS]
-    assert any("exclusions" in i for i in items) and any("各記録の V′ で予測" in i for i in items) and "内側 V̂" in items[0]
+    assert "内側 V̂" in items[0] and any("C を感度として足した" in i and "E は入れていない" in i for i in items)
+    assert any("全腕・全 fold で当てない" in i for i in items) and any("各記録の V′ で予測" in i for i in items)
 
+
+def test_arm_c_is_a_model_arm_with_its_own_upstream():
+    """腕 C は感度のモデルの腕で、直接 Ca は C 自身の上流（source_arm が C）を使う（付録 E1 の (i)）。"""
+    config = script.load_config(CONFIG_PATH)
+    assert config["frozen"]["model_arms"] == ["A", "B", "C", "D1", "D2"] and "C" in config["arms"]
+    assert "C" in sa.MODEL_ARMS and "C" in sc.MODEL_ARMS and sc.source_arm("C", "direct") == "C"
+    assert ("main", "C", "direct") in sa.units(config)
+    assert "E" not in config["arms"] and "E" not in config["frozen"]["model_arms"]
 
 def test_timing_does_not_measure_the_excluded_unit():
     config = script.load_config(CONFIG_PATH)
     names = [name for name, _ in script.timing_steps({}, config, {}, [], {})]
-    assert "sensitivity:records:exp" not in names and "sensitivity:standard:exp" in names and "main:records:exp" in names
+    assert not {"sensitivity:records:exp", "sensitivity:standard:exp"} & set(names) and "main:records:exp" in names and "sensitivity:standard:gated" in names
 
 
 def test_exp_exponent_rule_and_unexcluded_overflow_stops():
-    """exp の指数の溢れの点検（利用者の指示 2026-11-30）：規則は log A の上限 + V の最大 / s_e（V > 0 なら下限）。exclusions に無い溢れがあれば止める。"""
+    """exp の指数の溢れの点検（付録 E2）：規則は log A の上限 + V の最大 / s_e（V > 0 なら下限）。限界（300）を超えうる組が exclusions に無ければ止める。"""
     assert script.exp_exponent_max(np.array([-1.0, 5.9]), [-86.9, 53.8], [0.005, 50.0]) == pytest.approx(53.8 + 5.9 / 0.005)
     assert script.exp_exponent_max(np.array([-2.0, -1.0]), [-40.0, 6.9], [0.05, 5.0]) == pytest.approx(6.9 - 1.0 / 5.0)
     table = pd.DataFrame([dict(split_set=1, outer_fold=1, row="wide_bounds", arm="obs_records", input="train", bounds="sensitivity", v_max=5.9, exponent_max=1233.0,
                                overflow=True, excluded=True),
                           dict(split_set=1, outer_fold=1, row="main", arm="A", input="train", bounds="main", v_max=2.0, exponent_max=47.0, overflow=False, excluded=False)])
-    summary = script.exp_overflow_summary(table)
-    assert summary["n_checked"] == 2 and summary["n_overflow"] == 1 and summary["overflow"][0]["arm"] == "obs_records"
+    summary = script.exp_overflow_summary(table, 300.0)
+    assert summary["n_checked"] == 2 and summary["n_overflow"] == 1 and summary["overflow"][0]["arm"] == "obs_records" and summary["limit"] == 300.0
     with pytest.raises(ValueError, match="exclusions に無い"):
-        script.exp_overflow_summary(table.assign(excluded=False))
+        script.exp_overflow_summary(table.assign(excluded=False), 300.0)
 
 
 def test_relative_delta_is_display_only():
     """ΔJ の相対の大きさは表示だけ：分類の結果は ΔJ と分割セットだけから決まり（cps.classify_direction）、相対の大きさの分母を変えても変わらない。"""
     rng = np.random.default_rng(3)
     delta = rng.standard_normal(20) - 0.5
-    sets = sc.split_sets()
-    base = cps.classify_direction(delta, sets)
-    table = pd.DataFrame([dict(split_set=s, outer_fold=f, row="main", arm="A", candidate=c, j=(1.0 + d if c == "direct" else 1.0) * scale)
-                          for scale in (1.0,) for (s, f), d in zip(sc.FOLDS, delta) for c in ("direct", "gated")])
+    base = cps.classify_direction(delta, sc.split_sets())
+    table = pd.DataFrame([dict(split_set=s, outer_fold=f, row="main", arm="A", candidate=c, j=(1.0 + d if c == "direct" else 1.0))
+                          for (s, f), d in zip(sc.FOLDS, delta) for c in ("direct", "gated")])
     config = script.load_config(CONFIG_PATH)
     out = sc.classify_arm_set(table, config, "main", ["A"], ["direct", "gated"], "j")["A"]
     assert out["label"] == base["label"] and out["n_front"] == base["n_front"]

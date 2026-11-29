@@ -22,7 +22,7 @@ from awa_vca import record_cv_scoring as rs
 from awa_vca import record_cv_tasks as rct
 
 FOLDS = [(s, f) for s in range(1, 6) for f in range(1, 5)]
-FIXED_PLANS = ("v4", "appendix", "appendix_b", "appendix_c", "appendix_d")
+FIXED_PLANS = ("v4", "appendix", "appendix_b", "appendix_c", "appendix_d", "appendix_e")
 TWO_STAGE_ARM = "B"
 
 
@@ -36,7 +36,7 @@ def check_sha256(path: str, expected: str) -> str:
 
 
 def plan_record(config: dict) -> dict:
-    """計画書の sha256 の記録 {名前: dict(path, sha256)}。第 4.0 版と付録 A〜D が設定の値と違えば止める（第 3.5 版は記録するだけ）。"""
+    """計画書の sha256 の記録 {名前: dict(path, sha256)}。第 4.0 版と付録 A〜E が設定の値と違えば止める（第 3.5 版は記録するだけ）。"""
     plans = config["plans"]
     record = {name: dict(path=plans[name], sha256=data.file_sha256(plans[name])) for name in ("v35",) + FIXED_PLANS}
     for name in FIXED_PLANS:

@@ -2,7 +2,7 @@
 
 全 20 fold について、外側学習 48 の Ca だけで各候補（直接 Ca・線形・ゲートつき・exp・線形の整流版）を学習し、外側評価の記録に対する予測を作って、
 凍結の台帳（予測ファイルごとの sha256、その一覧の sha256、採点スクリプトの sha256）に残す。外側評価の Ca は読まない（採点の段 ca_stage_a_score.py が、台帳の照合の後で読む）。
-腕（Ca に渡す V）：モデル V の A（主）・B・D1・D2、観測 V（濃度別平均・各記録）、V̂_A への摂動 4 通り。
+腕（Ca に渡す V）：モデル V の A（主）・B・C・D1・D2（C は付録 E）、観測 V（濃度別平均・各記録）、V̂_A への摂動 4 通り。
 行（同じ腕・候補の変種）：主（τ_K = 0.4 s）、τ_K = 0.2 s・0.8 s、広げた境界、係数の固定（段階 0.5 の fixing.csv）、σ の下限解と内部解の入れ替え。
 計画からの逸脱：内側 V̂ の学び直しと、その感度は実装しない（利用者の決定。理由は DEVIATION、run_info.json と REPORT.md に記録）。
 使い方：
@@ -49,15 +49,20 @@ DEVIATION = dict(
     limit="上流の点 h と D の動態が、外側学習 48 の V で選ばれていること（内側の検証記録の V の情報が残る。Ca は入らない）",
     cost="計算量の見積もりから、内側 V̂ の分（D1・D2 の読み出しの学び直しなど）を外す")
 EXCLUSION_DEVIATION = dict(
-    item="exp × 広げた境界（wide_bounds）× 観測 V（各記録・濃度別平均）の 2 組は、全 fold で当てない（設定の exclusions。利用者の決定 2026-11-30）",
-    reason="規則（境界の中での指数 log A + V/s_e の最大が log(float max) ≈ 709.78 を超えるか）で、全組を点検して溢れうると判定した組。"
-           "観測 V（各記録）は約 1237（V′ の最大約 5.9）、観測 V（濃度別平均）は 20 fold 中 7 fold の評価側で最大約 784（V′ の最大 3.65）。点検の結果は run_info の exp_overflow_check と exp_overflow_check.csv。境界も他の組も変えない",
-    limit="exp は感度の候補、広げた境界は感度の行、観測 V は診断の腕なので、主の分類・判定には影響しない。この 2 組の ΔJ は表に出ない")
+    item="exp × 広げた境界（wide_bounds）の行は、全腕・全 fold で当てない（設定の exclusions。利用者の決定 2026-11-30、付録 E の (a)）",
+    reason="凍結の段 035128 が、fold 2-1 × 広げた境界 × 振幅 × 1.2 × exp の当てはめで、trf のヤコビ行列の非有限値で止まった（流入の指数の最大 577 は log(float max) 709.78 より小さかった）。"
+           "trf の中の積（J の列のノルム、Jᵀf、JᵀJ、½‖f‖²）で、指数の 2 倍を超える経路が無いことを確かめきれないので、境界の中での指数の最大の限界を 300 とし（付録 E）、"
+           "これを超えうる広げた境界の exp（全腕で 403〜1237）を当てない。主の境界での最大は約 125",
+    limit="exp は感度の候補、広げた境界は感度の行なので、主の分類・判定には影響しない。広げた境界の exp の ΔJ は表に出ない")
 OBS_RECORDS_DEVIATION = dict(
     item="観測 V（各記録）の腕の外側評価の予測は、外側評価の各記録の V′ で予測し、濃度ごとに記録で平均する（第 3.5 版 4 節の表の評価「同上」＝濃度別平均の V′ からの逸脱。利用者の決定 2026-11-30）",
     reason="学習と同じ作り方（予測の平均）にするため。候補は非線形なので、平均の V′ の予測と、予測の平均は一致しない",
     limit="診断の感度の腕で、判定には使わない")
-DEVIATIONS = [DEVIATION, EXCLUSION_DEVIATION, OBS_RECORDS_DEVIATION]
+ARM_C_DEVIATION = dict(
+    item="モデル V の腕に C を感度として足した（第 3.5 版の A・B・D1・D2 からの変更。利用者の決定 2026-11-30、付録 E）。直接 Ca の上流は C 自身の上流の状態 x。E は入れていない（理由は計画書に記載なし）",
+    reason="C は、2026-11-27 に利用者が挙げた「図の主モデルに最も近い V（明示の電位を持つ C・D1・D2）」の一つ。外側評価の Ca を読む前の変更",
+    limit="検出力は腕 A でだけ確かめた。8.2 節の一致は 5 腕で判定するので、4 腕のときより定義上当たりにくい。境界は変わらない（C の V̂ の窓 W の範囲 −0.807〜2.201 は [−2, 6] の内側）")
+DEVIATIONS = [DEVIATION, ARM_C_DEVIATION, EXCLUSION_DEVIATION, OBS_RECORDS_DEVIATION]
 
 
 # ================================================================ 設定・実行の記録
@@ -108,7 +113,7 @@ def run_fold(task: tuple) -> dict:
 
 # ================================================================ 始める前の検査
 def precheck_frozen(config: dict, tasks: list) -> pd.DataFrame:
-    """全 20 fold：凍結 V̂（A・B・D1・D2）を freeze_manifest と照合し、直接 Ca の上流の状態の sha256 を記録と照合する。境界 20 組の sha256 も確かめる。違えば止める。"""
+    """全 20 fold：凍結 V̂（A・B・C・D1・D2）を freeze_manifest と照合し、直接 Ca の上流の状態の sha256 を記録と照合する。境界 20 組の sha256 も確かめる。違えば止める。"""
     concentrations, rows = config["log10_concentrations"], []
     for _, s, f, folder in tasks:
         inp.load_bounds(config, s, f)
@@ -120,7 +125,7 @@ def precheck_frozen(config: dict, tasks: list) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
-LOG_FLOAT_MAX = float(np.log(np.finfo(float).max))     # ≈ 709.78：exp の指数がこれを超えると倍精度で溢れる
+LOG_FLOAT_MAX = float(np.log(np.finfo(float).max))     # ≈ 709.78：exp の指数がこれを超えると倍精度で溢れる（参考に記録する）
 
 
 def exp_exponent_max(v: np.ndarray, log_a: list, s_e: list) -> float:
@@ -131,7 +136,7 @@ def exp_exponent_max(v: np.ndarray, log_a: list, s_e: list) -> float:
 
 def exp_overflow_rows(config: dict, tasks: list) -> pd.DataFrame:
     """全 20 fold × exp を当てる行 × 腕 × 入力（学習・評価）について、exp の指数の境界の中での最大値を規則で点検する（利用者の指示 2026-11-30）。
-    列：fold、行、腕、入力、境界の種類、V の最大、指数の最大、溢れる（> LOG_FLOAT_MAX）、設定の exclusions に載っているか。"""
+    列：fold、行、腕、入力、境界の種類、V の最大、指数の最大、溢れうる（> 設定の exp_overflow.limit、付録 E）、設定の exclusions に載っているか。"""
     pairs = rd.pair_table(config["recordings"])
     splits = rd.load_splits(os.path.join(config["record_cv"]["folder"], "splits.csv"))
     perturbations, concentrations = inp.load_perturbations(config), config["log10_concentrations"]
@@ -148,11 +153,11 @@ def exp_overflow_rows(config: dict, tasks: list) -> pd.DataFrame:
                 for name in ("train", "evaluation"):
                     exponent = exp_exponent_max(inputs[name], bounds["log_a"], bounds["s_e"])
                     rows.append(dict(split_set=split_set, outer_fold=outer_fold, row=row, arm=arm, input=name, bounds=spec["bounds"], v_max=float(np.max(inputs[name])),
-                                     exponent_max=exponent, overflow=exponent > LOG_FLOAT_MAX, excluded=(row, arm, "exp") in excluded))
+                                     exponent_max=exponent, overflow=exponent > config["exp_overflow"]["limit"], excluded=(row, arm, "exp") in excluded))
     return pd.DataFrame(rows)
 
 
-def exp_overflow_summary(table: pd.DataFrame) -> dict:
+def exp_overflow_summary(table: pd.DataFrame, limit: float) -> dict:
     """run_info に残す点検の要約。溢れる組が exclusions に無ければ止める。"""
     hits = table[table.overflow]
     not_excluded = hits[~hits.excluded]
@@ -161,7 +166,7 @@ def exp_overflow_summary(table: pd.DataFrame) -> dict:
     combos = (hits.assign(fold=hits.split_set.astype(str) + "-" + hits.outer_fold.astype(str))
               .groupby(["row", "arm"]).agg(n_folds=("fold", "nunique"), n_rows=("fold", "size"), inputs=("input", lambda x: ",".join(sorted(set(x)))),
                                            exponent_max=("exponent_max", "max")).reset_index())
-    return dict(rule=f"指数 log A + V/s_e の境界の中での最大値 > log(float max) = {LOG_FLOAT_MAX:.2f}（exp を当てる全 fold × 行 × 腕 × 学習・評価の入力）",
+    return dict(rule=f"指数 log A + V/s_e の境界の中での最大値 > {limit:g}（付録 E。log(float max) = {LOG_FLOAT_MAX:.2f}、その半分 {LOG_FLOAT_MAX / 2:.2f} より余裕を持たせた値。exp を当てる全 fold × 行 × 腕 × 学習・評価の入力）", limit=limit,
                 n_checked=int(len(table)), n_combinations=int(table.groupby(["row", "arm"]).ngroups), n_overflow=int(len(hits)),
                 overflow=combos.to_dict("records"), exponent_max_not_excluded=float(table[~table.excluded].exponent_max.max()))
 
@@ -180,7 +185,7 @@ def start_checks(config: dict, config_path: str, tasks: list, out: str) -> None:
     precheck_frozen(config, tasks).to_csv(os.path.join(out, "frozen_precheck.csv"), index=False)
     overflow = exp_overflow_rows(config, tasks)
     overflow.to_csv(os.path.join(out, "exp_overflow_check.csv"), index=False)
-    record_in_run_info(out, "exp_overflow_check", exp_overflow_summary(overflow))
+    record_in_run_info(out, "exp_overflow_check", exp_overflow_summary(overflow, config["exp_overflow"]["limit"]))
     print("事前検査（正規化・凍結 V̂・状態の sha256・境界の sha256・exp の指数の溢れ）：20 fold すべて通過", flush=True)
 
 

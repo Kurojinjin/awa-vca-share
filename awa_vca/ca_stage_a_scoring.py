@@ -4,7 +4,7 @@
     M_c = mean_W (ŷ_c − ȳ_c^E)²，  J_Ca = (1/C) Σ_c M_c / d_c²，  J_Ca^{-c} = 濃度 c を除いた 4 濃度の平均，  ΔJ_Ca = J_前者 − J_後者
     ノイズの床：σ²_c(E)/n_c^E（評価記録の記録間分散を、評価側の記録数で割ったもの）
 分類（第 3.5 版 8.1 節）は、直接 − ゲートつきの対だけに当てる（付録 D2）。他の対は ΔJ の数値だけを出す。
-配列：予測・目標 (C, 600)、fold ごとのベクトル (20,)（FOLDS の順）。予測の名前は 行:腕:候補（直接 Ca は上流の腕 A・B・D1・D2 だけに持つ）、参照は reference:zero・reference:train_mean。
+配列：予測・目標 (C, 600)、fold ごとのベクトル (20,)（FOLDS の順）。予測の名前は 行:腕:候補（直接 Ca は上流の腕 A・B・C・D1・D2 だけに持つ）、参照は reference:zero・reference:train_mean。
 """
 import numpy as np
 import pandas as pd
@@ -16,7 +16,7 @@ from awa_vca import record_cv_data as rd
 from awa_vca import record_cv_scoring as rs
 
 FOLDS = inp.FOLDS
-MODEL_ARMS = ("A", "B", "D1", "D2")
+MODEL_ARMS = ("A", "B", "C", "D1", "D2")
 WINDOWS = dict(main=slice(200, 600), full=slice(0, 600), stimulus=slice(200, 400), after=slice(400, 600))
 STRONG, SAME, DIVERGENT = "強い一致", "同じ向き", "向きが揃わない"
 SIDE_NAME = {"front": cps.FRONT_LOWER, "back": cps.BACK_LOWER, "none": "なし"}
@@ -188,9 +188,9 @@ def side_of_counts(n_front: int, n_back: int) -> str:
 
 
 def agreement(results: dict) -> dict:
-    """モデル V の腕 A・B・D1・D2 の分類（{腕: classify_direction の返り値}）→ 一致の 3 区分。
+    """モデル V の腕 A・B・C・D1・D2（付録 E で C を足した）の分類（{腕: classify_direction の返り値}）→ 一致の 3 区分。
     同じ向き：平均の符号と、引き分けを除いた多数側の両方が、全ての腕で同じ側（多数側なしの腕が 1 つでもあれば当たらない）。
-    強い一致：同じ向きで、かつ 8.1 節の分類が全ての腕で同じ側（4 腕とも「前者が低い」、または 4 腕とも「後者が低い」）。
+    強い一致：同じ向きで、かつ 8.1 節の分類が全ての腕で同じ側（5 腕とも「前者が低い」、または 5 腕とも「後者が低い」）。
     返り値：category、sides（腕ごとの平均の符号・多数側）、n_directional（前者が低い／後者が低いに当たった腕の数）。"""
     signs = {arm: side_of_sign(r["mean_delta"]) for arm, r in results.items()}
     majorities = {arm: side_of_counts(r["n_front"], r["n_back"]) for arm, r in results.items()}
