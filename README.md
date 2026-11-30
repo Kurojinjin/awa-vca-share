@@ -63,6 +63,10 @@ AWA ニューロンの V（paQuasAr3）と Ca（GCaMP6f）の応答を、固定�
 | `fig5_n2_transfer.py` | 保存済みの held の予測（Ca）と、作り直した V̂ を、Fig5AB の N2 の平均波形と比べる（無調整、新しい推定なし） |
 | `fig5_gain_calibration.py` | Fig5AB へのパネル共通の観測ゲイン（V・Ca 別の非負の 1 つの倍率）の較正。既存の解を再構成し、外側の train3 の Fig5 で倍率を決めて held に当てる（純粋関数は `awa_vca/observation_gain.py`） |
 | `loss_breakdown.py` | 保存済みの予測で、train の損失を濃度・局面に分解する（学習しない） |
+| `ca_stage_a.py` | Ca 段階 A の時間測定と凍結の段（外側評価の Ca を読まずに当てはめ、予測と台帳を固定する）。部品は `awa_vca/ca_stage_a.py`・`ca_stage_a_inputs.py`、設定は `configs/ca_stage_a.json`、計画は `docs/ca_record_cv_plan_v4.md` と付録 A〜E、範囲は `docs/ca_stage_a_scope.md` |
+| `ca_stage_a_score.py` | Ca 段階 A の採点の段（台帳を照合してから外側評価の Ca を読み、分類・一致・参照・報告を作る）。部品は `awa_vca/ca_stage_a_scoring.py` |
+| `ca_stage_a_freeze_check.py` | 凍結の段の結果の確認（台帳・予測の数・NaN・行数・逸脱・境界解。新しい計算なし、外側評価の Ca を読まない） |
+| `ca_stage_a_grid_end_split.py` | 直接 Ca の β が格子の端の fold とそうでない fold に分けた、直接 − ゲートつきの数（採点の後の記述。判定には使わない。`docs/ca_stage_a_reading_notes.md` の 2 節） |
 | `docs/b1_parameters_weights.md` | B1 の係数と、学習・選択・評価での重みづけのまとめ |
 | `configs/pilot.json` | 凍結した pilot の設定。β は train 内で選ぶ |
 | `configs/search_selected.json` | 旧リポジトリの探索で選ばれた組（候補 1）。β = 10 で固定 |

@@ -94,6 +94,10 @@ scripts/
 | ca_weight_compare.py | weight/ | Ca の学習の濃度の重みの比較 | 部品・完了 | fig5 の 2 本、tests | ca_weight_plan.md | 2026-11-10/162034_ca_weight_compare |
 | weight_summary.py | weight/ | 重みの比較の集計 | 完了 | — | 同上 | 同上 |
 | weight_interpretation_check.py | weight/ | 重みの比較の解釈の点検 | 完了 | — | 同上 | 同上 |
+| ca_stage_a.py | record_cv/ | Ca 段階 A の時間測定と凍結の段 | 完了 | — | ca_record_cv_plan_v4.md・付録 A〜E、ca_stage_a_scope.md | 2026-11-30/ca_stage_a/045928（035128 は失敗） |
+| ca_stage_a_score.py | record_cv/ | Ca 段階 A の採点の段 | 完了 | — | 同上 | 2026-11-30/ca_stage_a/180613 |
+| ca_stage_a_freeze_check.py | record_cv/ | 凍結の段の結果の確認 | 完了 | — | 同上 | 2026-11-30/ca_stage_a_freeze_check/053038 |
+| ca_stage_a_grid_end_split.py | record_cv/ | β が格子の端かで分けた直接 − ゲートつき（記述） | 完了 | — | ca_stage_a_reading_notes.md | 2026-11-30/ca_stage_a_grid_end_split/180658 |
 
 ### 2.5 transfer（Fig5）
 
