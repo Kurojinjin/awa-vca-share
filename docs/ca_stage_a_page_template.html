@@ -1,0 +1,505 @@
+<title>Ca 段階 A 報告</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=STIX+Two+Text:ital,wght@1,400;1,600&display=swap">
+<style>
+/* 主モデルの構造図と同じ様式：白い紙面、上流リザバー＝紫、電位＝赤、Ca＝緑、入力＝金、未検証＝青の破線。1 カラムの研究報告 */
+:root {
+  --bg: #f6f6f4;
+  --paper: #ffffff;
+  --fg: #23262b;
+  --muted: #646a72;
+  --rule: #dcdfe3;
+  --purple: #6b4c9a;
+  --purple-fill: #efe9f7;
+  --red: #b8372d;
+  --red-fill: #fbe8e6;
+  --green: #2f7d4f;
+  --green-fill: #e7f3eb;
+  --gold: #c99a1c;
+  --gold-fill: #fdf4d8;
+  --blue: #2f6db5;
+  --brown: #8a5a1c;
+  --font-body: "BIZ UDPGothic", "Hiragino Sans", "Noto Sans JP", "Yu Gothic", system-ui, sans-serif;
+  --font-math: "STIX Two Text", "Times New Roman", serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #15181b; --fg: #e4e6e9; --muted: #a0a6ad; --rule: #30353b;
+    --purple: #b79be0; --red: #ef8a80; --green: #7cc79a; --gold: #e7bd4f; --blue: #7fb0ec; --brown: #d2a066;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #15181b; --fg: #e4e6e9; --muted: #a0a6ad; --rule: #30353b;
+  --purple: #b79be0; --red: #ef8a80; --green: #7cc79a; --gold: #e7bd4f; --blue: #7fb0ec; --brown: #d2a066;
+  color-scheme: dark;
+}
+body {
+  background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 15px; line-height: 1.75;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+main { max-width: 1180px; margin: 0 auto; padding-block: 36px 64px; display: grid; gap: 40px; }
+header { display: grid; gap: 8px; }
+h1 { font-size: 26px; line-height: 1.4; margin: 0; font-weight: 700; text-wrap: balance; }
+.sub { color: var(--muted); font-size: 14px; max-width: 90ch; margin: 0; }
+h2 { font-size: 20px; line-height: 1.45; margin: 0; font-weight: 700; text-wrap: balance; }
+h2 .no { color: var(--red); margin-right: .45em; }
+h3 { font-size: 15.5px; margin: 0; font-weight: 700; }
+section { display: grid; gap: 14px; min-width: 0; }
+p { margin: 0; max-width: 78ch; }
+ul { margin: 0; padding-left: 1.3em; display: grid; gap: 4px; max-width: 82ch; }
+i.m, .m { font-family: var(--font-math); font-style: italic; font-size: 1.08em; }
+.summary { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.summary div { border: 1px solid var(--rule); border-top: 3px solid var(--muted); border-radius: 8px; padding: 12px 14px; display: grid; gap: 4px; align-content: start; min-width: 0; }
+.summary .c { border-top-color: var(--red); }
+.summary .l { border-top-color: var(--green); }
+.summary .k { border-top-color: var(--gold); }
+.summary b { font-size: 13px; letter-spacing: .04em; }
+.paper { background: #ffffff; color: #23262b; border: 1px solid var(--rule); border-radius: 10px; padding: 14px; overflow-x: auto; }
+.paper svg { display: block; width: 100%; height: auto; min-width: 760px; }
+.caption { font-size: 13px; color: var(--muted); max-width: 90ch; }
+.caption b { color: var(--fg); }
+.three { display: grid; grid-template-columns: 1fr 1.5fr 1fr; gap: 26px; border-top: 1px solid #dcdfe3; padding-top: 16px; margin-top: 8px; color: #23262b; }
+.three > div { min-width: 0; display: grid; gap: 8px; align-content: start; }
+.three h3 { font-size: 15px; }
+.legend-row { display: flex; align-items: center; gap: 10px; font-size: 13px; }
+.legend-row svg { min-width: 0; width: 40px; height: 22px; flex: none; }
+.eq { font-family: var(--font-math); font-style: italic; font-size: 15px; line-height: 1.9; }
+.eq .jp { font-family: var(--font-body); font-style: normal; font-size: 12.5px; color: #646a72; }
+.note-red { color: #b8372d; font-size: 13px; }
+.small { font-size: 12.5px; color: #646a72; }
+.pills { display: flex; flex-wrap: wrap; gap: 8px; }
+.pill { font-size: 12px; padding: 2px 12px; border-radius: 999px; border: 1.5px solid #8a8f96; color: #3d4248; background: #fff; font-weight: 700; }
+.pill.learn { border-color: #b8372d; color: #b8372d; }
+.pill.opt { border-color: #2f7d4f; color: #2f7d4f; }
+.pill.search { border: 1.5px dashed #c99a1c; color: #8a6a10; }
+.pill.ext { border: 1.5px dashed #2f6db5; color: #2f6db5; }
+.table-wrap { overflow-x: auto; border: 1px solid var(--rule); border-radius: 8px; background: var(--paper, #fff); }
+table { border-collapse: collapse; width: 100%; font-size: 13.5px; font-variant-numeric: tabular-nums; background: #fff; color: #23262b; }
+th, td { padding: 8px 12px; border-bottom: 1px solid #e3e5e8; text-align: left; vertical-align: middle; }
+th { font-size: 12.5px; color: #646a72; background: #f7f7f5; white-space: nowrap; }
+td.cell { text-align: center; white-space: nowrap; font-weight: 700; }
+td.cell small { display: block; font-weight: 400; font-size: 11.5px; color: #4a4f56; }
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.split > div { border: 1px solid var(--rule); border-radius: 8px; padding: 14px 16px; display: grid; gap: 8px; align-content: start; min-width: 0; }
+.split .yes h3 { color: var(--green); }
+.split .no h3 { color: var(--red); }
+.pending { border: 1.5px dashed var(--blue); border-radius: 8px; padding: 14px 16px; display: grid; gap: 6px; }
+.pending h3 { color: var(--blue); }
+code { font-family: ui-monospace, "SFMono-Regular", monospace; font-size: .85em; background: color-mix(in srgb, var(--muted) 14%, transparent); padding: 1px 5px; border-radius: 4px; overflow-wrap: anywhere; }
+footer { font-size: 13px; color: var(--muted); text-align: center; border-top: 1px solid var(--rule); padding-top: 14px; }
+@media (max-width: 760px) {
+  h1 { font-size: 21px; }
+  .summary, .split { grid-template-columns: 1fr; }
+  .three { grid-template-columns: 1fr; }
+}
+</style>
+
+<main>
+  <header>
+    <h1>Ca 段階 A：凍結した V に Ca の変換を足し、25 の組み合わせから 1 つの判定へ絞った</h1>
+    <p class="sub">V の検証で fold ごとに凍結した 5 つの V 構造に、Ca の 5 候補を付けて 20 fold で当てはめ・採点した。そのうち事前に検出力を確かめた 1 対（腕 A の直接 Ca − ゲートつき）だけで向きを判定した。V と Ca を結合したモデルの検証ではない。</p>
+  </header>
+
+  <div class="summary">
+    <div class="c"><b>結論</b><span>腕 A で、直接 Ca とゲートつきの取り置いた濃度別平均 Ca の誤差の差は「直接が低い」（18/20 fold、5/5 分割セット、平均 ΔJ −0.263）。</span></div>
+    <div class="l"><b>水準</b><span>直接 Ca は学習平均と区別できず（学習平均より低い fold 10/20）、ゲートつきは学習平均より誤差が大きい（4/20）。言えるのは「このゲートつきの変換は、直接 Ca の対照より悪くないという基準を満たさなかった」まで。</span></div>
+    <div class="k"><b>限界</b><span>行列 seed 1 個、20 fold は独立でない。開く規則は前の版の結果を見た後に決めた。V を経由する側には V̂ の誤差が入り、直接 Ca には入らない。</span></div>
+  </div>
+
+  <!-- ================================================================ 1 構造 -->
+  <section>
+    <h2><span class="no">1</span>検証した構造：上流リザバーの状態 x と凍結 V̂ の 2 か所から、Ca を一方向に足した</h2>
+    <div class="paper">
+      <svg viewBox="0 0 1200 640" role="img" aria-label="検証した構造の図">
+        <defs>
+          <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker>
+          <style>
+            .t{font-family:"BIZ UDPGothic","Hiragino Sans","Noto Sans JP",sans-serif;fill:#23262b}
+            .mi{font-family:"STIX Two Text","Times New Roman",serif;font-style:italic}
+          </style>
+        </defs>
+        <!-- 入力 u -->
+        <rect x="22" y="250" width="138" height="110" rx="8" fill="#fdf4d8" stroke="#c99a1c" stroke-width="2"/>
+        <text class="t mi" x="91" y="285" font-size="30" text-anchor="middle" fill="#8a6a10">u</text>
+        <text class="t" x="91" y="306" font-size="13" text-anchor="middle" fill="#8a6a10">匂い入力</text>
+        <text class="t" x="91" y="324" font-size="12" text-anchor="middle" fill="#8a6a10">ステップ波形（10〜20 s）</text>
+        <path d="M60,350 h22 v-14 h22 v14 h22" fill="none" stroke="#c99a1c" stroke-width="2"/>
+        <line x1="160" y1="305" x2="200" y2="305" stroke="#8a8f96" stroke-width="2" marker-end="url(#ah)"/>
+        <text class="t mi" x="180" y="295" font-size="15" text-anchor="middle" fill="#646a72">W<tspan font-size="10" dy="4">in</tspan></text>
+        <!-- リザバー -->
+        <path d="M262,212 C250,150 352,150 340,212" fill="none" stroke="#8a8f96" stroke-width="2" marker-end="url(#ah)"/>
+        <text class="t" x="300" y="148" font-size="12.5" text-anchor="middle" fill="#646a72">内部結合 W：入力の履歴を保持</text>
+        <circle cx="300" cy="305" r="94" fill="#efe9f7" stroke="#6b4c9a" stroke-width="2.5"/>
+        <g stroke="#a893c9" stroke-width="1.2">
+          <line x1="262" y1="250" x2="300" y2="236"/><line x1="300" y1="236" x2="338" y2="258"/><line x1="262" y1="250" x2="248" y2="300"/>
+          <line x1="248" y1="300" x2="290" y2="285"/><line x1="290" y1="285" x2="338" y2="258"/><line x1="290" y1="285" x2="352" y2="300"/>
+          <line x1="248" y1="300" x2="268" y2="352"/><line x1="268" y1="352" x2="312" y2="338"/><line x1="312" y1="338" x2="352" y2="300"/>
+          <line x1="312" y1="338" x2="330" y2="372"/><line x1="268" y1="352" x2="296" y2="378"/>
+        </g>
+        <g fill="#9a80c4">
+          <circle cx="262" cy="250" r="7"/><circle cx="300" cy="236" r="7"/><circle cx="338" cy="258" r="7"/><circle cx="248" cy="300" r="7"/>
+          <circle cx="290" cy="285" r="7"/><circle cx="352" cy="300" r="7"/><circle cx="268" cy="352" r="7"/><circle cx="312" cy="338" r="7"/>
+          <circle cx="330" cy="372" r="7"/><circle cx="296" cy="378" r="7"/>
+        </g>
+        <rect x="236" y="296" width="128" height="42" rx="6" fill="#ffffff" opacity=".92"/>
+        <text class="t" x="300" y="314" font-size="14" text-anchor="middle" font-weight="700" fill="#4b3477"><tspan class="mi">x</tspan> 上流リザバー</text>
+        <text class="t" x="300" y="331" font-size="11.5" text-anchor="middle" fill="#4b3477">256 ノード（B は 128→128）</text>
+        <rect x="216" y="412" width="168" height="24" rx="12" fill="#fff" stroke="#8a8f96" stroke-width="1.5"/>
+        <text class="t" x="300" y="428" font-size="11.5" text-anchor="middle" font-weight="700" fill="#3d4248">W・W<tspan font-size="8" dy="3">in</tspan><tspan dy="-3">：ランダム生成後に固定</tspan></text>
+        <rect x="216" y="442" width="168" height="24" rx="12" fill="#fff" stroke="#c99a1c" stroke-width="1.5" stroke-dasharray="5 3"/>
+        <text class="t" x="300" y="458" font-size="11.5" text-anchor="middle" font-weight="700" fill="#8a6a10">点 h：V の検証で選択済み</text>
+
+        <!-- V の検証で凍結した領域 -->
+        <rect x="420" y="100" width="290" height="360" rx="14" fill="#fafafa" stroke="#9a9ea4" stroke-width="1.5" stroke-dasharray="6 5"/>
+        <text class="t" x="436" y="448" font-size="12.5" fill="#4a4f56" font-weight="700">V の検証で凍結（Ca のためには学び直さない）</text>
+        <line x1="394" y1="305" x2="446" y2="305" stroke="#6b4c9a" stroke-width="2.4" marker-end="url(#ah)"/>
+        <rect x="448" y="250" width="104" height="110" rx="8" fill="#efe9f7" stroke="#6b4c9a" stroke-width="2"/>
+        <text class="t" x="500" y="274" font-size="13" text-anchor="middle" font-weight="700" fill="#4b3477">V モデル</text>
+        <text class="t" x="500" y="294" font-size="11.5" text-anchor="middle" fill="#4b3477">A 読み出し</text>
+        <text class="t" x="500" y="310" font-size="11.5" text-anchor="middle" fill="#4b3477">B 二段の読み出し</text>
+        <text class="t" x="500" y="326" font-size="11.5" text-anchor="middle" fill="#4b3477">C 受動電位 v</text>
+        <text class="t" x="500" y="342" font-size="11.5" text-anchor="middle" fill="#4b3477">D1 ＋m、D2 ＋m・r</text>
+        <line x1="552" y1="305" x2="580" y2="305" stroke="#b8372d" stroke-width="2.4" marker-end="url(#ah)"/>
+        <circle cx="636" cy="305" r="54" fill="#fbe8e6" stroke="#b8372d" stroke-width="2.5"/>
+        <text class="t mi" x="636" y="300" font-size="28" text-anchor="middle" fill="#8f2a22">V̂</text>
+        <text class="t" x="636" y="322" font-size="11.5" text-anchor="middle" fill="#8f2a22">電位の予測</text>
+        <text class="t" x="636" y="337" font-size="11" text-anchor="middle" fill="#8f2a22">(C・D1・D2 は v)</text>
+        <circle cx="520" cy="170" r="32" fill="#fbe8e6" stroke="#b8372d" stroke-width="1.6"/>
+        <text class="t mi" x="520" y="170" font-size="20" text-anchor="middle" fill="#8f2a22">m</text>
+        <text class="t" x="520" y="187" font-size="10" text-anchor="middle" fill="#8f2a22">活性化（D1・D2）</text>
+        <circle cx="622" cy="160" r="27" fill="#fbf3ea" stroke="#8a5a1c" stroke-width="1.6" stroke-dasharray="5 3"/>
+        <text class="t mi" x="622" y="160" font-size="18" text-anchor="middle" fill="#8a5a1c">r</text>
+        <text class="t" x="622" y="176" font-size="10" text-anchor="middle" fill="#8a5a1c">回復（D2）</text>
+        <path d="M546,190 C575,215 600,240 612,256" fill="none" stroke="#b8372d" stroke-width="1.6" marker-end="url(#ah)"/>
+        <path d="M630,252 L624,190" fill="none" stroke="#8a5a1c" stroke-width="1.4" stroke-dasharray="5 3" marker-end="url(#ah)"/>
+        <text class="t" x="436" y="122" font-size="11.5" fill="#646a72">腕によって v・m・r を持つ（A・B は持たない）</text>
+
+        <!-- 観測 V -->
+        <path d="M636,251 V70 H1110 V102" fill="none" stroke="#b8372d" stroke-width="2" marker-end="url(#ah)"/>
+        <text class="t" x="870" y="62" font-size="12.5" text-anchor="middle" fill="#8f2a22" font-weight="700">V の観測（V の検証で採点済み）</text>
+        <rect x="1040" y="104" width="142" height="70" rx="8" fill="#fbe8e6" stroke="#b8372d" stroke-width="2"/>
+        <text class="t mi" x="1111" y="132" font-size="20" text-anchor="middle" fill="#8f2a22">ŷ<tspan font-size="12" dy="4">V</tspan></text>
+        <text class="t" x="1111" y="155" font-size="11.5" text-anchor="middle" fill="#8f2a22">観測 V′（基準補正済み）</text>
+
+        <!-- Ca 段階 A の領域 -->
+        <rect x="722" y="100" width="300" height="360" rx="14" fill="#f7fbf8" stroke="#2f7d4f" stroke-width="1.5" stroke-dasharray="6 5"/>
+        <text class="t" x="738" y="448" font-size="12.5" fill="#245f3c" font-weight="700">Ca 段階 A で学習（外側学習 48 の Ca）</text>
+        <line x1="690" y1="305" x2="742" y2="305" stroke="#b8372d" stroke-width="2.4" marker-end="url(#ah)"/>
+        <text class="t" x="716" y="292" font-size="11" text-anchor="middle" fill="#8f2a22" font-weight="700">流入へ</text>
+        <rect x="744" y="262" width="116" height="86" rx="8" fill="#fbe8e6" stroke="#b8372d" stroke-width="2"/>
+        <text class="t mi" x="802" y="290" font-size="24" text-anchor="middle" fill="#8f2a22">J</text>
+        <text class="t" x="802" y="309" font-size="11.5" text-anchor="middle" fill="#8f2a22">有効流入</text>
+        <text class="t" x="802" y="327" font-size="12" text-anchor="middle" fill="#8f2a22"><tspan class="mi">J = f</tspan>(<tspan class="mi">V̂</tspan>)</text>
+        <text class="t" x="802" y="342" font-size="10" text-anchor="middle" fill="#8f2a22">f は 4 通り</text>
+        <path d="M549,180 C640,226 700,240 744,280" fill="none" stroke="#8a8f96" stroke-width="1.4" stroke-dasharray="3 4"/>
+        <text class="t" x="690" y="214" font-size="10.5" fill="#646a72">m・r は渡さない</text>
+        <line x1="860" y1="305" x2="882" y2="305" stroke="#2f7d4f" stroke-width="3" marker-end="url(#ah)"/>
+        <circle cx="938" cy="305" r="54" fill="#e7f3eb" stroke="#2f7d4f" stroke-width="2.5"/>
+        <text class="t mi" x="938" y="300" font-size="28" text-anchor="middle" fill="#245f3c">C</text>
+        <text class="t" x="938" y="321" font-size="11.5" text-anchor="middle" fill="#245f3c">潜在 Ca</text>
+        <text class="t" x="938" y="336" font-size="11.5" text-anchor="middle" fill="#245f3c">蓄積状態</text>
+        <path d="M916,357 C900,410 976,410 960,357" fill="none" stroke="#2f7d4f" stroke-width="2" marker-end="url(#ah)"/>
+        <text class="t" x="938" y="425" font-size="12" text-anchor="middle" fill="#245f3c" font-weight="700">除去 <tspan class="mi">τ</tspan><tspan font-size="9" dy="3">C</tspan></text>
+
+        <!-- 観測 Ca -->
+        <line x1="992" y1="305" x2="1038" y2="305" stroke="#2f7d4f" stroke-width="2.4" marker-end="url(#ah)"/>
+        <text class="t mi" x="1015" y="292" font-size="14" text-anchor="middle" fill="#245f3c">K</text>
+        <rect x="1040" y="262" width="142" height="86" rx="8" fill="#e7f3eb" stroke="#2f7d4f" stroke-width="2"/>
+        <text class="t mi" x="1111" y="290" font-size="20" text-anchor="middle" fill="#245f3c">ŷ<tspan font-size="12" dy="4">C</tspan></text>
+        <text class="t" x="1111" y="312" font-size="11.5" text-anchor="middle" fill="#245f3c">観測 Ca と比べる</text>
+        <text class="t" x="1111" y="329" font-size="11" text-anchor="middle" fill="#245f3c">K：1 次フィルタ、τ<tspan font-size="8" dy="3">K</tspan><tspan dy="-3"> 固定</tspan></text>
+        <rect x="1052" y="356" width="118" height="24" rx="12" fill="#fff" stroke="#b8372d" stroke-width="1.5"/>
+        <text class="t" x="1111" y="372" font-size="11.5" text-anchor="middle" font-weight="700" fill="#b8372d">J・τ<tspan font-size="8" dy="3">C</tspan><tspan dy="-3">の係数：学習</tspan></text>
+
+        <!-- 直接 Ca -->
+        <path d="M300,399 V560 H700" fill="none" stroke="#6b4c9a" stroke-width="2.2" marker-end="url(#ah)"/>
+        <rect x="702" y="524" width="320" height="72" rx="8" fill="#efe9f7" stroke="#6b4c9a" stroke-width="2"/>
+        <text class="t" x="862" y="550" font-size="13.5" text-anchor="middle" font-weight="700" fill="#4b3477">直接 Ca（V を通らない対照）</text>
+        <text class="t" x="862" y="570" font-size="12" text-anchor="middle" fill="#4b3477"><tspan class="mi">ŷ</tspan> = <tspan class="mi">K</tspan>[<tspan class="mi">x</tspan>] <tspan class="mi">w</tspan>　<tspan class="mi">w</tspan>：リッジ、β：Ca の内側で選択</text>
+        <text class="t" x="862" y="587" font-size="11" text-anchor="middle" fill="#4b3477">各腕自身の x（B は後段 128）</text>
+        <path d="M1022,560 H1111 V350" fill="none" stroke="#6b4c9a" stroke-width="2.2" marker-end="url(#ah)"/>
+        <text class="t" x="450" y="552" font-size="12" fill="#4b3477" font-weight="700">上流の状態を直接読む</text>
+
+        <!-- 未検証の帰還 -->
+        <path d="M938,251 C930,210 760,200 680,262" fill="none" stroke="#2f6db5" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#ah)"/>
+        <text class="t" x="820" y="196" font-size="12" text-anchor="middle" fill="#2f6db5" font-weight="700">Ca → V（段階 B、未検証）</text>
+      </svg>
+      <div class="three">
+        <div>
+          <h3>凡例</h3>
+          <div class="legend-row"><svg viewBox="0 0 40 22"><circle cx="20" cy="11" r="9" fill="#fff" stroke="#23262b" stroke-width="2"/></svg>動的状態（時間更新で持ち越す）</div>
+          <div class="legend-row"><svg viewBox="0 0 40 22"><rect x="6" y="3" width="28" height="16" rx="3" fill="#fff" stroke="#23262b" stroke-width="2"/></svg>代数的に計算する量（J・観測）</div>
+          <div class="legend-row"><svg viewBox="0 0 40 22"><line x1="4" y1="11" x2="36" y2="11" stroke="#b8372d" stroke-width="3"/></svg>電位の経路（凍結 V̂ → 流入）</div>
+          <div class="legend-row"><svg viewBox="0 0 40 22"><line x1="4" y1="11" x2="36" y2="11" stroke="#2f7d4f" stroke-width="3"/></svg>Ca の経路（蓄積・観測）</div>
+          <div class="legend-row"><svg viewBox="0 0 40 22"><line x1="4" y1="11" x2="36" y2="11" stroke="#6b4c9a" stroke-width="3"/></svg>上流の状態（直接 Ca の入力）</div>
+          <div class="legend-row"><svg viewBox="0 0 40 22"><line x1="4" y1="11" x2="36" y2="11" stroke="#2f6db5" stroke-width="2.5" stroke-dasharray="6 4"/></svg>未検証の経路（段階 B）</div>
+          <div class="legend-row"><svg viewBox="0 0 40 22"><line x1="4" y1="11" x2="36" y2="11" stroke="#8a8f96" stroke-width="2"/></svg>固定した結合（ランダム生成後に固定）</div>
+          <div class="pills"><span class="pill">固定</span><span class="pill learn">学習：Ca の係数・読み出し</span><span class="pill search">選択済み：V の検証</span><span class="pill ext">未検証</span></div>
+        </div>
+        <div>
+          <h3>式（1 フレーム Δt = 0.05 s ごと）</h3>
+          <div class="eq">
+            x<sub>k</sub> = (1−α) x<sub>k−1</sub> + α tanh(W x<sub>k−1</sub> + W<sub>in</sub> u<sub>k</sub>)　<span class="jp">（凍結）</span><br>
+            V̂<sub>k</sub> ＝ V モデルの出力　<span class="jp">（A：w<sub>V</sub><sup>⊤</sup>x、C・D1・D2：v<sub>k</sub>、凍結）</span><br>
+            J<sub>k</sub> = f(V̂<sub>k</sub>)　<span class="jp">f ∈ { aV̂, a max(V̂,0), g σ((V̂−θ)/s), exp(log A + V̂/s) }</span><br>
+            C<sub>k</sub> = a<sub>C</sub> C<sub>k−1</sub> + τ<sub>C</sub>(1−a<sub>C</sub>) J<sub>k</sub>　<span class="jp">a<sub>C</sub> = exp(−Δt/τ<sub>C</sub>)</span><br>
+            y<sub>k</sub> = a<sub>K</sub> y<sub>k−1</sub> + (1−a<sub>K</sub>) C<sub>k</sub>,　ŷ<sub>C,k</sub> = y<sub>k</sub> − y<sub>rest</sub><br>
+            ŷ<sub>C,k</sub><sup>直接</sup> = w<sup>⊤</sup> K[x]<sub>k</sub>　<span class="jp">（切片なし、β は内側 3 分割で選択）</span>
+          </div>
+          <p class="note-red">Ca は V に戻らない。V̂ は濃度だけで決まる 5 本の波形で、Ca の候補はその後ろに一方向につながる。</p>
+          <p class="small">非線形なのは時間を持たない流入関数 f だけで、時間の動き（C・y）はどの候補でも線形の 1 次フィルタ 2 段である。</p>
+        </div>
+        <div>
+          <h3>係数の数と学習の注意</h3>
+          <div class="small"><b>学習する係数</b><br>線形・整流版：a、τ<sub>C</sub>（2）<br>ゲートつき：θ、s、g、τ<sub>C</sub>（4）<br>exp：log A、s、τ<sub>C</sub>（3）<br>直接 Ca：w（256、B は 128）と β</div>
+          <div class="small"><b>固定</b><br>τ<sub>K</sub> = 0.4 s（感度 0.2・0.8 s）、V の係数、上流の点 h</div>
+          <div class="small"><b>自由度がそろっていない</b><br>直接 Ca は数百の係数、V を経由する候補は 2〜4 個。同じ容量での比較ではない。</div>
+        </div>
+      </div>
+    </div>
+    <p class="caption"><b>図 1　検証した構造。</b> 紫は凍結した上流、赤は電位、緑は Ca。V を経由する候補は凍結 V̂ だけを入力にし、m・r は渡さない。直接 Ca は上流の状態 x を読む対照。青の破線（Ca → V）は段階 B の問いで、今回は検証していない。</p>
+  </section>
+
+  <!-- ================================================================ 2 25 の組み合わせ -->
+  <section>
+    <h2><span class="no">2</span>V の 5 構造 × Ca の 5 候補 = 25 の組み合わせを、20 fold すべてで当てはめた</h2>
+    <p>V の検証で最適な V が決まらなかったので、V を 1 つに絞らず、5 構造すべてに同じ Ca の候補を付けた。どの組み合わせでも、Ca の候補の並びはほぼ同じだった。下の表は数値の記述で、判定には使っていない。</p>
+    <div class="table-wrap">
+      <table id="matrix">
+        <thead><tr><th>V の構造（腕）</th><th>直接 Ca</th><th>線形</th><th>整流版</th><th>ゲートつき</th><th>exp</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="caption"><b>表 1　25 の組み合わせの平均 J<sub>Ca</sub>（主の行、20 fold の平均。無次元、小さいほど良い）。</b> 下段は学習平均より J が低かった fold の数（20 中）。色は平均 J の大きさ。5 腕すべてで、直接 Ca が最も小さく、ゲートつき・exp、線形・整流版の順だった。D2 の直接 Ca（0.99）だけが目立って大きい。</p>
+  </section>
+
+  <!-- ================================================================ 3 発散から収束 -->
+  <section>
+    <h2><span class="no">3</span>4,260 の当てはめから、事前に決めた手順で 1 つの判定に絞った</h2>
+    <p>当てはめと採点は網羅的に行い、向きの判定は事前に検出力を確かめた 1 対だけに当てた。絞る規則は、外側評価の Ca を読む前にすべて固定した。</p>
+    <div class="paper">
+      <svg viewBox="0 0 1200 560" role="img" aria-label="発散から収束への流れ">
+        <style>.f{font-family:"BIZ UDPGothic","Hiragino Sans","Noto Sans JP",sans-serif}</style>
+        <g class="f">
+          <polygon points="60,20 1140,20 1080,100 120,100" fill="#efe9f7" stroke="#6b4c9a" stroke-width="2"/>
+          <text x="600" y="50" font-size="17" text-anchor="middle" font-weight="700" fill="#4b3477">当てはめ・凍結：20 fold × 213 組 ＝ 4,260</text>
+          <text x="600" y="76" font-size="12.5" text-anchor="middle" fill="#4b3477">V 5 構造 × Ca 5 候補（25）＋ 診断 6 腕 × 4 候補、行 5（主・τ_K 0.2/0.8・広げた境界・係数の固定）。外側評価の Ca は読まない</text>
+          <polygon points="120,112 1080,112 1020,192 180,192" fill="#f3eff9" stroke="#6b4c9a" stroke-width="1.6"/>
+          <text x="600" y="142" font-size="16" text-anchor="middle" font-weight="700" fill="#4b3477">採点：台帳を照合してから、外側評価の Ca を 1 回だけ読む</text>
+          <text x="600" y="168" font-size="12.5" text-anchor="middle" fill="#4b3477">全 4,300 本の予測（参照 2 つを含む）に J_Ca を計算。全ての対の ΔJ を数値として残す</text>
+          <polygon points="180,204 1020,204 960,284 240,284" fill="#fdf4d8" stroke="#c99a1c" stroke-width="1.8"/>
+          <text x="600" y="234" font-size="16" text-anchor="middle" font-weight="700" fill="#7a5c0c">対を絞る：段階 0.5 で両方向の検出力が 80 % 以上だったのは 直接 − ゲートつき だけ</text>
+          <text x="600" y="260" font-size="12.5" text-anchor="middle" fill="#7a5c0c">直接→ゲートつき 0.90、ゲートつき→直接 0.80。直接−線形（1.00/0.75）と線形−ゲートつき（0.25/1.00）は数値だけ</text>
+          <polygon points="240,296 960,296 900,376 300,376" fill="#fbe8e6" stroke="#b8372d" stroke-width="1.8"/>
+          <text x="600" y="326" font-size="16" text-anchor="middle" font-weight="700" fill="#8f2a22">分類：直接 − ゲートつき を 11 腕 × 6 行（66 ラベル）</text>
+          <text x="600" y="352" font-size="12.5" text-anchor="middle" fill="#8f2a22">15/20 fold・平均 ΔJ・4/5 分割セット。腕 B〜D2 は感度、診断の腕と他の行は判定に使わない</text>
+          <polygon points="300,388 900,388 850,468 350,468" fill="#fbe8e6" stroke="#b8372d" stroke-width="2.6"/>
+          <text x="600" y="418" font-size="17" text-anchor="middle" font-weight="700" fill="#8f2a22">主の判定：腕 A・主の行 1 つ</text>
+          <text x="600" y="446" font-size="13" text-anchor="middle" fill="#8f2a22">直接が低い：18/20 fold、5/5 セット、平均 ΔJ −0.263</text>
+          <rect x="330" y="482" width="540" height="64" rx="10" fill="#e7f3eb" stroke="#2f7d4f" stroke-width="2.2"/>
+          <text x="600" y="506" font-size="14.5" text-anchor="middle" font-weight="700" fill="#245f3c">水準で読み方を絞る：学習平均と比べる</text>
+          <text x="600" y="530" font-size="12.5" text-anchor="middle" fill="#245f3c">このゲートつきの変換は「直接 Ca の対照より悪くない」を満たさなかった、まで</text>
+          <text x="40" y="64" font-size="12" fill="#646a72" font-weight="700">発散</text>
+          <text x="40" y="520" font-size="12" fill="#646a72" font-weight="700">収束</text>
+          <line x1="52" y1="78" x2="52" y2="500" stroke="#9a9ea4" stroke-width="1.5" marker-end="url(#ah)"/>
+        </g>
+      </svg>
+    </div>
+    <p class="caption"><b>図 2　発散から収束への流れ。</b> 上の 2 段は網羅的（全ての組み合わせを当てはめ・採点）、下の 3 段は事前の規則で絞った段。判定に使ったのは最下段の 1 つだけで、他は感度・診断・数値として並べた。</p>
+  </section>
+
+  <!-- ================================================================ 4 fold ごと -->
+  <section>
+    <h2><span class="no">4</span>fold ごとに見ると、直接 Ca は多くの fold で学習平均とほぼ同じで、V を経由する候補は学習平均より悪い fold が多い</h2>
+    <p>25 の組み合わせそれぞれについて、fold ごとの J<sub>Ca</sub> を学習平均の J と比べた。緑は学習平均より誤差が小さく、赤は大きい。直接 Ca の行は白に近い fold が多く、学習平均とほぼ同じ予測になっている。</p>
+    <div class="paper"><svg id="heat" role="img" aria-label="25 の組み合わせ × 20 fold の J − 学習平均"></svg></div>
+    <p class="caption"><b>図 3　25 の組み合わせ × 20 fold の J<sub>Ca</sub> − J<sub>学習平均</sub>（主の行、無次元）。</b> 列は fold（分割セットごとに区切る）、行は V の腕ごとに Ca の 5 候補。色は ±0.6 で飽和させた。セルに触れると値が出る。出典：<code>results/2026-11-30/ca_stage_a/180613/scores.csv</code>。</p>
+    <div class="paper"><svg id="delta" role="img" aria-label="腕 A の直接 − ゲートつきの fold ごとの ΔJ"></svg></div>
+    <p class="caption"><b>図 4　主の判定に使った ΔJ（腕 A、直接 − ゲートつき）。</b> 下向き（赤）は直接が低い fold。ゲートつきが低かったのは 3-2・3-4 の 2 fold で、どちらも分割セット 3。各セットの 4 fold の平均は 5 セットとも負だった。</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>腕</th><th>直接 − ゲートつきの分類</th><th>直接が低い fold</th><th>役割</th></tr></thead>
+        <tbody>
+          <tr><td>A</td><td>直接が低い</td><td>18/20</td><td>主（検出力を確かめた）</td></tr>
+          <tr><td>B</td><td>直接が低い</td><td>18/20</td><td>感度</td></tr>
+          <tr><td>C</td><td>直接が低い</td><td>16/20</td><td>感度</td></tr>
+          <tr><td>D1</td><td>直接が低い</td><td>16/20</td><td>感度</td></tr>
+          <tr><td>D2</td><td>一貫した向きなし（区別できなかった）</td><td>12/20</td><td>感度</td></tr>
+          <tr><td>観測 V・摂動 4 つ</td><td>直接が低い</td><td>17〜18/20</td><td>診断（V̂ を置き換え）</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ================================================================ 5 言えること -->
+  <section>
+    <h2><span class="no">5</span>言えるのは「このゲートつきの変換は直接 Ca の対照より誤差が大きかった」まで</h2>
+    <div class="split">
+      <div class="yes">
+        <h3>支持すること</h3>
+        <ul>
+          <li>腕 A・主の行で、事前に固定した規則の「直接が低い」に当たった。</li>
+          <li>摂動・観測 V・τ<sub>K</sub> の行でも同じ向き。観測 V でも差が縮まないので、V̂ の誤差だけでは説明されにくい。</li>
+          <li>Ca の候補の並びは、V の 5 構造のどれでもほぼ同じだった（表 1、記述）。</li>
+        </ul>
+      </div>
+      <div class="no">
+        <h3>支持しないこと</h3>
+        <ul>
+          <li>直接 Ca が取り置いた Ca を表せたこと（学習平均と区別できない）。</li>
+          <li>ゲートの機構、V を経由する二段の構造そのものの是非。</li>
+          <li>V と Ca の相性（交互作用）。25 の組み合わせの順位付けは問いにしていない。</li>
+          <li>濃度の差（差は 10⁻⁹ で最も明確、10⁻⁸ ではほぼ 0）。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================ 6 限界 -->
+  <section>
+    <h2><span class="no">6</span>差には V̂ の誤差・変換の形・自由度の 3 つが混ざっていて、まだ分けきれていない</h2>
+    <ul>
+      <li>V を経由する候補には V̂ の予測誤差がそのまま入り、直接 Ca には入らない。観測 V の腕が分離に最も近い材料だが、判定には使わない診断である。</li>
+      <li>直接 Ca は数百の係数で形をほぼ自由に作れ、V を経由する候補は V̂ の形をなめらかにして遅らせることしかできない。</li>
+      <li>行列 seed は 1 個で、20 fold は同じ 64 記録の分け直し。段階 A を開く規則は第 3.4 版の結果を見た後に決めた。誤指定での分類の振る舞いは未確認。</li>
+      <li>V の候補は、以前の構造比較の 5 パターン（S128・S256・T128-tied・T128・T128-both）から、単段 256（A）と二段 128→128（B）に絞り、A の上流に C・D1・D2 を足したもの。絞った理由は記録から確認できていない（要確認）。E（遅延入力）は Ca の腕に入れていない。</li>
+    </ul>
+    <div class="pending">
+      <h3>確定していない点（critic を通していない）</h3>
+      <p>直接 Ca の J は、11/20 fold で学習平均との差が 0.02 未満だった（図 3 の白に近い直接 Ca の行）。入力が濃度だけで決まるので、学習平均は濃度だけを入力とする予測の基準に近い。直接 − ゲートつきの差は、主に「学習平均にどれだけ近づけるか」の差を測っている可能性がある。</p>
+    </div>
+  </section>
+
+  <!-- ================================================================ 7 再現 -->
+  <section>
+    <h2><span class="no">7</span>再現の条件</h2>
+    <div class="table-wrap">
+      <table>
+        <tbody>
+          <tr><th>凍結 V̂</th><td>V の記録単位 CV の refit（fold 1-1：<code>results/2026-11-23/record_cv_outer_refit/085605/</code>、他 19 fold：<code>results/2026-11-25/record_cv_outer_refit/</code>）</td></tr>
+          <tr><th>計画・設定</th><td>計画書 第 3.5 版・第 4.0 版と付録 A〜E、<code>configs/ca_stage_a.json</code></td></tr>
+          <tr><th>凍結の段</th><td><code>results/2026-11-30/ca_stage_a/045928/</code>（台帳 sha256 7056b8d8…、1 回目の失敗 035128 も残す）</td></tr>
+          <tr><th>採点の段</th><td><code>results/2026-11-30/ca_stage_a/180613/</code>（1 回だけ。読み方の注意は採点の 11 秒前に固定）</td></tr>
+          <tr><th>解釈・報告</th><td><code>docs/ca_stage_a_interpretation.md</code>、<code>docs/ca_stage_a_report.md</code></td></tr>
+          <tr><th>このページの数値</th><td><code>results/2026-11-30/ca_stage_a_page_data/233751/page_data.json</code>（scores.csv を並べ直したもの）</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer>提案段階の有効モデルの検証。C・J は校正していない潜在量で、生物学的な機構やチャネルの同定を意味しない。</footer>
+</main>
+
+<script>
+const DATA = /*DATA*/;
+const ARMS = [["A", "単段 256 の読み出し"], ["B", "二段 128→128"], ["C", "受動電位 v"], ["D1", "v ＋ 増幅 m"], ["D2", "v ＋ m ＋ 回復 r"]];
+const CANDS = [["direct", "直接 Ca"], ["linear", "線形"], ["linear_relu", "整流版"], ["gated", "ゲートつき"], ["exp", "exp"]];
+const mean = a => a.reduce((s, v) => s + v, 0) / a.length;
+const NS = "http://www.w3.org/2000/svg";
+function el(tag, attrs, parent, text) {
+  const e = document.createElementNS(NS, tag);
+  for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
+  if (text !== undefined) e.textContent = text;
+  parent.appendChild(e);
+  return e;
+}
+function mix(a, b, t) {
+  const p = s => [1, 3, 5].map(i => parseInt(s.slice(i, i + 2), 16));
+  const [x, y] = [p(a), p(b)];
+  return "rgb(" + x.map((v, i) => Math.round(v + (y[i] - v) * t)).join(",") + ")";
+}
+
+// 表 1
+(function matrix() {
+  const body = document.querySelector("#matrix tbody");
+  const all = ARMS.flatMap(([a]) => CANDS.map(([c]) => mean(DATA.j[a][c])));
+  const lo = Math.min(...all), hi = Math.max(...all);
+  for (const [arm, desc] of ARMS) {
+    const tr = document.createElement("tr");
+    tr.innerHTML = `<td><b>${arm}</b>　<span style="color:#646a72">${desc}</span></td>`;
+    for (const [c] of CANDS) {
+      const j = DATA.j[arm][c];
+      const m = mean(j);
+      const n = j.filter((v, i) => v < DATA.train_mean[i]).length;
+      const td = document.createElement("td");
+      td.className = "cell";
+      td.style.background = mix("#e7f3eb", "#f6cfca", (m - lo) / (hi - lo));
+      td.innerHTML = `${m.toFixed(3)}<small>学習平均より低い ${n}/20</small>`;
+      tr.appendChild(td);
+    }
+    body.appendChild(tr);
+  }
+})();
+
+// 図 3
+(function heat() {
+  const svg = document.getElementById("heat");
+  const cw = 38, ch = 17, left = 210, top = 46, setGap = 12, armGap = 12;
+  const colX = i => left + i * cw + Math.floor(i / 4) * setGap;
+  const W = colX(19) + cw + 20, H = top + 25 * ch + 4 * armGap + 60;
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  const font = 'font-family:"BIZ UDPGothic","Hiragino Sans","Noto Sans JP",sans-serif';
+  for (let s = 0; s < 5; s++) el("text", { x: colX(s * 4) + 2 * cw, y: 18, "text-anchor": "middle", "font-size": 12, fill: "#646a72", style: font }, svg, `分割セット ${s + 1}`);
+  DATA.folds.forEach((f, i) => el("text", { x: colX(i) + cw / 2, y: 38, "text-anchor": "middle", "font-size": 11, fill: "#23262b", style: font }, svg, f));
+  let y = top;
+  ARMS.forEach(([arm, desc], ai) => {
+    el("text", { x: 8, y: y + ch * 2.5 + 4, "font-size": 13, "font-weight": 700, fill: "#b8372d", style: font }, svg, arm);
+    el("text", { x: 34, y: y + ch * 2.5 + 4, "font-size": 10.5, fill: "#646a72", style: font }, svg, desc);
+    CANDS.forEach(([c, name]) => {
+      el("text", { x: left - 8, y: y + ch / 2 + 4, "text-anchor": "end", "font-size": 11, fill: c === "direct" ? "#4b3477" : "#23262b", "font-weight": c === "direct" || c === "gated" ? 700 : 400, style: font }, svg, name);
+      DATA.j[arm][c].forEach((v, i) => {
+        const d = v - DATA.train_mean[i];
+        const t = Math.min(Math.abs(d) / 0.6, 1);
+        const fill = d < 0 ? mix("#ffffff", "#2f7d4f", t) : mix("#ffffff", "#b8372d", t);
+        const r = el("rect", { x: colX(i) + 1, y: y + 1, width: cw - 2, height: ch - 2, rx: 2, fill, stroke: "#e3e5e8", "stroke-width": 0.6 }, svg);
+        el("title", {}, r, `腕 ${arm}・${name}・fold ${DATA.folds[i]}：J ${v.toFixed(3)}、学習平均との差 ${d >= 0 ? "+" : ""}${d.toFixed(3)}`);
+      });
+      y += ch;
+    });
+    if (ai < 4) {
+      y += armGap;
+      el("line", { x1: 8, x2: W - 10, y1: y - armGap / 2, y2: y - armGap / 2, stroke: "#e3e5e8" }, svg);
+    }
+  });
+  const ly = y + 22, lx = left;
+  for (let k = 0; k <= 40; k++) {
+    const d = -0.6 + k * 0.03;
+    const t = Math.min(Math.abs(d) / 0.6, 1);
+    el("rect", { x: lx + k * 7, y: ly, width: 7.5, height: 10, fill: d < 0 ? mix("#ffffff", "#2f7d4f", t) : mix("#ffffff", "#b8372d", t) }, svg);
+  }
+  el("text", { x: lx, y: ly + 24, "font-size": 11, fill: "#2f7d4f", style: font }, svg, "−0.6　学習平均より小さい");
+  el("text", { x: lx + 287, y: ly + 24, "font-size": 11, fill: "#b8372d", "text-anchor": "end", style: font }, svg, "大きい　+0.6");
+  el("text", { x: lx + 143, y: ly + 24, "font-size": 11, fill: "#646a72", "text-anchor": "middle", style: font }, svg, "0");
+})();
+
+// 図 4
+(function delta() {
+  const svg = document.getElementById("delta");
+  const cw = 38, left = 210, setGap = 12, mid = 120, scale = 120;
+  const colX = i => left + i * cw + Math.floor(i / 4) * setGap;
+  const W = colX(19) + cw + 20, H = 250;
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  const font = 'font-family:"BIZ UDPGothic","Hiragino Sans","Noto Sans JP",sans-serif';
+  const d = DATA.j.A.direct.map((v, i) => v - DATA.j.A.gated[i]);
+  el("line", { x1: left - 6, x2: W - 12, y1: mid, y2: mid, stroke: "#23262b", "stroke-width": 1 }, svg);
+  [-0.6, -0.3, 0.3].forEach(t => {
+    el("line", { x1: left - 6, x2: W - 12, y1: mid - t * scale, y2: mid - t * scale, stroke: "#eceef0" }, svg);
+    el("text", { x: left - 10, y: mid - t * scale + 4, "text-anchor": "end", "font-size": 10.5, fill: "#646a72", style: font }, svg, (t > 0 ? "+" : "") + t.toFixed(1));
+  });
+  el("text", { x: left - 10, y: mid + 4, "text-anchor": "end", "font-size": 10.5, fill: "#646a72", style: font }, svg, "0");
+  el("text", { x: 8, y: 40, "font-size": 12, fill: "#23262b", "font-weight": 700, style: font }, svg, "ΔJ（直接 − ゲートつき）");
+  el("text", { x: 8, y: 58, "font-size": 11, fill: "#b8372d", style: font }, svg, "下向き：直接が低い");
+  el("text", { x: 8, y: 74, "font-size": 11, fill: "#c99a1c", style: font }, svg, "上向き：ゲートつきが低い");
+  d.forEach((v, i) => {
+    const h = Math.abs(v) * scale, x = colX(i) + 7, w = cw - 14;
+    const r = el("rect", { x, y: v < 0 ? mid : mid - h, width: w, height: h, rx: 2, fill: v < 0 ? "#b8372d" : "#c99a1c" }, svg);
+    el("title", {}, r, `fold ${DATA.folds[i]}：ΔJ ${v >= 0 ? "+" : ""}${v.toFixed(3)}`);
+    el("text", { x: colX(i) + cw / 2, y: H - 34, "text-anchor": "middle", "font-size": 11, fill: "#23262b", style: font }, svg, DATA.folds[i]);
+  });
+  for (let s = 0; s < 5; s++) {
+    const m = mean(d.slice(s * 4, s * 4 + 4));
+    el("text", { x: colX(s * 4) + 2 * cw, y: H - 12, "text-anchor": "middle", "font-size": 11, fill: "#646a72", style: font }, svg, `セット ${s + 1} 平均 ${m.toFixed(3)}`);
+  }
+})();
+</script>

@@ -1,0 +1,1091 @@
+<title>V–Ca 構造と波形</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=STIX+Two+Text:ital,wght@1,400;1,600&display=swap">
+<style>
+/* 主モデルの構造図と同じ様式。構造の要素ごとのカード → 模擬シミュレーター → 対応表の順に、上から読む */
+:root {
+  --bg: #f6f6f4;
+  --fg: #23262b;
+  --muted: #646a72;
+  --rule: #dcdfe3;
+  --purple: #6b4c9a;
+  --red: #b8372d;
+  --green: #2f7d4f;
+  --gold: #c99a1c;
+  --blue: #2f6db5;
+  --brown: #8a5a1c;
+  --font-body: "BIZ UDPGothic", "Hiragino Sans", "Noto Sans JP", "Yu Gothic", system-ui, sans-serif;
+  --font-math: "STIX Two Text", "Times New Roman", serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #15181b; --fg: #e4e6e9; --muted: #a0a6ad; --rule: #30353b;
+    --purple: #b79be0; --red: #ef8a80; --green: #7cc79a; --gold: #e7bd4f; --blue: #7fb0ec; --brown: #d2a066;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #15181b; --fg: #e4e6e9; --muted: #a0a6ad; --rule: #30353b;
+  --purple: #b79be0; --red: #ef8a80; --green: #7cc79a; --gold: #e7bd4f; --blue: #7fb0ec; --brown: #d2a066;
+  color-scheme: dark;
+}
+body {
+  background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 15px; line-height: 1.75;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+main { max-width: 1180px; margin: 0 auto; padding-block: 36px 64px; display: grid; gap: 40px; }
+header { display: grid; gap: 8px; }
+h1 { font-size: 26px; line-height: 1.4; margin: 0; text-wrap: balance; }
+h2 { font-size: 20px; line-height: 1.45; margin: 0; text-wrap: balance; }
+h2 .no { color: var(--red); margin-right: .45em; }
+h3 { font-size: 16px; margin: 0; }
+p { margin: 0; max-width: 80ch; }
+section { display: grid; gap: 14px; min-width: 0; }
+.sub { color: var(--muted); font-size: 14px; max-width: 92ch; }
+.warn { border: 1.5px dashed var(--blue); border-radius: 8px; padding: 10px 14px; font-size: 13.5px; color: var(--fg); }
+.warn b { color: var(--blue); }
+.m { font-family: var(--font-math); font-style: italic; font-size: 1.08em; }
+.paper { background: #ffffff; color: #23262b; border: 1px solid var(--rule); border-radius: 10px; padding: 14px; min-width: 0; }
+.scroll { overflow-x: auto; }
+.paper svg { display: block; width: 100%; height: auto; }
+.map svg { min-width: 760px; }
+.cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.card { display: grid; gap: 10px; align-content: start; }
+.card .tag { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; font-size: 16px; }
+.card .tag .num { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; color: #fff; font-size: 13px; }
+.card .eq { font-family: var(--font-math); font-style: italic; font-size: 15px; line-height: 1.8; color: #23262b; }
+.card dl { margin: 0; display: grid; grid-template-columns: 6.5em 1fr; gap: 4px 12px; font-size: 13.5px; color: #23262b; }
+.card dt { font-weight: 700; color: #4a4f56; }
+.card dd { margin: 0; min-width: 0; }
+.card .chart-cap { font-size: 12px; color: #646a72; }
+.sim { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 18px; align-items: start; }
+.controls { display: grid; gap: 12px; color: #23262b; }
+.controls fieldset { border: 1px solid #dcdfe3; border-radius: 8px; padding: 10px 12px; margin: 0; display: grid; gap: 8px; }
+.controls legend { font-weight: 700; font-size: 13px; padding: 0 4px; }
+.ctl { display: grid; grid-template-columns: 1fr auto; gap: 2px 8px; font-size: 13px; align-items: center; }
+.ctl input[type=range] { grid-column: 1 / -1; width: 100%; accent-color: #b8372d; }
+.ctl output { font-variant-numeric: tabular-nums; color: #646a72; font-size: 12.5px; }
+.seg { display: flex; flex-wrap: wrap; gap: 6px; }
+.seg label { font-size: 12.5px; border: 1.5px solid #c9ccd1; border-radius: 999px; padding: 2px 10px; cursor: pointer; background: #fff; }
+.seg input { position: absolute; opacity: 0; pointer-events: none; }
+.seg input:checked + span { color: #b8372d; font-weight: 700; }
+.seg label:has(input:checked) { border-color: #b8372d; background: #fbe8e6; }
+.seg label:has(input:focus-visible) { outline: 2px solid #2f6db5; outline-offset: 2px; }
+select { font: inherit; font-size: 13px; padding: 3px 6px; border-radius: 6px; border: 1px solid #c9ccd1; background: #fff; color: #23262b; }
+.plots { display: grid; gap: 10px; min-width: 0; }
+.plot-title { font-size: 13px; font-weight: 700; color: #23262b; display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: baseline; }
+.key { font-weight: 400; color: #646a72; font-size: 12px; display: inline-flex; gap: 5px; align-items: center; }
+.key i { display: inline-block; width: 18px; height: 0; border-top: 2.5px solid; }
+.key i.dash { border-top-style: dashed; }
+.readout { font-size: 12.5px; color: #4a4f56; font-variant-numeric: tabular-nums; }
+.table-wrap { overflow-x: auto; border: 1px solid var(--rule); border-radius: 8px; }
+table { border-collapse: collapse; width: 100%; font-size: 13.5px; background: #fff; color: #23262b; }
+th, td { padding: 8px 12px; border-bottom: 1px solid #e3e5e8; text-align: left; vertical-align: top; }
+th { font-size: 12.5px; color: #646a72; background: #f7f7f5; white-space: nowrap; }
+td.st { white-space: nowrap; font-weight: 700; }
+.ok { color: #2f7d4f; font-weight: 700; }
+.ng { color: #b8372d; font-weight: 700; }
+.pend { color: #2f6db5; font-weight: 700; }
+.flow { display: grid; gap: 16px; color: #23262b; }
+.steps { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+.steps li { display: grid; grid-template-columns: 30px minmax(0, 1.4fr) minmax(0, 1fr); gap: 12px; align-items: center; padding: 6px 8px; border-radius: 6px; }
+.steps li.key { background: #fbe8e6; }
+.steps .who { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; color: #fff; font-family: var(--font-math); font-style: italic; font-size: 16px; }
+.steps .eqn { font-family: var(--font-math); font-style: italic; font-size: 15.5px; min-width: 0; overflow-wrap: anywhere; }
+.steps .what { font-size: 12.5px; color: #4a4f56; }
+.decomp { display: grid; gap: 6px; border-top: 1px solid #e3e5e8; padding-top: 12px; }
+.decomp p { font-size: 14px; }
+.big-eq { font-family: var(--font-math); font-style: italic; font-size: 19px; text-align: center; max-width: none; padding: 6px 0; }
+.flow .small { font-size: 12.5px; color: #646a72; }
+.fig { margin: 0; display: grid; gap: 6px; }
+.fig figcaption { font-size: 12.5px; color: #646a72; }
+.fitted { font-size: 13.5px; border: 1.5px dashed #2f6db5; border-radius: 8px; padding: 10px 12px; max-width: none; }
+.fitted b { color: #2f6db5; }
+@media (max-width: 860px) { .steps li { grid-template-columns: 30px minmax(0, 1fr); } .steps .what { grid-column: 2; } }
+.vars td { font-size: 13px; }
+.vars tr.grp td { background: #f2f0f7; font-weight: 700; color: #4b3477; font-size: 12.5px; }
+td.sym { font-family: var(--font-math); font-style: italic; white-space: nowrap; font-size: 14.5px; }
+.kind { font-size: 11.5px; font-weight: 700; padding: 1px 8px; border-radius: 999px; border: 1.4px solid #8a8f96; white-space: nowrap; }
+.kind.fix { color: #3d4248; } .kind.in { color: #8a6a10; border-color: #c99a1c; }
+.kind.st { color: #2f7d4f; border-color: #2f7d4f; } .kind.sel { color: #8a6a10; border: 1.4px dashed #c99a1c; }
+.kind.lrn { color: #b8372d; border-color: #b8372d; } .kind.frz { color: #2f6db5; border-color: #2f6db5; }
+.steps2 { display: grid; gap: 10px; }
+.st2 { background: #fff; color: #23262b; border: 1px solid var(--rule); border-radius: 8px; padding: 10px 14px; display: grid; gap: 6px; min-width: 0; }
+.st2.key2 { border-color: #b8372d; background: #fffafa; }
+.st2 .hd { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.st2 .who { display: inline-grid; place-items: center; min-width: 28px; height: 28px; padding: 0 6px; border-radius: 14px; color: #fff; font-size: 13px; font-weight: 700; }
+.st2 .eqn { font-family: var(--font-math); font-style: italic; font-size: 16px; min-width: 0; overflow-wrap: anywhere; }
+.st2 ul { font-size: 13.5px; max-width: none; }
+.st2 .b2 { font-size: 13px; color: #4a4f56; max-width: none; }
+.note2 { font-size: 13.5px; border: 1.5px dashed var(--blue); border-radius: 8px; padding: 10px 12px; max-width: none; }
+.arms { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.arm { margin: 0; display: grid; gap: 6px; align-content: start; }
+.arm svg { display: block; width: 100%; height: auto; }
+.arm figcaption { font-size: 12.5px; color: #3d4248; }
+.role { font-size: 11px; font-weight: 700; color: #fff; background: #b8372d; border-radius: 999px; padding: 1px 8px; margin-left: 6px; }
+.role.sens { background: #8a8f96; }
+.pipe { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.pipe li { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 12px; align-items: stretch; }
+.pipe .pn { display: grid; place-items: center; border-radius: 8px; font-weight: 700; font-size: 13px; color: #fff; }
+.pipe .pb { background: #fff; color: #23262b; border: 1px solid var(--rule); border-radius: 8px; padding: 10px 14px; display: grid; gap: 4px; font-size: 13.5px; min-width: 0; }
+.pipe .pb .pill { justify-self: start; }
+.p-v .pn { background: #b8372d; } .p-c .pn { background: #2f7d4f; }
+.p-gate .pn { background: #2f6db5; font-size: 18px; } .p-gate .pb { border: 1.5px solid #2f6db5; background: #f3f7fc; }
+.pill { font-size: 11.5px; font-weight: 700; padding: 1px 10px; border-radius: 999px; border: 1.4px solid #8a8f96; color: #3d4248; background: #fff; }
+.pill.sel { border: 1.4px dashed #c99a1c; color: #8a6a10; } .pill.lrn { border-color: #b8372d; color: #b8372d; }
+.ca5 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.card5 { display: grid; gap: 8px; align-content: start; color: #23262b; }
+.card5 svg { display: block; width: 100%; height: auto; }
+.c5h { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.tag5 { color: #fff; font-weight: 700; font-size: 14px; padding: 2px 12px; border-radius: 999px; }
+.pos { font-size: 12px; color: #646a72; }
+.card5 dl { margin: 0; display: grid; grid-template-columns: 7.5em 1fr; gap: 4px 12px; font-size: 13px; }
+.card5 dt { font-weight: 700; color: #4a4f56; }
+.card5 dd { margin: 0; min-width: 0; }
+@media (max-width: 860px) { .ca5 { grid-template-columns: 1fr; } .card5 dl { grid-template-columns: 1fr; } }
+@media (max-width: 860px) { .arms { grid-template-columns: 1fr; } }
+footer { font-size: 13px; color: var(--muted); text-align: center; border-top: 1px solid var(--rule); padding-top: 14px; }
+@media (max-width: 860px) {
+  .cards { grid-template-columns: 1fr; }
+  .sim { grid-template-columns: 1fr; }
+  h1 { font-size: 21px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+<main>
+  <header>
+    <h1>V–Ca モデルの構造の要素は、波形のどこを変えるか</h1>
+    <p class="sub">上流リザバーの駆動 <span class="m">I</span> に、受動電位 <span class="m">v</span>（C）・電位依存増幅 <span class="m">m</span>（D1）・回復 <span class="m">r</span>（D2）を順に足し、その <span class="m">v</span> を Ca の変換（流入 <span class="m">f</span>・蓄積 <span class="m">τ<sub>C</sub></span>・観測 <span class="m">τ<sub>K</sub></span>）に通す。要素ごとに、構造・発想の元になった AWA の過程・波形への効き方を並べ、下のシミュレーターで確かめられるようにした。</p>
+    <p class="warn"><b>この図の読み方</b>：波形はすべて、モデルの式に例示の値を入れた模擬計算で、データに当てはめた値ではない。上流リザバーの出力の代わりに、濃度に比例する 1 次フィルタの駆動 <span class="m">I</span> を置いた。AWA の過程との対応は設計の発想の元になった作業仮説で、状態とチャネルの一対一の対応は仮定しない。文献ごとの出典は未確認（要確認）。</p>
+  </header>
+
+  <!-- ================================================================ 1 構造の地図 -->
+  <section>
+    <h2><span class="no">1</span>構造の地図：足していく要素と、Ca へ渡すもの</h2>
+    <div class="paper scroll map">
+      <svg viewBox="0 0 1200 400" role="img" aria-label="構造の地図">
+        <defs>
+          <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8a8f96"/></marker>
+          <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b8372d"/></marker>
+          <marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b4c9a"/></marker>
+          <marker id="gr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f7d4f"/></marker>
+          <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f6db5"/></marker>
+          <marker id="br" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8a5a1c"/></marker>
+          <style>.t{font-family:"BIZ UDPGothic","Hiragino Sans","Noto Sans JP",sans-serif;fill:#23262b}.mi{font-family:"STIX Two Text","Times New Roman",serif;font-style:italic}</style>
+        </defs>
+        <rect x="14" y="138" width="104" height="84" rx="8" fill="#fdf4d8" stroke="#c99a1c" stroke-width="2"/>
+        <text class="t mi" x="66" y="170" font-size="26" text-anchor="middle" fill="#8a6a10">u</text>
+        <text class="t" x="66" y="192" font-size="12" text-anchor="middle" fill="#8a6a10">匂いの濃度</text>
+        <path d="M40,212 h14 v-10 h24 v10 h14" fill="none" stroke="#c99a1c" stroke-width="2"/>
+        <line x1="118" y1="180" x2="148" y2="180" stroke="#8a8f96" stroke-width="2" marker-end="url(#g)"/>
+        <circle cx="214" cy="180" r="62" fill="#efe9f7" stroke="#6b4c9a" stroke-width="2.4"/>
+        <g stroke="#a893c9" stroke-width="1"><line x1="188" y1="150" x2="218" y2="138"/><line x1="218" y1="138" x2="246" y2="160"/><line x1="188" y1="150" x2="180" y2="188"/><line x1="180" y1="188" x2="206" y2="216"/><line x1="206" y1="216" x2="240" y2="200"/></g>
+        <g fill="#9a80c4"><circle cx="188" cy="150" r="5"/><circle cx="218" cy="138" r="5"/><circle cx="246" cy="160" r="5"/><circle cx="180" cy="188" r="5"/><circle cx="240" cy="200" r="5"/><circle cx="206" cy="216" r="5"/></g>
+        <rect x="166" y="170" width="96" height="22" rx="5" fill="#fff" opacity=".9"/>
+        <text class="t" x="214" y="186" font-size="12.5" text-anchor="middle" font-weight="700" fill="#4b3477"><tspan class="mi">x</tspan> リザバー</text>
+        <text class="t" x="214" y="262" font-size="11.5" text-anchor="middle" fill="#4b3477">受容〜変換電流の総体（概念）</text>
+        <line x1="276" y1="200" x2="382" y2="200" stroke="#6b4c9a" stroke-width="2.4" marker-end="url(#p)"/>
+        <text class="t" x="312" y="190" font-size="12.5" text-anchor="middle" fill="#4b3477" font-weight="700"><tspan class="mi">I</tspan> = <tspan class="mi">w</tspan><tspan font-size="9" dy="-5">⊤</tspan><tspan class="mi" dy="5">x</tspan></text>
+        <rect x="340" y="50" width="444" height="300" rx="14" fill="#fafafa" stroke="#9a9ea4" stroke-dasharray="6 5" stroke-width="1.5"/>
+        <text class="t" x="356" y="74" font-size="12.5" font-weight="700" fill="#4a4f56">V の構造（C → D1 → D2 と入れ子に足す）</text>
+        <circle cx="430" cy="200" r="46" fill="#fbe8e6" stroke="#b8372d" stroke-width="2.4"/>
+        <text class="t mi" x="430" y="202" font-size="26" text-anchor="middle" fill="#8f2a22">v</text>
+        <text class="t" x="430" y="222" font-size="11" text-anchor="middle" fill="#8f2a22">電位</text>
+        <circle cx="380" cy="128" r="13" fill="#b8372d"/><text class="t" x="380" y="133" font-size="13" text-anchor="middle" fill="#fff" font-weight="700">①</text>
+        <path d="M412,246 C398,284 462,284 448,246" fill="none" stroke="#b8372d" stroke-width="1.8" marker-end="url(#r)"/>
+        <text class="t" x="442" y="300" font-size="11.5" text-anchor="middle" fill="#8f2a22">受動の積分 <tspan class="mi">τ</tspan><tspan font-size="8" dy="3">v</tspan></text>
+        <circle cx="600" cy="112" r="38" fill="#fbe8e6" stroke="#b8372d" stroke-width="2"/>
+        <text class="t mi" x="600" y="112" font-size="22" text-anchor="middle" fill="#8f2a22">m</text>
+        <text class="t" x="600" y="130" font-size="10.5" text-anchor="middle" fill="#8f2a22">活性化</text>
+        <circle cx="652" cy="148" r="13" fill="#b8372d"/><text class="t" x="652" y="153" font-size="13" text-anchor="middle" fill="#fff" font-weight="700">②</text>
+        <path d="M440,154 C455,108 515,98 560,104" fill="none" stroke="#b8372d" stroke-width="1.6" stroke-dasharray="5 3" marker-end="url(#r)"/>
+        <text class="t" x="482" y="93" font-size="11" text-anchor="middle" fill="#8f2a22"><tspan class="mi">m</tspan><tspan font-size="8" dy="3">∞</tspan><tspan dy="-3">(</tspan><tspan class="mi">v</tspan><tspan font-size="8" dy="3">t−1</tspan><tspan dy="-3">)</tspan></text>
+        <path d="M584,147 C566,180 520,186 478,186" fill="none" stroke="#b8372d" stroke-width="2.4" marker-end="url(#r)"/>
+        <text class="t" x="600" y="178" font-size="11.5" fill="#8f2a22" font-weight="700">＋g(m − m<tspan font-size="8" dy="3">rest</tspan><tspan dy="-3">)</tspan></text>
+        <circle cx="610" cy="286" r="34" fill="#fbf3ea" stroke="#8a5a1c" stroke-width="2" stroke-dasharray="5 3"/>
+        <text class="t mi" x="610" y="286" font-size="22" text-anchor="middle" fill="#8a5a1c">r</text>
+        <text class="t" x="610" y="304" font-size="10.5" text-anchor="middle" fill="#8a5a1c">回復</text>
+        <circle cx="662" cy="250" r="13" fill="#8a5a1c"/><text class="t" x="662" y="255" font-size="13" text-anchor="middle" fill="#fff" font-weight="700">③</text>
+        <path d="M458,238 C500,290 540,300 574,292" fill="none" stroke="#8a5a1c" stroke-width="1.6" stroke-dasharray="5 3" marker-end="url(#br)"/>
+        <path d="M578,272 C540,252 500,246 472,226" fill="none" stroke="#8a5a1c" stroke-width="2" marker-end="url(#br)"/>
+        <text class="t" x="652" y="324" font-size="11.5" fill="#8a5a1c" font-weight="700">−g<tspan font-size="8" dy="3">r</tspan><tspan dy="-3"> r（負の帰還）</tspan></text>
+        <line x1="476" y1="200" x2="814" y2="200" stroke="#b8372d" stroke-width="2.6" marker-end="url(#r)"/>
+        <text class="t" x="716" y="191" font-size="12" fill="#8f2a22" font-weight="700" text-anchor="middle">Ca へ渡すのは v だけ</text>
+        <path d="M637,100 C700,56 820,60 856,164" fill="none" stroke="#8a8f96" stroke-width="1.4" stroke-dasharray="3 4"/>
+        <text class="t" x="760" y="40" font-size="11" fill="#646a72" text-anchor="middle">m は流入に渡していない（主モデルの q = Q(m, v) は未検証）</text>
+        <rect x="800" y="50" width="386" height="300" rx="14" fill="#f7fbf8" stroke="#2f7d4f" stroke-dasharray="6 5" stroke-width="1.5"/>
+        <text class="t" x="1018" y="74" font-size="12.5" font-weight="700" fill="#245f3c">Ca の変換（一方向）</text>
+        <circle cx="1160" cy="70" r="13" fill="#2f7d4f"/><text class="t" x="1160" y="75" font-size="13" text-anchor="middle" fill="#fff" font-weight="700">④</text>
+        <rect x="816" y="167" width="96" height="66" rx="8" fill="#fbe8e6" stroke="#b8372d" stroke-width="2"/>
+        <text class="t mi" x="864" y="195" font-size="19" text-anchor="middle" fill="#8f2a22">J = f(v)</text>
+        <text class="t" x="864" y="217" font-size="11" text-anchor="middle" fill="#8f2a22">有効流入</text>
+        <line x1="912" y1="200" x2="946" y2="200" stroke="#2f7d4f" stroke-width="2.6" marker-end="url(#gr)"/>
+        <circle cx="994" cy="200" r="44" fill="#e7f3eb" stroke="#2f7d4f" stroke-width="2.4"/>
+        <text class="t mi" x="994" y="200" font-size="24" text-anchor="middle" fill="#245f3c">C</text>
+        <text class="t" x="994" y="220" font-size="11" text-anchor="middle" fill="#245f3c">潜在 Ca</text>
+        <path d="M976,244 C962,282 1026,282 1012,244" fill="none" stroke="#2f7d4f" stroke-width="1.8" marker-end="url(#gr)"/>
+        <text class="t" x="994" y="300" font-size="11.5" text-anchor="middle" fill="#245f3c">除去 <tspan class="mi">τ</tspan><tspan font-size="8" dy="3">C</tspan></text>
+        <line x1="1038" y1="200" x2="1076" y2="200" stroke="#2f7d4f" stroke-width="2.4" marker-end="url(#gr)"/>
+        <text class="t mi" x="1057" y="190" font-size="13" text-anchor="middle" fill="#245f3c">K</text>
+        <rect x="1078" y="167" width="98" height="66" rx="8" fill="#e7f3eb" stroke="#2f7d4f" stroke-width="2"/>
+        <text class="t mi" x="1127" y="195" font-size="18" text-anchor="middle" fill="#245f3c">ŷ<tspan font-size="11" dy="4">C</tspan></text>
+        <text class="t" x="1127" y="217" font-size="11" text-anchor="middle" fill="#245f3c">GCaMP（<tspan class="mi">τ</tspan><tspan font-size="8" dy="3">K</tspan><tspan dy="-3">）</tspan></text>
+        <path d="M953,216 H930 V372 H372 V248 L395,233" fill="none" stroke="#2f6db5" stroke-width="1.8" stroke-dasharray="7 5" marker-end="url(#b)"/>
+        <text class="t" x="700" y="390" font-size="11.5" fill="#2f6db5" text-anchor="middle" font-weight="700">Ca → V の帰還（段階 B、未検証）</text>
+      </svg>
+    </div>
+  </section>
+
+  <!-- ================================================================ 2 V の形成 -->
+  <section>
+    <h2><span class="no">2</span>V の形成：x・m・r の 3 つが v を作り、J と C は v の後ろにつながるだけ</h2>
+    <p>1 フレームの中では、下の順に計算する。v を決める式（⑤）に入るのは、上流の駆動 <span class="m">I</span>（<span class="m">x</span> から）・増幅 <span class="m">m</span>・回復 <span class="m">r</span> の 3 つで、有効流入 <span class="m">J</span> と潜在 Ca <span class="m">C</span> は入らない。今の検証のモデルでは、Ca は V に戻らない。</p>
+    <div class="paper flow">
+      <ol class="steps">
+        <li><span class="who" style="background:#6b4c9a">x</span><span class="eqn">x<sub>t</sub> = (1−α) x<sub>t−1</sub> + α tanh(W x<sub>t−1</sub> + W<sub>in</sub> u<sub>t</sub>)</span><span class="what">入力の履歴を持つ上流の状態（凍結）</span></li>
+        <li><span class="who" style="background:#6b4c9a">I</span><span class="eqn">I<sub>t</sub> = w<sup>⊤</sup> x<sub>t</sub></span><span class="what">v を動かす駆動。波形の時間の形の土台</span></li>
+        <li><span class="who" style="background:#b8372d">m</span><span class="eqn">m<sub>t</sub> = a<sub>m</sub> m<sub>t−1</sub> + (1−a<sub>m</sub>) σ((v<sub>t−1</sub> − θ)/s)</span><span class="what">1 フレーム前の v で開く（D1・D2）</span></li>
+        <li><span class="who" style="background:#8a5a1c">r</span><span class="eqn">r<sub>t</sub> = a<sub>r</sub> r<sub>t−1</sub> + (1−a<sub>r</sub>) v<sub>t−1</sub></span><span class="what">1 フレーム前の v を遅れて追う（D2）</span></li>
+        <li class="key"><span class="who" style="background:#b8372d">v</span><span class="eqn">v<sub>t</sub> = a<sub>v</sub> v<sub>t−1</sub> + (1−a<sub>v</sub>) [ I<sub>t</sub> + g(m<sub>t</sub> − m<sub>rest</sub>) − g<sub>r</sub> r<sub>t</sub> ]，V̂<sub>t</sub> = v<sub>t</sub></span><span class="what">3 つの寄与の和を τ<sub>v</sub> で積分したものが V</span></li>
+        <li><span class="who" style="background:#b8372d">J</span><span class="eqn">J<sub>t</sub> = f(v<sub>t</sub>)</span><span class="what">ここから先は v の後ろだけ</span></li>
+        <li><span class="who" style="background:#2f7d4f">C</span><span class="eqn">C<sub>t</sub> = a<sub>C</sub> C<sub>t−1</sub> + τ<sub>C</sub>(1−a<sub>C</sub>) J<sub>t</sub></span><span class="what">v には戻らない</span></li>
+        <li><span class="who" style="background:#2f7d4f">y</span><span class="eqn">y<sub>t</sub> = a<sub>K</sub> y<sub>t−1</sub> + (1−a<sub>K</sub>) C<sub>t</sub>，ŷ<sub>C</sub> = y − y<sub>rest</sub></span><span class="what">観測 Ca の予測</span></li>
+      </ol>
+      <div class="decomp">
+        <p><b>v は 3 つの寄与の和に分けられる。</b> ⑤ の括弧の中は線形に足されているので、1 次のローパス <span class="m">L<sub>v</sub></span>[z]<sub>t</sub> = Σ<sub>s≤t</sub> (1−a<sub>v</sub>) a<sub>v</sub><sup>t−s</sup> z<sub>s</sub> を使うと、</p>
+        <p class="big-eq">v = L<sub>v</sub>[ I ] ＋ L<sub>v</sub>[ g(m − m<sub>rest</sub>) ] − L<sub>v</sub>[ g<sub>r</sub> r ]</p>
+        <p>と書ける。第 1 項は駆動の寄与、第 2 項は増幅の寄与（正の帰還：v が上がると m が開き、v をさらに押し上げる）、第 3 項は回復の寄与（負の帰還：v を遅れて追う r が v を引き下げる）。m と r は過去の v で決まるので、第 2・3 項は v 自身の履歴の関数である。</p>
+        <p class="small">主モデルでは、ここに Ca からの項（<span class="m">z → v</span>、<span class="m">z → m</span>）が加わる。今の検証のモデルには無い（段階 B の問い）。</p>
+      </div>
+      <figure class="fig">
+        <svg id="dec" viewBox="0 0 760 230" role="img" aria-label="v の 3 つの寄与"></svg>
+        <figcaption>D2・濃度 10⁻⁶・例示の値での v の内訳。紫の破線＝駆動の寄与 L<sub>v</sub>[I]、赤＝増幅の寄与、茶＝回復の寄与（負）、黒＝合計の v。増幅は刺激の初めに v を押し上げ、回復は遅れて効いて山のあとの沈み込みと刺激後の下振れを作る。</figcaption>
+      </figure>
+      <p class="fitted"><b>当てはめた D1 では（凍結 V の係数、20 fold）：</b> τ<sub>v</sub> が下限 0.01 s に 17/20、τ<sub>m</sub> が下限 0.05 s に 19/20、κ が上限 0.9 に 15/20 だった。この状態では m も v も 1 フレーム程度で追いつくので、⑤ はほぼ v ≈ I + g(σ((v − θ)/s) − m<sub>rest</sub>) という時間を持たない関係になり、V の時間の形は主に駆動 I（リザバー）が作っている。κ は w の尺度と一部縮退するので、この張り付きを機構として読まない。</p>
+    </div>
+  </section>
+
+  <!-- ================================================================ 3 計算の順序と変数 -->
+  <section>
+    <h2><span class="no">3</span>計算の順序：変数の定義と、各式の項の役割・項どうしの相互作用</h2>
+    <p>モデルは、入力 <span class="m">u</span> から観測 Ca の予測 <span class="m">ŷ<sub>C</sub></span> まで、600 フレームを 1 フレームずつ前向きに更新する。ここでは全ての変数を定義し、各式を項に分けて、その項が式の中で何をしているか、どの項の組み合わせで役割が成り立っているかを書く。</p>
+
+    <h3>3.1 変数の定義</h3>
+    <div class="table-wrap">
+      <table class="vars">
+        <thead><tr><th>記号</th><th>定義</th><th>形</th><th>値・範囲</th><th>種類</th></tr></thead>
+        <tbody>
+          <tr class="grp"><td colspan="5">時間と入力</td></tr>
+          <tr><td class="sym">t, Δt</td><td>フレームの番号と間隔（時刻は tΔt 秒。設計書・コードの k と同じ）</td><td>t = 0〜599</td><td>Δt = 0.05 s（0〜30 s）</td><td><span class="kind fix">固定</span></td></tr>
+          <tr><td class="sym">u<sub>t</sub></td><td>入力。濃度 c のステップ：(log<sub>10</sub> c + 10)·1[200 ≤ k ≤ 399]</td><td>スカラー</td><td>刺激中 1〜5（10⁻⁹〜10⁻⁵）、他は 0</td><td><span class="kind in">入力</span></td></tr>
+          <tr><td class="sym">a<sub>τ</sub></td><td>時定数 τ の 1 フレームの減衰率 exp(−Δt/τ)</td><td>スカラー</td><td>0〜1。τ が大きいほど 1 に近い</td><td>導出</td></tr>
+          <tr class="grp"><td colspan="5">上流リザバー（凍結）</td></tr>
+          <tr><td class="sym">x<sub>t</sub></td><td>リザバーの状態（A・C・D1・D2）</td><td>256</td><td>各成分 (−1, 1)。x<sub>−1</sub> = 0</td><td><span class="kind st">状態</span></td></tr>
+          <tr><td class="sym">W, W<sub>in</sub></td><td>再帰の結合行列、入力の重み。W<sub>in</sub> ~ U(−input_scale, input_scale)</td><td>256×256、256</td><td>密度 0.2、スペクトル半径 0.9、seed 20261201</td><td><span class="kind fix">固定</span></td></tr>
+          <tr><td class="sym">α, input_scale</td><td>漏れ率と入力の大きさ（上流の点 h）</td><td>2</td><td>U：Sobol 128 点（[0.01, 1] の対数一様）</td><td><span class="kind sel">V で選択</span></td></tr>
+          <tr><td class="sym">x<sup>S</sup>, x<sup>V</sup></td><td>二段リザバーの前段・後段（B）。W<sup>VS</sup> ~ U(−inter_scale, inter_scale)</td><td>128、128</td><td>h<sub>B</sub> = (α<sub>S</sub>, α<sub>V</sub>, input_scale, inter_scale)</td><td><span class="kind sel">V で選択</span></td></tr>
+          <tr class="grp"><td colspan="5">V の読み出しと電位の動態（凍結）</td></tr>
+          <tr><td class="sym">w, β</td><td>読み出しの重みと、そのリッジの罰則の強さ</td><td>256（B は 128）、1</td><td>β：10⁻¹²〜10⁵ の 35 点（D は 5 点）</td><td><span class="kind lrn">V で学習</span>（β は選択）</td></tr>
+          <tr><td class="sym">I<sub>t</sub></td><td>駆動 wᵀx<sub>t</sub></td><td>スカラー</td><td>V の尺度</td><td>代数量</td></tr>
+          <tr><td class="sym">v<sub>t</sub>, τ<sub>v</sub></td><td>電位の状態と、その時定数（C・D1・D2）</td><td>スカラー、1</td><td>τ<sub>v</sub> ∈ [0.01, 10] s。v<sub>−1</sub> = 0</td><td><span class="kind st">状態</span>／<span class="kind lrn">V で学習</span>（C は選択）</td></tr>
+          <tr><td class="sym">m<sub>t</sub>, τ<sub>m</sub></td><td>電位依存の活性化と、その時定数（D1・D2）</td><td>スカラー、1</td><td>m ∈ (0, 1)、τ<sub>m</sub> ∈ [0.05, 10] s。m<sub>−1</sub> = m<sub>rest</sub></td><td><span class="kind st">状態</span>／<span class="kind lrn">V で学習</span></td></tr>
+          <tr><td class="sym">m<sub>∞</sub>(v), θ, s</td><td>活性化の定常曲線 σ((v − θ)/s)、その中心と幅</td><td>関数、1、1</td><td>s ∈ [0.02, 2]·A<sub>T</sub>。θ は導出</td><td><span class="kind lrn">V で学習</span>（s）</td></tr>
+          <tr><td class="sym">m<sub>rest</sub>, κ, g</td><td>基礎の活性化 m<sub>∞</sub>(0)、基礎での増幅の強さ、増幅の最大量</td><td>1、1、1</td><td>m<sub>rest</sub> ∈ [0.1, 0.5]、κ ∈ [0, 0.9]。g は導出</td><td><span class="kind lrn">V で学習</span>（m<sub>rest</sub>・κ）</td></tr>
+          <tr><td class="sym">r<sub>t</sub>, τ<sub>r</sub>, g<sub>r</sub></td><td>回復の状態、その時定数、帰還の強さ（D2）</td><td>スカラー、1、1</td><td>τ<sub>r</sub> ∈ [0.05, 30] s、g<sub>r</sub> ∈ [0, 2]。r<sub>−1</sub> = 0</td><td><span class="kind st">状態</span>／<span class="kind lrn">V で学習</span></td></tr>
+          <tr><td class="sym">V̂<sub>t</sub></td><td>V の予測（A・B は I<sub>t</sub>、C・D1・D2 は v<sub>t</sub>）</td><td>5 濃度 × 600</td><td>%ΔF/F0（V）</td><td><span class="kind frz">凍結して Ca へ</span></td></tr>
+          <tr class="grp"><td colspan="5">Ca の変換（Ca で学習）</td></tr>
+          <tr><td class="sym">f, φ<sub>f</sub></td><td>流入の関数と、その係数</td><td>関数、2〜3</td><td>線形 a、整流版 a、ゲートつき θ<sub>g</sub>・s<sub>g</sub>・g<sub>g</sub>、exp log A・s<sub>e</sub></td><td><span class="kind lrn">Ca で学習</span></td></tr>
+          <tr><td class="sym">J<sub>t</sub></td><td>有効流入 f(V̂<sub>t</sub>)</td><td>スカラー</td><td>任意単位</td><td>代数量</td></tr>
+          <tr><td class="sym">C<sub>t</sub>, τ<sub>C</sub></td><td>潜在 Ca と、その蓄積・除去の時定数</td><td>スカラー、1</td><td>τ<sub>C</sub> ∈ [0.1, 30] s。C<sub>−1</sub> = 基礎値</td><td><span class="kind st">状態</span>／<span class="kind lrn">Ca で学習</span></td></tr>
+          <tr><td class="sym">y<sub>t</sub>, τ<sub>K</sub></td><td>観測フィルタ K を通した Ca と、その時定数</td><td>スカラー、1</td><td>τ<sub>K</sub> = 0.4 s（感度 0.2・0.8）</td><td><span class="kind st">状態</span>／<span class="kind fix">固定</span></td></tr>
+          <tr><td class="sym">y<sub>rest</sub>, ŷ<sub>C,t</sub></td><td>基礎値 τ<sub>C</sub> f(0) と、Ca の予測 y<sub>t</sub> − y<sub>rest</sub></td><td>1、5 × 600</td><td>%ΔF/F0（Ca）</td><td>出力</td></tr>
+          <tr><td class="sym">z<sub>t</sub>, w<sub>Ca</sub></td><td>直接 Ca：x の各列に K をかけたものと、その読み出し</td><td>256、256</td><td>β は Ca の内側 3 分割で選ぶ</td><td><span class="kind lrn">Ca で学習</span></td></tr>
+          <tr><td class="sym">ȳ<sup>T</sup><sub>c</sub>, d<sup>T</sup><sub>c</sub></td><td>学習側の濃度別平均と分母（損失の重み）</td><td>5 × 600、5</td><td>外側学習 48 から（V と Ca で別々に作る）</td><td>学習側から</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>3.2 1 フレームの処理：式ごとの項の役割</h3>
+    <div class="steps2">
+      <div class="st2">
+        <div class="hd"><span class="who" style="background:#6b4c9a">1</span><span class="eqn">x<sub>t</sub> = (1−α) x<sub>t−1</sub> + α tanh( W x<sub>t−1</sub> + W<sub>in</sub> u<sub>t</sub> )</span></div>
+        <ul>
+          <li><b>(1−α) x<sub>t−1</sub></b>：前のフレームの状態を残す項。α が小さいほど長く残り、入力の履歴を長く覚える。</li>
+          <li><b>W x<sub>t−1</sub></b>：ノードどうしの再帰。過去の入力を互いに混ぜ、時間の形の異なる成分を作る。スペクトル半径 0.9 &lt; 1 なので、入力が止まれば減衰する。</li>
+          <li><b>W<sub>in</sub> u<sub>t</sub></b>：入力の注入。input_scale が大きいほど tanh の飽和域に入る。</li>
+          <li><b>tanh(·)</b>：非線形の変換。濃度が高いほど飽和し、濃度によって状態の形が変わる。</li>
+          <li><b>相互作用</b>：α（記憶の長さ）と input_scale（非線形の強さ）の組 h で、どんな時間の形の成分がそろうかが決まる。濃度（u の大きさ 1〜5）× input_scale が飽和の度合いを決めるので、濃度に依存した形の違いは主にこの式から生まれる。</li>
+        </ul>
+        <p class="b2">B では、前段 x<sup>S</sup> を先に更新し、同じフレームの x<sup>S</sup><sub>t</sub> を後段 x<sup>V</sup><sub>t</sub> = (1−α<sub>V</sub>) x<sup>V</sup><sub>t−1</sub> + α<sub>V</sub> tanh(W<sup>V</sup> x<sup>V</sup><sub>t−1</sub> + W<sup>VS</sup> x<sup>S</sup><sub>t</sub>) に入れる。前段と後段で記憶の長さ（α<sub>S</sub>・α<sub>V</sub>）を変えられ、後段だけを読む。</p>
+      </div>
+      <div class="st2">
+        <div class="hd"><span class="who" style="background:#c97a00">2</span><span class="eqn">I<sub>t</sub> = w<sup>⊤</sup> x<sub>t</sub></span></div>
+        <ul>
+          <li><b>w</b>：256 本の状態の時系列を重み付きで足し、目標の V に近い 1 本の駆動を作る。V の検証では、重み付きリッジ（β‖w‖² で大きさを抑える）で閉じた形に解く。</li>
+          <li><b>相互作用</b>：A・B ではこれがそのまま V̂ になる。C・D では、下流の動態（3〜5）を通したあとの v が V̂ になるように、w を下流と一緒に決める。w の大きさ（I の尺度）は、下流の g・κ・g<sub>r</sub> と一部縮退する。</li>
+        </ul>
+      </div>
+      <div class="st2">
+        <div class="hd"><span class="who" style="background:#b8372d">3</span><span class="eqn">m<sub>t</sub> = a<sub>m</sub> m<sub>t−1</sub> + (1−a<sub>m</sub>) m<sub>∞</sub>(v<sub>t−1</sub>)，m<sub>∞</sub>(v) = σ((v − θ)/s)</span></div>
+        <ul>
+          <li><b>a<sub>m</sub> m<sub>t−1</sub></b>：活性化を τ<sub>m</sub> の間保つ（開閉の遅れ）。</li>
+          <li><b>(1−a<sub>m</sub>) m<sub>∞</sub>(v<sub>t−1</sub>)</b>：1 フレーム前の電位で決まる目標の開き具合へ近づく。</li>
+          <li><b>θ・s</b>：θ が開き始める電位、s がその急峻さ。m<sub>rest</sub> = σ(−θ/s) なので、θ = −s·logit(m<sub>rest</sub>) と書ける。モデルは θ を直接持たず、(s, m<sub>rest</sub>) から作る。</li>
+        </ul>
+      </div>
+      <div class="st2">
+        <div class="hd"><span class="who" style="background:#8a5a1c">4</span><span class="eqn">r<sub>t</sub> = a<sub>r</sub> r<sub>t−1</sub> + (1−a<sub>r</sub>) v<sub>t−1</sub></span></div>
+        <ul>
+          <li><b>r</b>：電位を τ<sub>r</sub> で遅れて追う量（v の 1 次ローパス）。定常では r = v。</li>
+        </ul>
+      </div>
+      <div class="st2 key2">
+        <div class="hd"><span class="who" style="background:#b8372d">5</span><span class="eqn">v<sub>t</sub> = a<sub>v</sub> v<sub>t−1</sub> + (1−a<sub>v</sub>) [ I<sub>t</sub> + g(m<sub>t</sub> − m<sub>rest</sub>) − g<sub>r</sub> r<sub>t</sub> ]，V̂<sub>t</sub> = v<sub>t</sub></span></div>
+        <ul>
+          <li><b>a<sub>v</sub> v<sub>t−1</sub> と (1−a<sub>v</sub>)[·]</b>：括弧の中を τ<sub>v</sub> でなめらかに積分する（定常での利得 1）。C ではこれだけで、v = L<sub>v</sub>[wᵀx] = wᵀL<sub>v</sub>[x] となり、w は x̃ = L<sub>v</sub>[x] へのリッジで閉じた形に解ける。</li>
+          <li><b>I<sub>t</sub></b>：駆動。波形の時間の形の土台。</li>
+          <li><b>g(m<sub>t</sub> − m<sub>rest</sub>)</b>：増幅。m<sub>rest</sub> を引くので基礎状態（v = 0）では 0 になり、刺激前は v = 0 のまま動かない。g は、g = κ s /(m<sub>rest</sub>(1−m<sub>rest</sub>)) として (κ, s, m<sub>rest</sub>) から導く。</li>
+          <li><b>−g<sub>r</sub> r<sub>t</sub></b>：回復。v を遅れて追う r で v を引き下げる。</li>
+          <li><b>相互作用 1：正の帰還の輪 v → m → v</b>。基礎の近くでの輪の利得は κ（= g·m<sub>∞</sub>′(0)）で、一定の小さな駆動に対する v の定常の利得は約 1/(1 − κ)。v が θ を超えて m が飽和すると、加わる量は g(1 − m<sub>rest</sub>) で頭打ちになる。輪の最大の傾き b = g/(4s) が 1 未満なら、どの一定の駆動でも固定点は 1 つ（単安定）。</li>
+          <li><b>相互作用 2：負の帰還の輪 v → r → v</b>。定常では v = (I + 増幅)/(1 + g<sub>r</sub>) に縮む。r は τ<sub>r</sub> だけ遅れるので、刺激の始めは r がまだ小さく v は高く出て、r が追いつくと沈む（山と台地）。刺激が終わっても r が残るので、v は基線より下へ一度沈む。</li>
+          <li><b>相互作用 3：時間尺度の分離</b>。τ<sub>m</sub> が τ<sub>r</sub> より短いと、先に増幅が効き、遅れて回復が効く。この並びが、立ち上がりの鋭さと山のあとの沈み込みの組み合わせを作る。</li>
+        </ul>
+      </div>
+      <div class="st2">
+        <div class="hd"><span class="who" style="background:#b8372d">6</span><span class="eqn">J<sub>t</sub> = f(V̂<sub>t</sub>; φ<sub>f</sub>)</span></div>
+        <ul>
+          <li><b>f</b>：時間を持たない変換。線形 aV̂ は形をそのまま渡し（V̂ &lt; 0 で流入が負）、整流版 a·max(V̂, 0) は負の部分を切る。ゲートつき g<sub>g</sub> σ((V̂ − θ<sub>g</sub>)/s<sub>g</sub>) は小さい V̂ を抑えて大きい V̂ で飽和し、exp は大きい V̂ を強調する（ゲートつきの裾の近似）。</li>
+          <li><b>相互作用</b>：ここで V から Ca へ渡るのは V̂ の 1 本だけ。m・r は渡さない。</li>
+        </ul>
+      </div>
+      <div class="st2">
+        <div class="hd"><span class="who" style="background:#2f7d4f">7</span><span class="eqn">C<sub>t</sub> = a<sub>C</sub> C<sub>t−1</sub> + τ<sub>C</sub>(1 − a<sub>C</sub>) J<sub>t</sub></span></div>
+        <ul>
+          <li><b>a<sub>C</sub> C<sub>t−1</sub></b>：Ca の除去（τ<sub>C</sub> で減る）。<b>τ<sub>C</sub>(1 − a<sub>C</sub>) J<sub>t</sub></b>：流入の蓄積。dC/dt = −C/τ<sub>C</sub> + J を、J を 1 フレーム一定として厳密に離散化した形。</li>
+          <li><b>相互作用</b>：定常では C = τ<sub>C</sub> J なので、τ<sub>C</sub> は時定数であると同時に利得でもある。Ca の振幅と減衰の遅さが 1 つの係数で結び付く。線形の f では、振幅は a·τ<sub>C</sub> で決まる。</li>
+        </ul>
+      </div>
+      <div class="st2">
+        <div class="hd"><span class="who" style="background:#2f7d4f">8</span><span class="eqn">y<sub>t</sub> = a<sub>K</sub> y<sub>t−1</sub> + (1 − a<sub>K</sub>) C<sub>t</sub>，ŷ<sub>C,t</sub> = y<sub>t</sub> − y<sub>rest</sub>，y<sub>rest</sub> = τ<sub>C</sub> f(0)</span></div>
+        <ul>
+          <li><b>観測フィルタ K</b>：GCaMP の応答の遅れ（定常での利得 1、τ<sub>K</sub> は固定）。<b>y<sub>rest</sub> を引く</b>：V̂ = 0 での定常を 0 にそろえ、刺激前の予測を 0 にする。</li>
+          <li><b>直接 Ca</b>：同じ K を x の各列にかけて z<sub>t</sub> = a<sub>K</sub> z<sub>t−1</sub> + (1 − a<sub>K</sub>) x<sub>t</sub> とし、ŷ<sub>C,t</sub> = w<sub>Ca</sub><sup>⊤</sup> z<sub>t</sub>（切片なし）。3〜7 を通らない。</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>3.3 損失（各段で何に合わせるか）</h3>
+    <div class="steps2">
+      <div class="st2">
+        <div class="hd"><span class="who" style="background:#b8372d">V</span><span class="eqn">L<sub>V</sub> = (1/5) Σ<sub>c</sub> (1/(d<sup>T</sup><sub>c</sub>)²) (1/n<sub>c</sub>) Σ<sub>i∈c</sub> mean<sub>t∈W</sub>(V̂<sub>c,t</sub> − V′<sub>i,t</sub>)² + β‖w‖²</span></div>
+        <ul><li>V の検証で、w と D の係数を、外側学習 48 の各記録の V′（刺激前の平均を引いたもの）に合わせる。W = 200〜599、d<sup>T</sup> は学習側の V の濃度平均の振幅。罰則は w だけ。</li></ul>
+      </div>
+      <div class="st2">
+        <div class="hd"><span class="who" style="background:#2f7d4f">Ca</span><span class="eqn">L<sub>Ca</sub> = (1/5) Σ<sub>c</sub> mean<sub>t∈W</sub>(ŷ<sub>C,c,t</sub> − ȳ<sup>T</sup><sub>c,t</sub>)² / (d<sup>T</sup><sub>c</sub>)²</span></div>
+        <ul><li>Ca 段階 A で、φ<sub>f</sub> と τ<sub>C</sub> を、外側学習 48 の Ca の濃度別平均 ȳ<sup>T</sup> に合わせる（罰則なし）。V̂ は凍結のまま動かさない。評価の J<sub>Ca</sub> は ȳ<sup>T</sup> を外側評価の平均 ȳ<sup>E</sup> に替えた同じ形。</li></ul>
+      </div>
+    </div>
+    <p class="note2"><b>縮退</b>：κ・g・g<sub>r</sub> は w の尺度と、線形の f の a は τ<sub>C</sub> と、一部が入れ替え可能になる（同じ波形を別の値の組で作れる）。そのため、当てはめた係数の値は機構として読まない。凍結 D1 では τ<sub>v</sub>・τ<sub>m</sub> が下限、κ が上限に張り付いた fold が多い（2 節）。</p>
+  </section>
+
+  <!-- ================================================================ 4 A〜D2 の切り取り方 -->
+  <section>
+    <h2><span class="no">4</span>A〜D2：全体の構図のどこを切り取って検証したか</h2>
+    <p>最初の図は全体の構図（主モデルの考え方）で、灰色の破線（m から流入へ）と青の破線（Ca から V へ）はまだ検証していない結合。A〜D2 は、この構図のうち濃く描いた部分だけを持つ。薄い部分は、その腕には無い。Ca の変換（J → C → ŷ<sub>C</sub>）と直接 Ca の経路は、5 つの腕すべてに同じ形で付けた。</p>
+    <div class="arms">
+      <figure class="paper arm"><div class="arm-svg" data-arm="all"></div><figcaption><b>全体の構図</b>　上流 → v ⇄ m・r → J → C → ŷ<sub>C</sub>。m → 流入（q = Q(m, v)）と Ca → V は未検証</figcaption></figure>
+      <figure class="paper arm"><div class="arm-svg" data-arm="A"></div><figcaption><b>A 単段の読み出し</b>　V̂ = wᵀx（256）。電位の動態なし。Ca へは V̂、直接 Ca は同じ x。<span class="role">主</span></figcaption></figure>
+      <figure class="paper arm"><div class="arm-svg" data-arm="B"></div><figcaption><b>B 二段の読み出し</b>　x<sup>S</sup>（128）→ x<sup>V</sup>（128）、V̂ = wᵀx<sup>V</sup>。直接 Ca は後段 x<sup>V</sup>。<span class="role sens">感度</span></figcaption></figure>
+      <figure class="paper arm"><div class="arm-svg" data-arm="C"></div><figcaption><b>C 受動電位</b>　A の上流に v（τ<sub>v</sub>）を足す。V̂ = v。直接 Ca は C 自身の h の x。<span class="role sens">感度</span></figcaption></figure>
+      <figure class="paper arm"><div class="arm-svg" data-arm="D1"></div><figcaption><b>D1 電位依存増幅</b>　C に m（正の帰還）を足す。Ca へは v だけ（m は渡さない）。<span class="role sens">感度</span></figcaption></figure>
+      <figure class="paper arm"><div class="arm-svg" data-arm="D2"></div><figcaption><b>D2 D1 ＋ 回復</b>　D1 に r（負の帰還）を足す。Ca へは v だけ（m・r は渡さない）。<span class="role sens">感度</span></figcaption></figure>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>腕</th><th>持つ状態（リザバー以外）</th><th>V の検証で決めたもの</th><th>Ca に渡すもの</th><th>全体の構図から外れている部分</th></tr></thead>
+        <tbody>
+          <tr><td class="sym">A</td><td>なし</td><td>h（α, input_scale）・β → w</td><td>V̂ = wᵀx、x（256）</td><td>v・m・r の動態、二段、Ca → V</td></tr>
+          <tr><td class="sym">B</td><td>なし（二段の状態のみ）</td><td>h<sub>B</sub>（4 座標）・β → w</td><td>V̂ = wᵀx<sup>V</sup>、x<sup>V</sup>（128）</td><td>v・m・r、Ca → V</td></tr>
+          <tr><td class="sym">C</td><td>v</td><td>h・τ<sub>v</sub>・β → w</td><td>V̂ = v、x（256）</td><td>m・r、Ca → V</td></tr>
+          <tr><td class="sym">D1</td><td>v、m</td><td>h・β（10 通り）→ w・τ<sub>v</sub>・τ<sub>m</sub>・s・m<sub>rest</sub>・κ</td><td>V̂ = v、x（256）</td><td>r、m → 流入、Ca → V</td></tr>
+          <tr><td class="sym">D2</td><td>v、m、r</td><td>D1 と同じ ＋ g<sub>r</sub>・τ<sub>r</sub></td><td>V̂ = v、x（256）</td><td>m・r → 流入、Ca → V</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note2">E（遅延入力、リザバーなし）は V の検証では比べたが、Ca の腕には入れていない（理由は計画書に記載なし）。</p>
+  </section>
+
+  <!-- ================================================================ 5 V から Ca への流れ -->
+  <section>
+    <h2><span class="no">5</span>V から Ca への流れ：V を段ごとに固定し終えてから、Ca の要素を足した</h2>
+    <p>V と Ca は一緒には学習していない。V の係数は V の検証の中ですべて決めて凍結し、その結果（V̂ と、上流の状態を作り直すための h）だけを Ca に渡した。Ca 段階 A は、その上に Ca の要素を足して、Ca の記録だけで学習した。</p>
+    <ol class="pipe">
+      <li class="p-v"><div class="pn">V-0</div><div class="pb"><b>事前に固定（V の計画）</b><span>行列 seed・ノード数・密度・スペクトル半径、上流の候補集合 U・U<sub>B</sub>、τ<sub>v</sub> の格子 G<sub>v</sub>、β の格子、D の範囲と開始点、損失の形・窓・分母の関数、分割表。</span><span class="pill fix">固定</span></div></li>
+      <li class="p-v"><div class="pn">V-1</div><div class="pb"><b>V の内側の選択（各 fold、外側学習 48 を 3 分割）</b><span>内側学習 32 の V′ で学習し、内側検証 16 の V′ で採点して、設定を選ぶ。A：h・β、B：h<sub>B</sub>・β、C：h・τ<sub>v</sub>・β、D1・D2：h ∈ U<sub>D</sub>・β ∈ B<sub>D</sub>（係数は各候補で当てはめる）。</span><span class="pill sel">ここで選択が決まる</span></div></li>
+      <li class="p-v"><div class="pn">V-2</div><div class="pb"><b>V の学び直しと凍結（外側学習 48 の V）</b><span>選んだ設定で、w（D1・D2 は w・τ<sub>v</sub>・τ<sub>m</sub>・s・m<sub>rest</sub>・κ、D2 は ＋g<sub>r</sub>・τ<sub>r</sub>）を学習し、V̂（5 × 600）と係数を凍結する（sha256 を台帳に記録）。</span><span class="pill lrn">ここで V の係数が固定</span></div></li>
+      <li class="p-v"><div class="pn">V-3</div><div class="pb"><b>V の採点（外側評価 16 の V）</b><span>V の検証の結果。Ca の段では使わない。</span></div></li>
+      <li class="p-gate"><div class="pn">⇣</div><div class="pb"><b>V は完全に固定。渡すのは V̂ と h（→ 上流の状態 x を作り直す）だけ</b><span>Ca 段階 A は、V̂ と x を sha256 で照合してから使う。</span></div></li>
+      <li class="p-c"><div class="pn">Ca-0</div><div class="pb"><b>事前に固定（Ca の計画 第 3.5・4.0 版と付録）</b><span>候補（直接・線形・整流版・ゲートつき・exp）、τ<sub>K</sub> = 0.4 s、係数の境界、開始点 Sobol 16、β の格子、分類の規則、腕と行。段階 0.5 で、合成データの検出力を確かめた。</span><span class="pill fix">固定</span></div></li>
+      <li class="p-c"><div class="pn">Ca-1</div><div class="pb"><b>Ca の凍結の段（各 fold、外側学習 48 の Ca）</b><span>Ca から ȳ<sup>T</sup>・d<sup>T</sup> を作る。直接 Ca は、Ca の内側 3 分割で β を選び、w<sub>Ca</sub> を学習する。V を経由する候補は、凍結 V̂ に φ<sub>f</sub> と τ<sub>C</sub> を当てはめる。予測を凍結し、台帳に記録する。</span><span class="pill lrn">ここで Ca の係数が固定</span></div></li>
+      <li class="p-c"><div class="pn">Ca-2</div><div class="pb"><b>Ca の採点の段（外側評価 16 の Ca、1 回だけ）</b><span>台帳を照合してから外側評価の Ca を読み、J<sub>Ca</sub> と分類を出す。</span></div></li>
+    </ol>
+    <p class="note2">V の側では、Ca の記録は一度も使っていない。Ca の内側 3 分割では V̂ を作り直していない（内側で選ぶのは直接 Ca の β だけで、V̂ を使わないため。計画からの逸脱として記録済み）。</p>
+  </section>
+
+  <!-- ================================================================ 6 Ca 側の 5 パターン -->
+  <section>
+    <h2><span class="no">6</span>Ca 側の 5 パターン：入力・係数・データの使い方・形の特徴</h2>
+    <p>Ca 側の候補は 5 つ。V を経由する 4 つ（線形・整流版・ゲートつき・exp）は、凍結した V̂ を「流入 f → 蓄積 C → 観測 K」の同じ鎖に通し、違うのは流入の関数 f だけ。直接 Ca は V̂ を使わず、上流の状態 x を読み出す。どの候補も、各 fold の外側学習 48 の Ca だけで学習し、外側評価の Ca は採点の段で初めて読む。</p>
+
+    <div class="st2">
+      <div class="hd"><span class="who" style="background:#b8372d">共通</span><span class="eqn">V̂<sub>t</sub> → J<sub>t</sub> = f(V̂<sub>t</sub>; φ<sub>f</sub>) → C<sub>t</sub> = a<sub>C</sub> C<sub>t−1</sub> + τ<sub>C</sub>(1−a<sub>C</sub>) J<sub>t</sub> → y<sub>t</sub> = a<sub>K</sub> y<sub>t−1</sub> + (1−a<sub>K</sub>) C<sub>t</sub> → ŷ<sub>C,t</sub> = y<sub>t</sub> − y<sub>rest</sub></span></div>
+      <ul>
+        <li><b>入力</b>：その腕の凍結 V̂（5 濃度 × 600）。観測 V の腕では観測 V′ の濃度別平均（または各記録）、摂動の腕では V̂<sub>A</sub> に振幅・遅れをかけたもの。</li>
+        <li><b>基礎状態</b>：C と y は、V̂ = 0 での定常 y<sub>rest</sub> = τ<sub>C</sub> f(0) から始め、その値を引く。刺激前の予測は 0。</li>
+        <li><b>合わせる相手</b>：外側学習 48 の Ca の濃度別平均 ȳ<sup>T</sup>（5 本）。L = (1/5) Σ<sub>c</sub> mean<sub>t∈W</sub>(ŷ<sub>C,c,t</sub> − ȳ<sup>T</sup><sub>c,t</sub>)² / (d<sup>T</sup><sub>c</sub>)²、W = 200〜599、罰則なし。</li>
+        <li><b>当てはめ</b>：trf（箱の制約）、Sobol 16 開始点（正の係数は対数の座標）、max_nfev 800、継続 1 回。代表解は、一次最適性 q<sub>opt</sub> ≤ 10⁻⁶ を満たす終点のうち損失が最小のもの。内側の分割は使わない。</li>
+        <li><b>固定</b>：τ<sub>K</sub> = 0.4 s（感度の行で 0.2・0.8 s）。腕 × 行（主・τ<sub>K</sub>・広げた境界・係数の固定）ごとに、別々に当てはめる。</li>
+      </ul>
+    </div>
+
+    <div class="ca5">
+      <div class="paper card5">
+        <div class="c5h"><span class="tag5" style="background:#6b4c9a">直接 Ca</span><span class="pos">主（V を経由しない対照）</span></div>
+        <div class="ca-svg" data-ca="direct"></div>
+        <dl>
+          <dt>式</dt><dd>z<sub>t</sub> = a<sub>K</sub> z<sub>t−1</sub> + (1−a<sub>K</sub>) x<sub>t</sub>（x の各列に K、z<sub>−1</sub> = 0）、ŷ<sub>C,t</sub> = w<sub>Ca</sub><sup>⊤</sup> z<sub>t</sub>（切片なし）</dd>
+          <dt>学習する係数</dt><dd>w<sub>Ca</sub>（腕 A・C・D1・D2 は 256、B は 128）。β は 10⁻¹²〜10⁵ の 35 点から選ぶ</dd>
+          <dt>データの使い方</dt><dd>リッジ (Σ<sub>c</sub> n<sub>c</sub> Z<sub>c</sub><sup>⊤</sup>Z<sub>c</sub> + βI) w = Σ<sub>c</sub> Z<sub>c</sub><sup>⊤</sup> Σ<sub>i∈c</sub> ca<sub>i</sub> を SVD で解く。各記録の Ca を使い（記録を縦に並べた最小二乗と同じ）、<b>窓は 0〜599 の全区間</b>。β は、外側学習 48 を内側 3 分割し、内側学習 32 で解いて内側検証 16 の濃度別平均の J<sub>Ca</sub>（分母は内側学習 32 から）が 3 分割の平均で最小のもの（同値なら大きい β）。選んだ β で外側学習 48 に解き直す</dd>
+          <dt>入力の出どころ</dt><dd>その腕の上流の状態 x（凍結の h から作り直し、sha256 で照合）。V の中間の動態（v・m・r）も Ca の流入・蓄積も通らない。腕による違いは上流の点 h だけ（A と C は 11/20 fold、D1 と D2 は 10/20 fold で同じ h）</dd>
+          <dt>形の特徴</dt><dd>数百の状態の線形結合なので、形をほぼ自由に作れる。11/20 fold で、学習平均との J の差が 0.02 未満だった</dd>
+          <dt>当てはめの記録</dt><dd>腕 A・主の行で、β が格子の下端 10⁻¹² の fold が 7/20</dd>
+        </dl>
+      </div>
+      <div class="paper card5">
+        <div class="c5h"><span class="tag5" style="background:#b8372d">線形</span><span class="pos">数値だけ（検出力不足）</span></div>
+        <div class="ca-svg" data-ca="linear"></div>
+        <dl>
+          <dt>式</dt><dd>J<sub>t</sub> = a V̂<sub>t</sub>（a ≥ 0）。y<sub>rest</sub> = 0</dd>
+          <dt>学習する係数</dt><dd>a ∈ [10⁻³, 10³]、τ<sub>C</sub> ∈ [0.1, 30] s（計 2）</dd>
+          <dt>形の特徴</dt><dd>V̂ をなめらかにして遅らせ、定数倍したもの。V̂ &lt; 0 では流入が負になり、Ca は基線より下がる。形の濃度による違いは V̂ のものがそのまま残る。振幅は a·τ<sub>C</sub> で決まり、a と τ<sub>C</sub> は一部入れ替え可能</dd>
+          <dt>当てはめの記録</dt><dd>腕 A・主の行で境界解 0/20。段階 0.5 では τ<sub>C</sub> が 15/20 fold で識別されなかった</dd>
+        </dl>
+      </div>
+      <div class="paper card5">
+        <div class="c5h"><span class="tag5" style="background:#b8372d">整流版</span><span class="pos">感度</span></div>
+        <div class="ca-svg" data-ca="relu"></div>
+        <dl>
+          <dt>式</dt><dd>J<sub>t</sub> = a max(V̂<sub>t</sub>, 0)。実装は、線形に整流した入力 max(V̂, 0) を渡したもの。y<sub>rest</sub> = 0</dd>
+          <dt>学習する係数</dt><dd>a、τ<sub>C</sub>（計 2、線形と同じ境界）</dd>
+          <dt>形の特徴</dt><dd>V̂ の負の部分（刺激後の下振れなど）を切り、Ca が基線より下がらない。正の部分は線形と同じ</dd>
+          <dt>当てはめの記録</dt><dd>腕 A・主の行で境界解 0/20</dd>
+        </dl>
+      </div>
+      <div class="paper card5">
+        <div class="c5h"><span class="tag5" style="background:#b8372d">ゲートつき</span><span class="pos">主（分類の対の相手）</span></div>
+        <div class="ca-svg" data-ca="gated"></div>
+        <dl>
+          <dt>式</dt><dd>J<sub>t</sub> = g σ((V̂<sub>t</sub> − θ)/s)。y<sub>rest</sub> = τ<sub>C</sub> g σ(−θ/s)</dd>
+          <dt>学習する係数</dt><dd>θ ∈ [−2, 6]、s ∈ [0.05, 5]、g ∈ [10⁻³, 10³]、τ<sub>C</sub> ∈ [0.1, 30] s（計 4）。θ の範囲は全腕の V̂ の範囲（−0.81〜2.20）を含む</dd>
+          <dt>形の特徴</dt><dd>θ より小さい V̂ を抑え、大きい V̂ で g に飽和する。濃度の違いが圧縮され、小さい応答は Ca にほとんど届かない。s が小さいほどスイッチに近い</dd>
+          <dt>当てはめの記録</dt><dd>腕 A・主の行で境界解 5/20。段階 0.5 では τ<sub>C</sub> が 20/20 fold で識別されなかった。σ の入れ替えの別解は 440 件中 9 件</dd>
+        </dl>
+      </div>
+      <div class="paper card5">
+        <div class="c5h"><span class="tag5" style="background:#b8372d">exp</span><span class="pos">感度</span></div>
+        <div class="ca-svg" data-ca="exp"></div>
+        <dl>
+          <dt>式</dt><dd>J<sub>t</sub> = exp(log A + V̂<sub>t</sub>/s)。y<sub>rest</sub> = τ<sub>C</sub> A</dd>
+          <dt>学習する係数</dt><dd>log A ∈ [−40, log 10³]、s ∈ [0.05, 5]、τ<sub>C</sub>（計 3）</dd>
+          <dt>形の特徴</dt><dd>大きい V̂ を指数的に強調する。ゲートつきの θ ≫ V̂（シグモイドの裾）の近似で、飽和しない</dd>
+          <dt>当てはめの記録</dt><dd>腕 A・主の行で境界解 0/20。広げた境界の行では指数が溢れうるので、全腕で当てていない（限界 300、付録 E）</dd>
+        </dl>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>候補</th><th>入力</th><th>係数</th><th>合わせる相手・窓</th><th>内側の分割</th><th>V の中間の動態が効くか</th><th>腕 A の平均 J（学習平均より低い fold）</th></tr></thead>
+        <tbody>
+          <tr><td class="sym">直接 Ca</td><td>上流の状態 x</td><td>256（＋β）</td><td>各記録の Ca・0〜599</td><td>β の選択に使う</td><td>効かない（h だけ）</td><td>0.777（10/20）</td></tr>
+          <tr><td class="sym">線形</td><td>凍結 V̂</td><td>2</td><td>濃度別平均・200〜599</td><td>使わない</td><td>V̂ を通して効く</td><td>1.248（2/20）</td></tr>
+          <tr><td class="sym">整流版</td><td>凍結 V̂</td><td>2</td><td>同上</td><td>使わない</td><td>同上</td><td>1.248（2/20）</td></tr>
+          <tr><td class="sym">ゲートつき</td><td>凍結 V̂</td><td>4</td><td>同上</td><td>使わない</td><td>同上</td><td>1.040（4/20）</td></tr>
+          <tr><td class="sym">exp</td><td>凍結 V̂</td><td>3</td><td>同上</td><td>使わない</td><td>同上</td><td>1.036（4/20）</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note2"><b>候補の間でそろっていない点</b>：直接 Ca は係数が数百で、各記録の Ca に全区間（0〜599）で合わせ、β を内側で選ぶ。V を経由する 4 候補は係数が 2〜4 個で、濃度別平均に窓 W（200〜599）で合わせ、内側の分割を使わない。評価はどれも同じ J<sub>Ca</sub>（窓 W、外側評価の濃度別平均）。同じ容量・同じ当てはめ方での比較ではない。</p>
+  </section>
+
+  <!-- ================================================================ 7 要素ごと -->
+  <section>
+    <h2><span class="no">7</span>要素ごとの効き方：①〜③は V の形を、④は V から Ca への形の変わり方を決める</h2>
+    <div class="cards">
+      <div class="paper card">
+        <span class="tag"><span class="num" style="background:#b8372d">①</span>C 受動電位：駆動をなめらかに積分する</span>
+        <div class="eq">v<sub>t</sub> = a<sub>v</sub> v<sub>t−1</sub> + (1−a<sub>v</sub>) I<sub>t</sub>，a<sub>v</sub> = exp(−Δt/τ<sub>v</sub>)</div>
+        <dl>
+          <dt>発想の元</dt><dd>膜の受動的な積分（膜容量とリーク電流の RC の時定数）</dd>
+          <dt>波形への効き</dt><dd>立ち上がりと減衰が <span class="m">τ<sub>v</sub></span> だけ遅れ、細かい揺れが均される。形と振幅の比は濃度によらない（線形）。</dd>
+          <dt>係数</dt><dd><span class="m">τ<sub>v</sub></span> ∈ 0.01〜10 s（9 点から内側で選ぶ）</dd>
+        </dl>
+        <svg id="c1" viewBox="0 0 520 200" role="img" aria-label="τ_v を変えたときの v"></svg>
+        <div class="chart-cap">濃度 10⁻⁶。破線は駆動 <span class="m">I</span>、実線は <span class="m">τ<sub>v</sub></span> = 0.2・1・3 s の <span class="m">v</span>。網掛けは刺激（10〜20 s）。</div>
+      </div>
+      <div class="paper card">
+        <span class="tag"><span class="num" style="background:#b8372d">②</span>D1 電位依存増幅：v を押し上げ、大きい応答では頭打ちになる</span>
+        <div class="eq">m<sub>t</sub> = a<sub>m</sub> m<sub>t−1</sub> + (1−a<sub>m</sub>) σ((v<sub>t−1</sub>−θ)/s)<br>v<sub>t</sub> = a<sub>v</sub> v<sub>t−1</sub> + (1−a<sub>v</sub>)(I<sub>t</sub> + g(m<sub>t</sub> − m<sub>rest</sub>))</div>
+        <dl>
+          <dt>発想の元</dt><dd>電圧依存性の内向き電流による再生的な脱分極（AWA では電位依存性 Ca チャネル EGL-19 による Ca の活動電位の報告がある。出典は要確認）</dd>
+          <dt>波形への効き</dt><dd>基礎状態の近くでは駆動を約 1/(1−<span class="m">κ</span>) 倍にし、<span class="m">v</span> が <span class="m">θ</span> を超えると <span class="m">m</span> が飽和して、加わる量が頭打ちになる。増幅の比は低い濃度で大きく、高い濃度で小さい（濃度に対して圧縮的）。制約（<span class="m">κ</span> ≤ 0.9、<span class="m">θ/s</span> ≤ 2.2、単安定）のもとでは、強いしきい値のような応答にはなりにくい。</dd>
+          <dt>係数</dt><dd><span class="m">τ<sub>m</sub></span>・<span class="m">s</span>・<span class="m">m<sub>rest</sub></span>・<span class="m">κ</span>（≤ 0.9 で単安定）</dd>
+        </dl>
+        <svg id="c2" viewBox="0 0 520 200" role="img" aria-label="C と D1 の比較"></svg>
+        <div class="chart-cap">濃度 10⁻⁸（下の組）と 10⁻⁵（上の組）。細線は C、太線は D1（<span class="m">κ</span> = 0.3）。加わる量は 10⁻⁸ で約 0.34、10⁻⁵ で約 0.44 と頭打ちになり、増幅の比は 1.68 倍から 1.35 倍へ下がる。</div>
+      </div>
+      <div class="paper card">
+        <span class="tag"><span class="num" style="background:#8a5a1c">③</span>D2 回復：遅れて働く負の帰還で、山のあとに沈む</span>
+        <div class="eq">r<sub>t</sub> = a<sub>r</sub> r<sub>t−1</sub> + (1−a<sub>r</sub>) v<sub>t−1</sub><br>v<sub>t</sub> = … + (1−a<sub>v</sub>)(I<sub>t</sub> + g(m<sub>t</sub>−m<sub>rest</sub>) − g<sub>r</sub> r<sub>t</sub>)</div>
+        <dl>
+          <dt>発想の元</dt><dd>脱分極に遅れて働く負の帰還（K チャネルによる再分極、不活性化、順応。どれかは区別しない）</dd>
+          <dt>波形への効き</dt><dd>刺激の初めに山ができ、<span class="m">τ<sub>r</sub></span> で台地へ沈む（順応のような形）。刺激の終わりには基線より下へ一度沈む。</dd>
+          <dt>係数</dt><dd><span class="m">g<sub>r</sub></span> ∈ [0, 2]、<span class="m">τ<sub>r</sub></span> ∈ [0.05, 30] s</dd>
+        </dl>
+        <svg id="c3" viewBox="0 0 520 200" role="img" aria-label="D1 と D2 の比較"></svg>
+        <div class="chart-cap">濃度 10⁻⁶。細線は D1、太線は D2（<span class="m">g<sub>r</sub></span> = 0.6、<span class="m">τ<sub>r</sub></span> = 3 s）。</div>
+      </div>
+      <div class="paper card">
+        <span class="tag"><span class="num" style="background:#2f7d4f">④</span>Ca の変換：流入の形 f と、蓄積・観測の遅れ</span>
+        <div class="eq">J<sub>t</sub> = f(v<sub>t</sub>)，C<sub>t</sub> = a<sub>C</sub> C<sub>t−1</sub> + τ<sub>C</sub>(1−a<sub>C</sub>) J<sub>t</sub><br>y<sub>t</sub> = a<sub>K</sub> y<sub>t−1</sub> + (1−a<sub>K</sub>) C<sub>t</sub>，ŷ<sub>C</sub> = y − y<sub>rest</sub></div>
+        <dl>
+          <dt>発想の元</dt><dd>Ca 流入 → 細胞内 Ca の蓄積と除去（緩衝・排出）→ GCaMP6f の応答の遅れ</dd>
+          <dt>波形への効き</dt><dd>Ca は V より遅れて立ち上がり、ゆっくり減衰する（<span class="m">τ<sub>C</sub></span>・<span class="m">τ<sub>K</sub></span>）。<span class="m">f</span> がゲートつきだと、小さい <span class="m">v</span> は Ca にほとんど届かない。線形・整流版は <span class="m">v</span> の形をそのまま遅らせる。</dd>
+          <dt>係数</dt><dd>f の係数（2〜3 個）と <span class="m">τ<sub>C</sub></span> を学習、<span class="m">τ<sub>K</sub></span> = 0.4 s は固定</dd>
+        </dl>
+        <svg id="c4" viewBox="0 0 520 200" role="img" aria-label="V と Ca の形の比較"></svg>
+        <div class="chart-cap">D1・濃度 10⁻⁶。赤は <span class="m">v</span>、緑は Ca（実線：線形、破線：ゲートつき）。形を比べるため、それぞれ最大値で 1 に揃えた。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================ 3 シミュレーター -->
+  <section>
+    <h2><span class="no">8</span>シミュレーター：要素を足し、係数を動かして波形の変化を見る</h2>
+    <p>左で構造と係数を変えると、右の波形がその場で計算し直される。灰色の線は、ひとつ前の構造（D2 なら D1 と C）の同じ条件での波形。値はすべて例示で、当てはめた値ではない。</p>
+    <div class="paper sim">
+      <div class="controls">
+        <fieldset>
+          <legend>V の構造</legend>
+          <div class="seg" role="radiogroup" aria-label="V の構造">
+            <label><input type="radio" name="lv" id="lv-c" value="C"><span>C</span></label>
+            <label><input type="radio" name="lv" id="lv-d1" value="D1" checked><span>D1</span></label>
+            <label><input type="radio" name="lv" id="lv-d2" value="D2"><span>D2</span></label>
+            <label><input type="radio" name="lv" id="lv-q" value="Q"><span>結合（案）</span></label>
+          </div>
+          <div class="ctl"><label for="conc">濃度</label>
+            <select id="conc"><option value="1">10⁻⁹</option><option value="2">10⁻⁸</option><option value="3">10⁻⁷</option><option value="4" selected>10⁻⁶</option><option value="5">10⁻⁵</option></select></div>
+          <div class="ctl"><label for="tv">① τ<sub>v</sub>（s）</label><output id="tv-o"></output><input type="range" id="tv" min="-2" max="1" step="0.05" value="-0.3"></div>
+        </fieldset>
+        <fieldset>
+          <legend>② 電位依存増幅（D1・D2）</legend>
+          <div class="ctl"><label for="kappa">κ（強さ）</label><output id="kappa-o"></output><input type="range" id="kappa" min="0" max="0.9" step="0.01" value="0.3"></div>
+          <div class="ctl"><label for="mrest">m<sub>rest</sub>（しきい値の位置）</label><output id="mrest-o"></output><input type="range" id="mrest" min="0.1" max="0.5" step="0.01" value="0.2"></div>
+          <div class="ctl"><label for="s">s（急峻さ）</label><output id="s-o"></output><input type="range" id="s" min="0.05" max="1" step="0.01" value="0.3"></div>
+          <div class="ctl"><label for="tm">τ<sub>m</sub>（s）</label><output id="tm-o"></output><input type="range" id="tm" min="-1.3" max="1" step="0.05" value="-0.3"></div>
+        </fieldset>
+        <fieldset>
+          <legend>③ 回復（D2）</legend>
+          <div class="ctl"><label for="gr">g<sub>r</sub>（強さ）</label><output id="gr-o"></output><input type="range" id="gr" min="0" max="2" step="0.02" value="0.6"></div>
+          <div class="ctl"><label for="tr">τ<sub>r</sub>（s）</label><output id="tr-o"></output><input type="range" id="tr" min="-1.3" max="1.48" step="0.02" value="0.48"></div>
+        </fieldset>
+        <fieldset>
+          <legend>④ Ca の変換</legend>
+          <div class="ctl"><label for="ff">流入 f</label>
+            <select id="ff"><option value="linear">線形 a·v</option><option value="relu">整流版 a·max(v,0)</option><option value="gated" selected>ゲートつき g·σ((v−θ)/s)</option><option value="exp">exp</option></select></div>
+          <div class="ctl"><label for="tc">τ<sub>C</sub>（s）</label><output id="tc-o"></output><input type="range" id="tc" min="-1" max="1.48" step="0.02" value="0.3"></div>
+          <div class="ctl"><label for="tk">τ<sub>K</sub>（s）</label><output id="tk-o"></output><input type="range" id="tk" min="-1" max="0" step="0.02" value="-0.4"></div>
+        </fieldset>
+        <fieldset>
+          <legend>⑤ 結合（案、10 節）</legend>
+          <div class="ctl"><label for="gq">g<sub>q</sub>（流入の強さ）</label><output id="gq-o"></output><input type="range" id="gq" min="0" max="0.5" step="0.01" value="0.15"></div>
+          <div class="ctl"><label for="ee">E（駆動力の基準）</label><output id="ee-o"></output><input type="range" id="ee" min="1" max="6" step="0.1" value="3"></div>
+          <div class="ctl"><label for="kq">k<sub>q</sub>（流入 → v）</label><output id="kq-o"></output><input type="range" id="kq" min="0" max="2" step="0.05" value="1"></div>
+          <div class="ctl"><label for="tz">τ<sub>z</sub>（s）</label><output id="tz-o"></output><input type="range" id="tz" min="-1" max="1.48" step="0.02" value="0.3"></div>
+          <div class="ctl"><label for="gz">g<sub>z</sub>（z → v）</label><output id="gz-o"></output><input type="range" id="gz" min="0" max="3" step="0.05" value="1.2"></div>
+          <div class="ctl"><label for="czm">c<sub>zm</sub>（z → m）</label><output id="czm-o"></output><input type="range" id="czm" min="0" max="5" step="0.1" value="2"></div>
+        </fieldset>
+        <button type="button" id="reset" style="font:inherit;font-size:13px;padding:6px 10px;border-radius:6px;border:1.5px solid #8a8f96;background:#fff;color:#23262b;cursor:pointer">例示の値に戻す</button>
+      </div>
+      <div class="plots">
+        <div>
+          <div class="plot-title">V：駆動 I と電位 v
+            <span class="key"><i class="dash" style="border-color:#6b4c9a"></i>駆動 I</span>
+            <span class="key"><i style="border-color:#b8372d"></i>選んだ構造の v</span>
+            <span class="key"><i style="border-color:#b7bbc1"></i>前の構造の v</span></div>
+          <svg id="pv" viewBox="0 0 760 220" role="img" aria-label="V の波形"></svg>
+        </div>
+        <div>
+          <div class="plot-title">v の内訳（選んだ構造）
+            <span class="key"><i class="dash" style="border-color:#6b4c9a"></i>駆動 L<sub>v</sub>[I]</span>
+            <span class="key"><i style="border-color:#b8372d"></i><span id="key-amp">増幅</span></span>
+            <span class="key"><i style="border-color:#8a5a1c"></i><span id="key-rec">回復（負）</span></span>
+            <span class="key"><i style="border-color:#23262b"></i>合計 v</span></div>
+          <svg id="pd" viewBox="0 0 760 200" role="img" aria-label="v の内訳"></svg>
+        </div>
+        <div>
+          <div class="plot-title">内部の状態
+            <span class="key"><i style="border-color:#b8372d"></i>m（活性化）</span>
+            <span class="key"><i style="border-color:#8a5a1c"></i><span id="key-r">r（回復）</span></span></div>
+          <svg id="ps" viewBox="0 0 760 140" role="img" aria-label="内部の状態"></svg>
+        </div>
+        <div>
+          <div class="plot-title">Ca：観測 Ca の予測 ŷ<sub>C</sub>（最大値で揃えて v と形を比べる）
+            <span class="key"><i style="border-color:#2f7d4f"></i>ŷ<sub>C</sub></span>
+            <span class="key"><i class="dash" style="border-color:#b8372d"></i>v（同じく揃えた）</span></div>
+          <svg id="pc" viewBox="0 0 760 200" role="img" aria-label="Ca の波形"></svg>
+        </div>
+        <div class="readout" id="readout"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================ 4 対応表 -->
+  <section>
+    <h2><span class="no">9</span>対応表：どの要素を、どこまで検証したか</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>要素</th><th>モデルの量</th><th>発想の元（作業仮説）</th><th>波形の目印</th><th>検証の状況</th></tr></thead>
+        <tbody>
+          <tr><td class="st">上流</td><td>x、I = wᵀx</td><td>受容体（ODR-10）→ G タンパク質（ODR-3）→ TRPV（OSM-9・OCR-2）を経た脱分極電流の総体</td><td>濃度ごとの駆動の大きさと時間の形</td><td><span class="ok">V の検証で凍結</span>（A〜D2 の上流）</td></tr>
+          <tr><td class="st">① C</td><td>v、τ<sub>v</sub></td><td>膜の受動的な積分</td><td>立ち上がり・減衰の遅れ、なめらかさ</td><td><span class="ok">V の検証で比較</span>（下流を足しても一貫した利得は確認できず）</td></tr>
+          <tr><td class="st">② D1</td><td>m、θ、s、g（κ）、τ<sub>m</sub></td><td>電圧依存性の内向き電流による再生的な脱分極</td><td>v の押し上げと、濃度に対する圧縮的な非線形（m の飽和で頭打ち）</td><td><span class="ok">V の検証で比較</span>。m は Ca に渡していない</td></tr>
+          <tr><td class="st">③ D2</td><td>r、g<sub>r</sub>、τ<sub>r</sub></td><td>遅れて働く負の帰還（再分極・不活性化・順応）</td><td>山のあとの沈み込み、刺激終了後の下振れ</td><td><span class="ok">V の検証で比較</span></td></tr>
+          <tr><td class="st">④ Ca</td><td>f、J、C、τ<sub>C</sub>、K、τ<sub>K</sub></td><td>Ca 流入 → 蓄積・除去 → GCaMP6f の遅れ</td><td>V に対する Ca の遅れと長い尾、小さい V の抑え込み（ゲート）</td><td><span class="ok">Ca 段階 A で比較</span>。直接 Ca の対照より悪くないという基準を、ゲートつきは満たさなかった</td></tr>
+          <tr><td class="st">流入の m 依存</td><td>q = Q(m, v)</td><td>チャネルの開きが流入を決める</td><td>V と Ca の形の違いが m で生じる</td><td><span class="ng">未検証</span>（主モデルの中心の結合）</td></tr>
+          <tr><td class="st">Ca の帰還</td><td>z → m、z → v</td><td>Ca 依存の電流・不活性化</td><td>Ca の大きさで V の後半が変わる</td><td><span class="pend">段階 B の問い</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="sub">発想の元の列は設計の元になった概念で、状態と分子・チャネルの一対一の対応は仮定しない。推定した係数の値も機構として読まない（g<sub>r</sub>・κ・g は w の尺度と一部縮退する）。</p>
+  </section>
+
+  <!-- ================================================================ 10 構想に沿った修正案 -->
+  <section>
+    <h2><span class="no">10</span>構想に沿った修正案：V を作る途中の量で Ca を作り、Ca を V に戻す（案・未検証）</h2>
+    <p class="warn"><b>この節は案</b>：構想（主モデルの図）に沿って、今の実装をどう直すかを示す。当てはめも検証もしていない。式は V の設計書に保留として書かれていた「駆動力付きの流入 q = m(E − v) − m<sub>rest</sub>E」を土台にした。値は例示で、機構の同定を意味しない。実装に進むには、計画と合意が要る（機構の追加は自動では進めない）。</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th></th><th>今の実装（Ca 段階 A）</th><th>修正案（構想に沿う）</th></tr></thead>
+        <tbody>
+          <tr><td class="st">Ca に渡すもの</td><td>V の完成形 V̂ だけ（J = f(V̂)）</td><td>V を作る途中の量。活性化 m と電位 v から決まる流入 q = Q(m, v)</td></tr>
+          <tr><td class="st">流入と増幅</td><td>別々。V の増幅（g(m − m<sub>rest</sub>)）と Ca の流入（f(V̂)）は無関係</td><td>同じ q。m が開くと q が流れ、その q が v を押し上げる（流入に伴う電位増幅）と同時に Ca に溜まる</td></tr>
+          <tr><td class="st">V の完成</td><td>Ca と無関係に先に完成（凍結）</td><td>Ca の蓄積 z が v（再分極）と m（不活性化）に戻り、その結果として V が完成する</td></tr>
+          <tr><td class="st">学習</td><td>V を固定し、Ca の係数だけ</td><td>V と Ca の両方の観測に、同じモデルを一緒に合わせる</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="paper scroll map">
+      <svg id="coupled-map" viewBox="0 0 1200 400" role="img" aria-label="修正案の構造">
+        <defs>
+          <marker id="cg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8a8f96"/></marker>
+          <marker id="cp" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b4c9a"/></marker>
+          <marker id="cr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b8372d"/></marker>
+          <marker id="cn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f7d4f"/></marker>
+          <marker id="cb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f6db5"/></marker>
+          <style>.t{font-family:"BIZ UDPGothic","Hiragino Sans","Noto Sans JP",sans-serif;fill:#23262b}.mi{font-family:"STIX Two Text","Times New Roman",serif;font-style:italic}</style>
+        </defs>
+        <rect x="14" y="190" width="100" height="80" rx="8" fill="#fdf4d8" stroke="#c99a1c" stroke-width="2"/>
+        <text class="t mi" x="64" y="222" font-size="24" text-anchor="middle" fill="#8a6a10">u</text>
+        <text class="t" x="64" y="244" font-size="11.5" text-anchor="middle" fill="#8a6a10">匂いの濃度</text>
+        <line x1="114" y1="230" x2="146" y2="230" stroke="#8a8f96" stroke-width="2" marker-end="url(#cg)"/>
+        <circle cx="208" cy="230" r="60" fill="#efe9f7" stroke="#6b4c9a" stroke-width="2.4"/>
+        <g fill="#9a80c4"><circle cx="184" cy="200" r="5"/><circle cx="214" cy="190" r="5"/><circle cx="240" cy="210" r="5"/><circle cx="178" cy="240" r="5"/><circle cx="232" cy="256" r="5"/><circle cx="202" cy="266" r="5"/></g>
+        <rect x="162" y="220" width="92" height="22" rx="5" fill="#fff" opacity=".9"/>
+        <text class="t" x="208" y="236" font-size="12.5" text-anchor="middle" font-weight="700" fill="#4b3477"><tspan class="mi">x</tspan> リザバー</text>
+        <line x1="268" y1="230" x2="372" y2="230" stroke="#6b4c9a" stroke-width="2.4" marker-end="url(#cp)"/>
+        <text class="t mi" x="320" y="220" font-size="14" text-anchor="middle" fill="#4b3477">I</text>
+        <circle cx="420" cy="230" r="46" fill="#fbe8e6" stroke="#b8372d" stroke-width="2.4"/>
+        <text class="t mi" x="420" y="232" font-size="26" text-anchor="middle" fill="#8f2a22">v</text>
+        <text class="t" x="420" y="252" font-size="10.5" text-anchor="middle" fill="#8f2a22">電位（τ<tspan font-size="8" dy="3">v</tspan><tspan dy="-3">）</tspan></text>
+        <circle cx="560" cy="110" r="38" fill="#fbe8e6" stroke="#b8372d" stroke-width="2"/>
+        <text class="t mi" x="560" y="110" font-size="22" text-anchor="middle" fill="#8f2a22">m</text>
+        <text class="t" x="560" y="128" font-size="10.5" text-anchor="middle" fill="#8f2a22">活性化（τ<tspan font-size="8" dy="3">m</tspan><tspan dy="-3">）</tspan></text>
+        <path d="M448,193 C470,150 500,130 524,122" fill="none" stroke="#b8372d" stroke-width="1.6" stroke-dasharray="5 3" marker-end="url(#cr)"/>
+        <text class="t" x="452" y="146" font-size="11" text-anchor="middle" fill="#8f2a22">m∞(v)</text>
+        <rect x="684" y="198" width="132" height="66" rx="8" fill="#fbe8e6" stroke="#b8372d" stroke-width="2.2"/>
+        <text class="t mi" x="750" y="224" font-size="17" text-anchor="middle" fill="#8f2a22">q = Q(m, v)</text>
+        <text class="t" x="750" y="246" font-size="11" text-anchor="middle" fill="#8f2a22">有効 Ca 流入</text>
+        <path d="M592,132 C640,160 670,180 690,200" fill="none" stroke="#b8372d" stroke-width="2" marker-end="url(#cr)"/>
+        <line x1="466" y1="231" x2="682" y2="231" stroke="#b8372d" stroke-width="1.4" stroke-dasharray="2 3" marker-end="url(#cr)"/>
+        <text class="t" x="574" y="224" font-size="11" text-anchor="middle" fill="#8f2a22">駆動力 E − v</text>
+        <path d="M730,264 C700,330 520,330 446,268" fill="none" stroke="#b8372d" stroke-width="2.6" marker-end="url(#cr)"/>
+        <text class="t" x="600" y="296" font-size="12" text-anchor="middle" fill="#8f2a22" font-weight="700">流入に伴う電位増幅 ＋k<tspan font-size="8" dy="3">q</tspan><tspan dy="-3"> q</tspan></text>
+        <line x1="816" y1="231" x2="872" y2="231" stroke="#2f7d4f" stroke-width="3" marker-end="url(#cn)"/>
+        <text class="t" x="844" y="218" font-size="11.5" text-anchor="middle" fill="#245f3c" font-weight="700">蓄積へ</text>
+        <circle cx="920" cy="231" r="46" fill="#e7f3eb" stroke="#2f7d4f" stroke-width="2.4"/>
+        <text class="t mi" x="920" y="230" font-size="24" text-anchor="middle" fill="#245f3c">z</text>
+        <text class="t" x="920" y="250" font-size="10.5" text-anchor="middle" fill="#245f3c">Ca の蓄積</text>
+        <path d="M936,274 C944,300 980,300 962,268" fill="none" stroke="#2f7d4f" stroke-width="1.8" marker-end="url(#cn)"/>
+        <text class="t" x="990" y="302" font-size="11.5" text-anchor="start" fill="#245f3c">除去 τ<tspan font-size="8" dy="3">z</tspan></text>
+        <line x1="966" y1="231" x2="1056" y2="231" stroke="#2f7d4f" stroke-width="2.4" marker-end="url(#cn)"/>
+        <text class="t mi" x="1011" y="221" font-size="13" text-anchor="middle" fill="#245f3c">K</text>
+        <rect x="1058" y="198" width="124" height="66" rx="8" fill="#e7f3eb" stroke="#2f7d4f" stroke-width="2"/>
+        <text class="t mi" x="1120" y="226" font-size="17" text-anchor="middle" fill="#245f3c">ŷ<tspan font-size="10" dy="4">C</tspan></text>
+        <text class="t" x="1120" y="248" font-size="11" text-anchor="middle" fill="#245f3c">観測 Ca</text>
+        <path d="M420,184 V40 H1120 V92" fill="none" stroke="#b8372d" stroke-width="2" marker-end="url(#cr)"/>
+        <text class="t" x="840" y="32" font-size="11.5" text-anchor="middle" fill="#8f2a22" font-weight="700">観測器 H<tspan font-size="8" dy="3">V</tspan></text>
+        <rect x="1058" y="94" width="124" height="62" rx="8" fill="#fbe8e6" stroke="#b8372d" stroke-width="2"/>
+        <text class="t mi" x="1120" y="120" font-size="17" text-anchor="middle" fill="#8f2a22">ŷ<tspan font-size="10" dy="4">V</tspan></text>
+        <text class="t" x="1120" y="142" font-size="11" text-anchor="middle" fill="#8f2a22">観測 V</text>
+        <path d="M904,274 C880,384 470,384 420,278" fill="none" stroke="#2f6db5" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#cb)"/>
+        <text class="t" x="660" y="378" font-size="12" text-anchor="middle" fill="#2f6db5" font-weight="700">z → v：Ca 依存の再分極 −g<tspan font-size="8" dy="3">z</tspan><tspan dy="-3"> z</tspan></text>
+        <path d="M904,186 C880,110 700,84 600,100" fill="none" stroke="#2f6db5" stroke-width="1.8" stroke-dasharray="7 5" marker-end="url(#cb)"/>
+        <text class="t" x="790" y="84" font-size="12" text-anchor="middle" fill="#2f6db5" font-weight="700">z → m：Ca 依存の不活性化 h(z)</text>
+      </svg>
+    </div>
+    <p class="caption">赤は電位の経路、緑は Ca の経路、青の破線は Ca から V への帰還（切り替えて比べる）。m が開くと流入 q が流れ、q は v を押し上げると同時に z に溜まる。z は v を引き下げ（再分極）、m を閉じる（不活性化）。V の観測 ŷ<sub>V</sub> は v から、Ca の観測 ŷ<sub>C</sub> は z から作る。</p>
+
+    <h3>1 フレームの更新（案）</h3>
+    <div class="steps2">
+      <div class="st2"><div class="hd"><span class="who" style="background:#6b4c9a">1</span><span class="eqn">x<sub>t</sub>、I<sub>t</sub> = w<sup>⊤</sup>x<sub>t</sub></span></div><ul><li>今と同じ上流と駆動。</li></ul></div>
+      <div class="st2"><div class="hd"><span class="who" style="background:#b8372d">2</span><span class="eqn">m<sub>t</sub> = a<sub>m</sub> m<sub>t−1</sub> + (1−a<sub>m</sub>) m<sub>∞</sub>(v<sub>t−1</sub>) h(z<sub>t−1</sub>)，h(z) = 1/(1 + c<sub>zm</sub> z)</span></div><ul><li>今の D1 の m に、Ca による不活性化 h(z) を掛ける（z → m。c<sub>zm</sub> = 0 なら今の D1 と同じ）。</li></ul></div>
+      <div class="st2 key2"><div class="hd"><span class="who" style="background:#b8372d">3</span><span class="eqn">q<sub>t</sub> = g<sub>q</sub> [ m<sub>t</sub> (E − v<sub>t−1</sub>) − m<sub>rest</sub> E ]</span></div><ul>
+        <li><b>m<sub>t</sub></b>：チャネルの開き。<b>(E − v)</b>：駆動力。v が逆転電位 E に近づくと流入が減る。<b>− m<sub>rest</sub>E</b>：基礎状態（v = 0、m = m<sub>rest</sub>）で q = 0 にする。</li>
+        <li>V の途中の量（m と、1 フレーム前の v）から決まり、V の完成形は使わない。</li></ul></div>
+      <div class="st2"><div class="hd"><span class="who" style="background:#2f7d4f">4</span><span class="eqn">z<sub>t</sub> = a<sub>z</sub> z<sub>t−1</sub> + τ<sub>z</sub>(1−a<sub>z</sub>) q<sub>t</sub></span></div><ul><li>流入 q の蓄積と除去（今の C と同じ形）。</li></ul></div>
+      <div class="st2 key2"><div class="hd"><span class="who" style="background:#b8372d">5</span><span class="eqn">v<sub>t</sub> = a<sub>v</sub> v<sub>t−1</sub> + (1−a<sub>v</sub>) [ I<sub>t</sub> + k<sub>q</sub> q<sub>t</sub> − g<sub>z</sub> z<sub>t</sub> ]</span></div><ul>
+        <li><b>k<sub>q</sub> q<sub>t</sub></b>：流入に伴う電位増幅。今の D1 の g(m − m<sub>rest</sub>) を、Ca の流入そのもので置き換えた形（増幅と流入が同じ m から出る）。</li>
+        <li><b>− g<sub>z</sub> z<sub>t</sub></b>：Ca の蓄積による再分極（z → v）。g<sub>z</sub> = 0 なら帰還なし。</li></ul></div>
+      <div class="st2"><div class="hd"><span class="who" style="background:#2f7d4f">6</span><span class="eqn">ŷ<sub>V,t</sub> = v<sub>t</sub>，ŷ<sub>C,t</sub> = K[z]<sub>t</sub></span></div><ul><li>V と Ca の観測を、同じ 1 つのモデルから出す。</li></ul></div>
+    </div>
+
+    <h3>学習と検証で変わること</h3>
+    <ul>
+      <li><b>一緒に当てはめる</b>：L = L<sub>V</sub> + λ L<sub>Ca</sub>。w・τ<sub>v</sub>・τ<sub>m</sub>・s・m<sub>rest</sub>・g<sub>q</sub>・E・k<sub>q</sub>・τ<sub>z</sub>・g<sub>z</sub>・c<sub>zm</sub> を、V と Ca の両方の観測に合わせる。V̂ は凍結しない。λ（V と Ca の重み）を決める規則が要る。</li>
+      <li><b>入れ子の CV を作り直す</b>：今は V と Ca を別々の段で選び・学び直している。結合モデルでは、上流の点 h と β の選択、係数の推定、取り置きの評価を、V と Ca を合わせた 1 つの手順にする。</li>
+      <li><b>識別の注意</b>：g<sub>q</sub> と k<sub>q</sub>、g<sub>q</sub> と τ<sub>z</sub>、E と g<sub>q</sub> は一部入れ替え可能になりやすい（同じ波形を別の組で作れる）。固定する係数や制約を先に決める。</li>
+      <li><b>比べ方</b>：帰還なし（g<sub>z</sub> = c<sub>zm</sub> = 0）・z → v だけ・z → m だけ・両方、を同じ手順で比べる。V と Ca の両方の取り置き誤差と、事前に決めた定性的な表現型（順応、刺激後の下振れ、Ca の遅れなど）で見る。</li>
+    </ul>
+    <p class="sub">下のシミュレーター（8 節）で「結合（案）」を選ぶと、この式で波形を計算する。帰還の有無を切り替えて、V と Ca の形の変わり方を見られる。</p>
+  </section>
+
+  <footer>模擬計算はモデルの式（Δt = 0.05 s、600 フレーム、刺激 10〜20 s）に例示の値を入れたもの。駆動 I はリザバーの出力の代わりの例示で、データに当てはめた値ではない。</footer>
+</main>
+
+<script>
+// 腕ごとの概要図（全体の構図から、使う部分を濃く、使わない部分を薄く描く）。ページと node の点検で共有する。
+function armSVG(key) {
+  const on = {
+    all: { two: false, vstate: true, m: true, r: true, extra: true },
+    A: { two: false, vstate: false, m: false, r: false },
+    B: { two: true, vstate: false, m: false, r: false },
+    C: { two: false, vstate: true, m: false, r: false },
+    D1: { two: false, vstate: true, m: true, r: false },
+    D2: { two: false, vstate: true, m: true, r: true },
+  }[key];
+  const F = 'font-family:"BIZ UDPGothic","Hiragino Sans","Noto Sans JP",sans-serif';
+  const M = 'font-family:"STIX Two Text","Times New Roman",serif;font-style:italic';
+  const fade = b => (b ? "" : ' opacity="0.16"');
+  const t = (x, y, s, size, fill, extra) => `<text x="${x}" y="${y}" font-size="${size}" text-anchor="middle" fill="${fill}" style='${extra || F}'>${s}</text>`;
+  const mk = (id, c) => `<marker id="${id}${key}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="${c}"/></marker>`;
+  const ar = (id) => `marker-end="url(#${id}${key})"`;
+  let s = `<svg viewBox="0 0 560 310" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="腕 ${key} の概要図"><defs>${mk("g", "#8a8f96")}${mk("p", "#6b4c9a")}${mk("o", "#c97a00")}${mk("r", "#b8372d")}${mk("n", "#2f7d4f")}${mk("b", "#8a5a1c")}${mk("u", "#2f6db5")}</defs>`;
+  s += `<rect x="78" y="18" width="262" height="246" rx="10" fill="#fafafa" stroke="#9a9ea4" stroke-width="1.3" stroke-dasharray="5 4"/>`;
+  s += t(118, 36, "V（凍結）", 12, "#4a4f56");
+  s += `<rect x="350" y="18" width="202" height="246" rx="10" fill="#f7fbf8" stroke="#2f7d4f" stroke-width="1.3" stroke-dasharray="5 4"/>`;
+  s += t(398, 36, "Ca（学習）", 12, "#245f3c");
+  s += `<rect x="8" y="118" width="52" height="48" rx="6" fill="#fdf4d8" stroke="#c99a1c" stroke-width="1.8"/>` + t(34, 148, "u", 20, "#8a6a10", M);
+  // 上流
+  let resRight, resBottom;
+  if (on.two) {
+    s += `<line x1="60" y1="142" x2="90" y2="142" stroke="#8a8f96" stroke-width="1.8" ${ar("g")}/>`;
+    s += `<circle cx="118" cy="142" r="26" fill="#efe9f7" stroke="#6b4c9a" stroke-width="2"/>` + t(118, 140, "x<tspan font-size='9' dy='-5'>S</tspan>", 15, "#4b3477", M) + t(118, 156, "128", 10, "#4b3477");
+    s += `<line x1="144" y1="142" x2="162" y2="142" stroke="#6b4c9a" stroke-width="1.8" ${ar("p")}/>`;
+    s += `<circle cx="190" cy="142" r="26" fill="#efe9f7" stroke="#6b4c9a" stroke-width="2"/>` + t(190, 140, "x<tspan font-size='9' dy='-5'>V</tspan>", 15, "#4b3477", M) + t(190, 156, "128", 10, "#4b3477");
+    resRight = 216; resBottom = [190, 168];
+  } else {
+    s += `<line x1="60" y1="142" x2="98" y2="142" stroke="#8a8f96" stroke-width="1.8" ${ar("g")}/>`;
+    s += `<circle cx="140" cy="142" r="40" fill="#efe9f7" stroke="#6b4c9a" stroke-width="2.2"/>` + t(140, 141, "x", 18, "#4b3477", M) + t(140, 158, "256", 11, "#4b3477");
+    resRight = 180; resBottom = [140, 182];
+  }
+  // 読み出しと V の節
+  s += `<line x1="${resRight}" y1="142" x2="250" y2="142" stroke="#c97a00" stroke-width="2.2" ${ar("o")}/>` + t((resRight + 250) / 2, 134, "w", 13, "#c97a00", M);
+  if (on.vstate) {
+    s += `<circle cx="280" cy="142" r="28" fill="#fbe8e6" stroke="#b8372d" stroke-width="2.2"/>` + t(280, 148, "v", 20, "#8f2a22", M);
+  } else {
+    s += `<rect x="252" y="124" width="58" height="36" rx="6" fill="#fff" stroke="#2f6db5" stroke-width="2"/>` + t(281, 148, "V̂", 17, "#2f6db5", M);
+  }
+  s += `<g${fade(on.m)}><circle cx="290" cy="66" r="20" fill="#fbe8e6" stroke="#b8372d" stroke-width="1.8"/>${t(290, 72, "m", 16, "#8f2a22", M)}`;
+  s += `<line x1="268" y1="116" x2="276" y2="88" stroke="#b8372d" stroke-width="1.4" stroke-dasharray="4 3" ${ar("r")}/>`;
+  s += `<line x1="302" y1="86" x2="296" y2="115" stroke="#b8372d" stroke-width="2" ${ar("r")}/></g>`;
+  s += `<g${fade(on.r)}><circle cx="300" cy="222" r="18" fill="#fbf3ea" stroke="#8a5a1c" stroke-width="1.8" stroke-dasharray="4 3"/>${t(300, 228, "r", 15, "#8a5a1c", M)}`;
+  s += `<line x1="272" y1="169" x2="287" y2="206" stroke="#8a5a1c" stroke-width="1.4" stroke-dasharray="4 3" ${ar("b")}/>`;
+  s += `<line x1="309" y1="205" x2="297" y2="171" stroke="#8a5a1c" stroke-width="1.8" ${ar("b")}/></g>`;
+  // Ca
+  const vRight = on.vstate ? 308 : 310;
+  s += `<line x1="${vRight}" y1="142" x2="361" y2="142" stroke="#b8372d" stroke-width="2.2" ${ar("r")}/>`;
+  s += `<rect x="362" y="124" width="50" height="36" rx="6" fill="#fbe8e6" stroke="#b8372d" stroke-width="1.8"/>` + t(387, 148, "J", 16, "#8f2a22", M);
+  s += `<line x1="412" y1="142" x2="425" y2="142" stroke="#2f7d4f" stroke-width="2.2" ${ar("n")}/>`;
+  s += `<circle cx="450" cy="142" r="24" fill="#e7f3eb" stroke="#2f7d4f" stroke-width="2"/>` + t(450, 148, "C", 17, "#245f3c", M);
+  s += `<line x1="474" y1="142" x2="493" y2="142" stroke="#2f7d4f" stroke-width="2" ${ar("n")}/>`;
+  s += `<rect x="494" y="124" width="50" height="36" rx="6" fill="#e7f3eb" stroke="#2f7d4f" stroke-width="1.8"/>` + t(519, 148, "ŷ<tspan font-size='9' dy='3'>C</tspan>", 15, "#245f3c", M);
+  // 直接 Ca
+  s += `<path d="M${resBottom[0]},${resBottom[1]} V286 H519 V161" fill="none" stroke="#6b4c9a" stroke-width="1.8" ${ar("p")}/>`;
+  s += t(300, 303, "直接 Ca：上流の状態 x を読む（V を通らない対照）", 11, "#4b3477");
+  if (on.extra) {
+    s += `<path d="M310,66 C350,60 380,90 387,122" fill="none" stroke="#8a8f96" stroke-width="1.3" stroke-dasharray="3 3"/>`;
+    s += `<path d="M450,166 V248 H246 V190 L262,163" fill="none" stroke="#2f6db5" stroke-width="1.6" stroke-dasharray="6 4" ${ar("u")}/>`;
+  }
+  return s + "</svg>";
+}
+
+
+// Ca 側の 5 パターンの処理図。ページと node の点検で共有する。
+function caSVG(key) {
+  const F = 'font-family:"BIZ UDPGothic","Hiragino Sans","Noto Sans JP",sans-serif';
+  const M = 'font-family:"STIX Two Text","Times New Roman",serif;font-style:italic';
+  const t = (x, y, s, size, fill, st) => `<text x="${x}" y="${y}" font-size="${size}" text-anchor="middle" fill="${fill}" style='${st || F}'>${s}</text>`;
+  const mk = (id, c) => `<marker id="${id}${key}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="${c}"/></marker>`;
+  const ar = id => `marker-end="url(#${id}${key})"`;
+  let s = `<svg viewBox="0 0 560 170" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ca の処理 ${key}"><defs>${mk("p", "#6b4c9a")}${mk("o", "#c97a00")}${mk("r", "#b8372d")}${mk("n", "#2f7d4f")}</defs>`;
+  if (key === "direct") {
+    s += `<circle cx="62" cy="80" r="40" fill="#efe9f7" stroke="#6b4c9a" stroke-width="2.2"/>` + t(62, 79, "x", 18, "#4b3477", M) + t(62, 96, "256", 11, "#4b3477");
+    s += `<line x1="102" y1="80" x2="148" y2="80" stroke="#6b4c9a" stroke-width="2" ${ar("p")}/>`;
+    s += `<rect x="150" y="54" width="120" height="52" rx="8" fill="#eceef0" stroke="#8a8f96" stroke-width="1.8"/>` + t(210, 77, "K（各列）", 13, "#3d4248") + t(210, 96, "z = K[x]", 13, "#3d4248", M);
+    s += `<line x1="270" y1="80" x2="430" y2="80" stroke="#c97a00" stroke-width="2.4" ${ar("o")}/>` + t(350, 70, "ŷ = w<tspan font-size='9' dy='-5'>⊤</tspan><tspan dy='5'>z</tspan>", 14, "#c97a00", M);
+    s += t(350, 104, "リッジ（β は内側で選ぶ）", 11, "#8a6a10");
+    s += `<rect x="432" y="58" width="110" height="44" rx="8" fill="#e7f3eb" stroke="#2f7d4f" stroke-width="1.8"/>` + t(487, 86, "ŷ<tspan font-size='9' dy='3'>C</tspan>", 16, "#245f3c", M);
+    s += t(280, 150, "V̂・流入・蓄積を通らない。違いは上流の点 h だけ", 11.5, "#4b3477");
+    return s + "</svg>";
+  }
+  const fn = { linear: v => v / 6, relu: v => Math.max(v, 0) / 6, gated: v => 1 / (1 + Math.exp(-(v - 2) / 0.6)), exp: v => Math.exp(v - 6) }[key];
+  const eq = { linear: "J = a V̂", relu: "J = a max(V̂, 0)", gated: "J = g σ((V̂−θ)/s)", exp: "J = exp(log A + V̂/s)" }[key];
+  s += `<rect x="12" y="58" width="64" height="44" rx="8" fill="#fff" stroke="#2f6db5" stroke-width="2"/>` + t(44, 86, "V̂", 17, "#2f6db5", M);
+  s += `<line x1="76" y1="80" x2="110" y2="80" stroke="#b8372d" stroke-width="2" ${ar("r")}/>`;
+  s += `<rect x="112" y="36" width="138" height="88" rx="8" fill="#fbe8e6" stroke="#b8372d" stroke-width="2"/>`;
+  s += t(181, 54, eq, 12.5, "#8f2a22", M);
+  const px = [], x0 = 126, w = 110, y0 = 112, h = 46;
+  for (let i = 0; i <= 40; i++) { const v = -2 + i * 0.2; const y = Math.max(-0.2, Math.min(1.05, fn(v))); px.push(`${(x0 + (v + 2) / 8 * w).toFixed(1)},${(y0 - y * h).toFixed(1)}`); }
+  s += `<line x1="${x0}" y1="${y0 - 0.0}" x2="${x0 + w}" y2="${y0}" stroke="#d9a7a2" stroke-width="0.8"/>`;
+  s += `<line x1="${x0 + w / 4}" y1="${y0 - h - 4}" x2="${x0 + w / 4}" y2="${y0 + 6}" stroke="#d9a7a2" stroke-width="0.8"/>`;
+  s += `<polyline points="${px.join(" ")}" fill="none" stroke="#b8372d" stroke-width="2"/>`;
+  s += `<line x1="250" y1="80" x2="286" y2="80" stroke="#2f7d4f" stroke-width="2.4" ${ar("n")}/>`;
+  s += `<circle cx="318" cy="80" r="30" fill="#e7f3eb" stroke="#2f7d4f" stroke-width="2"/>` + t(318, 86, "C", 18, "#245f3c", M);
+  s += `<path d="M304,107 C292,140 344,140 332,107" fill="none" stroke="#2f7d4f" stroke-width="1.6" ${ar("n")}/>` + t(318, 156, "τ<tspan font-size='9' dy='3'>C</tspan>", 13, "#245f3c", M);
+  s += `<line x1="348" y1="80" x2="386" y2="80" stroke="#2f7d4f" stroke-width="2" ${ar("n")}/>` + t(367, 70, "K", 13, "#245f3c", M);
+  s += `<rect x="388" y="58" width="74" height="44" rx="8" fill="#e7f3eb" stroke="#2f7d4f" stroke-width="1.8"/>` + t(425, 86, "y − y<tspan font-size='9' dy='3'>rest</tspan>", 13, "#245f3c", M);
+  s += `<line x1="462" y1="80" x2="486" y2="80" stroke="#2f7d4f" stroke-width="2" ${ar("n")}/>`;
+  s += `<rect x="488" y="58" width="60" height="44" rx="8" fill="#e7f3eb" stroke="#2f7d4f" stroke-width="1.8"/>` + t(518, 86, "ŷ<tspan font-size='9' dy='3'>C</tspan>", 16, "#245f3c", M);
+  return s + "</svg>";
+}
+
+
+document.querySelectorAll(".ca-svg").forEach(e => { e.innerHTML = caSVG(e.dataset.ca); });
+document.querySelectorAll(".arm-svg").forEach(e => { e.innerHTML = armSVG(e.dataset.arm); });
+const DT = 0.05, N = 600, ON = 200, OFF = 399;
+const DEFAULTS = { gq: 0.15, ee: 3, kq: 1, tz: 0.3, gz: 1.2, czm: 2, tv: -0.3, kappa: 0.3, mrest: 0.2, s: 0.3, tm: -0.3, gr: 0.6, tr: 0.48, tc: 0.3, tk: -0.4, ff: "gated", conc: "4", lv: "D1" };
+const sig = z => 1 / (1 + Math.exp(-z));
+const decay = tau => Math.exp(-DT / tau);
+
+// 例示の駆動：濃度に比例し、1 次フィルタ（τ 0.3 s）を通したステップ
+function drive(level) {
+  const amp = 0.25 * level, a = decay(0.3), I = new Float64Array(N);
+  let x = 0;
+  for (let k = 0; k < N; k++) { const u = k >= ON && k <= OFF ? amp : 0; x = a * x + (1 - a) * u; I[k] = x; }
+  return I;
+}
+
+// V の構造（C・D1・D2）。式は設計書 3 節と同じ。初期状態は u = 0 の固定点
+function simulateV(I, p, level) {
+  const av = decay(p.tauV), am = decay(p.tauM), ar = decay(p.tauR);
+  const theta = -p.s * Math.log(p.mrest / (1 - p.mrest));
+  const g = p.kappa * p.s / (p.mrest * (1 - p.mrest));
+  const v = new Float64Array(N), m = new Float64Array(N), r = new Float64Array(N);
+  const cI = new Float64Array(N), cM = new Float64Array(N), cR = new Float64Array(N);
+  let vp = 0, mp = p.mrest, rp = 0, ci = 0, cm = 0, cr = 0;
+  for (let k = 0; k < N; k++) {
+    let mk = p.mrest, rk = 0, drive_k = I[k];
+    if (level !== "C") { mk = am * mp + (1 - am) * sig((vp - theta) / p.s); drive_k += g * (mk - p.mrest); }
+    if (level === "D2") { rk = ar * rp + (1 - ar) * vp; drive_k -= p.gr * rk; }
+    const vk = av * vp + (1 - av) * drive_k;
+    ci = av * ci + (1 - av) * I[k];
+    cm = av * cm + (1 - av) * (level === "C" ? 0 : g * (mk - p.mrest));
+    cr = av * cr - (1 - av) * (level === "D2" ? p.gr * rk : 0);
+    v[k] = vk; m[k] = mk; r[k] = rk; cI[k] = ci; cM[k] = cm; cR[k] = cr; vp = vk; mp = mk; rp = rk;
+  }
+  return { v, m, r, cI, cM, cR, theta, g };
+}
+
+// Ca の変換：J = f(v)、蓄積 τ_C、観測 K（τ_K）、基礎状態（v = 0）を引く
+const FLUX = {
+  linear: v => v,
+  relu: v => Math.max(v, 0),
+  gated: v => sig((v - 0.9) / 0.12),
+  exp: v => Math.exp(-1 + v / 0.4),
+};
+function simulateCa(v, p) {
+  const f = FLUX[p.ff], aC = decay(p.tauC), aK = decay(p.tauK), rest = p.tauC * f(0);
+  const out = new Float64Array(N);
+  let c = rest, y = rest;
+  for (let k = 0; k < N; k++) { c = aC * c + p.tauC * (1 - aC) * f(v[k]); y = aK * y + (1 - aK) * c; out[k] = y - rest; }
+  return out;
+}
+
+// 結合（案）：流入 q を途中の量（m と 1 フレーム前の v）から作り、Ca の蓄積 z を v（再分極）と m（不活性化）に戻す（10 節）
+function simulateCoupled(I, p) {
+  const av = decay(p.tauV), am = decay(p.tauM), az = decay(p.tauZ), aK = decay(p.tauK);
+  const theta = -p.s * Math.log(p.mrest / (1 - p.mrest));
+  const v = new Float64Array(N), m = new Float64Array(N), q = new Float64Array(N), z = new Float64Array(N), y = new Float64Array(N);
+  const cI = new Float64Array(N), cM = new Float64Array(N), cR = new Float64Array(N);
+  let vp = 0, mp = p.mrest, zp = 0, yp = 0, ci = 0, cq = 0, cz = 0;
+  for (let k = 0; k < N; k++) {
+    const h = 1 / (1 + p.czm * Math.max(zp, 0));
+    const mk = am * mp + (1 - am) * sig((vp - theta) / p.s) * h;
+    const qk = p.gq * (mk * (p.E - vp) - p.mrest * p.E);
+    const zk = az * zp + p.tauZ * (1 - az) * qk;
+    const vk = av * vp + (1 - av) * (I[k] + p.kq * qk - p.gz * zk);
+    ci = av * ci + (1 - av) * I[k]; cq = av * cq + (1 - av) * p.kq * qk; cz = av * cz - (1 - av) * p.gz * zk;
+    yp = aK * yp + (1 - aK) * zk;
+    v[k] = vk; m[k] = mk; q[k] = qk; z[k] = zk; y[k] = yp; cI[k] = ci; cM[k] = cq; cR[k] = cz;
+    vp = vk; mp = mk; zp = zk;
+  }
+  return { v, m, q, z, y, cI, cM, cR, theta };
+}
+
+const normMax = a => { const m = Math.max(...a.map(Math.abs)) || 1; return Array.from(a, x => x / m); };
+
+// ---------------------------------------------------------------- 描画
+const NS = "http://www.w3.org/2000/svg";
+function el(tag, attrs, parent, text) {
+  const e = document.createElementNS(NS, tag);
+  for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
+  if (text !== undefined) e.textContent = text;
+  parent.appendChild(e);
+  return e;
+}
+function plot(svg, series, opt) {
+  while (svg.firstChild) svg.removeChild(svg.firstChild);
+  const [W, H] = svg.getAttribute("viewBox").split(" ").slice(2).map(Number);
+  const L = 44, R = 10, T = 10, B = 26;
+  const all = series.flatMap(s => Array.from(s.y));
+  let lo = Math.min(0, ...all), hi = Math.max(...all, 1e-6);
+  if (opt && opt.lo !== undefined) lo = opt.lo;
+  if (opt && opt.hi !== undefined) hi = opt.hi;
+  const pad = (hi - lo) * 0.08; lo -= pad; hi += pad;
+  const X = k => L + (W - L - R) * k / (N - 1), Y = v => T + (H - T - B) * (1 - (v - lo) / (hi - lo));
+  el("rect", { x: X(ON), y: T, width: X(OFF) - X(ON), height: H - T - B, fill: "#fdf4d8" }, svg);
+  el("line", { x1: L, x2: W - R, y1: Y(0), y2: Y(0), stroke: "#c9ccd1", "stroke-width": 1 }, svg);
+  el("line", { x1: L, x2: L, y1: T, y2: H - B, stroke: "#c9ccd1" }, svg);
+  const font = 'font-family:"BIZ UDPGothic","Hiragino Sans",sans-serif';
+  [0, 10, 20, 30].forEach(t => el("text", { x: X(t / DT === 600 ? 599 : t / DT), y: H - 8, "text-anchor": "middle", "font-size": 11, fill: "#646a72", style: font }, svg, `${t} s`));
+  [lo + pad, (lo + hi) / 2, hi - pad].forEach(v => el("text", { x: L - 6, y: Y(v) + 4, "text-anchor": "end", "font-size": 10.5, fill: "#646a72", style: font }, svg, v.toFixed(2)));
+  for (const s of series) {
+    let d = "";
+    for (let k = 0; k < N; k++) d += (k ? "L" : "M") + X(k).toFixed(1) + "," + Y(s.y[k]).toFixed(1);
+    el("path", { d, fill: "none", stroke: s.color, "stroke-width": s.width || 2, "stroke-dasharray": s.dash || "none", opacity: s.opacity || 1 }, svg);
+  }
+}
+
+// ---------------------------------------------------------------- 要素ごとのカード（例示の値で固定）
+function base(over) {
+  return Object.assign({ tauV: 0.5, kappa: 0.3, mrest: 0.2, s: 0.3, tauM: 0.5, gr: 0.6, tauR: 3, ff: "linear", tauC: 2, tauK: 0.4 }, over || {});
+}
+(function cards() {
+  const I6 = drive(4);
+  plot(document.getElementById("c1"), [
+    { y: I6, color: "#6b4c9a", dash: "5 4", width: 1.6 },
+    ...[[0.2, 1.4], [1, 2.2], [3, 3]].map(([tv, w]) => ({ y: simulateV(I6, base({ tauV: tv }), "C").v, color: "#b8372d", width: w, opacity: tv === 3 ? 1 : 0.6 })),
+  ]);
+  const series2 = [];
+  for (const lvl of [2, 5]) {
+    const I = drive(lvl);
+    series2.push({ y: simulateV(I, base(), "C").v, color: "#b8372d", width: 1.2, opacity: 0.55 });
+    series2.push({ y: simulateV(I, base(), "D1").v, color: "#b8372d", width: 2.6 });
+  }
+  plot(document.getElementById("c2"), series2);
+  plot(document.getElementById("c3"), [
+    { y: simulateV(I6, base(), "D1").v, color: "#b8372d", width: 1.4, opacity: 0.55 },
+    { y: simulateV(I6, base(), "D2").v, color: "#8a5a1c", width: 2.6 },
+  ]);
+  const d2 = simulateV(I6, base(), "D2");
+  plot(document.getElementById("dec"), [
+    { y: d2.cI, color: "#6b4c9a", dash: "5 4", width: 1.8 },
+    { y: d2.cM, color: "#b8372d", width: 2 },
+    { y: d2.cR, color: "#8a5a1c", width: 2 },
+    { y: d2.v, color: "#23262b", width: 2.6 },
+  ]);
+  const v1 = simulateV(I6, base(), "D1").v;
+  plot(document.getElementById("c4"), [
+    { y: normMax(v1), color: "#b8372d", width: 2 },
+    { y: normMax(simulateCa(v1, base({ ff: "linear" }))), color: "#2f7d4f", width: 2.4 },
+    { y: normMax(simulateCa(v1, base({ ff: "gated" }))), color: "#2f7d4f", width: 2.2, dash: "6 4" },
+  ], { lo: -0.1, hi: 1 });
+})();
+
+// ---------------------------------------------------------------- シミュレーター
+const ids = ["tv", "kappa", "mrest", "s", "tm", "gr", "tr", "tc", "tk", "gq", "ee", "kq", "tz", "gz", "czm"];
+const LOG = new Set(["tv", "tm", "tr", "tc", "tk", "tz"]);
+function read() {
+  const val = id => {
+    const x = parseFloat(document.getElementById(id).value);
+    return LOG.has(id) ? Math.pow(10, x) : x;
+  };
+  return {
+    tauV: val("tv"), kappa: val("kappa"), mrest: val("mrest"), s: val("s"), tauM: val("tm"), gr: val("gr"), tauR: val("tr"),
+    tauC: val("tc"), tauK: val("tk"), ff: document.getElementById("ff").value,
+    gq: val("gq"), E: val("ee"), kq: val("kq"), tauZ: val("tz"), gz: val("gz"), czm: val("czm"),
+    level: document.querySelector("input[name=lv]:checked").value, conc: parseInt(document.getElementById("conc").value, 10),
+  };
+}
+function update() {
+  const p = read();
+  for (const id of ids) {
+    const x = parseFloat(document.getElementById(id).value);
+    document.getElementById(id + "-o").textContent = LOG.has(id) ? Math.pow(10, x).toFixed(Math.pow(10, x) < 1 ? 2 : 1) : x.toFixed(2);
+  }
+  const I = drive(p.conc);
+  const order = ["C", "D1", "D2"];
+  const sims = Object.fromEntries(order.map(l => [l, simulateV(I, p, l)]));
+  sims.Q = simulateCoupled(I, p);
+  const coupled = p.level === "Q";
+  const prev = (coupled ? ["C", "D1"] : order.slice(0, order.indexOf(p.level))).map(l => ({ y: sims[l].v, color: "#b7bbc1", width: 1.6 }));
+  document.getElementById("key-amp").textContent = coupled ? "流入に伴う増幅 k_q q" : "増幅";
+  document.getElementById("key-rec").textContent = coupled ? "Ca による再分極（負）" : "回復（負）";
+  document.getElementById("key-r").textContent = coupled ? "z（Ca の蓄積）" : "r（回復）";
+  plot(document.getElementById("pv"), [{ y: I, color: "#6b4c9a", dash: "5 4", width: 1.6 }, ...prev, { y: sims[p.level].v, color: "#b8372d", width: 2.6 }]);
+  const cur = sims[p.level];
+  plot(document.getElementById("pd"), [
+    { y: cur.cI, color: "#6b4c9a", dash: "5 4", width: 1.6 },
+    { y: cur.cM, color: "#b8372d", width: 2 },
+    { y: cur.cR, color: "#8a5a1c", width: 2 },
+    { y: cur.v, color: "#23262b", width: 2.4 },
+  ]);
+  const states = [];
+  if (p.level !== "C") states.push({ y: cur.m, color: "#b8372d", width: 2 });
+  if (p.level === "D2") states.push({ y: cur.r, color: "#8a5a1c", width: 2 });
+  if (coupled) states.push({ y: cur.z, color: "#2f7d4f", width: 2 });
+  plot(document.getElementById("ps"), states.length ? states : [{ y: new Float64Array(N), color: "#c9ccd1", width: 1 }], { lo: Math.min(0, ...states.flatMap(s => Array.from(s.y))), hi: Math.max(1, ...states.flatMap(s => Array.from(s.y))) });
+  const ca = coupled ? cur.y : simulateCa(cur.v, p);
+  plot(document.getElementById("pc"), [{ y: normMax(cur.v), color: "#b8372d", dash: "5 4", width: 1.6 }, { y: normMax(ca), color: "#2f7d4f", width: 2.6 }], { lo: -0.3, hi: 1 });
+  const peak = a => { let b = 0, i = 0; a.forEach((x, k) => { if (x > b) { b = x; i = k; } }); return [b, i * DT]; };
+  const [vp, vt] = peak(cur.v), [cp, ct] = peak(ca);
+  const b = p.kappa / (4 * p.mrest * (1 - p.mrest));
+  document.getElementById("readout").textContent =
+    `v の山 ${vp.toFixed(2)}（${vt.toFixed(1)} s）、Ca の山の時刻 ${ct.toFixed(1)} s（v より ${(ct - vt).toFixed(1)} s 遅い）。` +
+    (coupled ? "結合（案）：Ca は z から作り、z が v と m に戻る。" : "") + (p.level === "C" || coupled ? "" : `しきい値 θ = ${cur.theta.toFixed(2)}、増幅の傾き b = ${b.toFixed(2)}（${b < 1 ? "1 未満なので単安定" : "1 以上：固定点が複数になりうる"}）。`);
+}
+function reset() {
+  for (const id of ids) document.getElementById(id).value = DEFAULTS[id];
+  document.getElementById("ff").value = DEFAULTS.ff;
+  document.getElementById("conc").value = DEFAULTS.conc;
+  document.getElementById("lv-d1").checked = true;
+  update();
+}
+document.querySelectorAll("input, select").forEach(e => e.addEventListener("input", update));
+document.getElementById("reset").addEventListener("click", reset);
+update();
+</script>
