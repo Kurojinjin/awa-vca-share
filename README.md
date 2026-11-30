@@ -66,6 +66,19 @@ AWA ニューロンの V（paQuasAr3）と Ca（GCaMP6f）の応答を、固定�
 | `ca_stage_a.py` | Ca 段階 A の時間測定と凍結の段（外側評価の Ca を読まずに当てはめ、予測と台帳を固定する）。部品は `awa_vca/ca_stage_a.py`・`ca_stage_a_inputs.py`、設定は `configs/ca_stage_a.json`、計画は `docs/ca_record_cv_plan_v4.md` と付録 A〜E、範囲は `docs/ca_stage_a_scope.md` |
 | `ca_stage_a_score.py` | Ca 段階 A の採点の段（台帳を照合してから外側評価の Ca を読み、分類・一致・参照・報告を作る）。部品は `awa_vca/ca_stage_a_scoring.py` |
 | `ca_stage_a_freeze_check.py` | 凍結の段の結果の確認（台帳・予測の数・NaN・行数・逸脱・境界解。新しい計算なし、外側評価の Ca を読まない） |
+| `ca_stage_a_waveforms.py` | Ca 段階 A の再現波形（採点の後の探索的な記述。凍結の予測と外側評価の Ca を描くだけ。図の文言は英語。判定には使わない） |
+| `ca_stage_a_model_diagrams.py` | Ca 段階 A の 5 候補（直接 Ca・線形・整流版・ゲートつき・exp）の構造の模式図（データ・当てはめなし。図の文言は英語） |
+| `ca_stage_a_model_figure.py` | Ca 段階 A の候補の構造図（V の方法図 `figures/v_method/make_method_figures.py` の図 1 と同じ形式・日本語。部品はそこから import。計算なし） |
+| `ca_stage_a_fold_summary.py` | Ca 段階 A の fold ごとの結果の一覧（採点と凍結の表を並べ直すだけ）。まとめは `docs/ca_stage_a_summary.md` |
+| `record_cv_fold_layout.py` | 記録単位 CV の 20 fold の内訳の表（分割表を並べ直すだけ。V・Ca は読まない） |
+| `ca_split_figure.py` | Ca 段階 A の分割の方法図（V の方法図の図 2 と同じ形式。b は分割表の実際の割り当て） |
+| `ca_stage_a_report_materials.py` | Ca 段階 A の報告 `docs/ca_stage_a_report.md` の材料（V からの引き継ぎの表、接続図、fold ごとの結果の図） |
+| `coupled_quick_check.py` | 結合モデル（V と Ca が同じ m・q を通る）の簡略確認（駆動 = 凍結 V̂_A、分割セット 1 の 4 fold、探索的）。第 1 段 = 帰還なし、`--stage 2` = 帰還あり。部品は `awa_vca/coupled_model.py`、設定は `configs/coupled_quick_check.json`、計画は `docs/coupled_quick_check_plan.md` |
+| `ca_v_arm_figure.py` | V の各構造（腕 A〜D2）に Ca をどう付けたかの図（V の方法図のパネル ＋ 付けた Ca。計算なし） |
+| `ca_stage_a_ca_internals_figure.py` | Ca の段の中身の図（変数・更新式・係数・単位。計算なし） |
+| `ca_stage_a_page_data.py` | Ca 段階 A の報告ページ用の数値（scores.csv から 25 の組み合わせ × 20 fold の J を並べ直すだけ） |
+| `ca_stage_a_waveforms_grid.py` | V 5 構造 × Ca 5 候補（25 の組み合わせ）の再現波形の格子（採点の後の記述。部品は ca_stage_a_waveforms.py） |
+| `v_waveforms_heldout.py` | V の再現波形の格子（取り置きの対応を保つ。V の凍結 V̂ と fold ごとの外側評価の V′ を 20 fold で同じように集約。新しい当てはめなし） |
 | `ca_stage_a_grid_end_split.py` | 直接 Ca の β が格子の端の fold とそうでない fold に分けた、直接 − ゲートつきの数（採点の後の記述。判定には使わない。`docs/ca_stage_a_reading_notes.md` の 2 節） |
 | `docs/b1_parameters_weights.md` | B1 の係数と、学習・選択・評価での重みづけのまとめ |
 | `configs/pilot.json` | 凍結した pilot の設定。β は train 内で選ぶ |

@@ -97,6 +97,19 @@ scripts/
 | ca_stage_a.py | record_cv/ | Ca 段階 A の時間測定と凍結の段 | 完了 | — | ca_record_cv_plan_v4.md・付録 A〜E、ca_stage_a_scope.md | 2026-11-30/ca_stage_a/045928（035128 は失敗） |
 | ca_stage_a_score.py | record_cv/ | Ca 段階 A の採点の段 | 完了 | — | 同上 | 2026-11-30/ca_stage_a/180613 |
 | ca_stage_a_freeze_check.py | record_cv/ | 凍結の段の結果の確認 | 完了 | — | 同上 | 2026-11-30/ca_stage_a_freeze_check/053038 |
+| ca_stage_a_waveforms.py | record_cv/ | 段階 A の再現波形（記述） | 完了 | — | — | 2026-11-30/ca_stage_a_waveforms/183357（183233・183332 はキャプションの誤りで差し替え） |
+| ca_stage_a_model_diagrams.py | record_cv/ | 段階 A の Ca の候補の構造の模式図 | 完了 | — | — | 2026-11-30/ca_stage_a_model_diagrams/184027（184016 は矢印の誤りで差し替え） |
+| ca_stage_a_model_figure.py | record_cv/ | 段階 A の Ca の候補の構造図（V の方法図と同じ形式） | 完了 | figures/v_method/make_method_figures.py を import | — | 2026-11-30/ca_stage_a_model_figure/190451（190356・190420 は差し替え） |
+| ca_stage_a_fold_summary.py | record_cv/ | 段階 A の fold ごとの結果の一覧 | 完了 | — | ca_stage_a_summary.md | 2026-11-30/ca_stage_a_fold_summary/193125 |
+| record_cv_fold_layout.py | record_cv/ | 20 fold の内訳の表 | 完了 | — | — | 2026-11-30/record_cv_fold_layout/201254 |
+| ca_split_figure.py | record_cv/ | Ca 段階 A の分割の方法図 | 完了 | figures/v_method/make_method_figures.py を import | — | 2026-11-30/ca_split_figure/201802（201743 は見出しの重なりで差し替え） |
+| ca_stage_a_report_materials.py | record_cv/ | 段階 A の報告の材料 | 完了 | figures/v_method/make_method_figures.py を import | ca_stage_a_report.md | 2026-11-30/ca_stage_a_report_materials/212230（212158 は接続図の重なりで差し替え） |
+| coupled_quick_check.py | record_cv/ | 結合モデルの簡略確認（凍結 V̂_A 駆動、分割セット 1 の 4 fold） | 実装済み・本番未実行 | awa_vca/coupled_model.py、ca_stage_a_score.py・ca_prior_sensitivity.py を import | coupled_quick_check_plan.md | 時間測定のみ 2026-12-01/coupled_quick_check/081607 |
+| ca_v_arm_figure.py | record_cv/ | V の各構造に付けた Ca の図 | 完了 | figures/v_method/make_method_figures.py を import | ca_stage_a_report.md | 2026-11-30/ca_v_arm_figure/214416（214355 は凡例のはみ出しで差し替え） |
+| ca_stage_a_ca_internals_figure.py | record_cv/ | Ca の段の中身の図 | 完了 | figures/v_method/make_method_figures.py を import | ca_stage_a_report.md | 2026-11-30/ca_stage_a_ca_internals_figure/221916（221835・221858 は差し替え） |
+| ca_stage_a_page_data.py | record_cv/ | 報告ページ用の数値 | 完了 | — | — | 2026-11-30/ca_stage_a_page_data/233751 |
+| ca_stage_a_waveforms_grid.py | record_cv/ | 25 の組み合わせの再現波形の格子 | 完了 | ca_stage_a_waveforms.py を import | — | 2026-12-01/ca_stage_a_waveforms_grid/062044（取り置きの対応を保つ再現波形の格子・残差の格子・形の格子 3 枚。055443・055509・060850・061551 は前の版） |
+| v_waveforms_heldout.py | record_cv/ | V の再現波形の格子（取り置き） | 完了 | ca_stage_a_waveforms.py を import | — | 2026-12-01/v_waveforms_heldout/062448 |
 | ca_stage_a_grid_end_split.py | record_cv/ | β が格子の端かで分けた直接 − ゲートつき（記述） | 完了 | — | ca_stage_a_reading_notes.md | 2026-11-30/ca_stage_a_grid_end_split/180658 |
 
 ### 2.5 transfer（Fig5）
