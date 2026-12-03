@@ -878,3 +878,6 @@
   - docs や他の REPORT の中には、消したフォルダの名前が経過の記述として残っている（例：035128 の失敗、smoke との hash 照合）。図・npz は git に入っていないので戻せない。
 - 2026-12-03 12:15 第 1 段の探索 103010 は、前のセッションの終了で 2434/5784 件の時点で止まった（書き出し前で空。log は logs/coupled_search_stopped_103010.log）。setsid nohup で切り離して再実行：results/2026-12-03/coupled_search/121543（logs/coupled_search.log）。
 - 2026-12-03 修論で使わない系列（① B1・構造比較・128 ノード、② V の LOCO・段階 A/C・山の診断）の図だけのフォルダ 13 件（264 MB）を削除（利用者の指示）。入力として読まれている 021459_v_stage_a_waveforms・021645_v_stage_c_waveforms は残した。
+- 2026-12-03 比べる相手の構造図（利用者の依頼、指導教員への共有用・修論用）：model_structure_figures.py → results/2026-12-03/model_structure_figures/122907（6 図 × SVG・PDF・PNG、REPORT.md にキャプションと状態）。主・一方向（H1）・k_q = 0（H2）・直接の経路・G5（H5）・二段のリザバーと線形フィルタ（H6）。依頼文の「直接の経路＝H2」は計画書・実装と食い違うので、k_q = 0 を H2 として図を足した。元の図（transition ページ）の r = 3 と「⑤ リザバーから」は実装に合わせて直した。
+- 2026-12-03 検証に直接かかわらないスクリプト・モジュール・テストを削除（利用者の指示。一覧は docs/code_map.md 5 節。コミット 210aa69 から取り出せる）。
+- 2026-12-03 指導教員への共有用のページ「比べる相手の構造図」を Claude 上に作成（https://claude.ai/artifact/CNuAfiG5tJGQfJHSdzpN8S、写し docs/comparison_models_page.html。図は results/2026-12-03/model_structure_figures/122907/ の SVG を同梱）。経路 × モデルの対応表、進み具合、6 図と要点・状態、図の決まりと前の版から直した点。

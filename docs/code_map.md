@@ -157,3 +157,64 @@ scripts/
 | `awa_vca/delay_models.py` | リザバーを使わない遅延入力モデルの特徴（DL：u(t−k)、NL：u(t−k) と u(t−k)²、k = 0..399） |
 | `v_nested_compare.py` | 入れ子の LOCO での V の比較（6 構造 ＋ DL・NL、Sobol・TPE、外側の評価と表、`--timing`）。並列は `run_v_nested_compare.sh`。`docs/v_structure_extension_plan.md` |
 | `v_nested_synthetic_check.py` | `v_nested_compare.py` の合成データでの通しの確認（実データ・10⁻⁷ を使わない） |
+
+## 5. 削除したスクリプト（2026-12-03、利用者の指示）
+
+検証に直接かかわらないもの（① B1・構造比較・128 ノード、② V の LOCO・10⁻⁷ の評価・山の診断の系列のスクリプト、使い終わった数値照合・時間測定・移行の試し）を作業ツリーから消した。コミット 210aa69 に残っているので、`git show 210aa69:<パス>` で取り出せる。上の表に残る行は、当時の記録として読む。
+テストが使う run.py・voltage_numeric_checks.py・metric_checks.py・metric_checks_fixed_n.py と、metric_checks が import する structure_search_128.py・structure_search_128_collect.py・awa_vca/nested_selection.py は残した。
+
+- audit_checks.py
+- awa_vca/bo.py
+- awa_vca/observation_gain.py
+- awa_vca/parallel_reservoir.py
+- bo_implementation_check.py
+- ca_aggregated_check.py
+- ca_local_diagnostics.py
+- complex_step_check.py
+- convergence_diagnostic.py
+- convergence_diagnostic_worker.py
+- fig3_audit.py
+- fig5_n2_audit.py
+- fig5_n2_describe.py
+- formal_numeric_checks.py
+- gradient_identity_check.py
+- inspect_b1.py
+- jacobian_richardson_check.py
+- loss_breakdown.py
+- outer_figures_template.html
+- results_layout_migration.py
+- run_structure_search_128.sh
+- run_v_nested_compare.sh
+- run_v_search.sh
+- search_compare.py
+- structure_compare.py
+- tests/test_bo.py
+- tests/test_complex_step.py
+- tests/test_convergence_diagnostic.py
+- tests/test_formal_numeric_checks.py
+- tests/test_jacobian_richardson.py
+- tests/test_migration.py
+- tests/test_structures.py
+- tests/test_v_final_eval.py
+- tests/test_v_final_eval_freeze.py
+- tests/test_v_nested_compare.py
+- tests/test_v_search.py
+- v_aligned_target.py
+- v_ca_joint_alignment.py
+- v_ca_peak_alignment.py
+- v_final_eval.py
+- v_final_eval_freeze.py
+- v_metric_freeze.py
+- v_nested_compare.py
+- v_nested_freeze.py
+- v_nested_synthetic_check.py
+- v_peak_alignment_figure.py
+- v_peak_stability.py
+- v_search.py
+- v_search_checks.py
+- v_search_collect.py
+- v_search_freeze.py
+- v_search_rescore.py
+- v_stage_a_waveforms.py
+- v_stage_c_waveforms.py
+- v_structure_report.py
