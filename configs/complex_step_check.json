@@ -1,0 +1,16 @@
+{
+ "design": "N1 の残る 1 列と対照列の、複素ステップ微分による独立照合（2026-11-22、利用者の承認、案 (1) 診断用の複素対応の写し）。刻み・対象・判定は結果を見る前に固定。基準は base_config の n1 のまま",
+ "base_config": "configs/voltage_numeric_checks.json",
+ "steps": [1e-20, 1e-30, 1e-40],
+ "h_main": 1e-20,
+ "copy_tol": 1e-14,
+ "targets": [
+  {"model": "D2", "point": "kappa@0.001", "coordinate": "log s", "role": "残る 1 列（Richardson で数値参照未確定）"},
+  {"model": "D2", "point": "kappa@0.001", "coordinate": "log tau_m", "role": "対照：ノルムが小さい列（丸め誤差側）"},
+  {"model": "D2", "point": "kappa@0.001", "coordinate": "m_rest", "role": "対照：ノルムが小さい列（丸め誤差側）"},
+  {"model": "D2", "point": "g_r@0.001", "coordinate": "m_rest", "role": "対照：曲率が大きい列（打ち切り誤差側）"},
+  {"model": "D1", "point": "kappa@0.001", "coordinate": "log s", "role": "対照：D1 の同じ種類の列"},
+  {"model": "D2", "point": "乱数0", "coordinate": "w0", "role": "対照：乱数の点の w の列"},
+  {"model": "D2", "point": "乱数0", "coordinate": "log tau_v", "role": "対照：乱数の点の τ_v の列"}
+ ]
+}

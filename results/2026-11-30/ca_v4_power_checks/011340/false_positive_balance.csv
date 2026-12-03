@@ -1,0 +1,4 @@
+row,candidate,n_sets,n_front_median,n_back_median,mean_delta_positive,front_ge15,back_ge15
+main,direct,40,10.0,10.0,24,1,0
+main,gated,40,11.0,9.0,24,0,2
+main,linear,40,10.0,10.0,20,2,1

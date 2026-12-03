@@ -1,0 +1,48 @@
+{
+ "config_path": "configs/coupled_quick_check.json",
+ "plan": {
+  "path": "docs/coupled_quick_check_plan.md",
+  "sha256": "5cc0278248d67e704857537261ddca565fb8d4cfdbf004014174bab2249be6a0"
+ },
+ "sha256": {
+  "configs/coupled_quick_check.json": "ac236fed73be4737b94d6f97ca11f42720d9dd82784ad583595e696a4341b08f",
+  "coupled_quick_check.py": "6a8b0e616e8f2f2f819d05f64caa8e50e91122d1fdb9dcc866dd61ffbe454d67",
+  "awa_vca/coupled_model.py": "21cd34f926c6e0be888d682c5b5406031492df8491696b059a89ac00b713fc6d",
+  "docs/coupled_quick_check_plan.md": "5cc0278248d67e704857537261ddca565fb8d4cfdbf004014174bab2249be6a0"
+ },
+ "git": {
+  "head": "4b96ad6955e0b61252a51f5abadfa83fa09fb7fd",
+  "status": []
+ },
+ "args": {
+  "config": "configs/coupled_quick_check.json",
+  "stage": 1,
+  "lam": 1.0,
+  "drive_scale": 1.0,
+  "timing": false
+ },
+ "folds": [
+  [
+   1,
+   1
+  ],
+  [
+   1,
+   2
+  ],
+  [
+   1,
+   3
+  ],
+  [
+   1,
+   4
+  ]
+ ],
+ "freeze_manifest_sha256": "7056b8d8e9d0636fae1aa7471f184c0f9df3f5951cc855322f56bf3c9efdcf13",
+ "versions": {
+  "numpy": "1.26.4",
+  "scipy": "1.13.1",
+  "pandas": "2.2.3"
+ }
+}

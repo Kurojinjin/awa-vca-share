@@ -1,0 +1,6 @@
+{
+ "design": "数値照合 N1〜N10 の正式の実行（2026-11-22、利用者の承認。参照計算法の改訂による新しい判定）。N1 は Richardson を基本参照、未確定の列だけ複素ステップで補完。基準・点・N2〜N10 は base_config、複素ステップの刻み・写しの一致基準は complex_config",
+ "base_config": "configs/voltage_numeric_checks.json",
+ "complex_config": "configs/complex_step_check.json",
+ "richardson_h_main": 1e-4
+}

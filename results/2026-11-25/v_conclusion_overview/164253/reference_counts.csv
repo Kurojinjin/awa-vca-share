@@ -1,0 +1,7 @@
+model,lower_than_zero,lower_than_train_mean,worse_than_zero_at_minus9
+A,20,18,17
+B,20,19,16
+C,20,18,17
+D1,20,19,16
+D2,20,20,16
+E,17,9,17

@@ -1,0 +1,9 @@
+{
+ "columns_read.json": "08a3b40dfa7a299e6c63a13b3b23b07bd73e9aa988bb6365d05bbb8ba3a18b99",
+ "data_separation.json": "c640e048824b24e73e62704cc066b759d977d632091f8b7b01d3d2cfd915fe50",
+ "fold1.npz": "269de4090e2f2ccf0fa86dd8da49c4af5a35efd3ba2cd81defa6ec3446c6935a",
+ "fold2.npz": "d03ba1365e391d126e8f7cd67d8e2e51d00d8c97841f98708197bc8e60ed9d5b",
+ "fold3.npz": "cd144289a7af2be8c8427cf34da37501dd2a022974ead6b9f8962ae2bce20405",
+ "folds.json": "9e39ff053f3947bb9f16bcfef4b16d19343ee31aa9e68c77766a4176b3739014",
+ "normalization_scales.csv": "2730bae858050d280b7cd9e0355fcc0172374c75c530e233176f6fa807017dc3"
+}

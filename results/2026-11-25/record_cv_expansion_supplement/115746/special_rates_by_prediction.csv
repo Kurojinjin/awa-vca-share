@@ -1,0 +1,5 @@
+model,basis,n_scored,n_special,rate,folds_special
+D1,主の代表解,20,2,2/20,1-2;2-2
+D1_sens,感度の代表解,20,0,0/20,
+D2,主の代表解,20,2,2/20,1-2;4-1
+D2_sens,感度の代表解,20,0,0/20,

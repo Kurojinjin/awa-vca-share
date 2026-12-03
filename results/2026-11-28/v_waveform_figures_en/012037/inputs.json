@@ -1,0 +1,14 @@
+{
+ "inputs": {
+  "results/2026-11-27/v_waveform_comparison/225718/waveforms_by_fold.csv": "01d4df0b4043fec670a2735c0fb8f48052e63d9fa3a5c746f7c47f85f969f279",
+  "results/2026-11-27/v_waveform_comparison/225718/records_by_fold.csv": "ea4c9a02197829565fd6c8203a77be290c8cf8bbe57d0c363b5a11f86dc27f23",
+  "results/2026-11-27/v_waveform_comparison/225718/scales_by_fold.csv": "72a112225945ef8197f64ad1aceb25d95b8759732884cdd685114b69665853da",
+  "results/2026-11-27/v_waveform_comparison/225718/q_by_fold.csv": "85e21d59e4b6f070666af8c3e6cd384b3c90e2df2a0d75eb9d00fe41eba43f0d",
+  "results/2026-11-27/v_waveform_comparison/225718/REPORT.md": "5e087bd4b24a7afa804d3ff5ada038054fc2b3d8f5c4f344c30a0b7a2950c9cd"
+ },
+ "code": {
+  "v_waveform_figures_en.py": "a3331f1c680d7f807abaf027569304255ac288f59610242c3269181215741217",
+  "figures/v_method/make_method_figures.py": "e1d0374c51f3aadbd57acf24ac1ecc1f28e577e1c346b9cfabff87de89d8f637",
+  "awa_vca/check_folder.py": "79043abafc98faf6d48019addd9fa1793dd71c9ea1eed776ae6e0c61fdda3874"
+ }
+}

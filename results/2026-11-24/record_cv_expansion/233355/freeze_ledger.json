@@ -1,0 +1,1239 @@
+{
+ "fold_order": [
+  "1-1",
+  "1-2",
+  "1-3",
+  "1-4",
+  "2-1",
+  "2-2",
+  "2-3",
+  "2-4",
+  "3-1",
+  "3-2",
+  "3-3",
+  "3-4",
+  "4-1",
+  "4-2",
+  "4-3",
+  "4-4",
+  "5-1",
+  "5-2",
+  "5-3",
+  "5-4"
+ ],
+ "folds": {
+  "1-1": {
+   "split_set": 1,
+   "outer_fold": 1,
+   "split_seed": 2026112311,
+   "state": "完了",
+   "reason": null,
+   "reused": true,
+   "opened": "開封済み",
+   "inner": {
+    "folder": "results/2026-11-23/record_cv_inner/031609",
+    "config": null,
+    "launches": [],
+    "result_sha256": "a2881d2a25f2587bfe21d19da3d9143feca04d434d7343aed97999bda8f2ea85",
+    "attempt_seconds": 0.0
+   },
+   "refit": {
+    "folder": "results/2026-11-23/record_cv_outer_refit/085605",
+    "config": null,
+    "launches": [],
+    "result_sha256": "7f15839d2e2c4f2841474d7aa22a7bba7eb6910efcf1a4dfb5f5f60a5b5dfd25",
+    "attempt_seconds": 0.0
+   },
+   "selection_failures": {},
+   "score_folder": "results/2026-11-23/record_cv_outer_score/104237",
+   "wall_seconds": 0.0,
+   "attempt_seconds": 0.0,
+   "note": "既存の結果（やり直さない）。ハッシュは config と照合済み。採点は既存の結果を使い、見た後なので開封済み"
+  },
+  "1-2": {
+   "split_set": 1,
+   "outer_fold": 2,
+   "split_seed": 2026112311,
+   "state": "完了",
+   "reason": null,
+   "reused": false,
+   "opened": "未開封",
+   "inner": {
+    "folder": "results/2026-11-24/record_cv_inner/233356",
+    "config": "results/2026-11-24/record_cv_expansion/233355/configs/1-2_inner_1.json",
+    "launches": [
+     {
+      "start_jst": "2026-11-24T23:33:55+09:00",
+      "config": "results/2026-11-24/record_cv_expansion/233355/configs/1-2_inner_1.json",
+      "resume": null,
+      "log": "results/2026-11-24/record_cv_expansion/233355/logs/1-2_inner_1.log",
+      "end_jst": "2026-11-25T00:11:16+09:00",
+      "seconds": 2240.6384432315826,
+      "returncode": 0
+     }
+    ],
+    "result_sha256": "538aa4cf366c678a64570200da49a2d02ebabf492f3eee0ca260038f2072820e",
+    "attempt_seconds": 2229.6200222969055
+   },
+   "refit": {
+    "folder": "results/2026-11-25/record_cv_outer_refit/001116",
+    "config": "results/2026-11-24/record_cv_expansion/233355/configs/1-2_refit_1.json",
+    "launches": [
+     {
+      "start_jst": "2026-11-25T00:11:16+09:00",
+      "config": "results/2026-11-24/record_cv_expansion/233355/configs/1-2_refit_1.json",
+      "resume": null,
+      "log": "results/2026-11-24/record_cv_expansion/233355/logs/1-2_refit_1.log",
+      "end_jst": "2026-11-25T00:16:48+09:00",
+      "seconds": 332.55332016944885,
+      "returncode": 0
+     }
+    ],
+    "result_sha256": "fee516a4395e4cf6492774969477a3289c252346bc02c7a6ab983f64051bc103",
+    "attempt_seconds": 331.2479407787323
+   },
+   "selection_failures": {},
+   "score_folder": null,
+   "wall_seconds": 2573.209442244959,
+   "attempt_seconds": 2560.867963075638
+  },
+  "1-3": {
+   "split_set": 1,
+   "outer_fold": 3,
+   "split_seed": 2026112311,
+   "state": "完了",
+   "reason": null,
+   "reused": false,
+   "opened": "未開封",
+   "inner": {
+    "folder": "results/2026-11-25/record_cv_inner/001649",
+    "config": "results/2026-11-24/record_cv_expansion/233355/configs/1-3_inner_1.json",
+    "launches": [
+     {
+      "start_jst": "2026-11-25T00:16:48+09:00",
+      "config": "results/2026-11-24/record_cv_expansion/233355/configs/1-3_inner_1.json",
+      "resume": null,
+      "log": "results/2026-11-24/record_cv_expansion/233355/logs/1-3_inner_1.log",
+      "end_jst": "2026-11-25T00:52:47+09:00",
+      "seconds": 2158.6080691814423,
+      "returncode": 0
+     }
+    ],
+    "result_sha256": "d31be88b2450fd83b46bff597b16f6c7ef709631fb5b07ade30335d32ca9076e",
+    "attempt_seconds": 2146.9555706977844
+   },
+   "refit": {
+    "folder": "results/2026-11-25/record_cv_outer_refit/005248",
+    "config": "results/2026-11-24/record_cv_expansion/233355/configs/1-3_refit_1.json",
+    "launches": [
+     {
+      "start_jst": "2026-11-25T00:52:47+09:00",
+      "config": "results/2026-11-24/record_cv_expansion/233355/configs/1-3_refit_1.json",
+      "resume": null,
+      "log": "results/2026-11-24/record_cv_expansion/233355/logs/1-3_refit_1.log",
+      "end_jst": "2026-11-25T00:55:13+09:00",
+      "seconds": 146.37367177009583,
+      "returncode": 0
+     }
+    ],
+    "result_sha256": "6fe8df56b0d27a1f0ac37d4654612a3dfd78a684c1906d53999b7e5c43a26b5b",
+    "attempt_seconds": 145.11969375610352
+   },
+   "selection_failures": {},
+   "score_folder": null,
+   "wall_seconds": 2305.0194945929106,
+   "attempt_seconds": 2292.075264453888
+  },
+  "1-4": {
+   "split_set": 1,
+   "outer_fold": 4,
+   "split_seed": 2026112311,
+   "state": "完了",
+   "reason": null,
+   "reused": false,
+   "opened": "未開封",
+   "inner": {
+    "folder": "results/2026-11-25/record_cv_inner/005514",
+    "config": "results/2026-11-24/record_cv_expansion/233355/configs/1-4_inner_1.json",
+    "launches": [
+     {
+      "start_jst": "2026-11-25T00:55:13+09:00",
+      "config": "results/2026-11-24/record_cv_expansion/233355/configs/1-4_inner_1.json",
+      "resume": null,
+      "log": "results/2026-11-24/record_cv_expansion/233355/logs/1-4_inner_1.log",
+      "end_jst": "2026-11-25T01:26:36+09:00",
+      "seconds": 1882.8994040489197,
+      "returncode": 0
+     }
+    ],
+    "result_sha256": "e0050c7555e3f737e407d428c33f875164a44a5c29b48e31c6a52c87ea4a5577",
+    "attempt_seconds": 1871.893034696579
+   },
+   "refit": {
+    "folder": "results/2026-11-25/record_cv_outer_refit/012637",
+    "config": "results/2026-11-24/record_cv_expansion/233355/configs/1-4_refit_1.json",
+    "launches": [
+     {
+      "start_jst": "2026-11-25T01:26:36+09:00",
+      "config": "results/2026-11-24/record_cv_expansion/233355/configs/1-4_refit_1.json",
+      "resume": null,
+      "log": "results/2026-11-24/record_cv_expansion/233355/logs/1-4_refit_1.log",
+      "end_jst": "2026-11-25T01:27:46+09:00",
+      "seconds": 69.81593418121338,
+      "returncode": 0
+     }
+    ],
+    "result_sha256": "885b430b6f1916bf8f53b990fb6c7420aa6e9423739027dd2c6f857401025e64",
+    "attempt_seconds": 68.43984866142273
+   },
+   "selection_failures": {},
+   "score_folder": null,
+   "wall_seconds": 1952.771020125947,
+   "attempt_seconds": 1940.3328833580017
+  },
+  "2-1": {
+   "split_set": 2,
+   "outer_fold": 1,
+   "split_seed": 2026112312,
+   "state": "完了",
+   "reason": null,
+   "reused": false,
+   "opened": "未開封",
+   "inner": {
+    "folder": "results/2026-11-25/record_cv_inner/012747",
+    "config": "results/2026-11-24/record_cv_expansion/233355/configs/2-1_inner_1.json",
+    "launches": [
+     {
+      "start_jst": "2026-11-25T01:27:46+09:00",
+      "config": "results/2026-11-24/record_cv_expansion/233355/configs/2-1_inner_1.json",
+      "resume": null,
+      "log": "results/2026-11-24/record_cv_expansion/233355/logs/2-1_inner_1.log",
+      "end_jst": "2026-11-25T02:04:17+09:00",
+      "seconds": 2190.602061033249,
+      "returncode": 0
+     }
+    ],
+    "result_sha256": "2cd77458372105fc7ab0d6c2108a8c9c4518af418c9651b939888941a07f7fed",
+    "attempt_seconds": 2178.9728734493256
+   },
+   "refit": {
+    "folder": "results/2026-11-25/record_cv_outer_refit/020418",
+    "config": "results/2026-11-24/record_cv_expansion/233355/configs/2-1_refit_1.json",
+    "launches": [
+     {
+      "start_jst": "2026-11-25T02:04:17+09:00",
+      "config": "results/2026-11-24/record_cv_expansion/233355/configs/2-1_refit_1.json",
+      "resume": null,
+      "log": "results/2026-11-24/record_cv_expansion/233355/logs/2-1_refit_1.log",
+      "end_jst": "2026-11-25T02:09:41+09:00",
+      "seconds": 324.83317828178406,
+      "returncode": 0
+     }
+    ],
+    "result_sha256": "8826ba3bd133ae5143343333831cdab2e3c1df276d171033363fe0c8f41ffa20",
+    "attempt_seconds": 323.55554604530334
+   },
+   "selection_failures": {},
+   "score_folder": null,
+   "wall_seconds": 2515.504739376949,
+   "attempt_seconds": 2502.528419494629
+  },
+  "2-2": {
+   "split_set": 2,
+   "outer_fold": 2,
+   "split_seed": 2026112312,
+   "state": "完了",
+   "reason": null,
+   "reused": false,
+   "opened": "未開封",
+   "inner": {
+    "folder": "results/2026-11-25/record_cv_inner/020942",
+    "config": "results/2026-11-24/record_cv_expansion/233355/configs/2-2_inner_1.json",
+    "launches": [
+     {
+      "start_jst": "2026-11-25T02:09:41+09:00",
+      "config": "results/2026-11-24/record_cv_expansion/233355/configs/2-2_inner_1.json",
+      "resume": null,
+      "log": "results/2026-11-24/record_cv_expansion/233355/logs/2-2_inner_1.log",
+      "end_jst": "2026-11-25T02:41:24+09:00",
+      "seconds": 1902.7368421554565,
+      "returncode": 0
+     }
+    ],
+    "result_sha256": "6bf737726168ee728e4202d7af8eeec243d249f0aefc38954e788066efc8d769",
+    "attempt_seconds": 1891.6611652374268
+   },
+   "refit": {
+    "folder": "results/2026-11-25/record_cv_outer_refit/024125",
+    "config": "results/2026-11-24/record_cv_expansion/233355/configs/2-2_refit_1.json",
+    "launches": [
+     {
+      "start_jst": "2026-11-25T02:41:24+09:00",
+      "config": "results/2026-11-24/record_cv_expansion/233355/configs/2-2_refit_1.json",
+      "resume": null,
+      "log": "results/2026-11-24/record_cv_expansion/233355/logs/2-2_refit_1.log",
+      "end_jst": "2026-11-25T02:44:21+09:00",
+      "seconds": 176.96457695960999,
+      "returncode": 0
+     }
+    ],
+    "result_sha256": "bd95f15dc3618e9954365450a8aeacca450dbdc0f488225ec2457ba548ebfd38",
+    "attempt_seconds": 175.6124300956726
+   },
+   "selection_failures": {},
+   "score_folder": null,
+   "wall_seconds": 2079.79563013406,
+   "attempt_seconds": 2067.2735953330994
+  },
+  "2-3": {
+   "split_set": 2,
+   "outer_fold": 3,
+   "split_seed": 2026112312,
+   "state": "完了",
+   "reason": null,
+   "reused": false,
+   "opened": "未開封",
+   "inner": {
+    "folder": "results/2026-11-25/record_cv_inner/024422",
+    "config": "results/2026-11-24/record_cv_expansion/233355/configs/2-3_inner_1.json",
+    "launches": [
+     {
+      "start_jst": "2026-11-25T02:44:21+09:00",
+      "config": "results/2026-11-24/record_cv_expansion/233355/configs/2-3_inner_1.json",
+      "resume": null,
+      "log": "results/2026-11-24/record_cv_expansion/233355/logs/2-3_inner_1.log",
+      "end_jst": "2026-11-25T03:15:47+09:00",
+      "seconds": 1885.7575743198395,
+      "returncode": 0
+     }
+    ],
+    "result_sha256": "fcafe3e5df1312e50b5e35cccc29c05d92c9e770402e450f2d95237141fba6c7",
+    "attempt_seconds": 1874.5508573055267
+   },
+   "refit": {
+    "folder": "results/2026-11-25/record_cv_outer_refit/031548",
+    "config": "results/2026-11-24/record_cv_expansion/233355/configs/2-3_refit_1.json",
+    "launches": [
+     {
+      "start_jst": "2026-11-25T03:15:47+09:00",
+      "config": "results/2026-11-24/record_cv_expansion/233355/configs/2-3_refit_1.json",
+      "resume": null,
+      "log": "results/2026-11-24/record_cv_expansion/233355/logs/2-3_refit_1.log",
+      "end_jst": "2026-11-25T03:17:30+09:00",
+      "seconds": 102.82097601890564,
+      "returncode": 0
+     }
+    ],
+    "result_sha256": "12cb368a9e19b60b1fd72e232a307c0866d0516d559424340526d5bc4de237cd",
+    "attempt_seconds": 101.51034712791443
+   },
+   "selection_failures": {},
+   "score_folder": null,
+   "wall_seconds": 1988.6980729050701,
+   "attempt_seconds": 1976.0612044334412
+  },
+  "2-4": {
+   "split_set": 2,
+   "outer_fold": 4,
+   "split_seed": 2026112312,
+   "state": "完了",
+   "reason": null,
+   "reused": false,
+   "opened": "未開封",
+   "inner": {
+    "folder": "results/2026-11-25/record_cv_inner/031731",
+    "config": "results/2026-11-24/record_cv_expansion/233355/configs/2-4_inner_1.json",
+    "launches": [
+     {
+      "start_jst": "2026-11-25T03:17:30+09:00",
+      "config": "results/2026-11-24/record_cv_expansion/233355/configs/2-4_inner_1.json",
+      "resume": null,
+      "log": "results/2026-11-24/record_cv_expansion/233355/logs/2-4_inner_1.log",
+      "end_jst": "2026-11-25T03:54:54+09:00",
+      "seconds": 2243.7757852077484,
+      "returncode": 0
+     }
+    ],
+    "result_sha256": "5da058192362c19cb0fef82f972ed01be7de4e8c7e712d78775b4b4233facea7",
+    "attempt_seconds": 2232.5526926517487
+   },
+   "refit": {
+    "folder": "results/2026-11-25/record_cv_outer_refit/035455",
+    "config": "results/2026-11-24/record_cv_expansion/233355/configs/2-4_refit_1.json",
+    "launches": [
+     {
+      "start_jst": "2026-11-25T03:54:54+09:00",
+      "config": "results/2026-11-24/record_cv_expansion/233355/configs/2-4_refit_1.json",
+      "resume": null,
+      "log": "results/2026-11-24/record_cv_expansion/233355/logs/2-4_refit_1.log",
+      "end_jst": "2026-11-25T04:00:02+09:00",
+      "seconds": 308.57172107696533,
+      "returncode": 0
+     }
+    ],
+    "result_sha256": "87e9c46a7d8909fc8634d1589a5fd46fc7f954e4f9a7156d1a8ba817d0ccb91e",
+    "attempt_seconds": 307.2711181640625
+   },
+   "selection_failures": {},
+   "score_folder": null,
+   "wall_seconds": 2552.494995092973,
+   "attempt_seconds": 2539.823810815811
+  },
+  "3-1": {
+   "split_set": 3,
+   "outer_fold": 1,
+   "split_seed": 2026112313,
+   "state": "完了",
+   "reason": null,
+   "reused": false,
+   "opened": "未開封",
+   "inner": {
+    "folder": "results/2026-11-25/record_cv_inner/040003",
+    "config": "results/2026-11-24/record_cv_expansion/233355/configs/3-1_inner_1.json",
+    "launches": [
+     {
+      "start_jst": "2026-11-25T04:00:02+09:00",
+      "config": "results/2026-11-24/record_cv_expansion/233355/configs/3-1_inner_1.json",
+      "resume": null,
+      "log": "results/2026-11-24/record_cv_expansion/233355/logs/3-1_inner_1.log",
+      "end_jst": "2026-11-25T04:31:24+09:00",
+      "seconds": 1881.3307542800903,
+      "returncode": 0
+     }
+    ],
+    "result_sha256": "fd51db2cded036c0e55e6262f53f58d934e7d1683b51b5b3ea42a3a37291fcb7",
+    "attempt_seconds": 1870.5310938358307
+   },
+   "refit": {
+    "folder": "results/2026-11-25/record_cv_outer_refit/043125",
+    "config": "results/2026-11-24/record_cv_expansion/233355/configs/3-1_refit_1.json",
+    "launches": [
+     {
+      "start_jst": "2026-11-25T04:31:24+09:00",
+      "config": "results/2026-11-24/record_cv_expansion/233355/configs/3-1_refit_1.json",
+      "resume": null,
+      "log": "results/2026-11-24/record_cv_expansion/233355/logs/3-1_refit_1.log",
+      "end_jst": "2026-11-25T04:33:18+09:00",
+      "seconds": 114.3114287853241,
+      "returncode": 0
+     }
+    ],
+    "result_sha256": "b406012c9b74bad6d25008b47bf33cd9c3403eadd745cc7d7f4829e3d88181a4",
+    "attempt_seconds": 113.01552748680115
+   },
+   "selection_failures": {},
+   "score_folder": null,
+   "wall_seconds": 1995.7776128140977,
+   "attempt_seconds": 1983.5466213226318
+  },
+  "3-2": {
+   "split_set": 3,
+   "outer_fold": 2,
+   "split_seed": 2026112313,
+   "state": "完了",
+   "reason": null,
+   "reused": false,
+   "opened": "未開封",
+   "inner": {
+    "folder": "results/2026-11-25/record_cv_inner/043319",
+    "config": "results/2026-11-24/record_cv_expansion/233355/configs/3-2_inner_1.json",
+    "launches": [
+     {
+      "start_jst": "2026-11-25T04:33:18+09:00",
+      "config": "results/2026-11-24/record_cv_expansion/233355/configs/3-2_inner_1.json",
+      "resume": null,
+      "log": "results/2026-11-24/record_cv_expansion/233355/logs/3-2_inner_1.log",
+      "end_jst": "2026-11-25T05:08:27+09:00",
+      "seconds": 2108.301991224289,
+      "returncode": 0
+     }
+    ],
+    "result_sha256": "48ccfd7cc850ae676f9646ed3d8f7cfb00a832e9d7160583371130086d98bb73",
+    "attempt_seconds": 2097.604846715927
+   },
+   "refit": {
+    "folder": "results/2026-11-25/record_cv_outer_refit/050827",
+    "config": "results/2026-11-24/record_cv_expansion/233355/configs/3-2_refit_1.json",
+    "launches": [
+     {
+      "start_jst": "2026-11-25T05:08:27+09:00",
+      "config": "results/2026-11-24/record_cv_expansion/233355/configs/3-2_refit_1.json",
+      "resume": null,
+      "log": "results/2026-11-24/record_cv_expansion/233355/logs/3-2_refit_1.log",
+      "end_jst": "2026-11-25T05:11:02+09:00",
+      "seconds": 155.63849449157715,
+      "returncode": 0
+     }
+    ],
+    "result_sha256": "d5f25286322918f0d23000fd9127514126767b9c42ed236ef152032936aaf7bb",
+    "attempt_seconds": 154.24788093566895
+   },
+   "selection_failures": {},
+   "score_folder": null,
+   "wall_seconds": 2264.093342039967,
+   "attempt_seconds": 2251.852727651596
+  },
+  "3-3": {
+   "split_set": 3,
+   "outer_fold": 3,
+   "split_seed": 2026112313,
+   "state": "完了",
+   "reason": null,
+   "reused": false,
+   "opened": "未開封",
+   "inner": {
+    "folder": "results/2026-11-25/record_cv_inner/051103",
+    "config": "results/2026-11-24/record_cv_expansion/233355/configs/3-3_inner_1.json",
+    "launches": [
+     {
+      "start_jst": "2026-11-25T05:11:02+09:00",
+      "config": "results/2026-11-24/record_cv_expansion/233355/configs/3-3_inner_1.json",
+      "resume": null,
+      "log": "results/2026-11-24/record_cv_expansion/233355/logs/3-3_inner_1.log",
+      "end_jst": "2026-11-25T05:41:53+09:00",
+      "seconds": 1851.1084339618683,
+      "returncode": 0
+     }
+    ],
+    "result_sha256": "25b83b4af4771a7cc4a1d3d8016915cce2fa6b6859523253ce1288028732aaad",
+    "attempt_seconds": 1840.5092747211456
+   },
+   "refit": {
+    "folder": "results/2026-11-25/record_cv_outer_refit/054154",
+    "config": "results/2026-11-24/record_cv_expansion/233355/configs/3-3_refit_1.json",
+    "launches": [
+     {
+      "start_jst": "2026-11-25T05:41:53+09:00",
+      "config": "results/2026-11-24/record_cv_expansion/233355/configs/3-3_refit_1.json",
+      "resume": null,
+      "log": "results/2026-11-24/record_cv_expansion/233355/logs/3-3_refit_1.log",
+      "end_jst": "2026-11-25T05:44:25+09:00",
+      "seconds": 151.2489640712738,
+      "returncode": 0
+     }
+    ],
+    "result_sha256": "e677fe2885181f75dd9cc41e26c246f72b2e8d9a17d0e912d2b49885c2669b24",
+    "attempt_seconds": 150.00450325012207
+   },
+   "selection_failures": {},
+   "score_folder": null,
+   "wall_seconds": 2002.5296890640166,
+   "attempt_seconds": 1990.5137779712677
+  },
+  "3-4": {
+   "split_set": 3,
+   "outer_fold": 4,
+   "split_seed": 2026112313,
+   "state": "完了",
+   "reason": null,
+   "reused": false,
+   "opened": "未開封",
+   "inner": {
+    "folder": "results/2026-11-25/record_cv_inner/054426",
+    "config": "results/2026-11-24/record_cv_expansion/233355/configs/3-4_inner_1.json",
+    "launches": [
+     {
+      "start_jst": "2026-11-25T05:44:25+09:00",
+      "config": "results/2026-11-24/record_cv_expansion/233355/configs/3-4_inner_1.json",
+      "resume": null,
+      "log": "results/2026-11-24/record_cv_expansion/233355/logs/3-4_inner_1.log",
+      "end_jst": "2026-11-25T06:26:30+09:00",
+      "seconds": 2525.309334039688,
+      "returncode": 0
+     }
+    ],
+    "result_sha256": "828ec599daeebf82fe8254734a64d031e7078d6c2eb4a202ee3edd2bef6c093f",
+    "attempt_seconds": 2514.6193776130676
+   },
+   "refit": {
+    "folder": "results/2026-11-25/record_cv_outer_refit/062631",
+    "config": "results/2026-11-24/record_cv_expansion/233355/configs/3-4_refit_1.json",
+    "launches": [
+     {
+      "start_jst": "2026-11-25T06:26:30+09:00",
+      "config": "results/2026-11-24/record_cv_expansion/233355/configs/3-4_refit_1.json",
+      "resume": null,
+      "log": "results/2026-11-24/record_cv_expansion/233355/logs/3-4_refit_1.log",
+      "end_jst": "2026-11-25T06:31:10+09:00",
+      "seconds": 279.42261385917664,
+      "returncode": 0
+     }
+    ],
+    "result_sha256": "fd0df9a3b175f0cd9c66af397eeb7df2389b204f5f356501bf6a3e957371d18b",
+    "attempt_seconds": 278.061799287796
+   },
+   "selection_failures": {},
+   "score_folder": null,
+   "wall_seconds": 2804.9166196649894,
+   "attempt_seconds": 2792.6811769008636
+  },
+  "4-1": {
+   "split_set": 4,
+   "outer_fold": 1,
+   "split_seed": 2026112314,
+   "state": "完了",
+   "reason": null,
+   "reused": false,
+   "opened": "未開封",
+   "inner": {
+    "folder": "results/2026-11-25/record_cv_inner/063111",
+    "config": "results/2026-11-24/record_cv_expansion/233355/configs/4-1_inner_1.json",
+    "launches": [
+     {
+      "start_jst": "2026-11-25T06:31:10+09:00",
+      "config": "results/2026-11-24/record_cv_expansion/233355/configs/4-1_inner_1.json",
+      "resume": null,
+      "log": "results/2026-11-24/record_cv_expansion/233355/logs/4-1_inner_1.log",
+      "end_jst": "2026-11-25T07:12:51+09:00",
+      "seconds": 2501.088143348694,
+      "returncode": 0
+     }
+    ],
+    "result_sha256": "e6bfc2409480a09a7adb36f28a64e95eecaa8554accb323f646f1fcd30261a82",
+    "attempt_seconds": 2490.345573425293
+   },
+   "refit": {
+    "folder": "results/2026-11-25/record_cv_outer_refit/071252",
+    "config": "results/2026-11-24/record_cv_expansion/233355/configs/4-1_refit_1.json",
+    "launches": [
+     {
+      "start_jst": "2026-11-25T07:12:51+09:00",
+      "config": "results/2026-11-24/record_cv_expansion/233355/configs/4-1_refit_1.json",
+      "resume": null,
+      "log": "results/2026-11-24/record_cv_expansion/233355/logs/4-1_refit_1.log",
+      "end_jst": "2026-11-25T07:17:32+09:00",
+      "seconds": 280.97822070121765,
+      "returncode": 0
+     }
+    ],
+    "result_sha256": "0b62960046298ce3274827c8c5eb7563c7d642465e40359547947379ca735127",
+    "attempt_seconds": 279.71363592147827
+   },
+   "selection_failures": {},
+   "score_folder": null,
+   "wall_seconds": 2782.2718184400583,
+   "attempt_seconds": 2770.0592093467712
+  },
+  "4-2": {
+   "split_set": 4,
+   "outer_fold": 2,
+   "split_seed": 2026112314,
+   "state": "完了",
+   "reason": null,
+   "reused": false,
+   "opened": "未開封",
+   "inner": {
+    "folder": "results/2026-11-25/record_cv_inner/071733",
+    "config": "results/2026-11-24/record_cv_expansion/233355/configs/4-2_inner_1.json",
+    "launches": [
+     {
+      "start_jst": "2026-11-25T07:17:32+09:00",
+      "config": "results/2026-11-24/record_cv_expansion/233355/configs/4-2_inner_1.json",
+      "resume": null,
+      "log": "results/2026-11-24/record_cv_expansion/233355/logs/4-2_inner_1.log",
+      "end_jst": "2026-11-25T07:51:37+09:00",
+      "seconds": 2045.303463459015,
+      "returncode": 0
+     }
+    ],
+    "result_sha256": "37be5161e9941a7730403c4855e463664c5e4ed1930b5d98c55b823312742fef",
+    "attempt_seconds": 2034.0062878131866
+   },
+   "refit": {
+    "folder": "results/2026-11-25/record_cv_outer_refit/075138",
+    "config": "results/2026-11-24/record_cv_expansion/233355/configs/4-2_refit_1.json",
+    "launches": [
+     {
+      "start_jst": "2026-11-25T07:51:37+09:00",
+      "config": "results/2026-11-24/record_cv_expansion/233355/configs/4-2_refit_1.json",
+      "resume": null,
+      "log": "results/2026-11-24/record_cv_expansion/233355/logs/4-2_refit_1.log",
+      "end_jst": "2026-11-25T07:53:06+09:00",
+      "seconds": 88.92370653152466,
+      "returncode": 0
+     }
+    ],
+    "result_sha256": "0ef12438e29e3364b8ed0ce8d8d127899fc329bf981325978376deddffcf8af8",
+    "attempt_seconds": 87.58944129943848
+   },
+   "selection_failures": {},
+   "score_folder": null,
+   "wall_seconds": 2134.447749444982,
+   "attempt_seconds": 2121.595729112625
+  },
+  "4-3": {
+   "split_set": 4,
+   "outer_fold": 3,
+   "split_seed": 2026112314,
+   "state": "完了",
+   "reason": null,
+   "reused": false,
+   "opened": "未開封",
+   "inner": {
+    "folder": "results/2026-11-25/record_cv_inner/075307",
+    "config": "results/2026-11-24/record_cv_expansion/233355/configs/4-3_inner_1.json",
+    "launches": [
+     {
+      "start_jst": "2026-11-25T07:53:07+09:00",
+      "config": "results/2026-11-24/record_cv_expansion/233355/configs/4-3_inner_1.json",
+      "resume": null,
+      "log": "results/2026-11-24/record_cv_expansion/233355/logs/4-3_inner_1.log",
+      "end_jst": "2026-11-25T08:27:30+09:00",
+      "seconds": 2063.4579195976257,
+      "returncode": 0
+     }
+    ],
+    "result_sha256": "7ab1144181c0efce14198fbd6258486f07e81432a9dc60632b18fad09d05e9d4",
+    "attempt_seconds": 2052.141893863678
+   },
+   "refit": {
+    "folder": "results/2026-11-25/record_cv_outer_refit/082731",
+    "config": "results/2026-11-24/record_cv_expansion/233355/configs/4-3_refit_1.json",
+    "launches": [
+     {
+      "start_jst": "2026-11-25T08:27:30+09:00",
+      "config": "results/2026-11-24/record_cv_expansion/233355/configs/4-3_refit_1.json",
+      "resume": null,
+      "log": "results/2026-11-24/record_cv_expansion/233355/logs/4-3_refit_1.log",
+      "end_jst": "2026-11-25T08:29:43+09:00",
+      "seconds": 132.67545247077942,
+      "returncode": 0
+     }
+    ],
+    "result_sha256": "47cf2dcf640c2d761abf823a230b0f1f5ed720f0161710451e18d420a814fea6",
+    "attempt_seconds": 131.43723583221436
+   },
+   "selection_failures": {},
+   "score_folder": null,
+   "wall_seconds": 2196.3723500650376,
+   "attempt_seconds": 2183.5791296958923
+  },
+  "4-4": {
+   "split_set": 4,
+   "outer_fold": 4,
+   "split_seed": 2026112314,
+   "state": "完了",
+   "reason": null,
+   "reused": false,
+   "opened": "未開封",
+   "inner": {
+    "folder": "results/2026-11-25/record_cv_inner/082944",
+    "config": "results/2026-11-24/record_cv_expansion/233355/configs/4-4_inner_1.json",
+    "launches": [
+     {
+      "start_jst": "2026-11-25T08:29:43+09:00",
+      "config": "results/2026-11-24/record_cv_expansion/233355/configs/4-4_inner_1.json",
+      "resume": null,
+      "log": "results/2026-11-24/record_cv_expansion/233355/logs/4-4_inner_1.log",
+      "end_jst": "2026-11-25T09:01:45+09:00",
+      "seconds": 1922.289537191391,
+      "returncode": 0
+     }
+    ],
+    "result_sha256": "bde70a407154fcdb0ed99feb5469efd6383ae896a5b375456c3266cc11b72ef8",
+    "attempt_seconds": 1911.2113485336304
+   },
+   "refit": {
+    "folder": "results/2026-11-25/record_cv_outer_refit/090146",
+    "config": "results/2026-11-24/record_cv_expansion/233355/configs/4-4_refit_1.json",
+    "launches": [
+     {
+      "start_jst": "2026-11-25T09:01:45+09:00",
+      "config": "results/2026-11-24/record_cv_expansion/233355/configs/4-4_refit_1.json",
+      "resume": null,
+      "log": "results/2026-11-24/record_cv_expansion/233355/logs/4-4_refit_1.log",
+      "end_jst": "2026-11-25T09:03:55+09:00",
+      "seconds": 129.89541888237,
+      "returncode": 0
+     }
+    ],
+    "result_sha256": "aa0e4c5df9d5784fffdcbd567a302eae8513f7a135a9c6b63e0e76f056073fec",
+    "attempt_seconds": 128.5434126853943
+   },
+   "selection_failures": {},
+   "score_folder": null,
+   "wall_seconds": 2052.440681519918,
+   "attempt_seconds": 2039.7547612190247
+  },
+  "5-1": {
+   "split_set": 5,
+   "outer_fold": 1,
+   "split_seed": 2026112315,
+   "state": "完了",
+   "reason": null,
+   "reused": false,
+   "opened": "未開封",
+   "inner": {
+    "folder": "results/2026-11-25/record_cv_inner/090356",
+    "config": "results/2026-11-24/record_cv_expansion/233355/configs/5-1_inner_1.json",
+    "launches": [
+     {
+      "start_jst": "2026-11-25T09:03:55+09:00",
+      "config": "results/2026-11-24/record_cv_expansion/233355/configs/5-1_inner_1.json",
+      "resume": null,
+      "log": "results/2026-11-24/record_cv_expansion/233355/logs/5-1_inner_1.log",
+      "end_jst": "2026-11-25T09:46:58+09:00",
+      "seconds": 2582.465627193451,
+      "returncode": 0
+     }
+    ],
+    "result_sha256": "cc4a06da1e353832d3204ef25990587a78cccd8f6946921e88e2d8a37b105a07",
+    "attempt_seconds": 2571.609162569046
+   },
+   "refit": {
+    "folder": "results/2026-11-25/record_cv_outer_refit/094659",
+    "config": "results/2026-11-24/record_cv_expansion/233355/configs/5-1_refit_1.json",
+    "launches": [
+     {
+      "start_jst": "2026-11-25T09:46:58+09:00",
+      "config": "results/2026-11-24/record_cv_expansion/233355/configs/5-1_refit_1.json",
+      "resume": null,
+      "log": "results/2026-11-24/record_cv_expansion/233355/logs/5-1_refit_1.log",
+      "end_jst": "2026-11-25T09:51:57+09:00",
+      "seconds": 298.6736855506897,
+      "returncode": 0
+     }
+    ],
+    "result_sha256": "23f98b7fa1b5562ffc4894df77a95892114c04f4d1dcf64742cbb6a5b03270ca",
+    "attempt_seconds": 297.2840266227722
+   },
+   "selection_failures": {},
+   "score_folder": null,
+   "wall_seconds": 2881.4123598129954,
+   "attempt_seconds": 2868.8931891918182
+  },
+  "5-2": {
+   "split_set": 5,
+   "outer_fold": 2,
+   "split_seed": 2026112315,
+   "state": "完了",
+   "reason": null,
+   "reused": false,
+   "opened": "未開封",
+   "inner": {
+    "folder": "results/2026-11-25/record_cv_inner/095158",
+    "config": "results/2026-11-24/record_cv_expansion/233355/configs/5-2_inner_1.json",
+    "launches": [
+     {
+      "start_jst": "2026-11-25T09:51:57+09:00",
+      "config": "results/2026-11-24/record_cv_expansion/233355/configs/5-2_inner_1.json",
+      "resume": null,
+      "log": "results/2026-11-24/record_cv_expansion/233355/logs/5-2_inner_1.log",
+      "end_jst": "2026-11-25T10:30:22+09:00",
+      "seconds": 2305.4283905029297,
+      "returncode": 0
+     }
+    ],
+    "result_sha256": "48c7b1ae5c9e452571f5a3bec6e5055a882f6dfe4445d901951cc2f41bf8e146",
+    "attempt_seconds": 2294.6969566345215
+   },
+   "refit": {
+    "folder": "results/2026-11-25/record_cv_outer_refit/103023",
+    "config": "results/2026-11-24/record_cv_expansion/233355/configs/5-2_refit_1.json",
+    "launches": [
+     {
+      "start_jst": "2026-11-25T10:30:22+09:00",
+      "config": "results/2026-11-24/record_cv_expansion/233355/configs/5-2_refit_1.json",
+      "resume": null,
+      "log": "results/2026-11-24/record_cv_expansion/233355/logs/5-2_refit_1.log",
+      "end_jst": "2026-11-25T10:33:15+09:00",
+      "seconds": 172.53048539161682,
+      "returncode": 0
+     }
+    ],
+    "result_sha256": "638320b0b12e1addbbcb7b2b515d389f16c506ffe8c5bc0cc8ff7068fd932cf1",
+    "attempt_seconds": 171.12621212005615
+   },
+   "selection_failures": {},
+   "score_folder": null,
+   "wall_seconds": 2478.2439539340558,
+   "attempt_seconds": 2465.8231687545776
+  },
+  "5-3": {
+   "split_set": 5,
+   "outer_fold": 3,
+   "split_seed": 2026112315,
+   "state": "完了",
+   "reason": null,
+   "reused": false,
+   "opened": "未開封",
+   "inner": {
+    "folder": "results/2026-11-25/record_cv_inner/103316",
+    "config": "results/2026-11-24/record_cv_expansion/233355/configs/5-3_inner_1.json",
+    "launches": [
+     {
+      "start_jst": "2026-11-25T10:33:15+09:00",
+      "config": "results/2026-11-24/record_cv_expansion/233355/configs/5-3_inner_1.json",
+      "resume": null,
+      "log": "results/2026-11-24/record_cv_expansion/233355/logs/5-3_inner_1.log",
+      "end_jst": "2026-11-25T11:07:02+09:00",
+      "seconds": 2026.6564869880676,
+      "returncode": 0
+     }
+    ],
+    "result_sha256": "85f60a5bfe1756fa4550129333ee93af71713f1f666f4de350f6fe6296730928",
+    "attempt_seconds": 2015.1207134723663
+   },
+   "refit": {
+    "folder": "results/2026-11-25/record_cv_outer_refit/110703",
+    "config": "results/2026-11-24/record_cv_expansion/233355/configs/5-3_refit_1.json",
+    "launches": [
+     {
+      "start_jst": "2026-11-25T11:07:02+09:00",
+      "config": "results/2026-11-24/record_cv_expansion/233355/configs/5-3_refit_1.json",
+      "resume": null,
+      "log": "results/2026-11-24/record_cv_expansion/233355/logs/5-3_refit_1.log",
+      "end_jst": "2026-11-25T11:09:07+09:00",
+      "seconds": 125.353830575943,
+      "returncode": 0
+     }
+    ],
+    "result_sha256": "79a916a66989d8162bfcdb96f17a8af20d247c353e068dce52e3c9f4ba2cafcb",
+    "attempt_seconds": 123.99765849113464
+   },
+   "selection_failures": {},
+   "score_folder": null,
+   "wall_seconds": 2152.3127153599635,
+   "attempt_seconds": 2139.118371963501
+  },
+  "5-4": {
+   "split_set": 5,
+   "outer_fold": 4,
+   "split_seed": 2026112315,
+   "state": "完了",
+   "reason": null,
+   "reused": false,
+   "opened": "未開封",
+   "inner": {
+    "folder": "results/2026-11-25/record_cv_inner/110908",
+    "config": "results/2026-11-24/record_cv_expansion/233355/configs/5-4_inner_1.json",
+    "launches": [
+     {
+      "start_jst": "2026-11-25T11:09:07+09:00",
+      "config": "results/2026-11-24/record_cv_expansion/233355/configs/5-4_inner_1.json",
+      "resume": null,
+      "log": "results/2026-11-24/record_cv_expansion/233355/logs/5-4_inner_1.log",
+      "end_jst": "2026-11-25T11:43:57+09:00",
+      "seconds": 2089.599505186081,
+      "returncode": 0
+     }
+    ],
+    "result_sha256": "13a2572ebe68ca9064ba77042d4b5f0eeb412827a3e0dbaa1afc1031ded033c5",
+    "attempt_seconds": 2078.7588040828705
+   },
+   "refit": {
+    "folder": "results/2026-11-25/record_cv_outer_refit/114358",
+    "config": "results/2026-11-24/record_cv_expansion/233355/configs/5-4_refit_1.json",
+    "launches": [
+     {
+      "start_jst": "2026-11-25T11:43:57+09:00",
+      "config": "results/2026-11-24/record_cv_expansion/233355/configs/5-4_refit_1.json",
+      "resume": null,
+      "log": "results/2026-11-24/record_cv_expansion/233355/logs/5-4_refit_1.log",
+      "end_jst": "2026-11-25T11:45:30+09:00",
+      "seconds": 92.58187985420227,
+      "returncode": 0
+     }
+    ],
+    "result_sha256": "775079994e662557f795228a9bd889f82969ccc6f8242f697833f4b165b4b100",
+    "attempt_seconds": 91.22339153289795
+   },
+   "selection_failures": {},
+   "score_folder": null,
+   "wall_seconds": 2182.4948619190836,
+   "attempt_seconds": 2169.9821956157684
+  }
+ },
+ "code": {
+  "record_cv_expansion.py": "920894b88b880f274b59ede16836c7d41e5cf109c561bfee21ddbf25a02bfcd5",
+  "record_cv_inner.py": "ac6aa51b1420aabfb11e1b1830102aa0cca95b640df320d4089964f6ec2d9da0",
+  "record_cv_aggregate.py": "0680732b0ca46f7430f5479da92c8b0c051b06c969474cbd65637ef83bf72ecc",
+  "record_cv_splits.py": "e975de7776216feb7853c270285653f5a2b3e0bb45e7649297f25f5026caa4d9",
+  "record_cv_timing.py": "8ef88ae2e2cf2b039cfa143f29a7105d6bc2ce81a93057d392b29979c0f54c14",
+  "awa_vca/record_cv_data.py": "c1393769b56140e7aaa4531bb28e698a55a2a080150331472d0e142880c332c7",
+  "awa_vca/record_cv_scoring.py": "214164cc23c064bd3eebc87f66d6465c83d153cc427ea9083446275a14a84920",
+  "awa_vca/record_cv_tasks.py": "05a3fed861e64fa487d3ba160d8ff97ab5c6cc1c0e05efd736deb356892a0916",
+  "awa_vca/passive_voltage.py": "63e4739da746ced77ccc0c79a7b90b4e4918c7efd9fc9ed7c7c8acd4e5a9b10e",
+  "awa_vca/voltage_amplification.py": "e9ca36cfb3c0063ee4f57c6715e4cf71af4e08ade3c2d8be5dcf451f87284804",
+  "awa_vca/voltage_stability.py": "dd5ecdcf9beeb3f8c853e18f941a0f2fc74548d68323c305aed439d274f25cae",
+  "awa_vca/record_cv_objective.py": "0104e90e146925b594817d3bb0a62f32a9b041110038683dddf9fe459d192468",
+  "awa_vca/voltage_fit.py": "a9f823a01e906ae84950a6e1bbcff8a49dde900485acd3d7a05cebbcba224927",
+  "awa_vca/single_reservoir.py": "82d761b207dd9c5dfe81fdc9a6d5f95f77acbe03433672d9d3b31f4131ceec94",
+  "awa_vca/reservoir.py": "fab4ed01455302aed1b6b24f1426f21987418ca5ccc5b7704cc6bf1e7ef6593e",
+  "awa_vca/delay_models.py": "cbeb3eeb4ee2d1bb4b27b666dbdd63240f7de3e3f738741827cf09ce873b2c36",
+  "awa_vca/data.py": "a86882c45eedabe602445f2ce8945131664ab841504280d8ed954e6f0dc27bdf",
+  "awa_vca/train.py": "6d40bc2a6ee69a0ddc6df990235ecf8ef0725375ed554987df05f6e150cabc4b",
+  "awa_vca/check_folder.py": "79043abafc98faf6d48019addd9fa1793dd71c9ea1eed776ae6e0c61fdda3874",
+  "v_metrics.py": "3d458f8355796f83b1424bf8841567b5184a3813260a19d88251e33e53090b69",
+  "record_cv_outer_refit.py": "a425de85e1deb5d1fd3da979a65cff828fc5081ba63f9de49aab3373cdb6e0d7",
+  "awa_vca/record_cv_outer.py": "5fcd8e2ade9ee64ba04a98a40f8336eaa3413251e12b14d1831497da07584240",
+  "record_cv_outer_score.py": "66a5e117c9c887efc08a8eb76d469aec3ebfb5f6364dd70f3a52f75a8e5e533b"
+ },
+ "code_vs_fold_1_1": {
+  "awa_vca/check_folder.py": {
+   "fold_1_1": "79043abafc98faf6d48019addd9fa1793dd71c9ea1eed776ae6e0c61fdda3874",
+   "current": "79043abafc98faf6d48019addd9fa1793dd71c9ea1eed776ae6e0c61fdda3874",
+   "changed": false
+  },
+  "awa_vca/data.py": {
+   "fold_1_1": "a86882c45eedabe602445f2ce8945131664ab841504280d8ed954e6f0dc27bdf",
+   "current": "a86882c45eedabe602445f2ce8945131664ab841504280d8ed954e6f0dc27bdf",
+   "changed": false
+  },
+  "awa_vca/delay_models.py": {
+   "fold_1_1": "cbeb3eeb4ee2d1bb4b27b666dbdd63240f7de3e3f738741827cf09ce873b2c36",
+   "current": "cbeb3eeb4ee2d1bb4b27b666dbdd63240f7de3e3f738741827cf09ce873b2c36",
+   "changed": false
+  },
+  "awa_vca/passive_voltage.py": {
+   "fold_1_1": "63e4739da746ced77ccc0c79a7b90b4e4918c7efd9fc9ed7c7c8acd4e5a9b10e",
+   "current": "63e4739da746ced77ccc0c79a7b90b4e4918c7efd9fc9ed7c7c8acd4e5a9b10e",
+   "changed": false
+  },
+  "awa_vca/record_cv_data.py": {
+   "fold_1_1": "c1393769b56140e7aaa4531bb28e698a55a2a080150331472d0e142880c332c7",
+   "current": "c1393769b56140e7aaa4531bb28e698a55a2a080150331472d0e142880c332c7",
+   "changed": false
+  },
+  "awa_vca/record_cv_objective.py": {
+   "fold_1_1": "0104e90e146925b594817d3bb0a62f32a9b041110038683dddf9fe459d192468",
+   "current": "0104e90e146925b594817d3bb0a62f32a9b041110038683dddf9fe459d192468",
+   "changed": false
+  },
+  "awa_vca/record_cv_outer.py": {
+   "fold_1_1": "5fcd8e2ade9ee64ba04a98a40f8336eaa3413251e12b14d1831497da07584240",
+   "current": "5fcd8e2ade9ee64ba04a98a40f8336eaa3413251e12b14d1831497da07584240",
+   "changed": false
+  },
+  "awa_vca/record_cv_scoring.py": {
+   "fold_1_1": "214164cc23c064bd3eebc87f66d6465c83d153cc427ea9083446275a14a84920",
+   "current": "214164cc23c064bd3eebc87f66d6465c83d153cc427ea9083446275a14a84920",
+   "changed": false
+  },
+  "awa_vca/record_cv_tasks.py": {
+   "fold_1_1": "05a3fed861e64fa487d3ba160d8ff97ab5c6cc1c0e05efd736deb356892a0916",
+   "current": "05a3fed861e64fa487d3ba160d8ff97ab5c6cc1c0e05efd736deb356892a0916",
+   "changed": false
+  },
+  "awa_vca/reservoir.py": {
+   "fold_1_1": "fab4ed01455302aed1b6b24f1426f21987418ca5ccc5b7704cc6bf1e7ef6593e",
+   "current": "fab4ed01455302aed1b6b24f1426f21987418ca5ccc5b7704cc6bf1e7ef6593e",
+   "changed": false
+  },
+  "awa_vca/single_reservoir.py": {
+   "fold_1_1": "82d761b207dd9c5dfe81fdc9a6d5f95f77acbe03433672d9d3b31f4131ceec94",
+   "current": "82d761b207dd9c5dfe81fdc9a6d5f95f77acbe03433672d9d3b31f4131ceec94",
+   "changed": false
+  },
+  "awa_vca/train.py": {
+   "fold_1_1": "6d40bc2a6ee69a0ddc6df990235ecf8ef0725375ed554987df05f6e150cabc4b",
+   "current": "6d40bc2a6ee69a0ddc6df990235ecf8ef0725375ed554987df05f6e150cabc4b",
+   "changed": false
+  },
+  "awa_vca/voltage_amplification.py": {
+   "fold_1_1": "e9ca36cfb3c0063ee4f57c6715e4cf71af4e08ade3c2d8be5dcf451f87284804",
+   "current": "e9ca36cfb3c0063ee4f57c6715e4cf71af4e08ade3c2d8be5dcf451f87284804",
+   "changed": false
+  },
+  "awa_vca/voltage_fit.py": {
+   "fold_1_1": "a9f823a01e906ae84950a6e1bbcff8a49dde900485acd3d7a05cebbcba224927",
+   "current": "a9f823a01e906ae84950a6e1bbcff8a49dde900485acd3d7a05cebbcba224927",
+   "changed": false
+  },
+  "awa_vca/voltage_stability.py": {
+   "fold_1_1": "dd5ecdcf9beeb3f8c853e18f941a0f2fc74548d68323c305aed439d274f25cae",
+   "current": "dd5ecdcf9beeb3f8c853e18f941a0f2fc74548d68323c305aed439d274f25cae",
+   "changed": false
+  },
+  "record_cv_aggregate.py": {
+   "fold_1_1": "0680732b0ca46f7430f5479da92c8b0c051b06c969474cbd65637ef83bf72ecc",
+   "current": "0680732b0ca46f7430f5479da92c8b0c051b06c969474cbd65637ef83bf72ecc",
+   "changed": false
+  },
+  "record_cv_expansion.py": {
+   "fold_1_1": null,
+   "current": "920894b88b880f274b59ede16836c7d41e5cf109c561bfee21ddbf25a02bfcd5",
+   "changed": false
+  },
+  "record_cv_inner.py": {
+   "fold_1_1": "ac6aa51b1420aabfb11e1b1830102aa0cca95b640df320d4089964f6ec2d9da0",
+   "current": "ac6aa51b1420aabfb11e1b1830102aa0cca95b640df320d4089964f6ec2d9da0",
+   "changed": false
+  },
+  "record_cv_outer_refit.py": {
+   "fold_1_1": "cb926e954a7bf456fcb7002d8a0ceedd7cf08c452c13c26a1d4c727679267fcf",
+   "current": "a425de85e1deb5d1fd3da979a65cff828fc5081ba63f9de49aab3373cdb6e0d7",
+   "changed": true
+  },
+  "record_cv_outer_score.py": {
+   "fold_1_1": "66a5e117c9c887efc08a8eb76d469aec3ebfb5f6364dd70f3a52f75a8e5e533b",
+   "current": "66a5e117c9c887efc08a8eb76d469aec3ebfb5f6364dd70f3a52f75a8e5e533b",
+   "changed": false
+  },
+  "record_cv_splits.py": {
+   "fold_1_1": "e975de7776216feb7853c270285653f5a2b3e0bb45e7649297f25f5026caa4d9",
+   "current": "e975de7776216feb7853c270285653f5a2b3e0bb45e7649297f25f5026caa4d9",
+   "changed": false
+  },
+  "record_cv_timing.py": {
+   "fold_1_1": "8ef88ae2e2cf2b039cfa143f29a7105d6bc2ce81a93057d392b29979c0f54c14",
+   "current": "8ef88ae2e2cf2b039cfa143f29a7105d6bc2ce81a93057d392b29979c0f54c14",
+   "changed": false
+  },
+  "v_metrics.py": {
+   "fold_1_1": "3d458f8355796f83b1424bf8841567b5184a3813260a19d88251e33e53090b69",
+   "current": "3d458f8355796f83b1424bf8841567b5184a3813260a19d88251e33e53090b69",
+   "changed": false
+  }
+ },
+ "state_sha256_by_h": {
+  "0": "c63f404b112b1dce09ad28ecf83a6f471d57e75dd2d1e3be22e97e6d2e5a6ad4",
+  "1": "78755adfd46f57ff74006a28d4e3d7fd19a0cfcdaaf30521dae1af72147c4c78",
+  "2": "a34aa2515d05c6e1ecc03a612b29eadad9294857f58d9caa41095d0055bc40c3",
+  "3": "ba1b367e2acfb79c7b6679bb2e8d385b98af8e19f22e1203c4f184c4f6217d01",
+  "4": "534efe0d8bc162ca1b58989e5eebc1da65dd87bc595564dfbb549691d05ffe11",
+  "5": "49e4b08cc5bc248f00496fbac2eec4f1d8f295fa8a0f9ed7cd5104de2bbd568e",
+  "6": "3be69ee011b40523bfcc29dc0e21e59d885375aa33e4495498f73e7855dddc58",
+  "7": "0bc75f55e492584ffbbbc522887f252c5b45b2e43e08153925963c1a141ab899",
+  "8": "066b7671728161013d6dbde615aeb43c591a8417895f09c9242f83fad9217794",
+  "9": "d149c6773dd3b09e7bf9c2e6d5e1539a19e1e35fa74cd0e2b87725b9f9b00f8f",
+  "10": "f931a78c766dd6c2258b1a6aeae637089fe64a87c5d0738e7f82274f99bd62c2",
+  "11": "8032cbb13fc1ef5b197ce530fdac3fb5d16259823377fa68c945ccad0ef81f41",
+  "12": "79a6fc1fb2c833e75535636114fb79cb343800ef0927aaf97d9f011ff3de2748",
+  "13": "324a1ae73d49e026efd3d1e2507c7b077d966112adf226a26588daccfc091ccb",
+  "14": "4abd62a9c74d078d8f6a3aab435452e68a8da3b5bc62da0156b56a0c01d4039a",
+  "15": "19086ecd96b6827fb0e56465f0fc2f6a37fa417915470cd55555b2c3575fcf34",
+  "16": "f079078c1b36c1ebfd21fda5cb7903d62c7fb10245c857cd86761d34c1cbb4ce",
+  "17": "0fbcedb587d23678ebf83581ab2b4a41e1b63f03882fde76d06129d36e1408ec",
+  "18": "d5e5e49a42aa10e145ede42078edfcca84200cfd6285a28fb224962c583e35ef",
+  "19": "51888e0682792e3cb2e079813055d84ae40049d3a8abdcc03b1a47244e0b5f64",
+  "20": "ef34f6711472f46dd275de015d29ab79bb70e72e17a8d155bbf8d47900905a0f",
+  "21": "836e7922da14c679e478d16f46a21f5f0fd9c90645a011d175c05da2a96343c9",
+  "22": "9f9f1a31c5da6225a3c5f134aae4697b9d312fd690cba0d0871561d43ceb7837",
+  "23": "1c0eb7cce29e80012b66328826b1deef3e896fd60bf33008e98a4053c870c652",
+  "24": "7810e845d13bf9bf8379b1dadc6fe0040266edc10ab674a177317d6237b4c6c8",
+  "25": "cbb8890e15e93b2660183c2be0c155f05a2cf55ec94fd0531b6e33bcb6ba9f58",
+  "26": "492f1ee418dc326bec0fb2c69b7e2fb2a6ca26c4a7c2bcd5915ccff6a5932df1",
+  "27": "e1e81596564e34fb4ac61a06b53d1c02358f685c339584c1472c116ee12eb5cd",
+  "28": "6bfdaa2f197fef52b502104f93a0455ec3907cfa15eca737e99cf24c27040b70",
+  "29": "a13cd01ee5e3846b946608f91928a8c5d7d630d09c0f1372da29f4248d0b1f76",
+  "30": "5cd575e4721706dbd7ce0dbeb22269fdf7a81d3a946b90ef968a52c924641e80",
+  "31": "39faacd3781f4e5d527e335afe5b56c0e6330cbb097a7423d6ccc882c627a8d8",
+  "32": "99007ed0da4c4de7d771b3516f11402a2dfcf4af2f3a0d02255f0f8c65da5756",
+  "33": "3cbec16348c4666ebbbb9835636fb274a049c319e0877a2d42613ac1b21c5e91",
+  "34": "37694a86065130cadb26d697969292de93eb5fa598342a9d49addce6b3b127d3",
+  "35": "b6df3c3cc82134e87ec55ef0ac6a06b0feaf9db03e061ab815faf2a10120329e",
+  "36": "59f9122b15171e931709be49a69688f96b8b62204865753d20f8bf980ecd17fd",
+  "37": "9b4ee186c8bc6c33f529cfa36af6054c14df1feb4c1321b862ac3d5632f23a8f",
+  "38": "cfe6f7b8783404c1a45f33aa3b1974fae68c246553f16cb74f88ecadfb34b840",
+  "39": "50e7f27c0ac4dc288c08b1eab0287ce96b2e0b594ff5244046e3dbd2eeab7668",
+  "40": "d4845d79979612031b09c1ffd8495851a539410b7333a667ff7e59f0a6a09229",
+  "41": "020265d6fa4ef87e66e4c284bba0c7f4854329843e47b8d9d954a83ebc5e57e9",
+  "42": "800cb7ded2091b4464f2187e9859ef8aa0249a5c30e82f3b045e644fd82eafa6",
+  "43": "04e3b306995f3edea1dd1fee417f37f1bb4c84aa9157376ba1f381225fd2892c",
+  "44": "05970c582d5bda1c4fc7007f9e2233eb50732c0c8b215063879f69f274a76af2",
+  "45": "83f8b9791ee1c2661f9d584f2df24d2657be9fb9db5464db3c69a31437d277b7",
+  "46": "f579c0b8ca9dc585a516cd3d299a5841f9bdc975ca483353d38ba73c9940336f",
+  "47": "e2d2e331dffdb57d935e1db4569f71d37fd4b75b34e487bafd29b65b4509a2a5",
+  "48": "843ea016719e793b159db7450af47dd65560fd279320e6c906984fe9ebee2cc7",
+  "49": "f3ea3eb0cfd81f3c932aad45016f86d6e461b064f6d66addbc17b7a6e52fd9a8",
+  "50": "02e9bd6aa210e28dfca292969b7ddc77109980c15a8324737125e7a6ff9e002b",
+  "51": "24e4294f386e4af651747f0b6eb4ede34e5727309b682b0086b26bbb6e33ee4b",
+  "52": "bfda700a5e1a388de9f1eb5e1c5848c6a5a8020e8bb1c8d947c496eda47e52df",
+  "53": "8d1566541e28be75b6811b39624f61cf7325ee9ce86b0f818d4791c54aece63d",
+  "54": "df3463f4011a33ac988d5247997f89057dbe805c4d9068a8b2e8ff348373cef8",
+  "55": "f0c38b3d87b60554141c75c03925a7a9dd87777e7b9744f515587b0051a131fe",
+  "56": "47fdc81c66dd59b13616f338b3c8f0a4612d2c5c8d8f0c2b957cbcb0f8cdf4fe",
+  "57": "392bc7817eb7a51f04af0a4bf0258aa8212293495bdd64d74091fd0f12db01cf",
+  "58": "3e24a1ea65d90932b367c1ef1f670b4c178568cd607f079621f8b481d4b3fb08",
+  "59": "c2a07d00c9f219270c89c1e7077273f521bb20511c849562825baa808fc13f31",
+  "60": "cb55cd421a6df9940f9e163a0dcf69bfe032f5d2d90704ef35664d650ad2f12f",
+  "61": "96e0f5d0d0c3513e4e53c533b930e335a8933aeadc64295617567ae574de465d",
+  "62": "af48a34234f0fe0e5da845c92459cff93238abb2140d3048aa6c5ca1ea0e1151",
+  "63": "34b0452bbf1229a2cd5fd4539132f6c2294a17d74426ebb9ccb00b4d8ce457e9",
+  "64": "5e114d3eca6281159e812fcaa09297c647e23799c5fe5e5f91c11798a94508f2",
+  "65": "3fc2ee96725f4b0fa4a62a21d10b2d062487a4b33005adfaf9ad0dbc48cd67ed",
+  "66": "64713949f5193ac1d4e7007574dd2b2bfea086f4ddc9be4d69193f4a687f71be",
+  "67": "da7beaf4d5e02a22883d6c657d0a8360a6f207ecae4614d50f7b1635aaef0d9b",
+  "68": "641fab5f15e5ddaec58e4cc314a54b56f394bfa1c80ae8f593965ea2f378f3fb",
+  "69": "04ad2ffd01092b288607ec746c950d6e276553d948fa007575ff6a7862b22115",
+  "70": "2cfe839096045a28b2e27ce9187b8fd38288efcf8ab83d5a7dbc188037b8f383",
+  "71": "f2aad0c222a4447b62b478cd9fff0ff4129b54213e6d4f3a0fa2f1ee199edeb8",
+  "72": "ff62767269bb20b6e2d1d843cafbdab1c9fa894b3bfd4ad937e062f0cbc48df1",
+  "73": "f0ea029079fb104475125f0cdc9d277a9c1c4d2130364657b6f51e4168525746",
+  "74": "ebc2ba279f4fae080043a081e1505c663c0db79144d7092533b1fb252bc50376",
+  "75": "b4a1ba4a3579eaa0a43f55f927975b0ebf2928c971759d4ac8faca7bf141f6b8",
+  "76": "7d4752280cb41564e4fb192b99b5ec6e0fd8997c693d5e2775855bd9d2d0564c",
+  "77": "37aa3dd96d1774c9370332dea8010cb0ebe26797e498667364551a29b6c5baf5",
+  "78": "52f8ea156a43aad56dbbe343452228f7725447019e4f8100728197455331d1d0",
+  "79": "e536641fb072b22614787f744526b9a41425b6d401f84d2e666574188a8da443",
+  "80": "40bd2ebff4ff5fd2c9298806072d17e06494f485c8bffcb8e65ae240b9c52bea",
+  "81": "2975a54053a0533b0512bf38b322827de2629f3a6d014ed79a4b7659e91ca86c",
+  "82": "2054370c97d1452f7a33e3c33d27b45d0aa2f0e99708e7314af225fd8f9af7b6",
+  "83": "67bda9de8a73eb0c8ee4b276b5f17bf835649a3acce14c7d9db7788b312da0a6",
+  "84": "5552786506bd4441762093153eaf3c3586a5eda2c2de715255867f5dc3de4dfe",
+  "85": "7a019dd8fea381ec373970f50b7f22941cc5bf6d85700c16a3e50bcd001a173a",
+  "86": "579ac1baa8b190afbb4fcb4eb0c5e00b6d40fd4ff75995a2682cd356c9814f00",
+  "87": "8f61a563a9fdac65fa0fce95a3dea5933872cdb52c6484fda8c7589ad6a75d79",
+  "88": "0705ebbaaa5c2402192ec8bcf27074b77f700418a73123066c85e83c166f83e1",
+  "89": "bd5338d461fc8f30d20b4d4d6f9b990981532a11991a5a426d7eda4578f2ed77",
+  "90": "bb4132e68706908a55737238e2dc3b70c26215a9d49aaf8b20a64b23bd27159b",
+  "91": "a52364387c8f9b0818b54cf5f202125fb69c69728db83b98b7e15d0494562833",
+  "92": "4be64ff95e1b99785a6e1d66000aa7093d2dbddaaad1f8565d071c7e19091fd8",
+  "93": "850268460ed4dc3de821f316396304aecd530653a1f4415e6c6010ab7298840e",
+  "94": "6bc95cbcf5a99ad4364bd275bee5cca3f168f63676d607eac95933929fa3d342",
+  "96": "35bac67a7caa5e22cfefd50ef1e183f43167e651666dc941936665ac07dd0b27",
+  "95": "5bb781c96e68c115805a469a2bfa11de19c551d68fa11b2df77eecca4f4ea667",
+  "97": "78deabbc3e2cd52942d78e2b4996e55ba6870bc344253f06758d93db3eea50ca",
+  "98": "cb11655606f977846f93ac9880f5ab6f2dd81561e980d1c02f7330042bacc3dc",
+  "99": "1046a1d1f23b2f12402f1e23483399d9e90ad6e2c931b3172da0f28b0e964499",
+  "101": "f2cdc562de29b45951dc3792960ef365f319a537f92001597930a4e56c629e05",
+  "100": "3a41aab33287aff00abb638238899bcc30587b2a37d4f20af905027cf7c648d4",
+  "102": "2883f34e536d6878c876cd9e106861b61f7b624e65847c133794e19feaf4c22f",
+  "104": "2d5beea8462d178308659bc786c246e65b32360726db178773be6988ec58d01e",
+  "103": "98a0fc66af0fd4940a8c8b98e84d4fa1960b7ffa5ff5b733ca8526b91d07d382",
+  "105": "0c5e0a5b0885c169f56694e6bf86b3f36c7f975612f88b7cf2f779a96a7dfa71",
+  "106": "380d2e526a3333d898c0c2e017ad8f5592a29b205a63c448bc66969d4958bbf6",
+  "107": "4913dc0c312d984d94f111a2d2b2379df4880fbc5ca098d4c58b1eaaa7537059",
+  "109": "85e9ac8fc9341d1406339c78f23af05252caf4376225db406ef0be86f0f13e40",
+  "108": "b906ed35bf920fe284b27e2acdf5273976dcba5c743cf79cc852aa486fc3b097",
+  "110": "edc7cf0117083f4fe4ece5b00ed16c297bfd2b442253c71e89706e16d5f68fac",
+  "113": "611afc799f03475ca626fd5f487aac04c965d6cae7cecb241280485044b22753",
+  "111": "df43924aaba203e7af4f9097b146affdf67634302e18f376cfae86321e776ace",
+  "112": "8204abed7db39bff9f431a5f2b47b5b1651c142dddbdb6924fbf58131258c958",
+  "114": "6efc3d436b43a3b3000a1d43e0728afd419ab235f7e0aa64fde21d530a6fdc59",
+  "115": "98390def6ef061ff4f563bc42b0af50b6d360d01cf16accc247ae3c0aa261b8a",
+  "117": "e4282b9a5d34557d8ff0899cf9b7541a710d3aa0cc0d18ec86e38579aa076309",
+  "116": "af26bc1a5df3bf8a2e4dccf7140dccd9c9323b5dde4dc44b4c2ac35dce2b69fb",
+  "118": "e6f6dcfeafa2f00570cd037163c83a688d6fbce5b4317c9924f860d2de7b8e40",
+  "120": "a41e9527d87ba925bd541cdfb26c674bf932a1126b14bf1bf785c611175c682f",
+  "121": "e1885a964b84a5925a92c4fcf55840fc86c44799efa06b9771fb82b46b774346",
+  "119": "da0c94e459de89d463228e95d072a1e9197e289392c1e50394e7e5bdcbc19e06",
+  "122": "a74caa46ecf3e6e31c253befa8eceb687cdb61d2b4353c0ad718f0ad2acebbb7",
+  "123": "fe6f0448275528c6847285ffb2f5fb0227bb0f8238b01b3b41cc09b747dbd27f",
+  "125": "3fd1b03a20223b2513654c8d879837400f4d6f1683e29de2442165c5d8796ec5",
+  "124": "6bdf79a04b926a0d690713aa4517cef434aaa7495d59e7a259b539740a98dcbf",
+  "126": "0e56880a3dc962e9d6a2bd499f1947ea7363502b7f6b3355254181bffa9bc211",
+  "127": "e56fd0be8acd96e621a0fa4fc0681dfc604343f2ad82518916ccd4e4c3fa8462"
+ },
+ "allowed_code_changes": [
+  "record_cv_outer_refit.py"
+ ],
+ "science_unchanged_tests": [
+  "tests/test_record_cv_expansion.py::test_refit_freeze_is_byte_identical_before_and_after_the_change_when_all_models_are_selected",
+  "tests/test_record_cv_expansion.py::test_existing_fold_is_checked_against_the_recorded_hashes_and_code_differences_are_listed",
+  "tests/test_record_cv_expansion.py::test_fold_configs_differ_only_in_split_and_stage_items",
+  "tests/test_record_cv_inner.py",
+  "tests/test_record_cv_outer.py",
+  "tests/test_record_cv_scoring.py",
+  "tests/test_record_cv_splits.py"
+ ],
+ "budgets": {
+  "fold_limit_seconds": 14400,
+  "total_limit_seconds": 108000
+ },
+ "wall_seconds_total": 43894.975132590975,
+ "attempt_seconds_total": 43656.363199710846,
+ "budget_basis": "管理処理の壁時計（準備・起動・待機・検査・凍結を含む稼働中の累計。停止中は含まない）。attempt_seconds は各段の試行の記録からの内訳",
+ "manifest_sha256": "bc5cb06c9b165af0be3d5e0483977c471ca889f96859fc25a321eb20ce2b86c3"
+}

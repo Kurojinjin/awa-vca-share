@@ -1,0 +1,376 @@
+{
+ "d1_select:h1:b4": {
+  "label": "最適化解",
+  "name": "D1-a+cont",
+  "sensitivity_name": "D1-a+cont",
+  "not_reaching": false,
+  "not_reaching_comparable": true,
+  "candidates": [
+   {
+    "name": "S_C",
+    "kind": "special",
+    "loss": 2.532886168924314,
+    "valid": true,
+    "met": null
+   },
+   {
+    "name": "D1-a",
+    "kind": "end",
+    "loss": 2.1618087009721765,
+    "valid": true,
+    "met": false
+   },
+   {
+    "name": "D1-a+cont",
+    "kind": "end",
+    "loss": 2.1618086965268204,
+    "valid": true,
+    "met": true
+   },
+   {
+    "name": "D1-b",
+    "kind": "end",
+    "loss": 2.183183082399869,
+    "valid": true,
+    "met": false
+   },
+   {
+    "name": "D1-b+cont",
+    "kind": "end",
+    "loss": 2.179443172553511,
+    "valid": true,
+    "met": false
+   },
+   {
+    "name": "D1-c",
+    "kind": "end",
+    "loss": 2.1875377693115627,
+    "valid": true,
+    "met": false
+   },
+   {
+    "name": "D1-c+cont",
+    "kind": "end",
+    "loss": 2.184431471465328,
+    "valid": true,
+    "met": false
+   }
+  ],
+  "scoreable_main": true,
+  "scoreable_sens": true,
+  "state_sha256": "78755adfd46f57ff74006a28d4e3d7fd19a0cfcdaaf30521dae1af72147c4c78",
+  "specials": [
+   {
+    "name": "S_C",
+    "cost": 0.3483986780013002,
+    "valid": true
+   }
+  ],
+  "passed_to_d2": true,
+  "rep_standard": []
+ },
+ "d1_select:h1:b3": {
+  "label": "最適化解",
+  "name": "D1-a+cont",
+  "sensitivity_name": "D1-a+cont",
+  "not_reaching": false,
+  "not_reaching_comparable": true,
+  "candidates": [
+   {
+    "name": "S_C",
+    "kind": "special",
+    "loss": 2.381083987729215,
+    "valid": true,
+    "met": null
+   },
+   {
+    "name": "D1-a",
+    "kind": "end",
+    "loss": 2.10649147556783,
+    "valid": true,
+    "met": false
+   },
+   {
+    "name": "D1-a+cont",
+    "kind": "end",
+    "loss": 2.1064758543766393,
+    "valid": true,
+    "met": true
+   },
+   {
+    "name": "D1-b",
+    "kind": "end",
+    "loss": 2.10647595427664,
+    "valid": true,
+    "met": false
+   },
+   {
+    "name": "D1-b+cont",
+    "kind": "end",
+    "loss": 2.1064758543766344,
+    "valid": true,
+    "met": false
+   },
+   {
+    "name": "D1-c",
+    "kind": "end",
+    "loss": 2.1074208479319596,
+    "valid": true,
+    "met": false
+   },
+   {
+    "name": "D1-c+cont",
+    "kind": "end",
+    "loss": 2.1064758543767694,
+    "valid": true,
+    "met": true
+   }
+  ],
+  "scoreable_main": true,
+  "scoreable_sens": true,
+  "state_sha256": "78755adfd46f57ff74006a28d4e3d7fd19a0cfcdaaf30521dae1af72147c4c78",
+  "specials": [
+   {
+    "name": "S_C",
+    "cost": 0.27249758740375096,
+    "valid": true
+   }
+  ],
+  "passed_to_d2": true,
+  "rep_standard": []
+ },
+ "d2_select:h1:b3": {
+  "label": "最適化解",
+  "name": "D2-a+cont",
+  "sensitivity_name": "D2-a+cont",
+  "not_reaching": false,
+  "not_reaching_comparable": true,
+  "candidates": [
+   {
+    "name": "S_C",
+    "kind": "special",
+    "loss": 2.381083987729215,
+    "valid": true,
+    "met": null
+   },
+   {
+    "name": "S_D1",
+    "kind": "special",
+    "loss": 2.1064758543766393,
+    "valid": true,
+    "met": null
+   },
+   {
+    "name": "D2-a",
+    "kind": "end",
+    "loss": 2.088496154526397,
+    "valid": true,
+    "met": false
+   },
+   {
+    "name": "D2-a+cont",
+    "kind": "end",
+    "loss": 2.088496086112804,
+    "valid": true,
+    "met": true
+   },
+   {
+    "name": "D2-b",
+    "kind": "end",
+    "loss": 2.130530440339586,
+    "valid": true,
+    "met": false
+   },
+   {
+    "name": "D2-b+cont",
+    "kind": "end",
+    "loss": 2.12300158800223,
+    "valid": true,
+    "met": false
+   },
+   {
+    "name": "D2-c",
+    "kind": "end",
+    "loss": 2.0884960864442257,
+    "valid": true,
+    "met": false
+   },
+   {
+    "name": "D2-c+cont",
+    "kind": "end",
+    "loss": 2.088496086112454,
+    "valid": true,
+    "met": true
+   }
+  ],
+  "scoreable_main": true,
+  "scoreable_sens": true,
+  "state_sha256": "78755adfd46f57ff74006a28d4e3d7fd19a0cfcdaaf30521dae1af72147c4c78",
+  "specials": [
+   {
+    "name": "S_C",
+    "cost": 0.27249758740375096,
+    "valid": true
+   },
+   {
+    "name": "S_D1",
+    "cost": 0.13519352072746285,
+    "valid": true
+   }
+  ]
+ },
+ "d1_select:h1:b2": {
+  "label": "特殊解",
+  "name": "S_C",
+  "sensitivity_name": "D1-b+cont",
+  "not_reaching": null,
+  "not_reaching_comparable": false,
+  "candidates": [
+   {
+    "name": "S_C",
+    "kind": "special",
+    "loss": 2.2993122440294487,
+    "valid": true,
+    "met": null
+   },
+   {
+    "name": "D1-a",
+    "kind": "end",
+    "loss": 2.0639496494632645,
+    "valid": true,
+    "met": false
+   },
+   {
+    "name": "D1-a+cont",
+    "kind": "end",
+    "loss": 2.052043167981871,
+    "valid": true,
+    "met": false
+   },
+   {
+    "name": "D1-b",
+    "kind": "end",
+    "loss": 2.052057939688448,
+    "valid": true,
+    "met": false
+   },
+   {
+    "name": "D1-b+cont",
+    "kind": "end",
+    "loss": 2.043801160448916,
+    "valid": true,
+    "met": false
+   },
+   {
+    "name": "D1-c",
+    "kind": "end",
+    "loss": 2.0615555116060573,
+    "valid": true,
+    "met": false
+   },
+   {
+    "name": "D1-c+cont",
+    "kind": "end",
+    "loss": 2.0449286383628404,
+    "valid": true,
+    "met": false
+   }
+  ],
+  "scoreable_main": true,
+  "scoreable_sens": true,
+  "state_sha256": "78755adfd46f57ff74006a28d4e3d7fd19a0cfcdaaf30521dae1af72147c4c78",
+  "specials": [
+   {
+    "name": "S_C",
+    "cost": 0.2316117155538676,
+    "valid": true
+   }
+  ],
+  "passed_to_d2": true,
+  "rep_standard": [
+   "tau_m",
+   "s",
+   "m_rest"
+  ]
+ },
+ "d2_select:h1:b2": {
+  "label": "最適化解",
+  "name": "D2-b+cont",
+  "sensitivity_name": "D2-b+cont",
+  "not_reaching": false,
+  "not_reaching_comparable": true,
+  "candidates": [
+   {
+    "name": "S_C",
+    "kind": "special",
+    "loss": 2.2993122440294487,
+    "valid": true,
+    "met": null
+   },
+   {
+    "name": "S_D1",
+    "kind": "special",
+    "loss": 2.2993122440294487,
+    "valid": true,
+    "met": null
+   },
+   {
+    "name": "D2-a",
+    "kind": "end",
+    "loss": 2.049024120909845,
+    "valid": true,
+    "met": false
+   },
+   {
+    "name": "D2-a+cont",
+    "kind": "end",
+    "loss": 2.0490057327568123,
+    "valid": true,
+    "met": false
+   },
+   {
+    "name": "D2-b",
+    "kind": "end",
+    "loss": 2.048962616372444,
+    "valid": true,
+    "met": false
+   },
+   {
+    "name": "D2-b+cont",
+    "kind": "end",
+    "loss": 2.0489614297776666,
+    "valid": true,
+    "met": true
+   },
+   {
+    "name": "D2-c",
+    "kind": "end",
+    "loss": 2.0494271574546445,
+    "valid": true,
+    "met": false
+   },
+   {
+    "name": "D2-c+cont",
+    "kind": "end",
+    "loss": 2.048961797994896,
+    "valid": true,
+    "met": false
+   }
+  ],
+  "scoreable_main": true,
+  "scoreable_sens": true,
+  "state_sha256": "78755adfd46f57ff74006a28d4e3d7fd19a0cfcdaaf30521dae1af72147c4c78",
+  "specials": [
+   {
+    "name": "S_C",
+    "cost": 0.2316117155538676,
+    "valid": true
+   },
+   {
+    "name": "S_D1",
+    "cost": 0.2316117155538676,
+    "valid": true
+   }
+  ]
+ }
+}

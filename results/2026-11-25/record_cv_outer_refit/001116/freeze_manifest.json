@@ -1,0 +1,180 @@
+{
+ "created_jst": "2026-11-25T00:16:48+09:00",
+ "files": {
+  "frozen/coefficients.npz": "a8dc587fc12fdfc821b0ff0011c74d893555725b18912d2634021e2c263424c4",
+  "frozen/d_representatives.json": "3b1c90f448c68ca31833648a92daa60dff66e617b29475e1371cc006ee60e6f4",
+  "frozen/models.json": "3664b0c850c704949051fc40a9dba24800c03e5264d6ce091f1245915e56344a",
+  "frozen/normalization_scales.csv": "8f38a2a66dd6baface12aaa6ac44922e7c2c41f260d408d8045a4ebb060f8a4b",
+  "frozen/predictions.npz": "eada4d9bf77b47e46d73bbe804cdfbdced97e914202aca15eea04a9942a2991a",
+  "frozen/preprocessing.npz": "ffc5a8397ba97d190c23d3fdfd782a26dd2e1be39b7fa37dbae693b16b121d05"
+ },
+ "selection": {
+  "path": "results/2026-11-24/record_cv_inner/233356/selection.json",
+  "sha256": "538aa4cf366c678a64570200da49a2d02ebabf492f3eee0ca260038f2072820e"
+ },
+ "record_cv_manifest_sha256": "b22d30e22886d67501774519758c22f6efcadc88c084a91386e8d80b1137c9e9",
+ "config_path": "results/2026-11-24/record_cv_expansion/233355/configs/1-2_refit_1.json",
+ "config_sha256": "d34a88c0d2d243abc7c6e69df2437f2b18ecd8868ce268f77c16ecb0ee9ff42f",
+ "config_scientific_sha256": "87978e07105825de3c81a6590ee33b8f290e11abdfb86ac5964f40d620751f90",
+ "code": {
+  "record_cv_outer_refit.py": "a425de85e1deb5d1fd3da979a65cff828fc5081ba63f9de49aab3373cdb6e0d7",
+  "record_cv_inner.py": "ac6aa51b1420aabfb11e1b1830102aa0cca95b640df320d4089964f6ec2d9da0",
+  "record_cv_aggregate.py": "0680732b0ca46f7430f5479da92c8b0c051b06c969474cbd65637ef83bf72ecc",
+  "record_cv_timing.py": "8ef88ae2e2cf2b039cfa143f29a7105d6bc2ce81a93057d392b29979c0f54c14",
+  "awa_vca/record_cv_outer.py": "5fcd8e2ade9ee64ba04a98a40f8336eaa3413251e12b14d1831497da07584240",
+  "awa_vca/record_cv_data.py": "c1393769b56140e7aaa4531bb28e698a55a2a080150331472d0e142880c332c7",
+  "awa_vca/record_cv_scoring.py": "214164cc23c064bd3eebc87f66d6465c83d153cc427ea9083446275a14a84920",
+  "awa_vca/record_cv_tasks.py": "05a3fed861e64fa487d3ba160d8ff97ab5c6cc1c0e05efd736deb356892a0916",
+  "awa_vca/passive_voltage.py": "63e4739da746ced77ccc0c79a7b90b4e4918c7efd9fc9ed7c7c8acd4e5a9b10e",
+  "awa_vca/voltage_amplification.py": "e9ca36cfb3c0063ee4f57c6715e4cf71af4e08ade3c2d8be5dcf451f87284804",
+  "awa_vca/voltage_stability.py": "dd5ecdcf9beeb3f8c853e18f941a0f2fc74548d68323c305aed439d274f25cae",
+  "awa_vca/record_cv_objective.py": "0104e90e146925b594817d3bb0a62f32a9b041110038683dddf9fe459d192468",
+  "awa_vca/voltage_fit.py": "a9f823a01e906ae84950a6e1bbcff8a49dde900485acd3d7a05cebbcba224927",
+  "awa_vca/single_reservoir.py": "82d761b207dd9c5dfe81fdc9a6d5f95f77acbe03433672d9d3b31f4131ceec94",
+  "awa_vca/reservoir.py": "fab4ed01455302aed1b6b24f1426f21987418ca5ccc5b7704cc6bf1e7ef6593e",
+  "awa_vca/delay_models.py": "cbeb3eeb4ee2d1bb4b27b666dbdd63240f7de3e3f738741827cf09ce873b2c36",
+  "awa_vca/data.py": "a86882c45eedabe602445f2ce8945131664ab841504280d8ed954e6f0dc27bdf",
+  "awa_vca/train.py": "6d40bc2a6ee69a0ddc6df990235ecf8ef0725375ed554987df05f6e150cabc4b",
+  "awa_vca/check_folder.py": "79043abafc98faf6d48019addd9fa1793dd71c9ea1eed776ae6e0c61fdda3874",
+  "v_metrics.py": "3d458f8355796f83b1424bf8841567b5184a3813260a19d88251e33e53090b69"
+ },
+ "versions": {
+  "python": "3.9.20",
+  "numpy": "1.26.4",
+  "scipy": "1.13.1",
+  "pandas": "2.2.3",
+  "threadpoolctl": "3.5.0"
+ },
+ "read": {
+  "columns": {
+   "data/source/input/Original_Data_csv/Figure1/Figure1D/paQuasAr3_dia10-5.csv": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    12,
+    14,
+    15
+   ],
+   "data/source/input/Original_Data_csv/Figure1/Figure1D/paQuasAr3_dia10-6.csv": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    7
+   ],
+   "data/source/input/Original_Data_csv/Figure1/Figure1D/paQuasAr3_dia10-7.csv": [
+    0,
+    1,
+    3,
+    5,
+    6,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "data/source/input/Original_Data_csv/Figure1/Figure1D/paQuasAr3_dia10-8.csv": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    8,
+    10,
+    11,
+    12,
+    15
+   ],
+   "data/source/input/Original_Data_csv/Figure1/Figure1D/paQuasAr3_dia10-9.csv": [
+    1,
+    3,
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  "ids": [
+   "Fig1D_N2_c-5_col00",
+   "Fig1D_N2_c-5_col01",
+   "Fig1D_N2_c-5_col02",
+   "Fig1D_N2_c-5_col03",
+   "Fig1D_N2_c-5_col04",
+   "Fig1D_N2_c-5_col05",
+   "Fig1D_N2_c-5_col06",
+   "Fig1D_N2_c-5_col07",
+   "Fig1D_N2_c-5_col08",
+   "Fig1D_N2_c-5_col12",
+   "Fig1D_N2_c-5_col14",
+   "Fig1D_N2_c-5_col15",
+   "Fig1D_N2_c-6_col00",
+   "Fig1D_N2_c-6_col01",
+   "Fig1D_N2_c-6_col02",
+   "Fig1D_N2_c-6_col03",
+   "Fig1D_N2_c-6_col04",
+   "Fig1D_N2_c-6_col07",
+   "Fig1D_N2_c-7_col00",
+   "Fig1D_N2_c-7_col01",
+   "Fig1D_N2_c-7_col03",
+   "Fig1D_N2_c-7_col05",
+   "Fig1D_N2_c-7_col06",
+   "Fig1D_N2_c-7_col09",
+   "Fig1D_N2_c-7_col10",
+   "Fig1D_N2_c-7_col11",
+   "Fig1D_N2_c-7_col12",
+   "Fig1D_N2_c-7_col13",
+   "Fig1D_N2_c-7_col14",
+   "Fig1D_N2_c-7_col15",
+   "Fig1D_N2_c-8_col00",
+   "Fig1D_N2_c-8_col01",
+   "Fig1D_N2_c-8_col02",
+   "Fig1D_N2_c-8_col03",
+   "Fig1D_N2_c-8_col04",
+   "Fig1D_N2_c-8_col05",
+   "Fig1D_N2_c-8_col06",
+   "Fig1D_N2_c-8_col08",
+   "Fig1D_N2_c-8_col10",
+   "Fig1D_N2_c-8_col11",
+   "Fig1D_N2_c-8_col12",
+   "Fig1D_N2_c-8_col15",
+   "Fig1D_N2_c-9_col01",
+   "Fig1D_N2_c-9_col03",
+   "Fig1D_N2_c-9_col04",
+   "Fig1D_N2_c-9_col05",
+   "Fig1D_N2_c-9_col06",
+   "Fig1D_N2_c-9_col07"
+  ],
+  "note": "V の列だけを usecols で読んだ。Ca の列と外側評価のペアの列は読んでいない"
+ },
+ "eval_columns_read": [],
+ "state_sha256_by_h": {
+  "1": {
+   "n_tasks": 25,
+   "n_distinct": 1,
+   "identical": true
+  },
+  "44": {
+   "n_tasks": 1,
+   "n_distinct": 1,
+   "identical": true
+  },
+  "20": {
+   "n_tasks": 1,
+   "n_distinct": 1,
+   "identical": true
+  }
+ },
+ "note": "読んだのは外側学習 48 ペアの V の列だけ。外側評価 16 ペアの列は読んでいない。第 2 段はこの manifest の sha256 と全ファイルが一致したときだけ評価の列を読む"
+}

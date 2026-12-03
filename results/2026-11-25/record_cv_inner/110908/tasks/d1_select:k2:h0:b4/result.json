@@ -1,0 +1,74 @@
+{
+ "label": "特殊解",
+ "name": "S_C",
+ "sensitivity_name": "D1-c+cont",
+ "not_reaching": null,
+ "not_reaching_comparable": false,
+ "candidates": [
+  {
+   "name": "S_C",
+   "kind": "special",
+   "loss": 1.976518793028248,
+   "valid": true,
+   "met": null
+  },
+  {
+   "name": "D1-a",
+   "kind": "end",
+   "loss": 1.8664777220094817,
+   "valid": true,
+   "met": false
+  },
+  {
+   "name": "D1-a+cont",
+   "kind": "end",
+   "loss": 1.8628671171712763,
+   "valid": true,
+   "met": false
+  },
+  {
+   "name": "D1-b",
+   "kind": "end",
+   "loss": 1.864692415959933,
+   "valid": true,
+   "met": false
+  },
+  {
+   "name": "D1-b+cont",
+   "kind": "end",
+   "loss": 1.8606415747178806,
+   "valid": true,
+   "met": false
+  },
+  {
+   "name": "D1-c",
+   "kind": "end",
+   "loss": 1.8617207655672956,
+   "valid": true,
+   "met": false
+  },
+  {
+   "name": "D1-c+cont",
+   "kind": "end",
+   "loss": 1.8602277668499205,
+   "valid": true,
+   "met": false
+  }
+ ],
+ "scored_main": true,
+ "scored_sens": true,
+ "state_sha256": "c63f404b112b1dce09ad28ecf83a6f471d57e75dd2d1e3be22e97e6d2e5a6ad4",
+ "specials": [
+  {
+   "name": "S_C",
+   "cost": 0.2521133008709633,
+   "valid": true
+  }
+ ],
+ "passed_to_d2": true,
+ "rep_standard": [
+  "tau_m",
+  "s",
+  "m_rest"
+ ]
+}

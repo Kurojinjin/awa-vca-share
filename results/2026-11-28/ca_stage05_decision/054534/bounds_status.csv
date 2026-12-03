@@ -1,0 +1,4 @@
+candidate,合成で回復しなかった,絞った,folds_all_initial,theta_extended_by_v_range
+exp,45,15,15,0.0
+gated,80,0,20,0.0
+linear,34,6,17,0.0

@@ -1,0 +1,64 @@
+{
+ "task_id": "d1_select:h1:b4",
+ "task_sha256": "938b648d999bc59f2bcce9c58495ccd075f688ba6a252e6fcf5372d60f9ae53c",
+ "inputs": {
+  "prepared/outer.npz": "a8a844bb0d539152cf2c4b1cae96f1227205100bc43c36e65e2a9913f9a3709a",
+  "task/d_prep:h1:b4": "553a70197ef5bfd6c753583a247466b9d4c89c9a9d723204a22d937896f74abf",
+  "task/d1_fit:h1:b4:D1-a": "3257d4938e7f1b492f221d22f28a36014c037885ffa1ae0c7c87fa40b648ed8d",
+  "task/d1_fit:h1:b4:D1-b": "8df1b601e1edfb9ba73a1f57d6ac8ccb489586c4dd2a899e0c9871f568792196",
+  "task/d1_fit:h1:b4:D1-c": "8eabb8f88bcbe9309a4f78c25af965c9e2bf22af86f8bdb885c833a506fd8ace"
+ },
+ "outputs": {
+  "arrays.npz": "7ecff705411d0ae40f000b29cd34185c85d2cd0011a25ff9d04b589b88a183fb",
+  "result.json": "6ac128440c98d89aca357225bc9f400f69c9d3ffdec7af6aafaba526a248b4a3"
+ },
+ "code_sha256": {
+  "record_cv_outer_refit.py": "a425de85e1deb5d1fd3da979a65cff828fc5081ba63f9de49aab3373cdb6e0d7",
+  "record_cv_inner.py": "ac6aa51b1420aabfb11e1b1830102aa0cca95b640df320d4089964f6ec2d9da0",
+  "record_cv_aggregate.py": "0680732b0ca46f7430f5479da92c8b0c051b06c969474cbd65637ef83bf72ecc",
+  "record_cv_timing.py": "8ef88ae2e2cf2b039cfa143f29a7105d6bc2ce81a93057d392b29979c0f54c14",
+  "awa_vca/record_cv_outer.py": "5fcd8e2ade9ee64ba04a98a40f8336eaa3413251e12b14d1831497da07584240",
+  "awa_vca/record_cv_data.py": "c1393769b56140e7aaa4531bb28e698a55a2a080150331472d0e142880c332c7",
+  "awa_vca/record_cv_scoring.py": "214164cc23c064bd3eebc87f66d6465c83d153cc427ea9083446275a14a84920",
+  "awa_vca/record_cv_tasks.py": "05a3fed861e64fa487d3ba160d8ff97ab5c6cc1c0e05efd736deb356892a0916",
+  "awa_vca/passive_voltage.py": "63e4739da746ced77ccc0c79a7b90b4e4918c7efd9fc9ed7c7c8acd4e5a9b10e",
+  "awa_vca/voltage_amplification.py": "e9ca36cfb3c0063ee4f57c6715e4cf71af4e08ade3c2d8be5dcf451f87284804",
+  "awa_vca/voltage_stability.py": "dd5ecdcf9beeb3f8c853e18f941a0f2fc74548d68323c305aed439d274f25cae",
+  "awa_vca/record_cv_objective.py": "0104e90e146925b594817d3bb0a62f32a9b041110038683dddf9fe459d192468",
+  "awa_vca/voltage_fit.py": "a9f823a01e906ae84950a6e1bbcff8a49dde900485acd3d7a05cebbcba224927",
+  "awa_vca/single_reservoir.py": "82d761b207dd9c5dfe81fdc9a6d5f95f77acbe03433672d9d3b31f4131ceec94",
+  "awa_vca/reservoir.py": "fab4ed01455302aed1b6b24f1426f21987418ca5ccc5b7704cc6bf1e7ef6593e",
+  "awa_vca/delay_models.py": "cbeb3eeb4ee2d1bb4b27b666dbdd63240f7de3e3f738741827cf09ce873b2c36",
+  "awa_vca/data.py": "a86882c45eedabe602445f2ce8945131664ab841504280d8ed954e6f0dc27bdf",
+  "awa_vca/train.py": "6d40bc2a6ee69a0ddc6df990235ecf8ef0725375ed554987df05f6e150cabc4b",
+  "awa_vca/check_folder.py": "79043abafc98faf6d48019addd9fa1793dd71c9ea1eed776ae6e0c61fdda3874",
+  "v_metrics.py": "3d458f8355796f83b1424bf8841567b5184a3813260a19d88251e33e53090b69"
+ },
+ "versions": {
+  "python": "3.9.20",
+  "numpy": "1.26.4",
+  "scipy": "1.13.1",
+  "pandas": "2.2.3",
+  "threadpoolctl": "3.5.0"
+ },
+ "state_sha256": "78755adfd46f57ff74006a28d4e3d7fd19a0cfcdaaf30521dae1af72147c4c78",
+ "pid": 833854,
+ "started_unix": 1795544193.6295547,
+ "ended_unix": 1795544193.844801,
+ "seconds": 0.21524678694549948,
+ "threads": [
+  {
+   "user_api": "blas",
+   "internal_api": "openblas",
+   "num_threads": 1
+  },
+  {
+   "user_api": "blas",
+   "internal_api": "openblas",
+   "num_threads": 1
+  }
+ ],
+ "vm_rss_kb": 145824,
+ "vm_hwm_kb": 172604,
+ "ru_maxrss_kb": 172604
+}

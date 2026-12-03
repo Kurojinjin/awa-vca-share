@@ -1,0 +1,172 @@
+{
+ "config": {
+  "design": "結合モデルの第 0 段（時間の測定。docs/coupled_evaluation_plan.md 2 節）。主のモデル（docs/coupled_update_spec.md A.3）を r = 20 で、split_set 1・outer fold 1 の外側学習 48 だけに当てはめる。外側評価は読まない。探索的な時間の測定で、判定には使わない。",
+  "recordings": "data/recordings.csv",
+  "splits": "data/record_cv/splits.csv",
+  "split_set": 1,
+  "outer_fold": 1,
+  "reservoir": {
+   "n_nodes": 128,
+   "alpha": 0.1,
+   "input_scale": 0.1,
+   "density": 0.2,
+   "spectral_radius": 0.9,
+   "matrix_seed": 20261201
+  },
+  "stimulus_concentrations": [
+   -9,
+   -8,
+   -7,
+   -6,
+   -5
+  ],
+  "train_concentrations": [
+   -8,
+   -7,
+   -6,
+   -5
+  ],
+  "n_components": 20,
+  "tau_k": 0.4,
+  "e_factor": 2.0,
+  "beta": 0.0001,
+  "denominators": {
+   "w2_coefficient": 0.5,
+   "w3_ratio": 100.0
+  },
+  "starts": {
+   "n_starts": 4,
+   "seed": 20261201
+  },
+  "fit": {
+   "ftol": 1e-08,
+   "xtol": 1e-08,
+   "gtol": 1e-06,
+   "tol_opt": 1e-06,
+   "max_nfev": 400,
+   "jac": "3-point",
+   "x_scale": "jac",
+   "continuation": {
+    "ftol": null,
+    "xtol": null,
+    "gtol": 1e-06,
+    "max_nfev": 400
+   },
+   "note": "trf、[0, 1] の箱、Sobol、継続 1 回（configs/coupled_quick_check.json の fit と同じ）。n_starts・max_nfev は引数で変えられる（継続の max_nfev も同じ値にする）。"
+  },
+  "smoke": {
+   "n_starts": 1,
+   "max_nfev": 5
+  },
+  "tolerances": {
+   "boundary": 0.01
+  }
+ },
+ "args": {
+  "config": "configs/coupled_stage0_timing.json",
+  "n_starts": null,
+  "max_nfev": null,
+  "smoke": false
+ },
+ "effective_fit": {
+  "ftol": 1e-08,
+  "xtol": 1e-08,
+  "gtol": 1e-06,
+  "tol_opt": 1e-06,
+  "max_nfev": 400,
+  "jac": "3-point",
+  "x_scale": "jac",
+  "continuation": {
+   "ftol": null,
+   "xtol": null,
+   "gtol": 1e-06,
+   "max_nfev": 400
+  },
+  "note": "trf、[0, 1] の箱、Sobol、継続 1 回（configs/coupled_quick_check.json の fit と同じ）。n_starts・max_nfev は引数で変えられる（継続の max_nfev も同じ値にする）。"
+ },
+ "run": {
+  "n_starts": 4,
+  "max_nfev": 400,
+  "rho": -0.0840563908233779,
+  "e": 5.3704390504737765,
+  "a_t": 2.6852195252368882,
+  "n_records": 48,
+  "n_used": 42,
+  "w_unit_min": 0.49428902193063023,
+  "w_unit_max": 0.5023225620949665,
+  "free_first": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20,
+   21,
+   22,
+   23,
+   24,
+   25,
+   26,
+   27,
+   28
+  ],
+  "free_second": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20,
+   21,
+   22,
+   23,
+   24,
+   25,
+   26,
+   27,
+   28
+  ],
+  "seconds_read": 0.08252012310549617,
+  "seconds_features": 0.14166714088059962,
+  "seconds_ridge": 0.0016988841816782951,
+  "seconds_fit": 1026.8847434588242,
+  "sha256": {
+   "configs/coupled_stage0_timing.json": "23131f79df95fa68057e07f81a48727aebfdd7e484d16aa55dca8ef5d851488a",
+   "coupled_stage0_timing.py": "ab12dbf5f90baa3e058e2c60c43df858d5394034bfec04b2b9be8670683e4771",
+   "awa_vca/coupled_update.py": "da6bff1f7af67bbe2cd93326058927b294ffe6fa895d07b3bbe1a50a8e7ae9c6"
+  },
+  "versions": {
+   "numpy": "1.26.4",
+   "scipy": "1.13.1",
+   "pandas": "2.2.3"
+  }
+ }
+}

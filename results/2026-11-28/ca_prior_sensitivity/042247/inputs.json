@@ -1,0 +1,1383 @@
+{
+ "sha256": {
+  "configs/ca_prior_sensitivity.json": "ec3a8e00fc9fa61b3856fc49857bb937a89cfd5add893adf386ca9ed979eb3ec",
+  "data/recordings.csv": "35314cf5ee2bc3379cf50dcadfaa9e1566b7fc7e754def0c2b8ecb12ea157f41",
+  "data/record_cv/splits.csv": "b2fd7733222dc1cfc693346b4671759dd2bef7ed31b4d152430dd3dcdd063d08",
+  "data/record_cv/manifest.json": "b22d30e22886d67501774519758c22f6efcadc88c084a91386e8d80b1137c9e9",
+  "results/2026-11-25/record_cv_expansion_score/115529/score_index.json": "1ccdf4dea2f4b3b00bfed4b6d23caa871eef159c0cb9539a2c7ed845905920a2",
+  "ca_prior_sensitivity.py": "f0df880b698c2cca647c40c530aee10fbde170182d5cb92582b77706ce28aebc",
+  "awa_vca/ca_prior_sensitivity.py": "9c0172fb6bf1dea6b7d5574b9162f5680da02d59990cb58bfc89759127bf8f22",
+  "awa_vca/ca_data.py": "713fbb0e009636b797cebac1b6ed857ae7b7690cdef1084f0b5d99c6775aaef8",
+  "awa_vca/calcium.py": "f0da495da08695c64ea36b1f8caefcdf6628e5f96026a734530d0be3c2532d91",
+  "awa_vca/linear_drive.py": "7fcabd2026b8aec17f24c93ad5ccbffbb5aefb58d00f41cbb554ebad48508222",
+  "awa_vca/exp_drive.py": "98382ba350cfe9aac907d3a1f00f64ae7a10b27073004787c75c094dcf675351",
+  "awa_vca/record_cv_data.py": "c1393769b56140e7aaa4531bb28e698a55a2a080150331472d0e142880c332c7",
+  "awa_vca/record_cv_objective.py": "0104e90e146925b594817d3bb0a62f32a9b041110038683dddf9fe459d192468",
+  "awa_vca/record_cv_scoring.py": "214164cc23c064bd3eebc87f66d6465c83d153cc427ea9083446275a14a84920",
+  "awa_vca/data.py": "a86882c45eedabe602445f2ce8945131664ab841504280d8ed954e6f0dc27bdf",
+  "awa_vca/check_folder.py": "79043abafc98faf6d48019addd9fa1793dd71c9ea1eed776ae6e0c61fdda3874",
+  "v_metrics.py": "3d458f8355796f83b1424bf8841567b5184a3813260a19d88251e33e53090b69"
+ },
+ "folds": [
+  {
+   "split_set": 1,
+   "outer_fold": 1,
+   "frozen_path": "results/2026-11-23/record_cv_outer_refit/085605/frozen/predictions.npz",
+   "frozen_sha256": "e897b395755685ccdde4deca9f020ee589709dbe8005d22bbd23d003dd9aabad",
+   "refit_folder": "results/2026-11-23/record_cv_outer_refit/085605",
+   "ca_columns": {
+    "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-5.csv": [
+     0,
+     1,
+     2,
+     3,
+     5,
+     6,
+     8,
+     9,
+     10,
+     11,
+     13,
+     14
+    ],
+    "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-6.csv": [
+     0,
+     1,
+     2,
+     4,
+     5,
+     6
+    ],
+    "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-7.csv": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     11,
+     12,
+     13
+    ],
+    "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-8.csv": [
+     1,
+     4,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ],
+    "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-9.csv": [
+     0,
+     2,
+     3,
+     4,
+     6,
+     7
+    ]
+   },
+   "n_ca_records": 48
+  },
+  {
+   "split_set": 1,
+   "outer_fold": 2,
+   "frozen_path": "results/2026-11-25/record_cv_outer_refit/001116/frozen/predictions.npz",
+   "frozen_sha256": "eada4d9bf77b47e46d73bbe804cdfbdced97e914202aca15eea04a9942a2991a",
+   "refit_folder": "results/2026-11-25/record_cv_outer_refit/001116",
+   "ca_columns": {
+    "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-5.csv": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     12,
+     14,
+     15
+    ],
+    "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-6.csv": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     7
+    ],
+    "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-7.csv": [
+     0,
+     1,
+     3,
+     5,
+     6,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ],
+    "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-8.csv": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     8,
+     10,
+     11,
+     12,
+     15
+    ],
+    "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-9.csv": [
+     1,
+     3,
+     4,
+     5,
+     6,
+     7
+    ]
+   },
+   "n_ca_records": 48
+  },
+  {
+   "split_set": 1,
+   "outer_fold": 3,
+   "frozen_path": "results/2026-11-25/record_cv_outer_refit/005248/frozen/predictions.npz",
+   "frozen_sha256": "f70e83bb4e4e158d78344f3dbe38c85c19d8314c1245af407fa488b9c58e5d9d",
+   "refit_folder": "results/2026-11-25/record_cv_outer_refit/005248",
+   "ca_columns": {
+    "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-5.csv": [
+     0,
+     1,
+     3,
+     4,
+     7,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ],
+    "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-6.csv": [
+     0,
+     1,
+     3,
+     5,
+     6,
+     7
+    ],
+    "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-7.csv": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     7,
+     8,
+     9,
+     10,
+     13,
+     14,
+     15
+    ],
+    "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-8.csv": [
+     0,
+     1,
+     2,
+     3,
+     5,
+     7,
+     8,
+     9,
+     10,
+     11,
+     13,
+     14
+    ],
+    "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-9.csv": [
+     0,
+     1,
+     2,
+     3,
+     5,
+     7
+    ]
+   },
+   "n_ca_records": 48
+  },
+  {
+   "split_set": 1,
+   "outer_fold": 4,
+   "frozen_path": "results/2026-11-25/record_cv_outer_refit/012637/frozen/predictions.npz",
+   "frozen_sha256": "1be11ce8cc6bdcfeecb12acedf7cf2950f04cf0dd83d63580a65f189c29a6bf5",
+   "refit_folder": "results/2026-11-25/record_cv_outer_refit/012637",
+   "ca_columns": {
+    "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-5.csv": [
+     2,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     15
+    ],
+    "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-6.csv": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-7.csv": [
+     2,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     14,
+     15
+    ],
+    "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-8.csv": [
+     0,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     9,
+     12,
+     13,
+     14,
+     15
+    ],
+    "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-9.csv": [
+     0,
+     1,
+     2,
+     4,
+     5,
+     6
+    ]
+   },
+   "n_ca_records": 48
+  },
+  {
+   "split_set": 2,
+   "outer_fold": 1,
+   "frozen_path": "results/2026-11-25/record_cv_outer_refit/020418/frozen/predictions.npz",
+   "frozen_sha256": "e2fd47aa45e2355910528875e28c5d54e41fd493c3e74db48d88c1e20c222fc5",
+   "refit_folder": "results/2026-11-25/record_cv_outer_refit/020418",
+   "ca_columns": {
+    "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-5.csv": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     6,
+     9,
+     10,
+     11,
+     13,
+     14,
+     15
+    ],
+    "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-6.csv": [
+     0,
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-7.csv": [
+     1,
+     2,
+     5,
+     6,
+     7,
+     8,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ],
+    "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-8.csv": [
+     0,
+     2,
+     3,
+     4,
+     6,
+     7,
+     8,
+     11,
+     12,
+     13,
+     14,
+     15
+    ],
+    "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-9.csv": [
+     0,
+     1,
+     3,
+     5,
+     6,
+     7
+    ]
+   },
+   "n_ca_records": 48
+  },
+  {
+   "split_set": 2,
+   "outer_fold": 2,
+   "frozen_path": "results/2026-11-25/record_cv_outer_refit/024125/frozen/predictions.npz",
+   "frozen_sha256": "0eae8c993bf2fa6883e30fb771e72d64a2d86a17a2d9bce935b4b1b4383a8e5d",
+   "refit_folder": "results/2026-11-25/record_cv_outer_refit/024125",
+   "ca_columns": {
+    "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-5.csv": [
+     0,
+     1,
+     2,
+     4,
+     5,
+     7,
+     8,
+     9,
+     10,
+     12,
+     13,
+     15
+    ],
+    "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-6.csv": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-7.csv": [
+     0,
+     2,
+     3,
+     4,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     14,
+     15
+    ],
+    "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-8.csv": [
+     0,
+     1,
+     3,
+     4,
+     5,
+     6,
+     8,
+     9,
+     10,
+     13,
+     14,
+     15
+    ],
+    "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-9.csv": [
+     0,
+     2,
+     4,
+     5,
+     6,
+     7
+    ]
+   },
+   "n_ca_records": 48
+  },
+  {
+   "split_set": 2,
+   "outer_fold": 3,
+   "frozen_path": "results/2026-11-25/record_cv_outer_refit/031548/frozen/predictions.npz",
+   "frozen_sha256": "69b33b0dcbbff03051727d6285d6a62e7945a703f470c0766e671a2c29e0c5df",
+   "refit_folder": "results/2026-11-25/record_cv_outer_refit/031548",
+   "ca_columns": {
+    "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-5.csv": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     10,
+     11,
+     12,
+     14,
+     15
+    ],
+    "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-6.csv": [
+     1,
+     2,
+     4,
+     5,
+     6,
+     7
+    ],
+    "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-7.csv": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     13,
+     15
+    ],
+    "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-8.csv": [
+     1,
+     2,
+     4,
+     5,
+     7,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ],
+    "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-9.csv": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   "n_ca_records": 48
+  },
+  {
+   "split_set": 2,
+   "outer_fold": 4,
+   "frozen_path": "results/2026-11-25/record_cv_outer_refit/035455/frozen/predictions.npz",
+   "frozen_sha256": "da6821bda2daf99104c47f30f9d45591018bc02c4aa289507f0ee5926b052a4c",
+   "refit_folder": "results/2026-11-25/record_cv_outer_refit/035455",
+   "ca_columns": {
+    "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-5.csv": [
+     0,
+     1,
+     3,
+     5,
+     6,
+     7,
+     8,
+     9,
+     11,
+     12,
+     13,
+     14
+    ],
+    "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-6.csv": [
+     0,
+     1,
+     2,
+     3,
+     6,
+     7
+    ],
+    "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-7.csv": [
+     0,
+     1,
+     3,
+     4,
+     5,
+     6,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14
+    ],
+    "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-8.csv": [
+     0,
+     1,
+     2,
+     3,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ],
+    "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-9.csv": [
+     1,
+     2,
+     3,
+     4,
+     6,
+     7
+    ]
+   },
+   "n_ca_records": 48
+  },
+  {
+   "split_set": 3,
+   "outer_fold": 1,
+   "frozen_path": "results/2026-11-25/record_cv_outer_refit/043125/frozen/predictions.npz",
+   "frozen_sha256": "62b36f33669f38aee8ce1ab42dccf4e52d5a05fd1e87628de4c289c3f1da250f",
+   "refit_folder": "results/2026-11-25/record_cv_outer_refit/043125",
+   "ca_columns": {
+    "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-5.csv": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     8,
+     12,
+     13,
+     14,
+     15
+    ],
+    "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-6.csv": [
+     0,
+     1,
+     3,
+     5,
+     6,
+     7
+    ],
+    "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-7.csv": [
+     0,
+     1,
+     2,
+     3,
+     5,
+     6,
+     8,
+     9,
+     10,
+     11,
+     12,
+     14
+    ],
+    "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-8.csv": [
+     0,
+     1,
+     2,
+     3,
+     5,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     15
+    ],
+    "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-9.csv": [
+     0,
+     1,
+     2,
+     4,
+     5,
+     7
+    ]
+   },
+   "n_ca_records": 48
+  },
+  {
+   "split_set": 3,
+   "outer_fold": 2,
+   "frozen_path": "results/2026-11-25/record_cv_outer_refit/050827/frozen/predictions.npz",
+   "frozen_sha256": "172a826a71e1b4d69d7f0e38919aa69072a74420efb4f5b51ba435e2505a346f",
+   "refit_folder": "results/2026-11-25/record_cv_outer_refit/050827",
+   "ca_columns": {
+    "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-5.csv": [
+     0,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     13,
+     14,
+     15
+    ],
+    "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-6.csv": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     7
+    ],
+    "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-7.csv": [
+     0,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     10,
+     11,
+     12,
+     13,
+     15
+    ],
+    "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-8.csv": [
+     0,
+     4,
+     5,
+     6,
+     7,
+     8,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ],
+    "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-9.csv": [
+     0,
+     1,
+     3,
+     5,
+     6,
+     7
+    ]
+   },
+   "n_ca_records": 48
+  },
+  {
+   "split_set": 3,
+   "outer_fold": 3,
+   "frozen_path": "results/2026-11-25/record_cv_outer_refit/054154/frozen/predictions.npz",
+   "frozen_sha256": "45e4f0aa6ab16247cffdd12fa453bf25048178cc3c15bc2fd127f168cdfd1254",
+   "refit_folder": "results/2026-11-25/record_cv_outer_refit/054154",
+   "ca_columns": {
+    "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-5.csv": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     14
+    ],
+    "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-6.csv": [
+     0,
+     2,
+     4,
+     5,
+     6,
+     7
+    ],
+    "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-7.csv": [
+     1,
+     3,
+     4,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     13,
+     14,
+     15
+    ],
+    "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-8.csv": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     6,
+     8,
+     9,
+     10,
+     11,
+     13,
+     14
+    ],
+    "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-9.csv": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     6
+    ]
+   },
+   "n_ca_records": 48
+  },
+  {
+   "split_set": 3,
+   "outer_fold": 4,
+   "frozen_path": "results/2026-11-25/record_cv_outer_refit/062631/frozen/predictions.npz",
+   "frozen_sha256": "0751770127931dac64e6e59a83a3615c56288077815d5e5203f1f4110242f036",
+   "refit_folder": "results/2026-11-25/record_cv_outer_refit/062631",
+   "ca_columns": {
+    "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-5.csv": [
+     0,
+     1,
+     2,
+     3,
+     6,
+     7,
+     9,
+     10,
+     11,
+     12,
+     13,
+     15
+    ],
+    "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-6.csv": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     6
+    ],
+    "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-7.csv": [
+     0,
+     1,
+     2,
+     4,
+     5,
+     7,
+     8,
+     9,
+     12,
+     13,
+     14,
+     15
+    ],
+    "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-8.csv": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     9,
+     12,
+     13,
+     14,
+     15
+    ],
+    "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-9.csv": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ]
+   },
+   "n_ca_records": 48
+  },
+  {
+   "split_set": 4,
+   "outer_fold": 1,
+   "frozen_path": "results/2026-11-25/record_cv_outer_refit/071252/frozen/predictions.npz",
+   "frozen_sha256": "22ae83ae60b6e32de6022fe5581538bfe13cfd8cc2c5116fd1f763ef8596a08c",
+   "refit_folder": "results/2026-11-25/record_cv_outer_refit/071252",
+   "ca_columns": {
+    "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-5.csv": [
+     0,
+     2,
+     3,
+     4,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14
+    ],
+    "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-6.csv": [
+     0,
+     1,
+     2,
+     5,
+     6,
+     7
+    ],
+    "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-7.csv": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     9,
+     11,
+     13,
+     15
+    ],
+    "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-8.csv": [
+     0,
+     1,
+     3,
+     4,
+     5,
+     7,
+     8,
+     10,
+     11,
+     12,
+     14,
+     15
+    ],
+    "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-9.csv": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ]
+   },
+   "n_ca_records": 48
+  },
+  {
+   "split_set": 4,
+   "outer_fold": 2,
+   "frozen_path": "results/2026-11-25/record_cv_outer_refit/075138/frozen/predictions.npz",
+   "frozen_sha256": "2a44ef4bd2d9ee019500093c9e5938981af3995db50585a4a1d16ea18dff66d7",
+   "refit_folder": "results/2026-11-25/record_cv_outer_refit/075138",
+   "ca_columns": {
+    "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-5.csv": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     11,
+     13,
+     14,
+     15
+    ],
+    "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-6.csv": [
+     0,
+     1,
+     3,
+     4,
+     5,
+     6
+    ],
+    "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-7.csv": [
+     0,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ],
+    "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-8.csv": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     8,
+     9,
+     11,
+     12,
+     13,
+     14,
+     15
+    ],
+    "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-9.csv": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   "n_ca_records": 48
+  },
+  {
+   "split_set": 4,
+   "outer_fold": 3,
+   "frozen_path": "results/2026-11-25/record_cv_outer_refit/082731/frozen/predictions.npz",
+   "frozen_sha256": "40341e89afa943d20cabe51e09e80d4aa9fb2675603641eaf4f974ae04a545c2",
+   "refit_folder": "results/2026-11-25/record_cv_outer_refit/082731",
+   "ca_columns": {
+    "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-5.csv": [
+     1,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     12,
+     14,
+     15
+    ],
+    "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-6.csv": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     7
+    ],
+    "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-7.csv": [
+     1,
+     2,
+     3,
+     4,
+     6,
+     8,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ],
+    "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-8.csv": [
+     0,
+     1,
+     2,
+     3,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     12,
+     13
+    ],
+    "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-9.csv": [
+     0,
+     1,
+     3,
+     4,
+     6,
+     7
+    ]
+   },
+   "n_ca_records": 48
+  },
+  {
+   "split_set": 4,
+   "outer_fold": 4,
+   "frozen_path": "results/2026-11-25/record_cv_outer_refit/090146/frozen/predictions.npz",
+   "frozen_sha256": "a844527651f269c38b04ed013b174de96007fb4498f42d418b574018d861700c",
+   "refit_folder": "results/2026-11-25/record_cv_outer_refit/090146",
+   "ca_columns": {
+    "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-5.csv": [
+     0,
+     1,
+     2,
+     5,
+     6,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     15
+    ],
+    "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-6.csv": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-7.csv": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     7,
+     8,
+     9,
+     10,
+     12,
+     14
+    ],
+    "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-8.csv": [
+     0,
+     1,
+     2,
+     4,
+     6,
+     7,
+     9,
+     10,
+     11,
+     13,
+     14,
+     15
+    ],
+    "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-9.csv": [
+     0,
+     1,
+     2,
+     5,
+     6,
+     7
+    ]
+   },
+   "n_ca_records": 48
+  },
+  {
+   "split_set": 5,
+   "outer_fold": 1,
+   "frozen_path": "results/2026-11-25/record_cv_outer_refit/094659/frozen/predictions.npz",
+   "frozen_sha256": "9a2a5ed0279b9dc9e6e2f47af1f394e15254df1c7653001c209a60b7e39c1bd3",
+   "refit_folder": "results/2026-11-25/record_cv_outer_refit/094659",
+   "ca_columns": {
+    "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-5.csv": [
+     0,
+     2,
+     3,
+     4,
+     5,
+     7,
+     8,
+     9,
+     10,
+     11,
+     13,
+     14
+    ],
+    "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-6.csv": [
+     1,
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-7.csv": [
+     0,
+     1,
+     2,
+     4,
+     5,
+     6,
+     7,
+     8,
+     11,
+     12,
+     13,
+     14
+    ],
+    "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-8.csv": [
+     1,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13
+    ],
+    "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-9.csv": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     7
+    ]
+   },
+   "n_ca_records": 48
+  },
+  {
+   "split_set": 5,
+   "outer_fold": 2,
+   "frozen_path": "results/2026-11-25/record_cv_outer_refit/103023/frozen/predictions.npz",
+   "frozen_sha256": "0e3e453b9988cbbca9b982673c25bd27a4c6ac5ee748d8559bdcf5ce17c7cae0",
+   "refit_folder": "results/2026-11-25/record_cv_outer_refit/103023",
+   "ca_columns": {
+    "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-5.csv": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     6,
+     9,
+     10,
+     11,
+     12,
+     14,
+     15
+    ],
+    "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-6.csv": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-7.csv": [
+     1,
+     2,
+     3,
+     5,
+     6,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     15
+    ],
+    "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-8.csv": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     8,
+     9,
+     11,
+     13,
+     14,
+     15
+    ],
+    "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-9.csv": [
+     0,
+     1,
+     2,
+     3,
+     5,
+     6
+    ]
+   },
+   "n_ca_records": 48
+  },
+  {
+   "split_set": 5,
+   "outer_fold": 3,
+   "frozen_path": "results/2026-11-25/record_cv_outer_refit/110703/frozen/predictions.npz",
+   "frozen_sha256": "2418a066c3497686284fc1f6ec3346d2e89be034155bc52e7f4bd221dfe70414",
+   "refit_folder": "results/2026-11-25/record_cv_outer_refit/110703",
+   "ca_columns": {
+    "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-5.csv": [
+     0,
+     1,
+     4,
+     5,
+     6,
+     7,
+     8,
+     11,
+     12,
+     13,
+     14,
+     15
+    ],
+    "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-6.csv": [
+     0,
+     1,
+     2,
+     3,
+     6,
+     7
+    ],
+    "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-7.csv": [
+     0,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     14,
+     15
+    ],
+    "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-8.csv": [
+     0,
+     2,
+     3,
+     4,
+     6,
+     7,
+     8,
+     10,
+     12,
+     13,
+     14,
+     15
+    ],
+    "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-9.csv": [
+     0,
+     1,
+     2,
+     4,
+     6,
+     7
+    ]
+   },
+   "n_ca_records": 48
+  },
+  {
+   "split_set": 5,
+   "outer_fold": 4,
+   "frozen_path": "results/2026-11-25/record_cv_outer_refit/114358/frozen/predictions.npz",
+   "frozen_sha256": "99709eb0e8f2407f6f3f41cb45e34f211947f8b9f9d4795c9662c1c5f4e160b4",
+   "refit_folder": "results/2026-11-25/record_cv_outer_refit/114358",
+   "ca_columns": {
+    "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-5.csv": [
+     1,
+     2,
+     3,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     12,
+     13,
+     15
+    ],
+    "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-6.csv": [
+     0,
+     2,
+     4,
+     5,
+     6,
+     7
+    ],
+    "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-7.csv": [
+     0,
+     1,
+     3,
+     4,
+     7,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ],
+    "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-8.csv": [
+     0,
+     1,
+     2,
+     5,
+     6,
+     7,
+     9,
+     10,
+     11,
+     12,
+     14,
+     15
+    ],
+    "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-9.csv": [
+     0,
+     3,
+     4,
+     5,
+     6,
+     7
+    ]
+   },
+   "n_ca_records": 48
+  }
+ ]
+}

@@ -1,0 +1,216 @@
+{
+ "inner_config": {
+  "path": "configs/record_cv_inner.json",
+  "sha256": "81fb79845319bc716033f6a4225ebccfecc8e931751bf101683ef02082b559c2"
+ },
+ "outer_config": {
+  "path": "configs/record_cv_outer.json",
+  "sha256": "c966f1b774832ca94d942c1b136cb86a0dfdf73643c4386bb71a671eff539239"
+ },
+ "shared_keys": [
+  "recordings",
+  "validated_code",
+  "record_cv",
+  "log10_concentrations",
+  "sobol",
+  "upstream",
+  "candidates",
+  "objective",
+  "fit",
+  "d1_starts",
+  "d2_starts",
+  "processes"
+ ],
+ "shared_science_digest": "01e6ea1bab335c6d8a37a417b7a38fab43852332e784a131baf7a428e6c6e09c",
+ "split_seed_base": 2026112310,
+ "processes": 4,
+ "folds": [
+  {
+   "fold": "1-2",
+   "split_set": 1,
+   "outer_fold": 2,
+   "split_seed": 2026112311,
+   "inner_science_digest": "a34a6d590ae9e1a7b590db9cec061db941f29aa4a8c25dd6a3327ded239967c9"
+  },
+  {
+   "fold": "1-3",
+   "split_set": 1,
+   "outer_fold": 3,
+   "split_seed": 2026112311,
+   "inner_science_digest": "bf044187a583ba32a024414a30c21b83bfac43fa435c73417dba894a97560ada"
+  },
+  {
+   "fold": "1-4",
+   "split_set": 1,
+   "outer_fold": 4,
+   "split_seed": 2026112311,
+   "inner_science_digest": "e4d2aed303360b6f2dc3310ee9b701709ef70ae1e2bf4dc6e506f30898151ea0"
+  },
+  {
+   "fold": "2-1",
+   "split_set": 2,
+   "outer_fold": 1,
+   "split_seed": 2026112312,
+   "inner_science_digest": "8e6cd9e4634065c9075ba0fcad49b133903b9d4f797dd97840e645ffb830cab0"
+  },
+  {
+   "fold": "2-2",
+   "split_set": 2,
+   "outer_fold": 2,
+   "split_seed": 2026112312,
+   "inner_science_digest": "e447bcc2221d466b83a1a4cf0018063f7b5f20e16f4bd58ecb30cadc484f36d7"
+  },
+  {
+   "fold": "2-3",
+   "split_set": 2,
+   "outer_fold": 3,
+   "split_seed": 2026112312,
+   "inner_science_digest": "3c25b9883719ea98b702802897f94758fe74a99e790f8cfcd0212ae2fdd100a2"
+  },
+  {
+   "fold": "2-4",
+   "split_set": 2,
+   "outer_fold": 4,
+   "split_seed": 2026112312,
+   "inner_science_digest": "fca828fe5bab618cf432c02926f65882b1ae9950bfaa0950276b56a6212a8597"
+  },
+  {
+   "fold": "3-1",
+   "split_set": 3,
+   "outer_fold": 1,
+   "split_seed": 2026112313,
+   "inner_science_digest": "016a1dbb792641b1ada10d183278c47c73e6f4f207c1372f031189d41b45b3af"
+  },
+  {
+   "fold": "3-2",
+   "split_set": 3,
+   "outer_fold": 2,
+   "split_seed": 2026112313,
+   "inner_science_digest": "9dc57a0bf255261d5432250fa21517241ff0b21d3f5f685e0ff1ab879f03c8fb"
+  },
+  {
+   "fold": "3-3",
+   "split_set": 3,
+   "outer_fold": 3,
+   "split_seed": 2026112313,
+   "inner_science_digest": "4fb555831f8b6b1967faa05628269bbde96230b36aedf940bc8e23bee2ea71bb"
+  },
+  {
+   "fold": "3-4",
+   "split_set": 3,
+   "outer_fold": 4,
+   "split_seed": 2026112313,
+   "inner_science_digest": "d77db0f4414812ca4c49fe7b24e94924f970de1779aae0535d054d91ccdb8442"
+  },
+  {
+   "fold": "4-1",
+   "split_set": 4,
+   "outer_fold": 1,
+   "split_seed": 2026112314,
+   "inner_science_digest": "4e1ac3c25b38c629b17473eb50eb186f6bc7fa684cbc36802b4f6ef144143d08"
+  },
+  {
+   "fold": "4-2",
+   "split_set": 4,
+   "outer_fold": 2,
+   "split_seed": 2026112314,
+   "inner_science_digest": "2242868474287819ac6b4ed746a525414a9c4c9b7f1f7658dbe770e474e40360"
+  },
+  {
+   "fold": "4-3",
+   "split_set": 4,
+   "outer_fold": 3,
+   "split_seed": 2026112314,
+   "inner_science_digest": "de690f24d97836981a89401c11bbaad1de8fc7370110d4beb0d652f5014404aa"
+  },
+  {
+   "fold": "4-4",
+   "split_set": 4,
+   "outer_fold": 4,
+   "split_seed": 2026112314,
+   "inner_science_digest": "96ed8f0b9aaecc3b56b5046bdde147f7e6ecca0057b7b17ba0d416444a4c870b"
+  },
+  {
+   "fold": "5-1",
+   "split_set": 5,
+   "outer_fold": 1,
+   "split_seed": 2026112315,
+   "inner_science_digest": "08efe8f70d49bc7c73083c6217d5cb81d56a5dfac8d9318dbc93c5983879f129"
+  },
+  {
+   "fold": "5-2",
+   "split_set": 5,
+   "outer_fold": 2,
+   "split_seed": 2026112315,
+   "inner_science_digest": "4bc59febb87d4dd5c3c29611655c698fc7827a71b4c1522d671af18df360105d"
+  },
+  {
+   "fold": "5-3",
+   "split_set": 5,
+   "outer_fold": 3,
+   "split_seed": 2026112315,
+   "inner_science_digest": "744e05df77b2052d8aa6f94a6258f7cf3bd3c7f580bcb9612d4e613d3eb6f312"
+  },
+  {
+   "fold": "5-4",
+   "split_set": 5,
+   "outer_fold": 4,
+   "split_seed": 2026112315,
+   "inner_science_digest": "98d4a7be3c7c05e17f970d76ac22ff5c27470129d3724f0621db4df2ab2df08b"
+  }
+ ],
+ "existing": {
+  "fold": [
+   1,
+   1
+  ],
+  "inner_run": "results/2026-11-23/record_cv_inner/031609",
+  "selection_sha256": "a2881d2a25f2587bfe21d19da3d9143feca04d434d7343aed97999bda8f2ea85",
+  "refit_run": "results/2026-11-23/record_cv_outer_refit/085605",
+  "freeze_manifest_sha256": "7f15839d2e2c4f2841474d7aa22a7bba7eb6910efcf1a4dfb5f5f60a5b5dfd25",
+  "score_run": "results/2026-11-23/record_cv_outer_score/104237"
+ },
+ "allowed_code_changes": [
+  "record_cv_outer_refit.py"
+ ],
+ "science_unchanged_tests": [
+  "tests/test_record_cv_expansion.py::test_refit_freeze_is_byte_identical_before_and_after_the_change_when_all_models_are_selected",
+  "tests/test_record_cv_expansion.py::test_existing_fold_is_checked_against_the_recorded_hashes_and_code_differences_are_listed",
+  "tests/test_record_cv_expansion.py::test_fold_configs_differ_only_in_split_and_stage_items",
+  "tests/test_record_cv_inner.py",
+  "tests/test_record_cv_outer.py",
+  "tests/test_record_cv_scoring.py",
+  "tests/test_record_cv_splits.py"
+ ],
+ "code": {
+  "record_cv_expansion.py": "920894b88b880f274b59ede16836c7d41e5cf109c561bfee21ddbf25a02bfcd5",
+  "record_cv_inner.py": "ac6aa51b1420aabfb11e1b1830102aa0cca95b640df320d4089964f6ec2d9da0",
+  "record_cv_aggregate.py": "0680732b0ca46f7430f5479da92c8b0c051b06c969474cbd65637ef83bf72ecc",
+  "record_cv_splits.py": "e975de7776216feb7853c270285653f5a2b3e0bb45e7649297f25f5026caa4d9",
+  "record_cv_timing.py": "8ef88ae2e2cf2b039cfa143f29a7105d6bc2ce81a93057d392b29979c0f54c14",
+  "awa_vca/record_cv_data.py": "c1393769b56140e7aaa4531bb28e698a55a2a080150331472d0e142880c332c7",
+  "awa_vca/record_cv_scoring.py": "214164cc23c064bd3eebc87f66d6465c83d153cc427ea9083446275a14a84920",
+  "awa_vca/record_cv_tasks.py": "05a3fed861e64fa487d3ba160d8ff97ab5c6cc1c0e05efd736deb356892a0916",
+  "awa_vca/passive_voltage.py": "63e4739da746ced77ccc0c79a7b90b4e4918c7efd9fc9ed7c7c8acd4e5a9b10e",
+  "awa_vca/voltage_amplification.py": "e9ca36cfb3c0063ee4f57c6715e4cf71af4e08ade3c2d8be5dcf451f87284804",
+  "awa_vca/voltage_stability.py": "dd5ecdcf9beeb3f8c853e18f941a0f2fc74548d68323c305aed439d274f25cae",
+  "awa_vca/record_cv_objective.py": "0104e90e146925b594817d3bb0a62f32a9b041110038683dddf9fe459d192468",
+  "awa_vca/voltage_fit.py": "a9f823a01e906ae84950a6e1bbcff8a49dde900485acd3d7a05cebbcba224927",
+  "awa_vca/single_reservoir.py": "82d761b207dd9c5dfe81fdc9a6d5f95f77acbe03433672d9d3b31f4131ceec94",
+  "awa_vca/reservoir.py": "fab4ed01455302aed1b6b24f1426f21987418ca5ccc5b7704cc6bf1e7ef6593e",
+  "awa_vca/delay_models.py": "cbeb3eeb4ee2d1bb4b27b666dbdd63240f7de3e3f738741827cf09ce873b2c36",
+  "awa_vca/data.py": "a86882c45eedabe602445f2ce8945131664ab841504280d8ed954e6f0dc27bdf",
+  "awa_vca/train.py": "6d40bc2a6ee69a0ddc6df990235ecf8ef0725375ed554987df05f6e150cabc4b",
+  "awa_vca/check_folder.py": "79043abafc98faf6d48019addd9fa1793dd71c9ea1eed776ae6e0c61fdda3874",
+  "v_metrics.py": "3d458f8355796f83b1424bf8841567b5184a3813260a19d88251e33e53090b69",
+  "record_cv_outer_refit.py": "a425de85e1deb5d1fd3da979a65cff828fc5081ba63f9de49aab3373cdb6e0d7",
+  "awa_vca/record_cv_outer.py": "5fcd8e2ade9ee64ba04a98a40f8336eaa3413251e12b14d1831497da07584240",
+  "record_cv_outer_score.py": "66a5e117c9c887efc08a8eb76d469aec3ebfb5f6364dd70f3a52f75a8e5e533b"
+ },
+ "versions": {
+  "python": "3.9.20",
+  "numpy": "1.26.4",
+  "scipy": "1.13.1",
+  "pandas": "2.2.3"
+ }
+}

@@ -1,0 +1,102 @@
+{
+ "read_for_scoring": {
+  "ids": [
+   "Fig1D_N2_c-5_col04",
+   "Fig1D_N2_c-5_col07",
+   "Fig1D_N2_c-5_col12",
+   "Fig1D_N2_c-5_col15",
+   "Fig1D_N2_c-6_col03",
+   "Fig1D_N2_c-6_col07",
+   "Fig1D_N2_c-7_col09",
+   "Fig1D_N2_c-7_col10",
+   "Fig1D_N2_c-7_col14",
+   "Fig1D_N2_c-7_col15",
+   "Fig1D_N2_c-8_col00",
+   "Fig1D_N2_c-8_col02",
+   "Fig1D_N2_c-8_col03",
+   "Fig1D_N2_c-8_col05",
+   "Fig1D_N2_c-9_col01",
+   "Fig1D_N2_c-9_col05"
+  ],
+  "columns": {
+   "data/source/input/Original_Data_csv/Figure1/Figure1D/paQuasAr3_dia10-5.csv": [
+    4,
+    7,
+    12,
+    15
+   ],
+   "data/source/input/Original_Data_csv/Figure1/Figure1D/paQuasAr3_dia10-6.csv": [
+    3,
+    7
+   ],
+   "data/source/input/Original_Data_csv/Figure1/Figure1D/paQuasAr3_dia10-7.csv": [
+    9,
+    10,
+    14,
+    15
+   ],
+   "data/source/input/Original_Data_csv/Figure1/Figure1D/paQuasAr3_dia10-8.csv": [
+    0,
+    2,
+    3,
+    5
+   ],
+   "data/source/input/Original_Data_csv/Figure1/Figure1D/paQuasAr3_dia10-9.csv": [
+    1,
+    5
+   ]
+  }
+ },
+ "read_by_refit": [
+  "Fig1D_N2_c-5_col00",
+  "Fig1D_N2_c-5_col01",
+  "Fig1D_N2_c-5_col02",
+  "Fig1D_N2_c-5_col03",
+  "Fig1D_N2_c-5_col05",
+  "Fig1D_N2_c-5_col06",
+  "Fig1D_N2_c-5_col08",
+  "Fig1D_N2_c-5_col09",
+  "Fig1D_N2_c-5_col10",
+  "Fig1D_N2_c-5_col11",
+  "Fig1D_N2_c-5_col13",
+  "Fig1D_N2_c-5_col14",
+  "Fig1D_N2_c-6_col00",
+  "Fig1D_N2_c-6_col01",
+  "Fig1D_N2_c-6_col02",
+  "Fig1D_N2_c-6_col04",
+  "Fig1D_N2_c-6_col05",
+  "Fig1D_N2_c-6_col06",
+  "Fig1D_N2_c-7_col00",
+  "Fig1D_N2_c-7_col01",
+  "Fig1D_N2_c-7_col02",
+  "Fig1D_N2_c-7_col03",
+  "Fig1D_N2_c-7_col04",
+  "Fig1D_N2_c-7_col05",
+  "Fig1D_N2_c-7_col06",
+  "Fig1D_N2_c-7_col07",
+  "Fig1D_N2_c-7_col08",
+  "Fig1D_N2_c-7_col11",
+  "Fig1D_N2_c-7_col12",
+  "Fig1D_N2_c-7_col13",
+  "Fig1D_N2_c-8_col01",
+  "Fig1D_N2_c-8_col04",
+  "Fig1D_N2_c-8_col06",
+  "Fig1D_N2_c-8_col07",
+  "Fig1D_N2_c-8_col08",
+  "Fig1D_N2_c-8_col09",
+  "Fig1D_N2_c-8_col10",
+  "Fig1D_N2_c-8_col11",
+  "Fig1D_N2_c-8_col12",
+  "Fig1D_N2_c-8_col13",
+  "Fig1D_N2_c-8_col14",
+  "Fig1D_N2_c-8_col15",
+  "Fig1D_N2_c-9_col00",
+  "Fig1D_N2_c-9_col02",
+  "Fig1D_N2_c-9_col03",
+  "Fig1D_N2_c-9_col04",
+  "Fig1D_N2_c-9_col06",
+  "Fig1D_N2_c-9_col07"
+ ],
+ "id_overlap": [],
+ "note": "採点で読んだのは外側評価 16 ペアの V の列だけ"
+}

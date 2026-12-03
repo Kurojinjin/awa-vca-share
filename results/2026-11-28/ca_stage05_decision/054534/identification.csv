@@ -1,0 +1,10 @@
+candidate,coefficient,eval_se,inverse_d,train_se
+exp,log_a,20,20,20
+exp,s_e,20,20,20
+exp,tau_c,20,20,20
+gated,g_g,20,20,20
+gated,s_g,20,20,20
+gated,tau_c,20,20,20
+gated,theta_g,20,20,20
+linear,a,0,10,0
+linear,tau_c,20,20,20

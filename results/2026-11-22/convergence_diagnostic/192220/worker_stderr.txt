@@ -1,0 +1,12 @@
+/data/opt/conda_envs/awa_vca_tpe/lib/python3.9/site-packages/scipy/optimize/_lsq/common.py:115: RuntimeWarning: overflow encountered in power
+  phi_prime = -np.sum(suf ** 2 / denom**3) / p_norm
+/data/opt/conda_envs/awa_vca_tpe/lib/python3.9/site-packages/scipy/optimize/_lsq/common.py:154: RuntimeWarning: invalid value encountered in scalar divide
+  ratio = phi / phi_prime
+/data/opt/conda_envs/awa_vca_tpe/lib/python3.9/site-packages/scipy/optimize/_lsq/common.py:398: RuntimeWarning: invalid value encountered in cast
+  return min_step, np.equal(steps, min_step) * np.sign(s).astype(int)
+/data/opt/conda_envs/awa_vca_tpe/lib/python3.9/site-packages/scipy/optimize/_lsq/trf.py:363: RuntimeWarning: divide by zero encountered in scalar divide
+  alpha *= Delta / Delta_new
+/data/opt/conda_envs/awa_vca_tpe/lib/python3.9/site-packages/scipy/optimize/_lsq/common.py:132: RuntimeWarning: divide by zero encountered in scalar divide
+  alpha_upper = norm(suf) / Delta
+/data/opt/conda_envs/awa_vca_tpe/lib/python3.9/site-packages/scipy/optimize/_lsq/trf.py:363: RuntimeWarning: invalid value encountered in scalar divide
+  alpha *= Delta / Delta_new

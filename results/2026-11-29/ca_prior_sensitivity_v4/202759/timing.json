@@ -1,0 +1,36 @@
+{
+ "fold": "1-1",
+ "limit_seconds": 300.0,
+ "elapsed_seconds": 40.41804625396617,
+ "limit_reached": false,
+ "projection": {
+  "constants": {
+   "t_setup": 3.295863911975175,
+   "per_candidate": {
+    "linear": {
+     "t_diag": 0.6291732680207739,
+     "t_equiv": 1.1177058219909668
+    },
+    "gated": {
+     "t_diag": 2.36180344899185,
+     "t_equiv": 1.410322805866599
+    },
+    "exp": {
+     "t_diag": 1.0300312389930089,
+     "t_equiv": 2.2752494430169463
+    }
+   },
+   "t_power": 7.068309906171635,
+   "t_false_positive": 4.848464069887996,
+   "n_fit": 320,
+   "processes": 4
+  },
+  "formula": "T_fold = T_setup + Σ_候補 [N_fit · t_diag(候補) · (1 + fix) + t_equiv(候補)] + n_power · (4 · t_power + a · t_power_delay) + n_fp · (t_fp + a · t_fp_delay)；壁時計 = 20 · T_fold / processes。N_fit = 点 × 実現（32 × 10）、fix = 固定の測り直しの割合（0〜1、最悪 1）、検出力の行は主・雑音 × 0.5・× 1.5・別の真の点の 4 行に、振幅・遅れの行（付録 B1）を足す。a = 振幅・遅れの行（検出力と偽陽性）の有無 0/1。",
+  "wall_hours_now": 4.640204984882924,
+  "examples": {
+   "n_power=10, n_fp=20, amp_delay=0": 4.112841543709833,
+   "n_power=20, n_fp=40, amp_delay=0": 4.640204984882924
+  },
+  "wall_hours_no_fixing": 2.8530903377693093
+ }
+}

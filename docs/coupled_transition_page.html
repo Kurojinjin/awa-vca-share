@@ -1,0 +1,466 @@
+<title>結合モデルへの移行</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work（研究室の進捗報告）
+   IDEA 主モデルの構造図と同じ色の約束（紫＝上流、赤＝膜電位、橙＝ゲートと流入、緑＝Ca、青の破線＝ブレーキ）
+   PICTURE 新しいモデルの循環の構造図。前のモデルの一方向の図と並べ、例示の計算でブレーキの働きを見せる
+   COLOUR 白地、墨、赤・橙・緑・青の 4 色を役割だけに使う
+   TYPE Noto Sans JP 800 + Noto Sans JP
+   LAYOUT 結論の一文 → 前のモデル → 新しいモデル（大きな図と 4 段の説明） → 例示の計算 → 比較表 → 現状 → 一言まとめ */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121416);--ink:light-dark(#16191c,#e8eaec);--sub:light-dark(#5b636b,#a3abb3);--line:light-dark(#d9dde1,#343a40);--panel:light-dark(#f5f6f7,#1b1f22);--up:light-dark(#6a3fb0,#b294f0);--v:light-dark(#c8282d,#ff6b6f);--g:light-dark(#c4690f,#f2a24e);--ca:light-dark(#178a46,#4fd08a);--br:light-dark(#2f6fb5,#6fa8ec);--stim:light-dark(#eef0f2,#22272b)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans JP",system-ui,sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(24px,3.5vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.alt{background:var(--panel)}
+.in{max-width:1120px;margin:0 auto}
+h1{font-size:clamp(30px,4.4vw,46px);line-height:1.12;letter-spacing:-.02em;margin:0 0 14px;font-weight:800}
+h2{font-size:clamp(21px,2.4vw,26px);line-height:1.35;margin:0 0 12px;font-weight:800}
+p{margin:0 0 10px;max-width:70ch}
+.lead{font-size:18px;max-width:66ch}
+.note{color:var(--sub);font-size:14px}
+.scroll{overflow-x:auto}
+.dia{border:1px solid var(--line);border-radius:6px;background:var(--bg);padding:10px}
+.dia svg{display:block;width:100%;height:auto}
+.dia.wide svg{min-width:640px}
+.dia text{font-family:"Noto Sans JP",system-ui,sans-serif;fill:var(--ink)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,26em),1fr));gap:22px 40px;align-items:start}
+ol.flow{list-style:none;padding:0;margin:0;counter-reset:f}
+ol.flow li{counter-increment:f;position:relative;padding:0 0 14px 44px}
+ol.flow li::before{content:counter(f);position:absolute;left:0;top:2px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:15px;color:#fff;background:var(--c,var(--ink))}
+ol.flow b{display:block}
+.mult{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17em),1fr));gap:16px}
+.mult figure{margin:0;border:1px solid var(--line);border-radius:6px;background:var(--bg);padding:10px 10px 6px}
+.mult figcaption{font-weight:700;font-size:15px}
+.fig{position:relative;height:190px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig text{font-family:"Noto Sans JP",system-ui,sans-serif;font-size:12px;fill:var(--sub)}
+.key{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:14px;margin:10px 0 0}
+.key span::before{content:"";display:inline-block;width:22px;height:0;border-top:3px solid var(--k);margin-right:6px;vertical-align:middle}
+.key span.d::before{border-top-style:dashed;border-top-color:var(--sub)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:14px;color:var(--sub);font-weight:700}
+td:first-child{font-weight:700;white-space:nowrap}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16em),1fr));gap:12px}
+.step{border:1px solid var(--line);border-radius:6px;padding:12px 14px;background:var(--bg)}
+.step.done{border-top:4px solid var(--ca)}
+.step.next{border-top:4px solid var(--g)}
+.step.later{border-top:4px dashed var(--sub)}
+.step b{display:block;font-size:16px}
+.step .st{font-size:13px;color:var(--sub)}
+.split{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px 36px;align-items:center;margin-bottom:18px}
+.folds{display:grid;gap:5px}
+.frow{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.frow span{height:16px;border-radius:3px;background:color-mix(in srgb,var(--sub) 22%,transparent)}
+.frow span.ev{background:var(--ink)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,24em),1fr));gap:18px}
+.card{border:1px solid var(--line);border-top:4px solid var(--c);border-radius:6px;padding:14px 18px;background:var(--bg)}
+.card h3{margin:0 0 6px;font-size:19px}
+.card dl{margin:0}
+.card dt{font-weight:700;font-size:14px;color:var(--c);margin-top:10px}
+.card dd{margin:2px 0 0;font-size:15px;line-height:1.65}
+@media(max-width:700px){.split{grid-template-columns:1fr}}
+blockquote{margin:0;padding:18px 22px;border-left:4px solid var(--v);background:var(--bg);font-size:18px;max-width:none}
+@media(max-width:600px){table{font-size:14px}th,td{padding:8px 6px}td:first-child{white-space:normal}}
+</style>
+
+<header class="band"><div class="in">
+<h1>一方向の変換から、循環する結合モデルへ</h1>
+<p class="lead">新しいモデルは、「膜電位が上がるとゲートが開いて Ca が流れ込み、溜まった Ca がブレーキになって膜電位を終わらせる」という循環する構造です。完成した膜電位から Ca を後で作るのではなく、膜電位と Ca が同じゲートを通して同時に動き、互いに影響し合います。</p>
+<p class="note">AWA 嗅覚ニューロンの膜電位（paQuasAr3）と Ca（GCaMP6f）の同時計測、Fig1D の N2・64 記録・5 濃度を対象としたモデル。2026-12-01 時点（実装の定義つきの図は 2026-12-02 の確定案）。</p>
+</div></header>
+
+<section class="band alt"><div class="in">
+<h2>前のモデル：完成した膜電位から、Ca を一方向に作っていた</h2>
+<div class="dia wide scroll">
+<svg viewBox="0 0 900 190" role="img" aria-label="前のモデルの一方向の流れ">
+<defs>
+<marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--sub)"/></marker>
+</defs>
+<rect x="10" y="70" width="96" height="50" rx="6" fill="var(--bg)" stroke="var(--sub)" stroke-width="1.5"/>
+<text x="58" y="100" text-anchor="middle" font-size="14">匂いの刺激</text>
+<line x1="106" y1="95" x2="150" y2="95" stroke="var(--sub)" stroke-width="2" marker-end="url(#ak)"/>
+<circle cx="200" cy="95" r="46" fill="var(--bg)" stroke="var(--up)" stroke-width="2.5"/>
+<text x="200" y="100" text-anchor="middle" font-size="14" font-weight="700">リザバー</text>
+<line x1="246" y1="95" x2="290" y2="95" stroke="var(--up)" stroke-width="2.5" marker-end="url(#ak)"/>
+<rect x="294" y="30" width="250" height="130" rx="8" fill="var(--bg)" stroke="var(--v)" stroke-width="2.5"/>
+<text x="419" y="56" text-anchor="middle" font-size="15" font-weight="700">膜電位</text>
+<rect x="312" y="74" width="100" height="36" rx="5" fill="none" stroke="var(--g)" stroke-width="1.5"/>
+<text x="362" y="97" text-anchor="middle" font-size="13">増幅</text>
+<rect x="426" y="74" width="100" height="36" rx="5" fill="none" stroke="var(--v)" stroke-width="1.5"/>
+<text x="476" y="97" text-anchor="middle" font-size="13">回復</text>
+<text x="419" y="140" text-anchor="middle" font-size="12" style="fill:var(--sub)">途中の働きは、ここで閉じている</text>
+<line x1="544" y1="95" x2="604" y2="95" stroke="var(--v)" stroke-width="2.5" marker-end="url(#ak)"/>
+<text x="574" y="84" text-anchor="middle" font-size="12" style="fill:var(--sub)">完成形</text>
+<rect x="608" y="70" width="140" height="50" rx="6" fill="var(--bg)" stroke="var(--sub)" stroke-width="1.5"/>
+<text x="678" y="100" text-anchor="middle" font-size="14">変換（フィルタ）</text>
+<line x1="748" y1="95" x2="790" y2="95" stroke="var(--ca)" stroke-width="2.5" marker-end="url(#ak)"/>
+<circle cx="836" cy="95" r="42" fill="var(--bg)" stroke="var(--ca)" stroke-width="2.5"/>
+<text x="836" y="100" text-anchor="middle" font-size="15" font-weight="700">Ca</text>
+</svg>
+</div>
+<div class="two" style="margin-top:18px">
+<ol class="flow">
+<li style="--c:var(--up)"><b>リザバーが刺激を時間的な特徴に変える</b>匂いの刺激を、リザバーが時間的な特徴に変換し、膜電位を押し上げます。</li>
+<li style="--c:var(--v)"><b>膜電位の中に、増幅と回復がある</b>立ち上がりを鋭くする「増幅」と、応答を終わらせる「回復」の仕組みがついています。</li>
+<li style="--c:var(--ca)"><b>完成した膜電位から、Ca を作る</b>完成した膜電位の波形をそのまま下流に渡し、フィルタ処理のように変換して Ca を作ります。</li>
+</ol>
+<div>
+<p>この構造では、膜電位を作る途中の働き（増幅や回復）が、Ca の生成に一切使われません。Ca は、完成した膜電位を後からなぞるだけの存在になります。</p>
+</div>
+</div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>前のモデルの実装と検証の範囲：膜電位と Ca を別々に作り、20 通りの分け方で確かめた</h2>
+<div class="split">
+<div>
+<p><b>共通の確かめ方。</b>N2 の 64 記録を、学習 48・評価 16 に分けます。分け方は 4 通り × 5 組で、計 20 通りです。設定は学習側の中だけで選び、評価の 16 記録は誤差の計算にだけ使います。誤差は、刺激開始から 30 s までの、濃度ごとの平均波形とのずれです。</p>
+<p class="note">比べる基準：学習側の濃度ごとの平均をそのまま予測にしたもの（学習平均）と、予測 0。</p>
+</div>
+<div class="folds" aria-label="記録の分け方の模式図">
+<div class="frow"><span class="ev"></span><span></span><span></span><span></span></div>
+<div class="frow"><span></span><span class="ev"></span><span></span><span></span></div>
+<div class="frow"><span></span><span></span><span class="ev"></span><span></span></div>
+<div class="frow"><span></span><span></span><span></span><span class="ev"></span></div>
+<p class="note" style="margin:6px 0 0">1 組の中の 4 通り（濃い色が評価の 16 記録）。組ごとに記録の割り振りを変えて 5 組。</p>
+</div>
+</div>
+<div class="cards">
+<article class="card" style="--c:var(--v)">
+<h3>膜電位の生成</h3>
+<dl>
+<dt>作り方</dt><dd>匂いの濃度のステップを固定リザバー（256 ノード）に入れ、その状態の線形の読み出しを駆動にしました。比べた構造は 5 つです。読み出しをそのまま膜電位にする形、二段のリザバー、膜電位の時定数による積分、それに電位で開く増幅を足した形、さらに回復を足した形。リザバーを使わない遅延入力も対照に置きました。</dd>
+<dt>学習</dt><dd>膜電位だけで学習しました。積分までの形はリッジ回帰で、増幅・回復のある形は非線形最小二乗で解きました。</dd>
+<dt>結果</dt><dd>リザバーを使った 5 つの構造は、ほぼすべての分け方で学習平均より誤差が小さくなりました（18〜20/20）。ただし、増幅や回復を足しても、誤差が一貫して下がることはありませんでした。</dd>
+<dt>確かめていないこと</dt><dd>増幅の時定数は範囲の下限に張り付き、時間を持たない増幅として使われました。10⁻⁶ の刺激直後の鋭い山には、どの構造も届きませんでした。誤差の大半は最も薄い濃度 10⁻⁹ から来ています。反復刺激など、別の条件への汎化は確かめていません。</dd>
+</dl>
+</article>
+<article class="card" style="--c:var(--ca)">
+<h3>Ca の生成</h3>
+<dl>
+<dt>作り方</dt><dd>完成した膜電位の予測を固定し、流入（線形・整流・ゲートつき・指数の 4 通り）→ 蓄積と除去（時定数 1 つ）→ 指示薬の観測フィルタ（0.4 s で固定）の順に変換しました。対照として、リザバーから Ca を直接読む形を置きました。</dd>
+<dt>学習</dt><dd>膜電位の係数は変えず、Ca だけで学習しました。Ca から膜電位に戻る経路はありません。</dd>
+<dt>結果</dt><dd>ゲートつきは、直接読む対照より誤差が大きくなりました（直接の方が小さい分け方が 18/20）。学習平均より誤差が小さかったのは、ゲートつきで 4/20、直接読む形で 10/20 でした。</dd>
+<dt>確かめていないこと</dt><dd>膜電位を作る途中の量（増幅のゲート）は Ca に渡していません。膜電位と Ca を一緒に学習していません。観測フィルタの時定数の出所は未確認で、Ca は褪色の補正をしていません。</dd>
+</dl>
+</article>
+</div>
+<p class="note" style="margin-top:14px">まとめ：膜電位では構造を足した効果が見えず、Ca では完成した膜電位からの一方向の変換が、直接読む対照に及びませんでした。どちらも「途中の働きを共有しない」作りのもとでの結果です。</p>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>新しいモデル：同じゲートを通して、膜電位と Ca が互いに影響し合う</h2>
+<div class="dia wide scroll">
+<svg viewBox="0 -34 900 444" role="img" aria-label="新しいモデルの循環する構造">
+<defs>
+<marker id="mu" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--up)"/></marker>
+<marker id="mv" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--v)"/></marker>
+<marker id="mg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--g)"/></marker>
+<marker id="mc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--ca)"/></marker>
+<marker id="mb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--br)"/></marker>
+</defs>
+<!-- ブレーキ（青の破線） -->
+<path d="M720 50 C700 0 420 0 402 52" fill="none" stroke="var(--br)" stroke-width="2.5" stroke-dasharray="7 6" marker-end="url(#mb)"/>
+<text x="560" y="-10" text-anchor="middle" font-size="14" font-weight="700" style="fill:var(--br)">④ ブレーキ：ゲートを閉じる</text>
+<path d="M740 136 V330 H384 V276" fill="none" stroke="var(--br)" stroke-width="2.5" stroke-dasharray="7 6" marker-end="url(#mb)"/>
+<text x="562" y="352" text-anchor="middle" font-size="14" font-weight="700" style="fill:var(--br)">④ ブレーキ：膜電位を引き下げる</text>
+<!-- 刺激とリザバー -->
+<rect x="10" y="205" width="92" height="50" rx="6" fill="var(--bg)" stroke="var(--sub)" stroke-width="1.5"/>
+<text x="56" y="235" text-anchor="middle" font-size="14">匂いの刺激</text>
+<line x1="102" y1="230" x2="138" y2="230" stroke="var(--sub)" stroke-width="2" marker-end="url(#mu)"/>
+<circle cx="190" cy="230" r="48" fill="var(--bg)" stroke="var(--up)" stroke-width="2.5"/>
+<text x="190" y="235" text-anchor="middle" font-size="14" font-weight="700">リザバー</text>
+<line x1="238" y1="230" x2="332" y2="230" stroke="var(--up)" stroke-width="3" marker-end="url(#mu)"/>
+<text x="285" y="218" text-anchor="middle" font-size="13" font-weight="700">① 押し上げ</text>
+<!-- 膜電位 → ゲート -->
+<line x1="384" y1="186" x2="384" y2="134" stroke="var(--g)" stroke-width="2.5" marker-end="url(#mg)"/>
+<text x="374" y="160" text-anchor="end" font-size="13" font-weight="700">② 少し遅れて開く</text>
+<!-- ゲート → 流入 -->
+<line x1="426" y1="92" x2="508" y2="92" stroke="var(--g)" stroke-width="3" marker-end="url(#mg)"/>
+<!-- 流入 → 膜電位 -->
+<path d="M560 120 C560 210 500 232 430 232" fill="none" stroke="var(--v)" stroke-width="3" marker-end="url(#mv)"/>
+<text x="560" y="250" text-anchor="middle" font-size="13" font-weight="700">③ 膜電位をさらに押し上げる</text>
+<!-- 流入 → 蓄積 -->
+<line x1="612" y1="92" x2="690" y2="92" stroke="var(--ca)" stroke-width="3" marker-end="url(#mc)"/>
+<text x="651" y="80" text-anchor="middle" font-size="13" font-weight="700">③ 溜まる</text>
+<!-- 蓄積 → 観測 Ca、膜電位 → 観測 V -->
+<line x1="784" y1="92" x2="814" y2="92" stroke="var(--ca)" stroke-width="2" marker-end="url(#mc)"/>
+<rect x="818" y="70" width="74" height="44" rx="6" fill="var(--bg)" stroke="var(--ca)" stroke-width="1.5"/>
+<text x="855" y="97" text-anchor="middle" font-size="13">観測 Ca</text>
+<line x1="352" y1="262" x2="276" y2="350" stroke="var(--v)" stroke-width="2" marker-end="url(#mv)"/>
+<rect x="196" y="352" width="84" height="44" rx="6" fill="var(--bg)" stroke="var(--v)" stroke-width="1.5"/>
+<text x="238" y="379" text-anchor="middle" font-size="13">観測 膜電位</text>
+<!-- 節 -->
+<circle cx="384" cy="92" r="42" fill="var(--bg)" stroke="var(--g)" stroke-width="3"/>
+<text x="384" y="97" text-anchor="middle" font-size="15" font-weight="800">ゲート</text>
+<rect x="510" y="64" width="100" height="56" rx="8" fill="var(--bg)" stroke="var(--g)" stroke-width="3"/>
+<text x="560" y="97" text-anchor="middle" font-size="15" font-weight="800">Ca 流入</text>
+<circle cx="738" cy="92" r="44" fill="var(--bg)" stroke="var(--ca)" stroke-width="3"/>
+<text x="738" y="88" text-anchor="middle" font-size="14" font-weight="800">溜まった</text>
+<text x="738" y="106" text-anchor="middle" font-size="14" font-weight="800">Ca</text>
+<circle cx="384" cy="230" r="44" fill="var(--bg)" stroke="var(--v)" stroke-width="3"/>
+<text x="384" y="236" text-anchor="middle" font-size="15" font-weight="800">膜電位</text>
+</svg>
+</div>
+<div class="two" style="margin-top:18px">
+<ol class="flow">
+<li style="--c:var(--up)"><b>押し上げ</b>リザバーからの入力が、膜電位を押し上げます。</li>
+<li style="--c:var(--g)"><b>ゲートが開く</b>膜電位が上がると、少し遅れて「増幅のゲート」が開きます。</li>
+<li style="--c:var(--v)"><b>流入と増幅</b>ゲートが開くと Ca が流れ込みます。この流入自体が、膜電位をさらに押し上げる働きも兼ねます。</li>
+<li style="--c:var(--br)"><b>蓄積とブレーキ</b>流れ込んだ Ca が細胞内にゆっくり溜まります。溜まった Ca がブレーキ（負の戻り）として働き、ゲートを閉じ、膜電位を引き下げます。</li>
+</ol>
+<div>
+<p>「膜電位と Ca を別々に作ってつなぐ」のではなく、同じゲートを通して同時に動き、互いに影響し合う構造です。</p>
+<p>正の戻り（②→③→膜電位）が立ち上がりを鋭くし、遅い負の戻り（④）が応答を終わらせます。2 つの戻りの速さの違いが、波形の形を決めます。</p>
+<p class="note">各要素と生物学（電位依存性のチャネル、Ca 依存の不活性化や K⁺ チャネルによる再分極など）との対応は作業仮説で、同定は主張しません。</p>
+</div>
+</div>
+<h3 style="font-size:18px;margin:28px 0 8px">実装の定義つきの図：矢印ごとの処理（2026-12-02 の確定案）</h3>
+<p>上の図の矢印に、実装での処理を書き込みました。リザバーと主成分以外は、すべて 1 本の時系列（スカラー）です。各フレーム（0.05 s）で、ゲート → 流入 → 膜電位 → 溜まった Ca → 観測 の順に計算します。</p>
+<div class="dia wide scroll">
+<svg viewBox="0 -24 1100 600" role="img" aria-label="実装の定義つきの構造">
+<defs>
+<marker id="du" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--up)"/></marker>
+<marker id="dv" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--v)"/></marker>
+<marker id="dg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--g)"/></marker>
+<marker id="dc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--ca)"/></marker>
+<marker id="db" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--br)"/></marker>
+<marker id="ds" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--sub)"/></marker>
+</defs>
+<!-- ④ ブレーキ（第 2 段） -->
+<path d="M875 76 C850 10 540 10 520 76" fill="none" stroke="var(--br)" stroke-width="2.5" stroke-dasharray="7 6" marker-end="url(#db)"/>
+<text x="700" y="-4" text-anchor="middle" font-size="13" font-weight="700" style="fill:var(--br)">④ ゲートの目標に h(z_{k−1}) = 1/(1 + c_zm·max(z_{k−1}, 0)) を掛ける</text>
+<path d="M890 166 V450 H506 V380" fill="none" stroke="var(--br)" stroke-width="2.5" stroke-dasharray="7 6" marker-end="url(#db)"/>
+<text x="698" y="474" text-anchor="middle" font-size="13" font-weight="700" style="fill:var(--br)">④ 膜電位の式に −g_z·z_{k−1} を足す</text>
+<!-- 刺激 → リザバー → 主成分 → 膜電位 -->
+<rect x="6" y="305" width="84" height="50" rx="6" fill="var(--bg)" stroke="var(--sub)" stroke-width="1.5"/>
+<text x="48" y="326" text-anchor="middle" font-size="13">匂いの刺激</text>
+<text x="48" y="345" text-anchor="middle" font-size="12" style="fill:var(--sub)">u_k</text>
+<line x1="90" y1="330" x2="128" y2="330" stroke="var(--sub)" stroke-width="1.8" marker-end="url(#du)"/>
+<line x1="222" y1="330" x2="282" y2="330" stroke="var(--up)" stroke-width="1.8" marker-end="url(#du)"/>
+<text x="252" y="318" text-anchor="middle" font-size="12">射影 P_r</text>
+<text x="252" y="350" text-anchor="middle" font-size="12" style="fill:var(--sub)">N → r</text>
+<rect x="284" y="305" width="80" height="50" rx="6" fill="var(--bg)" stroke="var(--up)" stroke-width="2"/>
+<text x="324" y="326" text-anchor="middle" font-size="13" font-weight="700">主成分 ξ_k</text>
+<text x="324" y="345" text-anchor="middle" font-size="12" style="fill:var(--sub)">r = 3</text>
+<line x1="364" y1="330" x2="458" y2="330" stroke="var(--up)" stroke-width="1.8" marker-end="url(#du)"/>
+<text x="411" y="318" text-anchor="middle" font-size="12" font-weight="700">① I_k = wᵀξ_k</text>
+<text x="411" y="350" text-anchor="middle" font-size="12" style="fill:var(--sub)">w を学習</text>
+<!-- ② 膜電位 → ゲート -->
+<line x1="506" y1="284" x2="506" y2="168" stroke="var(--g)" stroke-width="3" marker-end="url(#dg)"/>
+<text x="494" y="204" text-anchor="end" font-size="13" font-weight="700">② 遅れ τ_m で開く</text>
+<text x="494" y="222" text-anchor="end" font-size="12">目標 σ((v_{k−1} − θ)/s)</text>
+<text x="494" y="240" text-anchor="end" font-size="12" style="fill:var(--sub)">静止時の開き m_rest</text>
+<!-- ゲート → 流入、膜電位 → 流入（駆動力） -->
+<line x1="552" y1="120" x2="628" y2="120" stroke="var(--g)" stroke-width="1.8" marker-end="url(#dg)"/>
+<text x="590" y="108" text-anchor="middle" font-size="12">開き m_k</text>
+<line x1="536" y1="295" x2="646" y2="151" stroke="var(--sub)" stroke-width="1.8" marker-end="url(#ds)"/>
+<text x="598" y="176" text-anchor="end" font-size="12">駆動力</text>
+<text x="598" y="192" text-anchor="end" font-size="12">E − v_{k−1}</text>
+<text x="690" y="80" text-anchor="middle" font-size="13" font-weight="700">q_k = (E − v_{k−1})(m_k − m_rest)</text>
+<!-- ③ 流入 → 膜電位、流入 → 溜まった Ca -->
+<path d="M700 148 C710 270 640 330 554 330" fill="none" stroke="var(--v)" stroke-width="1.8" marker-end="url(#dv)"/>
+<text x="572" y="374" font-size="13" font-weight="700">③ 膜電位の式に +k_q·q_k</text>
+<line x1="750" y1="120" x2="842" y2="120" stroke="var(--ca)" stroke-width="3" marker-end="url(#dc)"/>
+<text x="796" y="108" text-anchor="middle" font-size="13" font-weight="700">③ 溜まる</text>
+<text x="796" y="142" text-anchor="middle" font-size="12">遅れ τ_z</text>
+<!-- 観測 -->
+<line x1="936" y1="120" x2="978" y2="120" stroke="var(--ca)" stroke-width="1.8" marker-end="url(#dc)"/>
+<rect x="980" y="96" width="110" height="48" rx="6" fill="var(--bg)" stroke="var(--ca)" stroke-width="1.5"/>
+<text x="1035" y="125" text-anchor="middle" font-size="13">観測 Ca ŷ_C</text>
+<text x="1035" y="166" text-anchor="middle" font-size="12">z̃ = K[z]（τ_K 0.4 s）</text>
+<text x="1035" y="184" text-anchor="middle" font-size="12">ŷ_C = b_C·z̃</text>
+<line x1="474" y1="363" x2="432" y2="426" stroke="var(--v)" stroke-width="1.8" marker-end="url(#dv)"/>
+<rect x="360" y="428" width="100" height="44" rx="6" fill="var(--bg)" stroke="var(--v)" stroke-width="1.5"/>
+<text x="410" y="455" text-anchor="middle" font-size="13">観測 膜電位</text>
+<text x="420" y="404" text-anchor="end" font-size="12">V̂_k = v_k（そのまま）</text>
+<!-- 節 -->
+<circle cx="176" cy="330" r="46" fill="var(--bg)" stroke="var(--up)" stroke-width="2.5"/>
+<text x="176" y="326" text-anchor="middle" font-size="14" font-weight="700">リザバー</text>
+<text x="176" y="346" text-anchor="middle" font-size="12" style="fill:var(--sub)">x_k（N = 128）</text>
+<circle cx="506" cy="120" r="46" fill="var(--bg)" stroke="var(--g)" stroke-width="3"/>
+<text x="506" y="116" text-anchor="middle" font-size="15" font-weight="800">ゲート</text>
+<text x="506" y="136" text-anchor="middle" font-size="12" style="fill:var(--sub)">m_k</text>
+<rect x="630" y="92" width="120" height="56" rx="8" fill="var(--bg)" stroke="var(--g)" stroke-width="3"/>
+<text x="690" y="116" text-anchor="middle" font-size="15" font-weight="800">Ca 流入</text>
+<text x="690" y="136" text-anchor="middle" font-size="12" style="fill:var(--sub)">q_k</text>
+<circle cx="890" cy="120" r="46" fill="var(--bg)" stroke="var(--ca)" stroke-width="3"/>
+<text x="890" y="116" text-anchor="middle" font-size="14" font-weight="800">溜まった Ca</text>
+<text x="890" y="136" text-anchor="middle" font-size="12" style="fill:var(--sub)">z_k</text>
+<circle cx="506" cy="330" r="46" fill="var(--bg)" stroke="var(--v)" stroke-width="3"/>
+<text x="506" y="326" text-anchor="middle" font-size="15" font-weight="800">膜電位</text>
+<text x="506" y="346" text-anchor="middle" font-size="12" style="fill:var(--sub)">v_k・τ_v</text>
+<!-- 凡例 -->
+<line x1="20" y1="530" x2="60" y2="530" stroke="var(--ink)" stroke-width="3"/>
+<text x="68" y="535" font-size="12">太い実線：遅れ（1 次の時定数）のある変化</text>
+<line x1="340" y1="530" x2="380" y2="530" stroke="var(--ink)" stroke-width="1.8"/>
+<text x="388" y="535" font-size="12">細い実線：その場の演算（射影・読み出し・掛け算・足し算）</text>
+<line x1="740" y1="530" x2="780" y2="530" stroke="var(--br)" stroke-width="2.5" stroke-dasharray="7 6"/>
+<text x="788" y="535" font-size="12">破線：第 2 段で学習（第 1 段は 0 に固定）</text>
+<text x="20" y="566" font-size="12" style="fill:var(--sub)">k−1 は前のフレームの値、k は同じフレームで先に計算した値。⑤（リザバーから Ca への直接の経路）は主のモデルに入れず、比べる相手に回す。</text>
+</svg>
+</div>
+<div class="scroll" style="margin-top:14px">
+<table>
+<thead><tr><th>矢印</th><th>処理</th><th>次元</th><th>係数</th><th>段</th></tr></thead>
+<tbody>
+<tr><td>刺激 → リザバー</td><td>x_k = (1 − α)x_{k−1} + α tanh(W_in u_k + W x_{k−1})</td><td>1 → N</td><td>W_in・W・α は固定（α・入力の尺度は最後の探索で決める）</td><td>共通</td></tr>
+<tr><td>射影</td><td>ξ_k = P_rᵀ x_k。P_r は刺激だけから決めた上位 r 本の主成分</td><td>N → r</td><td>固定（観測を使わない）</td><td>共通</td></tr>
+<tr><td>① 押し上げ</td><td>I_k = wᵀξ_k を膜電位の式に足す</td><td>r → 1</td><td>w を学習</td><td>共通</td></tr>
+<tr><td>② ゲートが開く</td><td>m_k = a_m m_{k−1} + (1 − a_m)·σ((v_{k−1} − θ)/s)·h</td><td>1 → 1</td><td>τ_m、θ、s（θ か m_rest の範囲は未決）</td><td>共通</td></tr>
+<tr><td>ゲート・駆動力 → 流入</td><td>q_k = (E − v_{k−1})(m_k − m_rest)。静止時は 0</td><td>2 → 1</td><td>E（学習か固定かは未決）</td><td>共通</td></tr>
+<tr><td>③ 膜電位を押し上げる</td><td>v_k = a_v v_{k−1} + (1 − a_v)(I_k + k_q q_k − g_z z_{k−1})</td><td>1 → 1</td><td>τ_v、k_q</td><td>共通</td></tr>
+<tr><td>③ 溜まる</td><td>z_k = a_z z_{k−1} + (1 − a_z) τ_z q_k</td><td>1 → 1</td><td>τ_z</td><td>共通</td></tr>
+<tr><td>観測 Ca</td><td>z̃_k = a_K z̃_{k−1} + (1 − a_K) z_k、ŷ_C = b_C z̃_k</td><td>1 → 1</td><td>b_C を学習、τ_K = 0.4 s に固定</td><td>共通</td></tr>
+<tr><td>観測 膜電位</td><td>V̂_k = v_k</td><td>1 → 1</td><td>なし</td><td>共通</td></tr>
+<tr><td>④ ゲートを閉じる</td><td>h = 1/(1 + c_zm·max(z_{k−1}, 0)) をゲートの目標に掛ける</td><td>1 → 1</td><td>c_zm</td><td>第 2 段</td></tr>
+<tr><td>④ 膜電位を下げる</td><td>膜電位の式に −g_z z_{k−1}</td><td>1 → 1</td><td>g_z</td><td>第 2 段</td></tr>
+</tbody>
+</table>
+</div>
+<p class="note" style="margin-top:10px">学習は、同じ軌道から作った膜電位と Ca の誤差を合わせた 1 つの損失で行います。未決：主成分の本数 r（既定 3、最終は 3・5・10・20 を比較）、θ か m_rest の範囲、E を学習するか、比べる相手（電位による不活性化）の式。</p>
+
+<h3 style="font-size:18px;margin:28px 0 8px">別の版：リザバーから Ca への経路（⑤）を足した図</h3>
+<div class="dia wide scroll">
+<svg viewBox="0 -34 900 484" role="img" aria-label="リザバーから Ca への経路を足した版">
+<defs>
+<marker id="mu2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--up)"/></marker>
+<marker id="mv2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--v)"/></marker>
+<marker id="mg2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--g)"/></marker>
+<marker id="mc2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--ca)"/></marker>
+<marker id="mb2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--br)"/></marker>
+<marker id="mp2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--up)"/></marker>
+</defs>
+<!-- リザバー → 溜まった Ca（候補、紫の点線） -->
+<path d="M160 268 V412 H800 V160 L772 126" fill="none" stroke="var(--up)" stroke-width="2.5" stroke-dasharray="2 6" stroke-linecap="round" marker-end="url(#mp2)"/>
+<text x="480" y="436" text-anchor="middle" font-size="14" font-weight="700" style="fill:var(--up)">⑤ 候補：リザバーから Ca へ直接の経路</text>
+<!-- ブレーキ（青の破線） -->
+<path d="M720 50 C700 0 420 0 402 52" fill="none" stroke="var(--br)" stroke-width="2.5" stroke-dasharray="7 6" marker-end="url(#mb2)"/>
+<text x="560" y="-10" text-anchor="middle" font-size="14" font-weight="700" style="fill:var(--br)">④ ブレーキ：ゲートを閉じる</text>
+<path d="M740 136 V330 H384 V276" fill="none" stroke="var(--br)" stroke-width="2.5" stroke-dasharray="7 6" marker-end="url(#mb2)"/>
+<text x="562" y="352" text-anchor="middle" font-size="14" font-weight="700" style="fill:var(--br)">④ ブレーキ：膜電位を引き下げる</text>
+<!-- 刺激とリザバー -->
+<rect x="10" y="205" width="92" height="50" rx="6" fill="var(--bg)" stroke="var(--sub)" stroke-width="1.5"/>
+<text x="56" y="235" text-anchor="middle" font-size="14">匂いの刺激</text>
+<line x1="102" y1="230" x2="138" y2="230" stroke="var(--sub)" stroke-width="2" marker-end="url(#mu2)"/>
+<circle cx="190" cy="230" r="48" fill="var(--bg)" stroke="var(--up)" stroke-width="2.5"/>
+<text x="190" y="235" text-anchor="middle" font-size="14" font-weight="700">リザバー</text>
+<line x1="238" y1="230" x2="332" y2="230" stroke="var(--up)" stroke-width="3" marker-end="url(#mu2)"/>
+<text x="285" y="218" text-anchor="middle" font-size="13" font-weight="700">① 押し上げ</text>
+<!-- 膜電位 → ゲート -->
+<line x1="384" y1="186" x2="384" y2="134" stroke="var(--g)" stroke-width="2.5" marker-end="url(#mg2)"/>
+<text x="374" y="160" text-anchor="end" font-size="13" font-weight="700">② 少し遅れて開く</text>
+<!-- ゲート → 流入 -->
+<line x1="426" y1="92" x2="508" y2="92" stroke="var(--g)" stroke-width="3" marker-end="url(#mg2)"/>
+<!-- 流入 → 膜電位 -->
+<path d="M560 120 C560 210 500 232 430 232" fill="none" stroke="var(--v)" stroke-width="3" marker-end="url(#mv2)"/>
+<text x="560" y="250" text-anchor="middle" font-size="13" font-weight="700">③ 膜電位をさらに押し上げる</text>
+<!-- 流入 → 蓄積 -->
+<line x1="612" y1="92" x2="690" y2="92" stroke="var(--ca)" stroke-width="3" marker-end="url(#mc2)"/>
+<text x="651" y="80" text-anchor="middle" font-size="13" font-weight="700">③ 溜まる</text>
+<!-- 蓄積 → 観測 Ca、膜電位 → 観測 V -->
+<line x1="784" y1="92" x2="814" y2="92" stroke="var(--ca)" stroke-width="2" marker-end="url(#mc2)"/>
+<rect x="818" y="70" width="74" height="44" rx="6" fill="var(--bg)" stroke="var(--ca)" stroke-width="1.5"/>
+<text x="855" y="97" text-anchor="middle" font-size="13">観測 Ca</text>
+<line x1="352" y1="262" x2="276" y2="350" stroke="var(--v)" stroke-width="2" marker-end="url(#mv2)"/>
+<rect x="196" y="352" width="84" height="44" rx="6" fill="var(--bg)" stroke="var(--v)" stroke-width="1.5"/>
+<text x="238" y="379" text-anchor="middle" font-size="13">観測 膜電位</text>
+<!-- 節 -->
+<circle cx="384" cy="92" r="42" fill="var(--bg)" stroke="var(--g)" stroke-width="3"/>
+<text x="384" y="97" text-anchor="middle" font-size="15" font-weight="800">ゲート</text>
+<rect x="510" y="64" width="100" height="56" rx="8" fill="var(--bg)" stroke="var(--g)" stroke-width="3"/>
+<text x="560" y="97" text-anchor="middle" font-size="15" font-weight="800">Ca 流入</text>
+<circle cx="738" cy="92" r="44" fill="var(--bg)" stroke="var(--ca)" stroke-width="3"/>
+<text x="738" y="88" text-anchor="middle" font-size="14" font-weight="800">溜まった</text>
+<text x="738" y="106" text-anchor="middle" font-size="14" font-weight="800">Ca</text>
+<circle cx="384" cy="230" r="44" fill="var(--bg)" stroke="var(--v)" stroke-width="3"/>
+<text x="384" y="236" text-anchor="middle" font-size="15" font-weight="800">膜電位</text>
+</svg>
+</div>
+<p style="margin-top:12px">紫の点線（⑤）は、膜電位とゲートを通らずに、リザバー（刺激の時間的な特徴）から Ca に入る経路です。中身として、2 つの読み方があります。</p>
+<ul style="margin:0 0 10px;padding-left:1.3em;max-width:72ch"><li><b>感覚の伝達チャネルからの Ca 流入</b>：匂いの信号で開くチャネル（OSM-9 に当たる）から、電位と独立に Ca が入る経路（作業仮説）。</li><li><b>直接の読み出しの対照</b>：前のモデルで比べた「リザバーから Ca を直接読む」経路。これを足すと、ゲートを通る経路がどこまで必要かを比べられる。</li></ul>
+<p class="note">⑤ は機構の追加に当たる候補で、採るかどうかは未決です。</p>
+</div></section>
+
+<section class="band alt"><div class="in">
+<h2>ブレーキがあると、山のあとに膜電位が下がり、Ca の蓄積が頭打ちになる</h2>
+<p>同じ入力（10〜20 s のステップ）を、ブレーキなしとありで計算した例です。ブレーキありでは、膜電位が山のあとに持続の水準まで下がり、刺激が終わると一時的に基線より下に振れます。</p>
+<div class="mult" id="mult"></div>
+<div class="key"><span style="--k:var(--ink)">ブレーキあり（実線）</span><span class="d">ブレーキなし（破線）</span></div>
+<p class="note" style="margin-top:8px">例示の値による模擬計算で、データへの当てはめではありません。入力はリザバーの代わりの滑らかなステップ。値は形を見せるためのもので、単位は任意です。</p>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>前のモデルとの違い</h2>
+<div class="scroll"><table>
+<thead><tr><th>見る点</th><th>前のモデル</th><th>新しいモデル</th></tr></thead>
+<tbody>
+<tr><td>Ca の作り方</td><td>完成した膜電位から、一方向に変換する</td><td>膜電位を増幅するゲートから、直接流れ込む</td></tr>
+<tr><td>途中の表現の扱い</td><td>膜電位の内部だけで完結し、Ca には渡らない</td><td>膜電位と Ca の両方で共有する</td></tr>
+<tr><td>応答の終わり方</td><td>入力の終了と、膜電位側の「回復」で終わらせる</td><td>溜まった Ca がブレーキになって終わらせる</td></tr>
+<tr><td>学習</td><td>膜電位で学習して固定し、そのあと Ca を合わせる</td><td>膜電位と Ca に一緒に合わせる</td></tr>
+<tr><td>検証の段階</td><td>一方向の変換のみ</td><td>まず「ブレーキなし」を確かめ、次に「ブレーキあり」を入れる</td></tr>
+</tbody></table></div>
+</div></section>
+
+<section class="band alt"><div class="in">
+<h2>検証の進み具合：ブレーキなしの簡略確認まで済んだ</h2>
+<div class="steps">
+<div class="step done"><span class="st">済み</span><b>ブレーキなしの簡略確認</b>入力を、膜電位だけで決めた予測に固定し、4 通りの分割で当てはめました。Ca の誤差は 4 通りすべてで前のモデルのゲートつきより大きく、膜電位の誤差はほぼ同じでした。</div>
+<div class="step next"><span class="st">次に決める</span><b>入力の作り直し</b>固定した入力はすでに完成した膜電位なので、「流入が膜電位を押し上げる」経路が働く余地がほとんどありません。リザバーからの入力を、モデルと一緒に学び直す形を検討します。</div>
+<div class="step later"><span class="st">その後</span><b>ブレーキありの検証</b>ゲートの閉じ方・膜電位の引き下げを入れ、計画を固めてから、複数の初期値と交差検証で当てはめます。</div>
+</div>
+<p class="note" style="margin-top:14px">簡略確認は探索的なもので、評価に使った Ca は前のモデルの採点ですでに読んでいます。独立な検証や、ブレーキの存在の証明にはなりません。</p>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>進捗報告での一言まとめ</h2>
+<blockquote>これまでのように完成した膜電位から Ca を一方向に変換する形では、途中の仕組みを共有できないため、この枠での検討を終えます。次のモデルでは、膜電位を増幅するゲートから Ca が直接流れ込み、溜まった Ca がブレーキとして膜電位を終わらせる構造へ移行します。</blockquote>
+</div></section>
+
+<script>
+{
+const dt=0.05,T=600,sg=x=>1/(1+Math.exp(-x));
+function sim(brake){
+  const p={tv:0.1,tm:0.3,s:0.3,mr:0.05,E:10,kq:1.0,tz:3,gz:brake?1.5:0,cz:brake?3:0};
+  const a=t=>Math.exp(-dt/t),av=a(p.tv),am=a(p.tm),az=a(p.tz),aK=a(0.4);
+  const th=-p.s*Math.log(p.mr/(1-p.mr)),k=p.kq/p.E,g=p.gz/(p.E*p.tz),c=p.cz/(p.E*p.tz);
+  let v=0,m=p.mr,z=0,y=0;const o={v:[],m:[],y:[]};
+  for(let i=0;i<T;i++){
+    const t=i*dt,I=(t>=10&&t<20)?1-Math.exp(-(t-10)/0.3):0;
+    const h=1/(1+c*Math.max(z,0));
+    m=am*m+(1-am)*sg((v-th)/p.s)*h;
+    const q=m*(p.E-v)-p.mr*p.E;
+    z=az*z+p.tz*(1-az)*q;
+    v=av*v+(1-av)*(I+k*q-g*z);
+    y=aK*y+(1-aK)*z;
+    o.v.push(v);o.m.push(m);o.y.push(y);
+  }
+  return o;
+}
+const on=sim(true),off=sim(false);
+const panels=[["膜電位","v","--v"],["ゲートの開き","m","--g"],["溜まった Ca（観測）","y","--ca"]];
+const host=document.getElementById("mult");
+host.innerHTML=panels.map((p,i)=>`<figure><figcaption>${p[0]}</figcaption><div class="fig" id="f${i}"><svg></svg></div></figure>`).join("");
+function draw(i){
+  const [,key,col]=panels[i],box=document.getElementById("f"+i),s=box.querySelector("svg");
+  const W=box.clientWidth,H=box.clientHeight,L=8,R=8,Tm=8,B=22;
+  const all=on[key].concat(off[key]);const lo=Math.min(0,...all),hi=Math.max(...all);
+  const X=t=>L+(W-L-R)*t/30,Y=val=>Tm+(H-Tm-B)*(1-(val-lo)/(hi-lo||1));
+  const path=arr=>arr.map((val,j)=>(j?"L":"M")+X(j*dt).toFixed(1)+" "+Y(val).toFixed(1)).join("");
+  const ticks=[0,10,20,30].map(t=>`<text x="${X(t)}" y="${H-6}" text-anchor="${t===0?"start":t===30?"end":"middle"}">${t} s</text>`).join("");
+  s.innerHTML=`<rect x="${X(10)}" y="${Tm}" width="${X(20)-X(10)}" height="${H-Tm-B}" fill="var(--stim)"/>`+
+    `<line x1="${L}" x2="${W-R}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--line)"/>`+
+    `<path d="${path(off[key])}" fill="none" stroke="var(--sub)" stroke-width="1.6" stroke-dasharray="5 4"/>`+
+    `<path d="${path(on[key])}" fill="none" stroke="var(${col})" stroke-width="2.6"/>`+ticks+
+    `<text x="${(X(10)+X(20))/2}" y="${Tm+13}" text-anchor="middle">刺激</text>`;
+}
+const ro=new ResizeObserver(()=>panels.forEach((_,i)=>draw(i)));
+panels.forEach((_,i)=>ro.observe(document.getElementById("f"+i)));
+}
+</script>

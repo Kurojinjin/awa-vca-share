@@ -1,0 +1,43 @@
+{
+ "fold": "1-1",
+ "start_ids": [
+  0
+ ],
+ "seconds": {
+  "prepare": 0.08903922000899911,
+  "fit": 111.52123601990752,
+  "analyze": 0.4219962749630213
+ },
+ "evaluations": {
+  "evaluations": 5923,
+  "nonfinite": 0
+ },
+ "endpoints": [
+  {
+   "start": 0,
+   "stage": "first",
+   "status": 2,
+   "nfev": 367,
+   "loss": 0.7315389142891654,
+   "q_opt": 9.64079364644397e-06,
+   "met": false,
+   "seconds": 106.71616994985379
+  },
+  {
+   "start": 0,
+   "stage": "continued",
+   "status": 1,
+   "nfev": 19,
+   "loss": 0.7315370135743452,
+   "q_opt": 7.631586943702266e-07,
+   "met": true,
+   "seconds": 4.785995227051899
+  }
+ ],
+ "projection": {
+  "cpu_seconds": 1786.3839182984084,
+  "wall_seconds": 446.5959795746021,
+  "processes": 4,
+  "formula": "CPU = 4 fold × (prepare + 4 開始点 × fit(1 開始点の実測) + analyze)、壁時計 = CPU / min(processes, 4)。開始点の収束の速さで変わる（1 点の実測）"
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "condition1": false,
+ "bounds_problems": [],
+ "no_recovery_folds": {
+  "linear": 17,
+  "gated": 20,
+  "exp": 15
+ },
+ "folds_all_without_recovery": 12,
+ "condition2": true,
+ "condition2_any": true,
+ "false_positive_sets": {
+  "linear": 0,
+  "gated": 0
+ },
+ "condition4": false
+}

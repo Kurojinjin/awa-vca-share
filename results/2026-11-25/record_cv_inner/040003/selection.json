@@ -1,0 +1,336 @@
+{
+ "split": {
+  "split_set": 3,
+  "outer_fold": 1,
+  "split_seed": 2026112313
+ },
+ "note": "J_sel = (1/(3·5)) Σ_k Σ_c Q_c。D は 3 fold の全てで代表解が最適化解か特殊解の φ だけが対象。選択不能は別の規則に切り替えない。",
+ "models": {
+  "A": {
+   "n_candidates": 4480,
+   "n_eligible": 4480,
+   "status": "選択",
+   "index": 434,
+   "beta": 9.999999999999999e-06,
+   "j_sel": 0.6669556119789237,
+   "tied": [
+    434
+   ],
+   "tie": false,
+   "model": "A",
+   "phi": {
+    "h": 12,
+    "alpha": 0.12630723970833618,
+    "input_scale": 0.15537228445592,
+    "alpha_s": null,
+    "alpha_v": null,
+    "inter_scale": null,
+    "tau_index": null,
+    "tau_v": null,
+    "beta_index": 14,
+    "beta": 9.999999999999999e-06
+   },
+   "beta_at_grid_end": false,
+   "tau_at_grid_end": null
+  },
+  "A_aux": {
+   "n_candidates": 10,
+   "n_eligible": 10,
+   "status": "選択",
+   "index": 5,
+   "beta": 1e-08,
+   "j_sel": 0.7092813678163564,
+   "tied": [
+    5
+   ],
+   "tie": false,
+   "model": "A_aux",
+   "phi": {
+    "h": 1,
+    "alpha": 0.05304258492059861,
+    "input_scale": 0.07893652427486043,
+    "alpha_s": null,
+    "alpha_v": null,
+    "inter_scale": null,
+    "tau_index": null,
+    "tau_v": null,
+    "beta_index": 0,
+    "beta": 1e-08
+   },
+   "beta_at_grid_end": true,
+   "tau_at_grid_end": null
+  },
+  "B": {
+   "n_candidates": 4480,
+   "n_eligible": 4480,
+   "status": "選択",
+   "index": 88,
+   "beta": 0.001,
+   "j_sel": 0.6572937046306905,
+   "tied": [
+    88
+   ],
+   "tie": false,
+   "model": "B",
+   "phi": {
+    "h": 2,
+    "alpha": null,
+    "input_scale": 0.031940083418218544,
+    "alpha_s": 0.10507763106420952,
+    "alpha_v": 0.5761219393371488,
+    "inter_scale": 0.34265863027940746,
+    "tau_index": null,
+    "tau_v": null,
+    "beta_index": 18,
+    "beta": 0.001
+   },
+   "beta_at_grid_end": false,
+   "tau_at_grid_end": null
+  },
+  "C": {
+   "n_candidates": 40320,
+   "n_eligible": 40320,
+   "status": "選択",
+   "index": 3899,
+   "beta": 9.999999999999999e-06,
+   "j_sel": 0.6663233029668888,
+   "tied": [
+    3899
+   ],
+   "tie": false,
+   "model": "C",
+   "phi": {
+    "h": 12,
+    "alpha": 0.12630723970833618,
+    "input_scale": 0.15537228445592,
+    "alpha_s": null,
+    "alpha_v": null,
+    "inter_scale": null,
+    "tau_index": 3,
+    "tau_v": 0.1333521432163324,
+    "beta_index": 14,
+    "beta": 9.999999999999999e-06
+   },
+   "beta_at_grid_end": false,
+   "tau_at_grid_end": false
+  },
+  "C_aux": {
+   "n_candidates": 90,
+   "n_eligible": 90,
+   "status": "選択",
+   "index": 55,
+   "beta": 1e-08,
+   "j_sel": 0.7090664921901388,
+   "tied": [
+    55
+   ],
+   "tie": false,
+   "model": "C_aux",
+   "phi": {
+    "h": 1,
+    "alpha": 0.05304258492059861,
+    "input_scale": 0.07893652427486043,
+    "alpha_s": null,
+    "alpha_v": null,
+    "inter_scale": null,
+    "tau_index": 2,
+    "tau_v": 0.056234132519034905,
+    "beta_index": 0,
+    "beta": 1e-08
+   },
+   "beta_at_grid_end": true,
+   "tau_at_grid_end": false
+  },
+  "E": {
+   "n_candidates": 35,
+   "n_eligible": 35,
+   "status": "選択",
+   "index": 24,
+   "beta": 1.0,
+   "j_sel": 0.7714111826049278,
+   "tied": [
+    24
+   ],
+   "tie": false,
+   "model": "E",
+   "phi": {
+    "h": null,
+    "alpha": null,
+    "input_scale": null,
+    "alpha_s": null,
+    "alpha_v": null,
+    "inter_scale": null,
+    "tau_index": null,
+    "tau_v": null,
+    "beta_index": 24,
+    "beta": 1.0
+   },
+   "beta_at_grid_end": false,
+   "tau_at_grid_end": null
+  },
+  "D1": {
+   "n_candidates": 10,
+   "n_eligible": 10,
+   "status": "選択",
+   "index": 7,
+   "beta": 0.0001,
+   "j_sel": 0.6490767621062138,
+   "tied": [
+    7
+   ],
+   "tie": false,
+   "model": "D1",
+   "phi": {
+    "h": 1,
+    "alpha": 0.05304258492059861,
+    "input_scale": 0.07893652427486043,
+    "alpha_s": null,
+    "alpha_v": null,
+    "inter_scale": null,
+    "tau_index": null,
+    "tau_v": null,
+    "beta_index": 2,
+    "beta": 0.0001
+   },
+   "beta_at_grid_end": false,
+   "tau_at_grid_end": null
+  },
+  "D1_sens": {
+   "n_candidates": 10,
+   "n_eligible": 10,
+   "status": "選択",
+   "index": 7,
+   "beta": 0.0001,
+   "j_sel": 0.6858025760599934,
+   "tied": [
+    7
+   ],
+   "tie": false,
+   "model": "D1_sens",
+   "phi": {
+    "h": 1,
+    "alpha": 0.05304258492059861,
+    "input_scale": 0.07893652427486043,
+    "alpha_s": null,
+    "alpha_v": null,
+    "inter_scale": null,
+    "tau_index": null,
+    "tau_v": null,
+    "beta_index": 2,
+    "beta": 0.0001
+   },
+   "beta_at_grid_end": false,
+   "tau_at_grid_end": null
+  },
+  "D2": {
+   "n_candidates": 10,
+   "n_eligible": 10,
+   "status": "選択",
+   "index": 7,
+   "beta": 0.0001,
+   "j_sel": 0.6508459109247468,
+   "tied": [
+    7
+   ],
+   "tie": false,
+   "model": "D2",
+   "phi": {
+    "h": 1,
+    "alpha": 0.05304258492059861,
+    "input_scale": 0.07893652427486043,
+    "alpha_s": null,
+    "alpha_v": null,
+    "inter_scale": null,
+    "tau_index": null,
+    "tau_v": null,
+    "beta_index": 2,
+    "beta": 0.0001
+   },
+   "beta_at_grid_end": false,
+   "tau_at_grid_end": null
+  },
+  "D2_sens": {
+   "n_candidates": 10,
+   "n_eligible": 10,
+   "status": "選択",
+   "index": 6,
+   "beta": 1e-06,
+   "j_sel": 0.6869404738432404,
+   "tied": [
+    6
+   ],
+   "tie": false,
+   "model": "D2_sens",
+   "phi": {
+    "h": 1,
+    "alpha": 0.05304258492059861,
+    "input_scale": 0.07893652427486043,
+    "alpha_s": null,
+    "alpha_v": null,
+    "inter_scale": null,
+    "tau_index": null,
+    "tau_v": null,
+    "beta_index": 1,
+    "beta": 1e-06
+   },
+   "beta_at_grid_end": false,
+   "tau_at_grid_end": null
+  }
+ },
+ "references": {
+  "ref_zero": {
+   "model": "ref_zero",
+   "j_sel": 1.3906707687651714,
+   "q_by_fold": [
+    [
+     0.857746928560688,
+     0.510167940869657,
+     1.105037474819331,
+     1.4676838851731124,
+     2.0575116706477536
+    ],
+    [
+     1.4809702941137737,
+     3.948947281402519,
+     4.207411755630447,
+     1.3751799752327611,
+     0.7830811380131979
+    ],
+    [
+     0.7051248517406931,
+     0.6642224056351487,
+     0.17429490207612316,
+     0.8009081952866092,
+     0.7217728322757563
+    ]
+   ]
+  },
+  "ref_train_mean": {
+   "model": "ref_train_mean",
+   "j_sel": 0.8262344932187039,
+   "q_by_fold": [
+    [
+     2.0929325417141116,
+     0.41349251814341326,
+     0.2727861698727272,
+     0.3959290877572592,
+     0.3783812235881611
+    ],
+    [
+     2.0475534493091545,
+     1.7277946091560399,
+     1.6679241986622833,
+     0.49613749302480514,
+     0.2007434921675426
+    ],
+    [
+     0.8792715920035146,
+     0.49130132942018073,
+     0.4626349869903937,
+     0.6399547906836334,
+     0.22667991578733768
+    ]
+   ]
+  }
+ }
+}

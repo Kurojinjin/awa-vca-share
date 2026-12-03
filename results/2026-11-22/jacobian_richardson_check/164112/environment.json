@@ -1,0 +1,15 @@
+{
+ "python": "3.9.20",
+ "numpy": "1.26.4",
+ "scipy": "1.13.1",
+ "pandas": "2.2.3",
+ "threads": {
+  "OMP_NUM_THREADS": "1",
+  "OPENBLAS_NUM_THREADS": "1",
+  "MKL_NUM_THREADS": "1"
+ },
+ "seconds": {
+  "D1": 189.1,
+  "D2": 285.7
+ }
+}

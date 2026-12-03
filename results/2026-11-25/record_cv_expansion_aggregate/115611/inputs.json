@@ -1,0 +1,33 @@
+{
+ "expansion_folder": "results/2026-11-24/record_cv_expansion/233355",
+ "ledger_sha256": "50b17b34e59dccc673683eb982e228dd093f88528a56ea893ca2edbf9b14f313",
+ "score_folder": "results/2026-11-25/record_cv_expansion_score/115529",
+ "score_folders": {
+  "1-1": "results/2026-11-23/record_cv_outer_score/104237",
+  "1-2": "results/2026-11-25/record_cv_outer_score/115530",
+  "1-3": "results/2026-11-25/record_cv_outer_score/115531",
+  "1-4": "results/2026-11-25/record_cv_outer_score/115532",
+  "2-1": "results/2026-11-25/record_cv_outer_score/115533",
+  "2-2": "results/2026-11-25/record_cv_outer_score/115534",
+  "2-3": "results/2026-11-25/record_cv_outer_score/115535",
+  "2-4": "results/2026-11-25/record_cv_outer_score/115536",
+  "3-1": "results/2026-11-25/record_cv_outer_score/115537",
+  "3-2": "results/2026-11-25/record_cv_outer_score/115538",
+  "3-3": "results/2026-11-25/record_cv_outer_score/115539",
+  "3-4": "results/2026-11-25/record_cv_outer_score/115540",
+  "4-1": "results/2026-11-25/record_cv_outer_score/115541",
+  "4-2": "results/2026-11-25/record_cv_outer_score/115542",
+  "4-3": "results/2026-11-25/record_cv_outer_score/115543",
+  "4-4": "results/2026-11-25/record_cv_outer_score/115544",
+  "5-1": "results/2026-11-25/record_cv_outer_score/115545",
+  "5-2": "results/2026-11-25/record_cv_outer_score/115546",
+  "5-3": "results/2026-11-25/record_cv_outer_score/115547",
+  "5-4": "results/2026-11-25/record_cv_outer_score/115548"
+ },
+ "exploratory_note": "探索的・事後追加（既存 fold (1,1) の結果を見た後に追加）。主指標・選択・探索規則には使わない",
+ "sets_note": "補助：セット 1（(1,1) が開封済み）を除くセット 2〜5。同じ 64 記録の別の分割で、独立な確認実験ではない",
+ "share_note": "診断：選ばれた φ の内側 J_sel に占める 10⁻⁹ の寄与率。選択・実行順・継続の判断には使わない",
+ "code": {
+  "record_cv_expansion_aggregate.py": "cadab36250874eefcee9b6b79ceb966c9799cb3239f51d9833ee817aed06d766"
+ }
+}

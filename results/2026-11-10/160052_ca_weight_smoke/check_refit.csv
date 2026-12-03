@@ -1,4 +1,0 @@
-candidate,model,search,fresh_seed,held_out,max_rel_diff_start_loss,start_refit,start_saved,max_rel_diff_coef,beta_refit,beta_saved,max_rel_diff_beta_score,rel_diff_train_mse,rel_diff_held_ca_mse
-gated,T100,1,20261114,-9.0,0.0,0,0,2.220446049250313e-16,,,,0.0,2.220446049250313e-16
-exp,T100,1,20261114,-9.0,0.0,7,7,0.0,,,,0.0,0.0
-linear,T100,1,20261114,-9.0,2.220446049250313e-16,9,9,0.0,,,,0.0,2.220446049250313e-16

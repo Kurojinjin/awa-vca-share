@@ -1,3 +1,0 @@
-check,max_rel_diff_s1,max_rel_diff_points,passed
-実行前：旧候補 0〜15 の S1 と候補点,0.0,0.0,True
-反復 0：Sobol 継続の 24 点と旧候補 0〜23,6.439293542825908e-15,,True

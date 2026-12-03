@@ -1,0 +1,31 @@
+{
+ "outcome": "完了",
+ "consistent": true,
+ "by_h": {
+  "103": {
+   "sha256": "98a0fc66af0fd4940a8c8b98e84d4fa1960b7ffa5ff5b733ca8526b91d07d382",
+   "first_task": "ac:A",
+   "n_tasks": 1,
+   "mismatches": []
+  },
+  "1": {
+   "sha256": "78755adfd46f57ff74006a28d4e3d7fd19a0cfcdaaf30521dae1af72147c4c78",
+   "first_task": "ac:A_aux",
+   "n_tasks": 11,
+   "mismatches": []
+  },
+  "24": {
+   "sha256": "7810e845d13bf9bf8379b1dadc6fe0040266edc10ab674a177317d6237b4c6c8",
+   "first_task": "ac:C",
+   "n_tasks": 1,
+   "mismatches": []
+  },
+  "0": {
+   "sha256": "c63f404b112b1dce09ad28ecf83a6f471d57e75dd2d1e3be22e97e6d2e5a6ad4",
+   "first_task": "d_prep:h0:b2",
+   "n_tasks": 14,
+   "mismatches": []
+  }
+ },
+ "note": "同じ h の上流の状態（float64、(濃度, 時間 600, 特徴)、C の順）の sha256 が作業の間で同じか。不一致は整合性の誤りで、凍結しない"
+}

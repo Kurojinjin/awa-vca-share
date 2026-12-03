@@ -1,0 +1,31 @@
+{
+ "condition1": false,
+ "condition2": false,
+ "condition3": false,
+ "condition4": false,
+ "bounds_problems": [],
+ "folds_without_passed_point": 0,
+ "false_positive_rates": {
+  "direct": 0.025,
+  "gated": 0.025,
+  "linear": 0.025
+ },
+ "decision": {
+  "decision": "開いてよい（第 2 回の承認の対象）",
+  "reason": "直接 Ca を含む対に検出力がある"
+ },
+ "cost": {
+  "per_fit_seconds": {
+   "exp": 2.0631370287612665,
+   "gated": 2.243783672385034,
+   "linear": 0.49137404717203026
+  },
+  "fits": 14080,
+  "slots_regular_per_fold": 40,
+  "slots_record_per_fold": 4,
+  "seconds_per_slot_all_candidates": 21.158675181961442,
+  "cpu_hours": 9.215778523698763,
+  "wall_hours_4_workers": 2.3039446309246907,
+  "not_included": "D1・D2 の内側の読み出しの学び直し（非線形、20 fold × 内側 3 × 2 モデル = 120 回、未測定）、直接 Ca のリッジと状態の再生成"
+ }
+}

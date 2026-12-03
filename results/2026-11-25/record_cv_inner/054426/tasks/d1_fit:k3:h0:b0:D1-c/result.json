@@ -1,0 +1,103 @@
+{
+ "series": {
+  "continued": true,
+  "adopted_stage": "continued",
+  "status_first": 2,
+  "nfev_first": 130,
+  "njev_first": 125,
+  "seconds_first": 28.854334756033495,
+  "q_opt_first": 6.465950262338907e-05,
+  "met_first_order_first": false,
+  "solver_success_first": true,
+  "valid_first": true,
+  "solver_warning_count_first": 0,
+  "status_cont": 1,
+  "nfev_cont": 38,
+  "njev_cont": 35,
+  "seconds_cont": 8.060526782996021,
+  "q_opt_cont": 6.029150808456226e-07,
+  "met_first_order_cont": true,
+  "solver_success_cont": true,
+  "valid_cont": true,
+  "solver_warning_count_cont": 0
+ },
+ "points": [
+  {
+   "start": "D1-c",
+   "status": 2,
+   "message": "`ftol` termination condition is satisfied.",
+   "nfev": 130,
+   "njev": 125,
+   "optimality": 6.465950262338907e-05,
+   "cost": 0.1468177245939721,
+   "initial_cost": 0.20968545281860593,
+   "q_opt": 6.465950262338907e-05,
+   "met_first_order": false,
+   "solver_success": true,
+   "old_rule_converged": false,
+   "seconds": 28.854334756033495,
+   "scipy_version": "1.13.1",
+   "at_bound": [
+    "tau_m",
+    "s",
+    "kappa"
+   ],
+   "start_on_bound": [],
+   "solver_warnings": [],
+   "solver_warning_count": 0,
+   "settings": {
+    "ftol": 1e-08,
+    "xtol": 1e-08,
+    "gtol": 1e-06,
+    "max_nfev": 200,
+    "tol_opt": 1e-06
+   },
+   "series": "D1-c",
+   "stage": "first",
+   "valid": true,
+   "max_abs_v": 1.5238621423873036,
+   "v_limit": 22.88397560312574,
+   "radius": 0.9949380467161616,
+   "adopted": false
+  },
+  {
+   "start": "D1-c+cont",
+   "status": 1,
+   "message": "`gtol` termination condition is satisfied.",
+   "nfev": 38,
+   "njev": 35,
+   "optimality": 6.029150808456226e-07,
+   "cost": 0.14681766324234702,
+   "initial_cost": 0.1468177245939721,
+   "q_opt": 6.029150808456226e-07,
+   "met_first_order": true,
+   "solver_success": true,
+   "old_rule_converged": true,
+   "seconds": 8.060526782996021,
+   "scipy_version": "1.13.1",
+   "at_bound": [
+    "tau_m",
+    "s",
+    "kappa"
+   ],
+   "start_on_bound": [],
+   "solver_warnings": [],
+   "solver_warning_count": 0,
+   "settings": {
+    "ftol": null,
+    "xtol": null,
+    "gtol": 1e-06,
+    "max_nfev": 200,
+    "tol_opt": 1e-06
+   },
+   "series": "D1-c",
+   "stage": "continued",
+   "valid": true,
+   "max_abs_v": 1.5240661546444838,
+   "v_limit": 22.88397560312574,
+   "radius": 0.9950124757732676,
+   "adopted": true
+  }
+ ],
+ "state_sha256": "c63f404b112b1dce09ad28ecf83a6f471d57e75dd2d1e3be22e97e6d2e5a6ad4"
+}

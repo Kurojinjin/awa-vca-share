@@ -1,9 +1,0 @@
-series,structure,rep,method,fold,budget,best_j,extension_gain,extension_gain_below_1pct,extension_note,boundary_any_upper,boundary_any_lower,boundary_n_top,boundary_upper_alpha,boundary_upper_input_scale,boundary_upper_alpha_s,boundary_upper_alpha_v,boundary_upper_inter_scale
-AB,S128,1,sobol,1,16,0.06257784907732417,,,予算が 64 以下で未定義,0,2,10,0.0,0,,,
-AB,S128,1,sobol,1,32,0.06257784907732417,,,予算が 64 以下で未定義,0,3,10,0.0,0,,,
-AB,T128,1,sobol,1,16,0.06378388290035933,,,予算が 64 以下で未定義,1,1,10,,0,0.0,1.0,0.0
-AB,T128,1,sobol,1,32,0.06378388290035933,,,予算が 64 以下で未定義,0,2,10,,0,0.0,0.0,0.0
-C,S128,1,sobol,1,16,0.06332796329520127,,,予算が 64 以下で未定義,0,2,10,0.0,0,,,
-C,S128,1,sobol,1,32,0.06257623264526514,,,予算が 64 以下で未定義,0,3,10,0.0,0,,,
-C,T128,1,sobol,1,16,0.0644553053758183,,,予算が 64 以下で未定義,1,2,10,,0,0.0,0.0,1.0
-C,T128,1,sobol,1,32,0.0644553053758183,,,予算が 64 以下で未定義,1,3,10,,0,0.0,1.0,0.0

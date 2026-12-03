@@ -1,0 +1,12 @@
+pair,arm,label_main,label_sigma_swap,indefinite
+direct-gated,A,前者が低い,前者が低い,False
+direct-gated,B,前者が低い,前者が低い,False
+direct-gated,C,前者が低い,前者が低い,False
+direct-gated,D1,前者が低い,前者が低い,False
+direct-gated,D2,一貫した向きなし,一貫した向きなし,False
+direct-gated,obs_mean,前者が低い,前者が低い,False
+direct-gated,obs_records,前者が低い,前者が低い,False
+direct-gated,A_amp0.8,前者が低い,前者が低い,False
+direct-gated,A_amp1.2,前者が低い,前者が低い,False
+direct-gated,A_delay+0.5s,前者が低い,前者が低い,False
+direct-gated,A_delay-0.5s,前者が低い,前者が低い,False

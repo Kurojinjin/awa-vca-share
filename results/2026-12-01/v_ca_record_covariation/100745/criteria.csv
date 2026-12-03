@@ -1,0 +1,6 @@
+feature,n_positive,n_concentrations,pooled_rho,pooled_null_q95,sign_ok,pooled_ok,both
+onset_narrow,5,5,0.30175776768093987,0.25908887512047357,True,True,True
+onset_wide,5,5,0.5121965211804121,0.2553914819404285,True,True,True
+sustained,4,5,0.28288356510165674,0.2518713571067969,True,True,True
+post,2,5,-0.10964248015053465,0.24632670154665184,False,False,False
+pre_slope,4,5,0.246718527697462,0.25784512827573536,True,False,False

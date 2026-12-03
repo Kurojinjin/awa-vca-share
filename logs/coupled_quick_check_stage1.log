@@ -1,0 +1,15 @@
+results/2026-12-01/coupled_quick_check/081854
+fold 1-1 学習・診断を終えた（経過 390 s）
+fold 1-2 学習・診断を終えた（経過 390 s）
+fold 1-3 学習・診断を終えた（経過 390 s）
+fold 1-4 学習・診断を終えた（経過 390 s）
+ split_set  outer_fold  coupled_j_v  stage_a_j_v  train_mean_j_v  coupled_j_ca  shuffled_ca_j_ca  stage_a_j_ca  train_mean_j_ca
+         1           1     1.068051     1.084287        1.290326      1.770759          4.393543      1.648351         1.327254
+         1           2     0.810021     0.776058        1.040763      0.491879          2.240265      0.357994         0.257371
+         1           3     1.123850     1.142040        1.263508      0.511371          1.924962      0.420273         0.283489
+         1           4     1.370743     1.334660        1.498049      2.156752          5.076161      2.077168         1.070038
+      model  n_folds  n_v_not_above  n_ca_not_above pass_v  pass_ca consistent
+    coupled        4              2               0  False    False      False
+ train_mean        4              0               4  False     True      False
+shuffled_ca        4           <NA>               0   None    False       None
+結合：J_V ≤ 凍結 V̂_A の fold が 2/4（満たさない）、J_Ca ≤ 段階 A のゲートつきの fold が 0/4（満たさない）。両方は満たさないので、「この簡略な条件で整合する」とは書かない。

@@ -1,0 +1,4 @@
+model,n_folds,n_v_not_above,n_ca_not_above,pass_v,pass_ca,consistent
+coupled,4,2,0,False,False,False
+train_mean,4,0,4,False,True,False
+shuffled_ca,4,,0,,False,

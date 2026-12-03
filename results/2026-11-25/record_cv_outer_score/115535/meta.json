@@ -1,0 +1,16 @@
+{
+ "config_path": "results/2026-11-24/record_cv_expansion/233355/configs/2-3_refit_1.json",
+ "refit_folder": "results/2026-11-25/record_cv_outer_refit/031548",
+ "manifest_sha256": "12cb368a9e19b60b1fd72e232a307c0866d0516d559424340526d5bc4de237cd",
+ "code": {
+  "record_cv_outer_score.py": "66a5e117c9c887efc08a8eb76d469aec3ebfb5f6364dd70f3a52f75a8e5e533b",
+  "record_cv_inner.py": "ac6aa51b1420aabfb11e1b1830102aa0cca95b640df320d4089964f6ec2d9da0",
+  "record_cv_timing.py": "8ef88ae2e2cf2b039cfa143f29a7105d6bc2ce81a93057d392b29979c0f54c14",
+  "awa_vca/record_cv_outer.py": "5fcd8e2ade9ee64ba04a98a40f8336eaa3413251e12b14d1831497da07584240",
+  "awa_vca/record_cv_data.py": "c1393769b56140e7aaa4531bb28e698a55a2a080150331472d0e142880c332c7",
+  "awa_vca/record_cv_scoring.py": "214164cc23c064bd3eebc87f66d6465c83d153cc427ea9083446275a14a84920",
+  "awa_vca/record_cv_objective.py": "0104e90e146925b594817d3bb0a62f32a9b041110038683dddf9fe459d192468",
+  "awa_vca/data.py": "a86882c45eedabe602445f2ce8945131664ab841504280d8ed954e6f0dc27bdf",
+  "v_metrics.py": "3d458f8355796f83b1424bf8841567b5184a3813260a19d88251e33e53090b69"
+ }
+}

@@ -1,0 +1,5 @@
+{
+ "design": "N1 参照計算法の改訂案に関する追加診断（2026-11-22、利用者の承認）。主参照 R(h_main) = (4D(h_main/2) − D(h_main))/3、照合用の参照 R(h_main/2)。基準・点・合成入力は base_config の n1 のまま",
+ "base_config": "configs/voltage_numeric_checks.json",
+ "h_main": 1e-4
+}

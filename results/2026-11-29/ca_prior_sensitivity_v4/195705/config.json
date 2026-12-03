@@ -1,0 +1,194 @@
+{
+ "design": "Ca の計画 docs/ca_record_cv_plan_v4.md 第 4.0 版（と付録）の段階 0.5：最適化の診断・識別・予測が同等の集合・検出力と偽陽性。第 3.5 版 docs/ca_record_cv_plan.md の書いていない節は第 3.5 版のまま。実データの Ca は fold ごとに外側学習 48 記録の列だけを読む。",
+ "plans": {
+  "v35": "docs/ca_record_cv_plan.md",
+  "v4": "docs/ca_record_cv_plan_v4.md",
+  "v4_sha256": "ebaca1ff70b7128bca9522ccf5c8230cbdbe13be49a52d9469d73285074401a6",
+  "appendix": "docs/ca_record_cv_plan_v4_appendix.md",
+  "appendix_sha256": "e09330dcb8e6c306ebdb81eb194ec864102421a0a8ac70206b7f149ee6551ebb",
+  "note": "v4 と付録は固定の値と違えば止まる。第 3.5 版は sha256 を記録するだけ。"
+ },
+ "recordings": "data/recordings.csv",
+ "record_cv": {
+  "folder": "data/record_cv",
+  "manifest_sha256": "b22d30e22886d67501774519758c22f6efcadc88c084a91386e8d80b1137c9e9"
+ },
+ "frozen": {
+  "fold_1_1_score_folder": "results/2026-11-23/record_cv_outer_score/104237",
+  "score_index": "results/2026-11-25/record_cv_expansion_score/115529/score_index.json",
+  "arm": "A",
+  "model_arms": [
+   "A",
+   "B",
+   "D1",
+   "D2"
+  ],
+  "note": "arm は段階 0.5 の推定に使う腕（主の A）。model_arms は θ_g の境界に含める V̂ の範囲を取る腕（計画 第 3.3 版 6.4 節）。"
+ },
+ "log10_concentrations": [
+  -9,
+  -8,
+  -7,
+  -6,
+  -5
+ ],
+ "tau_k": 0.4,
+ "regions": {
+  "note": "初期の想定領域（6.1 節の表、全 fold 共通）。log A の上限は log 1000。",
+  "linear": {
+   "a": [
+    0.001,
+    1000.0
+   ],
+   "tau_c": [
+    0.1,
+    30.0
+   ]
+  },
+  "gated": {
+   "theta_g": [
+    -2.0,
+    6.0
+   ],
+   "s_g": [
+    0.05,
+    5.0
+   ],
+   "g_g": [
+    0.001,
+    1000.0
+   ],
+   "tau_c": [
+    0.1,
+    30.0
+   ]
+  },
+  "exp": {
+   "log_a": [
+    -40.0,
+    6.907755278982137
+   ],
+   "s_e": [
+    0.05,
+    5.0
+   ],
+   "tau_c": [
+    0.1,
+    30.0
+   ]
+  }
+ },
+ "denominators": {
+  "w2_coefficient": 0.5,
+  "w3_ratio": 100.0,
+  "note": "d_c^T は record_cv_objective.denominators（V と同じ関数）。W2・W3 は警告の印だけで、値は V の設定と同じ。"
+ },
+ "starts": {
+  "n_starts": 16,
+  "seed": 20261129
+ },
+ "fit": {
+  "ftol": 1e-08,
+  "xtol": 1e-08,
+  "gtol": 1e-06,
+  "tol_opt": 1e-06,
+  "max_nfev": 800,
+  "jac": "3-point",
+  "x_scale": "jac",
+  "continuation": {
+   "ftol": null,
+   "xtol": null,
+   "gtol": 1e-06,
+   "max_nfev": 800
+  },
+  "note": "max_nfev = 800 は、時間測定 results/2026-11-28/ca_prior_sensitivity/035535 で一次最適性の基準を満たした終点の nfev の最大（ゲートつき 391、線形 37。exp は測定の上限に達して未測定）の 2 倍を 100 の倍数に切り上げた値。全候補・継続の段に同じ値（計画 第 3.3 版 6.2.1 節）。jac・x_scale は計画に無いので設定に出した値。"
+ },
+ "processes": 4,
+ "timing_limit_seconds": 300,
+ "time_guard": {
+  "after_folds": 4,
+  "max_hours": 10,
+  "note": "最初の 4 fold が終わった時点の見込み（この実行の全体）が 10 時間を超えたら止める（利用者の指示：2026-11-28 に 6 時間、同日 10 時間に変更）"
+ },
+ "seeds": {
+  "true_points": 20261221,
+  "diagnosis_noise": 20261222,
+  "equivalent": 20261223,
+  "power": 20261224,
+  "false_positive": 20261225,
+  "note": "すべて第 4 版で新しくした seed。開始点の seed（starts.seed = 20261129）と max_nfev は第 3.4 版と同じ（変えない）。乱数は (seed, セット, fold, 用途, 組) のローカルの Generator。"
+ },
+ "seeds_v34": {
+  "true_points": 20261128,
+  "noise": 20261130,
+  "starts": 20261129
+ },
+ "diagnosis": {
+  "n_true_points": 32,
+  "n_realizations": 10,
+  "rho_max": 1.0,
+  "r_threshold": 0.1,
+  "note": "r_threshold は、r ≤ 0.1 を満たす割合を併記するためだけの値（診断の判定には使わない、2.2 節）"
+ },
+ "identification": {
+  "main_width": 0.5,
+  "widths": [
+   0.3,
+   0.5,
+   0.7
+  ],
+  "min_points": 16,
+  "min_usable": 5,
+  "bound_tolerance": 0.001
+ },
+ "equivalent": {
+  "n_points": 4096,
+  "edges": [
+   0.0,
+   0.25,
+   0.5,
+   0.75,
+   1.0
+  ],
+  "alternate_min_linf": 0.5,
+  "note": "edges は座標の距離（max_j |u_j − u_ref,j|）の階級（報告の形。閾値ではない）。alternate_min_linf は 4.2 節の併記 2（w_I = 0.5 と同じ）"
+ },
+ "noise_model": {
+  "psd_tolerance": 1e-10,
+  "note": "最小/最大の固有値が −psd_tolerance より小さければ止める。許容以内の負の固有値だけ、平方根の前に 0 とする"
+ },
+ "power": {
+  "n_power_sets": 10,
+  "n_false_positive_sets": 20,
+  "power_threshold": 0.8,
+  "false_positive_threshold": 0.15,
+  "confidence": 0.95,
+  "noise_scales": [
+   0.5,
+   1.5
+  ],
+  "amplitude_delay": {
+   "enabled": false,
+   "max_frames": 20,
+   "false_positive": false,
+   "note": "enabled = false：計画書 4.3 節 (i) の行は、窓 W（200〜599）で δ < 0 のずらしが定義できず、centering 後の非整数の δ の扱いも書いていないため、実装していない（未決）。true にすると始めに止まる。"
+  },
+  "note": "n_power_sets・n_false_positive_sets は、時間測定のあとに時間だけを根拠に決めて書く。下限（検出力 10、偽陽性 20）はコードの定数で、下回ると full・resume・timing の始めに止まる。"
+ },
+ "opening": {
+  "no_diagnosis_folds_min": 11,
+  "cost_limit_hours": 30,
+  "main_candidates": [
+   "direct",
+   "linear",
+   "gated"
+  ]
+ },
+ "timing": {
+  "fits_per_candidate": 3,
+  "note": "診断の当てはめの時間は、点 0〜2・実現 0 の平均"
+ },
+ "bounds": {
+  "folder": "configs/ca_bounds_v4"
+ }
+}

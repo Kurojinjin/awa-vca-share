@@ -1,0 +1,11 @@
+{
+ "warnings": {
+  "W1": false,
+  "W2": false,
+  "W3": false
+ },
+ "w2_ratio": 0.409301420384142,
+ "w2_threshold": 0.14433756729740646,
+ "w2_note": null,
+ "w3_ratio": 20.801332236613817
+}

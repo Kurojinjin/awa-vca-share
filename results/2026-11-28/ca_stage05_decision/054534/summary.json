@@ -1,0 +1,29 @@
+{
+ "source": "results/2026-11-28/ca_prior_sensitivity/042247",
+ "conditions": {
+  "condition1": false,
+  "bounds_problems": [],
+  "no_recovery_folds": {
+   "linear": 17,
+   "gated": 20,
+   "exp": 15
+  },
+  "folds_all_without_recovery": 12,
+  "condition2": true,
+  "condition2_any": true,
+  "false_positive_sets": {
+   "linear": 0,
+   "gated": 0
+  },
+  "condition4": false
+ },
+ "stage_a_estimate": {
+  "fits": 14080,
+  "slots_regular_per_fold": 40,
+  "slots_record_per_fold": 4,
+  "seconds_per_slot_all_candidates": 20.582080107779912,
+  "cpu_hours": 8.964639335833029,
+  "wall_hours_4_workers": 2.2411598339582572,
+  "not_included": "D1・D2 の内側の読み出しの学び直し（非線形、20 fold × 内側 3 × 2 モデル = 120 回、未測定）、直接 Ca のリッジと状態の再生成"
+ }
+}

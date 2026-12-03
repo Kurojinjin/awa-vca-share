@@ -1,0 +1,10 @@
+{
+ "t0": 1795342287.511191,
+ "timed_out": true,
+ "returncode": -9,
+ "elapsed": 300.01864647865295,
+ "limit_seconds": 300,
+ "truncated_last_line": false,
+ "finishing_seconds": 0.03809139702934772,
+ "note": "finishing_seconds は終了処理（読み込み・集計・REPORT の保存）の時間で、測定時間 elapsed に含めない"
+}

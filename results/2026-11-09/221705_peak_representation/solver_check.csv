@@ -1,2 +1,0 @@
-check,max_rel_diff,passed
-B1 現行 β = 10：SVD の解の予測 対 保存済みの予測（train 4 濃度）,2.7968351112455377e-13,True

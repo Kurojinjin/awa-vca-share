@@ -1,0 +1,22 @@
+{
+ "sha256": {
+  "configs/ca_prior_sensitivity.json": "18ad33ce42030d9ecbe6064338ea5c3ce63bc4b332279bcb85833d07e3a10e07",
+  "data/recordings.csv": "35314cf5ee2bc3379cf50dcadfaa9e1566b7fc7e754def0c2b8ecb12ea157f41",
+  "data/record_cv/splits.csv": "b2fd7733222dc1cfc693346b4671759dd2bef7ed31b4d152430dd3dcdd063d08",
+  "data/record_cv/manifest.json": "b22d30e22886d67501774519758c22f6efcadc88c084a91386e8d80b1137c9e9",
+  "results/2026-11-25/record_cv_expansion_score/115529/score_index.json": "1ccdf4dea2f4b3b00bfed4b6d23caa871eef159c0cb9539a2c7ed845905920a2",
+  "ca_prior_sensitivity.py": "15094a73d07ec9975f3eb8612ddb2e6f2ff0d45b5042efca45278b5f3b0b3917",
+  "awa_vca/ca_prior_sensitivity.py": "9c0172fb6bf1dea6b7d5574b9162f5680da02d59990cb58bfc89759127bf8f22",
+  "awa_vca/ca_data.py": "2877f1fd7b30f08c34f1dc9c8bd5a6546ff2717ff0d9fe63b9c980a5fa0dc232",
+  "awa_vca/calcium.py": "f0da495da08695c64ea36b1f8caefcdf6628e5f96026a734530d0be3c2532d91",
+  "awa_vca/linear_drive.py": "7fcabd2026b8aec17f24c93ad5ccbffbb5aefb58d00f41cbb554ebad48508222",
+  "awa_vca/exp_drive.py": "98382ba350cfe9aac907d3a1f00f64ae7a10b27073004787c75c094dcf675351",
+  "awa_vca/record_cv_data.py": "c1393769b56140e7aaa4531bb28e698a55a2a080150331472d0e142880c332c7",
+  "awa_vca/record_cv_objective.py": "0104e90e146925b594817d3bb0a62f32a9b041110038683dddf9fe459d192468",
+  "awa_vca/record_cv_scoring.py": "214164cc23c064bd3eebc87f66d6465c83d153cc427ea9083446275a14a84920",
+  "awa_vca/data.py": "a86882c45eedabe602445f2ce8945131664ab841504280d8ed954e6f0dc27bdf",
+  "awa_vca/check_folder.py": "79043abafc98faf6d48019addd9fa1793dd71c9ea1eed776ae6e0c61fdda3874",
+  "v_metrics.py": "3d458f8355796f83b1424bf8841567b5184a3813260a19d88251e33e53090b69"
+ },
+ "folds": []
+}

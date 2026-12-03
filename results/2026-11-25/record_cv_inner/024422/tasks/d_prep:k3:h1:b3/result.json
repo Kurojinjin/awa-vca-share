@@ -1,0 +1,31 @@
+{
+ "grid_index": 5,
+ "tau_v_init": 0.7498942093324559,
+ "special": {
+  "name": "S_C",
+  "kind": "special",
+  "standard": [
+   "tau_m",
+   "s",
+   "m_rest"
+  ],
+  "cost": 0.1901701655530966,
+  "valid": true,
+  "max_abs_v": 1.1600789211439244,
+  "radius": 0.9354981866845251,
+  "met_first_order": null,
+  "solver_success": null,
+  "first_order_judgement": "判定対象外（特殊解）",
+  "source": {
+   "origin": "C の初期解",
+   "tau_v_init": 0.7498942093324559,
+   "grid_index": 5,
+   "standard": [
+    "tau_m",
+    "s",
+    "m_rest"
+   ]
+  }
+ },
+ "state_sha256": "78755adfd46f57ff74006a28d4e3d7fd19a0cfcdaaf30521dae1af72147c4c78"
+}

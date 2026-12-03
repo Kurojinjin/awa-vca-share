@@ -1,0 +1,2 @@
+split_set,outer_fold,v_window_min,v_window_max,v_arms_min,v_arms_max,arms
+1,1,-0.6840377395166328,1.9454783535209401,-0.7355342930208701,1.9454783535209401,"A,B,D1,D2"

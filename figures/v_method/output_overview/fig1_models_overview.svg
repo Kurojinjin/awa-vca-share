@@ -1,0 +1,2089 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="515.905512pt" height="700.15748pt" viewBox="0 0 515.905512 700.15748" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-11-25T14:05:58.669963</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.9.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 700.15748 
+L 515.905512 700.15748 
+L 515.905512 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 2.834646 2.834646 
+L 513.070866 2.834646 
+L 513.070866 167.244094 
+L 2.834646 167.244094 
+L 2.834646 2.834646 
+z
+" clip-path="url(#p63fc46a1fa)" style="fill: none; stroke: #c8c8c8; stroke-width: 0.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 101.480315 42.519685 
+L 181.984252 42.519685 
+Q 184.251969 42.519685 184.251969 44.787402 
+L 184.251969 74.267717 
+Q 184.251969 76.535433 181.984252 76.535433 
+L 101.480315 76.535433 
+Q 99.212598 76.535433 99.212598 74.267717 
+L 99.212598 44.787402 
+Q 99.212598 42.519685 101.480315 42.519685 
+z
+" clip-path="url(#p63fc46a1fa)" style="fill: #ededed; stroke: #7f7f7f; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 206.362205 42.519685 
+L 286.866142 42.519685 
+Q 289.133858 42.519685 289.133858 44.787402 
+L 289.133858 74.267717 
+Q 289.133858 76.535433 286.866142 76.535433 
+L 206.362205 76.535433 
+Q 204.094488 76.535433 204.094488 74.267717 
+L 204.094488 44.787402 
+Q 204.094488 42.519685 206.362205 42.519685 
+z
+" clip-path="url(#p63fc46a1fa)" style="fill: #d6e9f5; stroke: #0072b2; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 311.244094 42.519685 
+L 391.748031 42.519685 
+Q 394.015748 42.519685 394.015748 44.787402 
+L 394.015748 74.267717 
+Q 394.015748 76.535433 391.748031 76.535433 
+L 311.244094 76.535433 
+Q 308.976378 76.535433 308.976378 74.267717 
+L 308.976378 44.787402 
+Q 308.976378 42.519685 311.244094 42.519685 
+z
+" clip-path="url(#p63fc46a1fa)" style="fill: #d6e9f5; stroke: #0072b2; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 416.125984 42.519685 
+L 496.629921 42.519685 
+Q 498.897638 42.519685 498.897638 44.787402 
+L 498.897638 74.267717 
+Q 498.897638 76.535433 496.629921 76.535433 
+L 416.125984 76.535433 
+Q 413.858268 76.535433 413.858268 74.267717 
+L 413.858268 44.787402 
+Q 413.858268 42.519685 416.125984 42.519685 
+z
+" clip-path="url(#p63fc46a1fa)" style="fill: #d6e9f5; stroke: #0072b2; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 53.291339 110.551181 
+L 133.795276 110.551181 
+Q 136.062992 110.551181 136.062992 112.818898 
+L 136.062992 142.299213 
+Q 136.062992 144.566929 133.795276 144.566929 
+L 53.291339 144.566929 
+Q 51.023622 144.566929 51.023622 142.299213 
+L 51.023622 112.818898 
+Q 51.023622 110.551181 53.291339 110.551181 
+z
+" clip-path="url(#p63fc46a1fa)" style="fill: #ededed; stroke: #7f7f7f; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 149.669291 110.551181 
+L 230.173228 110.551181 
+Q 232.440945 110.551181 232.440945 112.818898 
+L 232.440945 142.299213 
+Q 232.440945 144.566929 230.173228 144.566929 
+L 149.669291 144.566929 
+Q 147.401575 144.566929 147.401575 142.299213 
+L 147.401575 112.818898 
+Q 147.401575 110.551181 149.669291 110.551181 
+z
+" clip-path="url(#p63fc46a1fa)" style="fill: #ededed; stroke: #7f7f7f; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 2.834646 178.582677 
+L 167.244094 178.582677 
+L 167.244094 365.669291 
+L 2.834646 365.669291 
+L 2.834646 178.582677 
+z
+" clip-path="url(#p63fc46a1fa)" style="fill: none; stroke: #c8c8c8; stroke-width: 0.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 10.771654 255.11811 
+L 26.07874 255.11811 
+Q 28.346457 255.11811 28.346457 257.385827 
+L 28.346457 275.527559 
+Q 28.346457 277.795276 26.07874 277.795276 
+L 10.771654 277.795276 
+Q 8.503937 277.795276 8.503937 275.527559 
+L 8.503937 257.385827 
+Q 8.503937 255.11811 10.771654 255.11811 
+z
+" clip-path="url(#p63fc46a1fa)" style="fill: #ededed; stroke: #7f7f7f; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 44.787402 249.448819 
+L 82.771654 249.448819 
+Q 85.03937 249.448819 85.03937 251.716535 
+L 85.03937 281.19685 
+Q 85.03937 283.464567 82.771654 283.464567 
+L 44.787402 283.464567 
+Q 42.519685 283.464567 42.519685 281.19685 
+L 42.519685 251.716535 
+Q 42.519685 249.448819 44.787402 249.448819 
+z
+" clip-path="url(#p63fc46a1fa)" style="fill: #ededed; stroke: #7f7f7f; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 138.330709 255.11811 
+L 156.472441 255.11811 
+Q 158.740157 255.11811 158.740157 257.385827 
+L 158.740157 275.527559 
+Q 158.740157 277.795276 156.472441 277.795276 
+L 138.330709 277.795276 
+Q 136.062992 277.795276 136.062992 275.527559 
+L 136.062992 257.385827 
+Q 136.062992 255.11811 138.330709 255.11811 
+z
+" clip-path="url(#p63fc46a1fa)" style="fill: #ffffff; stroke: #0072b2; stroke-width: 1.3; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 175.748031 178.582677 
+L 340.15748 178.582677 
+L 340.15748 365.669291 
+L 175.748031 365.669291 
+L 175.748031 178.582677 
+z
+" clip-path="url(#p63fc46a1fa)" style="fill: none; stroke: #c8c8c8; stroke-width: 0.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_14">
+    <path d="M 183.685039 255.11811 
+L 198.992126 255.11811 
+Q 201.259843 255.11811 201.259843 257.385827 
+L 201.259843 275.527559 
+Q 201.259843 277.795276 198.992126 277.795276 
+L 183.685039 277.795276 
+Q 181.417323 277.795276 181.417323 275.527559 
+L 181.417323 257.385827 
+Q 181.417323 255.11811 183.685039 255.11811 
+z
+" clip-path="url(#p63fc46a1fa)" style="fill: #ededed; stroke: #7f7f7f; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_15">
+    <path d="M 212.031496 249.448819 
+L 238.677165 249.448819 
+Q 240.944882 249.448819 240.944882 251.716535 
+L 240.944882 281.19685 
+Q 240.944882 283.464567 238.677165 283.464567 
+L 212.031496 283.464567 
+Q 209.76378 283.464567 209.76378 281.19685 
+L 209.76378 251.716535 
+Q 209.76378 249.448819 212.031496 249.448819 
+z
+" clip-path="url(#p63fc46a1fa)" style="fill: #ededed; stroke: #7f7f7f; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_16">
+    <path d="M 260.220472 249.448819 
+L 286.866142 249.448819 
+Q 289.133858 249.448819 289.133858 251.716535 
+L 289.133858 281.19685 
+Q 289.133858 283.464567 286.866142 283.464567 
+L 260.220472 283.464567 
+Q 257.952756 283.464567 257.952756 281.19685 
+L 257.952756 251.716535 
+Q 257.952756 249.448819 260.220472 249.448819 
+z
+" clip-path="url(#p63fc46a1fa)" style="fill: #ededed; stroke: #7f7f7f; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_17">
+    <path d="M 314.07874 255.11811 
+L 332.220472 255.11811 
+Q 334.488189 255.11811 334.488189 257.385827 
+L 334.488189 275.527559 
+Q 334.488189 277.795276 332.220472 277.795276 
+L 314.07874 277.795276 
+Q 311.811024 277.795276 311.811024 275.527559 
+L 311.811024 257.385827 
+Q 311.811024 255.11811 314.07874 255.11811 
+z
+" clip-path="url(#p63fc46a1fa)" style="fill: #ffffff; stroke: #0072b2; stroke-width: 1.3; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_18">
+    <path d="M 348.661417 178.582677 
+L 513.070866 178.582677 
+L 513.070866 365.669291 
+L 348.661417 365.669291 
+L 348.661417 178.582677 
+z
+" clip-path="url(#p63fc46a1fa)" style="fill: none; stroke: #c8c8c8; stroke-width: 0.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_19">
+    <path d="M 356.598425 255.11811 
+L 371.905512 255.11811 
+Q 374.173228 255.11811 374.173228 257.385827 
+L 374.173228 275.527559 
+Q 374.173228 277.795276 371.905512 277.795276 
+L 356.598425 277.795276 
+Q 354.330709 277.795276 354.330709 275.527559 
+L 354.330709 257.385827 
+Q 354.330709 255.11811 356.598425 255.11811 
+z
+" clip-path="url(#p63fc46a1fa)" style="fill: #ededed; stroke: #7f7f7f; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_20">
+    <path d="M 382.110236 249.448819 
+L 408.755906 249.448819 
+Q 411.023622 249.448819 411.023622 251.716535 
+L 411.023622 281.19685 
+Q 411.023622 283.464567 408.755906 283.464567 
+L 382.110236 283.464567 
+Q 379.84252 283.464567 379.84252 281.19685 
+L 379.84252 251.716535 
+Q 379.84252 249.448819 382.110236 249.448819 
+z
+" clip-path="url(#p63fc46a1fa)" style="fill: #ededed; stroke: #7f7f7f; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_21">
+    <path d="M 459.212598 254.551181 
+C 462.369977 254.551181 465.398463 255.805621 467.631067 258.038225 
+C 469.86367 260.270829 471.11811 263.299314 471.11811 266.456693 
+C 471.11811 269.614072 469.86367 272.642557 467.631067 274.875161 
+C 465.398463 277.107765 462.369977 278.362205 459.212598 278.362205 
+C 456.05522 278.362205 453.026734 277.107765 450.79413 274.875161 
+C 448.561526 272.642557 447.307087 269.614072 447.307087 266.456693 
+C 447.307087 263.299314 448.561526 260.270829 450.79413 258.038225 
+C 453.026734 255.805621 456.05522 254.551181 459.212598 254.551181 
+z
+" clip-path="url(#p63fc46a1fa)" style="fill: #d6e9f5; stroke: #0072b2; stroke-width: 1.3; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_22">
+    <path d="M 459.212598 256.535433 
+C 461.843747 256.535433 464.367485 257.5808 466.227989 259.441303 
+C 468.088492 261.301806 469.133858 263.825544 469.133858 266.456693 
+C 469.133858 269.087842 468.088492 271.61158 466.227989 273.472083 
+C 464.367485 275.332586 461.843747 276.377953 459.212598 276.377953 
+C 456.58145 276.377953 454.057712 275.332586 452.197208 273.472083 
+C 450.336705 271.61158 449.291339 269.087842 449.291339 266.456693 
+C 449.291339 263.825544 450.336705 261.301806 452.197208 259.441303 
+C 454.057712 257.5808 456.58145 256.535433 459.212598 256.535433 
+L 459.212598 256.535433 
+z
+" clip-path="url(#p63fc46a1fa)" style="fill: none; stroke: #0072b2; stroke-width: 0.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_23">
+    <path d="M 486.992126 255.11811 
+L 505.133858 255.11811 
+Q 507.401575 255.11811 507.401575 257.385827 
+L 507.401575 275.527559 
+Q 507.401575 277.795276 505.133858 277.795276 
+L 486.992126 277.795276 
+Q 484.724409 277.795276 484.724409 275.527559 
+L 484.724409 257.385827 
+Q 484.724409 255.11811 486.992126 255.11811 
+z
+" clip-path="url(#p63fc46a1fa)" style="fill: #ffffff; stroke: #0072b2; stroke-width: 1.3; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_24">
+    <path d="M 2.834646 374.173228 
+L 167.244094 374.173228 
+L 167.244094 561.259843 
+L 2.834646 561.259843 
+L 2.834646 374.173228 
+z
+" clip-path="url(#p63fc46a1fa)" style="fill: none; stroke: #c8c8c8; stroke-width: 0.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_25">
+    <path d="M 10.771654 450.708661 
+L 26.07874 450.708661 
+Q 28.346457 450.708661 28.346457 452.976378 
+L 28.346457 471.11811 
+Q 28.346457 473.385827 26.07874 473.385827 
+L 10.771654 473.385827 
+Q 8.503937 473.385827 8.503937 471.11811 
+L 8.503937 452.976378 
+Q 8.503937 450.708661 10.771654 450.708661 
+z
+" clip-path="url(#p63fc46a1fa)" style="fill: #ededed; stroke: #7f7f7f; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_26">
+    <path d="M 33.448819 445.03937 
+L 60.094488 445.03937 
+Q 62.362205 445.03937 62.362205 447.307087 
+L 62.362205 476.787402 
+Q 62.362205 479.055118 60.094488 479.055118 
+L 33.448819 479.055118 
+Q 31.181102 479.055118 31.181102 476.787402 
+L 31.181102 447.307087 
+Q 31.181102 445.03937 33.448819 445.03937 
+z
+" clip-path="url(#p63fc46a1fa)" style="fill: #ededed; stroke: #7f7f7f; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_27">
+    <path d="M 110.551181 450.708661 
+C 113.558208 450.708661 116.44248 451.903366 118.56877 454.029655 
+C 120.695059 456.155945 121.889764 459.040217 121.889764 462.047244 
+C 121.889764 465.054271 120.695059 467.938543 118.56877 470.064833 
+C 116.44248 472.191122 113.558208 473.385827 110.551181 473.385827 
+C 107.544154 473.385827 104.659882 472.191122 102.533592 470.064833 
+C 100.407303 467.938543 99.212598 465.054271 99.212598 462.047244 
+C 99.212598 459.040217 100.407303 456.155945 102.533592 454.029655 
+C 104.659882 451.903366 107.544154 450.708661 110.551181 450.708661 
+z
+" clip-path="url(#p63fc46a1fa)" style="fill: #d6e9f5; stroke: #0072b2; stroke-width: 1.3; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_28">
+    <path d="M 110.551181 452.692913 
+C 113.031979 452.692913 115.411503 453.678545 117.165692 455.432733 
+C 118.919881 457.186922 119.905512 459.566447 119.905512 462.047244 
+C 119.905512 464.528042 118.919881 466.907566 117.165692 468.661755 
+C 115.411503 470.415944 113.031979 471.401575 110.551181 471.401575 
+C 108.070384 471.401575 105.690859 470.415944 103.93667 468.661755 
+C 102.182482 466.907566 101.19685 464.528042 101.19685 462.047244 
+C 101.19685 459.566447 102.182482 457.186922 103.93667 455.432733 
+C 105.690859 453.678545 108.070384 452.692913 110.551181 452.692913 
+L 110.551181 452.692913 
+z
+" clip-path="url(#p63fc46a1fa)" style="fill: none; stroke: #0072b2; stroke-width: 0.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_29">
+    <path d="M 90.708661 485.291339 
+C 93.189459 485.291339 95.568983 486.27697 97.323172 488.031159 
+C 99.077361 489.785347 100.062992 492.164872 100.062992 494.645669 
+C 100.062992 497.126467 99.077361 499.505991 97.323172 501.26018 
+C 95.568983 503.014369 93.189459 504 90.708661 504 
+C 88.227864 504 85.848339 503.014369 84.094151 501.26018 
+C 82.339962 499.505991 81.354331 497.126467 81.354331 494.645669 
+C 81.354331 492.164872 82.339962 489.785347 84.094151 488.031159 
+C 85.848339 486.27697 88.227864 485.291339 90.708661 485.291339 
+z
+" clip-path="url(#p63fc46a1fa)" style="fill: #d5f0e6; stroke: #009e73; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_30">
+    <path d="M 144 450.708661 
+L 162.141732 450.708661 
+Q 164.409449 450.708661 164.409449 452.976378 
+L 164.409449 471.11811 
+Q 164.409449 473.385827 162.141732 473.385827 
+L 144 473.385827 
+Q 141.732283 473.385827 141.732283 471.11811 
+L 141.732283 452.976378 
+Q 141.732283 450.708661 144 450.708661 
+z
+" clip-path="url(#p63fc46a1fa)" style="fill: #ffffff; stroke: #0072b2; stroke-width: 1.3; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_31">
+    <path d="M 175.748031 374.173228 
+L 340.15748 374.173228 
+L 340.15748 561.259843 
+L 175.748031 561.259843 
+L 175.748031 374.173228 
+z
+" clip-path="url(#p63fc46a1fa)" style="fill: none; stroke: #c8c8c8; stroke-width: 0.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_32">
+    <path d="M 183.685039 450.708661 
+L 198.992126 450.708661 
+Q 201.259843 450.708661 201.259843 452.976378 
+L 201.259843 471.11811 
+Q 201.259843 473.385827 198.992126 473.385827 
+L 183.685039 473.385827 
+Q 181.417323 473.385827 181.417323 471.11811 
+L 181.417323 452.976378 
+Q 181.417323 450.708661 183.685039 450.708661 
+z
+" clip-path="url(#p63fc46a1fa)" style="fill: #ededed; stroke: #7f7f7f; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_33">
+    <path d="M 206.362205 445.03937 
+L 233.007874 445.03937 
+Q 235.275591 445.03937 235.275591 447.307087 
+L 235.275591 476.787402 
+Q 235.275591 479.055118 233.007874 479.055118 
+L 206.362205 479.055118 
+Q 204.094488 479.055118 204.094488 476.787402 
+L 204.094488 447.307087 
+Q 204.094488 445.03937 206.362205 445.03937 
+z
+" clip-path="url(#p63fc46a1fa)" style="fill: #ededed; stroke: #7f7f7f; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_34">
+    <path d="M 283.464567 450.708661 
+C 286.471594 450.708661 289.355866 451.903366 291.482156 454.029655 
+C 293.608445 456.155945 294.80315 459.040217 294.80315 462.047244 
+C 294.80315 465.054271 293.608445 467.938543 291.482156 470.064833 
+C 289.355866 472.191122 286.471594 473.385827 283.464567 473.385827 
+C 280.45754 473.385827 277.573268 472.191122 275.446978 470.064833 
+C 273.320689 467.938543 272.125984 465.054271 272.125984 462.047244 
+C 272.125984 459.040217 273.320689 456.155945 275.446978 454.029655 
+C 277.573268 451.903366 280.45754 450.708661 283.464567 450.708661 
+z
+" clip-path="url(#p63fc46a1fa)" style="fill: #d6e9f5; stroke: #0072b2; stroke-width: 1.3; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_35">
+    <path d="M 283.464567 452.692913 
+C 285.945364 452.692913 288.324889 453.678545 290.079078 455.432733 
+C 291.833266 457.186922 292.818898 459.566447 292.818898 462.047244 
+C 292.818898 464.528042 291.833266 466.907566 290.079078 468.661755 
+C 288.324889 470.415944 285.945364 471.401575 283.464567 471.401575 
+C 280.983769 471.401575 278.604245 470.415944 276.850056 468.661755 
+C 275.095868 466.907566 274.110236 464.528042 274.110236 462.047244 
+C 274.110236 459.566447 275.095868 457.186922 276.850056 455.432733 
+C 278.604245 453.678545 280.983769 452.692913 283.464567 452.692913 
+L 283.464567 452.692913 
+z
+" clip-path="url(#p63fc46a1fa)" style="fill: none; stroke: #0072b2; stroke-width: 0.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_36">
+    <path d="M 263.622047 485.291339 
+C 266.102845 485.291339 268.482369 486.27697 270.236558 488.031159 
+C 271.990747 489.785347 272.976378 492.164872 272.976378 494.645669 
+C 272.976378 497.126467 271.990747 499.505991 270.236558 501.26018 
+C 268.482369 503.014369 266.102845 504 263.622047 504 
+C 261.14125 504 258.761725 503.014369 257.007537 501.26018 
+C 255.253348 499.505991 254.267717 497.126467 254.267717 494.645669 
+C 254.267717 492.164872 255.253348 489.785347 257.007537 488.031159 
+C 258.761725 486.27697 261.14125 485.291339 263.622047 485.291339 
+z
+" clip-path="url(#p63fc46a1fa)" style="fill: #d5f0e6; stroke: #009e73; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_37">
+    <path d="M 316.913386 450.708661 
+L 335.055118 450.708661 
+Q 337.322835 450.708661 337.322835 452.976378 
+L 337.322835 471.11811 
+Q 337.322835 473.385827 335.055118 473.385827 
+L 316.913386 473.385827 
+Q 314.645669 473.385827 314.645669 471.11811 
+L 314.645669 452.976378 
+Q 314.645669 450.708661 316.913386 450.708661 
+z
+" clip-path="url(#p63fc46a1fa)" style="fill: #ffffff; stroke: #0072b2; stroke-width: 1.3; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_38">
+    <path d="M 324.566929 485.291339 
+C 327.047727 485.291339 329.427251 486.27697 331.18144 488.031159 
+C 332.935629 489.785347 333.92126 492.164872 333.92126 494.645669 
+C 333.92126 497.126467 332.935629 499.505991 331.18144 501.26018 
+C 329.427251 503.014369 327.047727 504 324.566929 504 
+C 322.086132 504 319.706607 503.014369 317.952418 501.26018 
+C 316.19823 499.505991 315.212598 497.126467 315.212598 494.645669 
+C 315.212598 492.164872 316.19823 489.785347 317.952418 488.031159 
+C 319.706607 486.27697 322.086132 485.291339 324.566929 485.291339 
+z
+" clip-path="url(#p63fc46a1fa)" style="fill: #d5f0e6; stroke: #009e73; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_39">
+    <path d="M 348.661417 374.173228 
+L 513.070866 374.173228 
+L 513.070866 561.259843 
+L 348.661417 561.259843 
+L 348.661417 374.173228 
+z
+" clip-path="url(#p63fc46a1fa)" style="fill: none; stroke: #c8c8c8; stroke-width: 0.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_40">
+    <path d="M 356.598425 450.708661 
+L 371.905512 450.708661 
+Q 374.173228 450.708661 374.173228 452.976378 
+L 374.173228 471.11811 
+Q 374.173228 473.385827 371.905512 473.385827 
+L 356.598425 473.385827 
+Q 354.330709 473.385827 354.330709 471.11811 
+L 354.330709 452.976378 
+Q 354.330709 450.708661 356.598425 450.708661 
+z
+" clip-path="url(#p63fc46a1fa)" style="fill: #ededed; stroke: #7f7f7f; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_41">
+    <path d="M 387.779528 445.03937 
+L 445.606299 445.03937 
+Q 447.874016 445.03937 447.874016 447.307087 
+L 447.874016 476.787402 
+Q 447.874016 479.055118 445.606299 479.055118 
+L 387.779528 479.055118 
+Q 385.511811 479.055118 385.511811 476.787402 
+L 385.511811 447.307087 
+Q 385.511811 445.03937 387.779528 445.03937 
+z
+" clip-path="url(#p63fc46a1fa)" style="fill: #ededed; stroke: #7f7f7f; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_42">
+    <path d="M 484.15748 450.708661 
+L 502.299213 450.708661 
+Q 504.566929 450.708661 504.566929 452.976378 
+L 504.566929 471.11811 
+Q 504.566929 473.385827 502.299213 473.385827 
+L 484.15748 473.385827 
+Q 481.889764 473.385827 481.889764 471.11811 
+L 481.889764 452.976378 
+Q 481.889764 450.708661 484.15748 450.708661 
+z
+" clip-path="url(#p63fc46a1fa)" style="fill: #ffffff; stroke: #0072b2; stroke-width: 1.3; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_43">
+    <path d="M 2.834646 569.76378 
+L 513.070866 569.76378 
+L 513.070866 694.488189 
+L 2.834646 694.488189 
+L 2.834646 569.76378 
+z
+" clip-path="url(#p63fc46a1fa)" style="fill: none; stroke: #c8c8c8; stroke-width: 0.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_44">
+    <path d="M 13.606299 589.03937 
+L 26.07874 589.03937 
+Q 28.346457 589.03937 28.346457 591.307087 
+L 28.346457 599.244094 
+Q 28.346457 601.511811 26.07874 601.511811 
+L 13.606299 601.511811 
+Q 11.338583 601.511811 11.338583 599.244094 
+L 11.338583 591.307087 
+Q 11.338583 589.03937 13.606299 589.03937 
+z
+" clip-path="url(#p63fc46a1fa)" style="fill: #ededed; stroke: #7f7f7f; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_45">
+    <path d="M 19.84252 607.748031 
+C 21.797087 607.748031 23.671864 608.524589 25.053952 609.906678 
+C 26.43604 611.288766 27.212598 613.163543 27.212598 615.11811 
+C 27.212598 617.072678 26.43604 618.947455 25.053952 620.329543 
+C 23.671864 621.711631 21.797087 622.488189 19.84252 622.488189 
+C 17.887952 622.488189 16.013175 621.711631 14.631087 620.329543 
+C 13.248999 618.947455 12.472441 617.072678 12.472441 615.11811 
+C 12.472441 613.163543 13.248999 611.288766 14.631087 609.906678 
+C 16.013175 608.524589 17.887952 607.748031 19.84252 607.748031 
+z
+" clip-path="url(#p63fc46a1fa)" style="fill: #d6e9f5; stroke: #0072b2; stroke-width: 1.3; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_46">
+    <path d="M 19.84252 609.732283 
+C 21.270858 609.732283 22.640887 610.299768 23.650874 611.309756 
+C 24.660862 612.319743 25.228346 613.689772 25.228346 615.11811 
+C 25.228346 616.546448 24.660862 617.916477 23.650874 618.926465 
+C 22.640887 619.936452 21.270858 620.503937 19.84252 620.503937 
+C 18.414182 620.503937 17.044153 619.936452 16.034165 618.926465 
+C 15.024178 617.916477 14.456693 616.546448 14.456693 615.11811 
+C 14.456693 613.689772 15.024178 612.319743 16.034165 611.309756 
+C 17.044153 610.299768 18.414182 609.732283 19.84252 609.732283 
+L 19.84252 609.732283 
+z
+" clip-path="url(#p63fc46a1fa)" style="fill: none; stroke: #0072b2; stroke-width: 0.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_47">
+    <path d="M 154.488189 608.314961 
+C 156.292405 608.314961 158.022969 609.031783 159.298742 610.307557 
+C 160.574516 611.583331 161.291339 613.313894 161.291339 615.11811 
+C 161.291339 616.922327 160.574516 618.65289 159.298742 619.928663 
+C 158.022969 621.204437 156.292405 621.92126 154.488189 621.92126 
+C 152.683973 621.92126 150.953409 621.204437 149.677636 619.928663 
+C 148.401862 618.65289 147.685039 616.922327 147.685039 615.11811 
+C 147.685039 613.313894 148.401862 611.583331 149.677636 610.307557 
+C 150.953409 609.031783 152.683973 608.314961 154.488189 608.314961 
+z
+" clip-path="url(#p63fc46a1fa)" style="fill: #d5f0e6; stroke: #009e73; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_48">
+    <path d="M 356.598425 628.724409 
+L 366.23622 628.724409 
+Q 368.503937 628.724409 368.503937 630.992126 
+L 368.503937 638.929134 
+Q 368.503937 641.19685 366.23622 641.19685 
+L 356.598425 641.19685 
+Q 354.330709 641.19685 354.330709 638.929134 
+L 354.330709 630.992126 
+Q 354.330709 628.724409 356.598425 628.724409 
+z
+" clip-path="url(#p63fc46a1fa)" style="fill: #ffffff; stroke: #0072b2; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="line2d_1">
+    <path d="M 144.566929 595.275591 
+L 164.409449 595.275591 
+" clip-path="url(#p63fc46a1fa)" style="fill: none; stroke: #d68a00; stroke-width: 1.4; stroke-linecap: square"/>
+   </g>
+   <g id="text_1">
+    <text style="font: 700 9.5px 'Noto Sans CJK JP', 'DejaVu Sans'; text-anchor: start" x="7.086614" y="14.667317" transform="rotate(-0 7.086614 14.667317)">概観</text>
+   </g>
+   <g id="text_2">
+    <text style="font: 700 8.5px 'Noto Sans CJK JP', 'DejaVu Sans'; text-anchor: start" x="28.062992" y="14.719742" transform="rotate(-0 28.062992 14.719742)">比較の 2 軸（構造の入れ子）と、構造以外の比較</text>
+   </g>
+   <g id="text_3">
+    <text style="font: 6.2px 'Noto Sans CJK JP', 'DejaVu Sans'" transform="translate(11.338583 57.61389)">上流 256</text>
+    <text style="font: 6.2px 'Noto Sans CJK JP', 'DejaVu Sans'" transform="translate(11.338583 64.955853)">（共通）</text>
+   </g>
+   <g id="text_4">
+    <text style="font: 6.2px 'Noto Sans CJK JP', 'DejaVu Sans'" transform="translate(11.338583 125.645386)">上流を</text>
+    <text style="font: 6.2px 'Noto Sans CJK JP', 'DejaVu Sans'" transform="translate(11.338583 132.987349)">変える</text>
+   </g>
+   <g id="text_5">
+    <text style="font: 700 9px 'Noto Sans CJK JP', 'DejaVu Sans'; text-anchor: start" x="104.88189" y="62.150918" transform="rotate(-0 104.88189 62.150918)">A</text>
+   </g>
+   <g id="text_6">
+    <text style="font: 5.9px 'Noto Sans CJK JP', 'DejaVu Sans'" transform="translate(126.141732 57.706487)">読み出しだけ</text>
+    <text style="font: 5.9px 'Noto Sans CJK JP', 'DejaVu Sans'" transform="translate(126.141732 64.693193)">V̂ = wᵀx</text>
+   </g>
+   <g id="text_7">
+    <text style="font: 700 9px 'Noto Sans CJK JP', 'DejaVu Sans'; text-anchor: start" x="209.76378" y="62.150918" transform="rotate(-0 209.76378 62.150918)">C</text>
+   </g>
+   <g id="text_8">
+    <text style="font: 5.9px 'Noto Sans CJK JP', 'DejaVu Sans'" transform="translate(231.023622 57.706487)">受動の v</text>
+    <text style="font: 5.9px 'Noto Sans CJK JP', 'DejaVu Sans'" transform="translate(231.023622 64.693193)">（1 次の低域通過）</text>
+   </g>
+   <g id="text_9">
+    <text style="font: 700 9px 'Noto Sans CJK JP', 'DejaVu Sans'; text-anchor: start" x="314.645669" y="62.150918" transform="rotate(-0 314.645669 62.150918)">D1</text>
+   </g>
+   <g id="text_10">
+    <text style="font: 5.9px 'Noto Sans CJK JP', 'DejaVu Sans'" transform="translate(335.905512 57.706487)">C ＋ 増幅 m</text>
+    <text style="font: 5.9px 'Noto Sans CJK JP', 'DejaVu Sans'" transform="translate(335.905512 64.693193)">（v に依存）</text>
+   </g>
+   <g id="text_11">
+    <text style="font: 700 9px 'Noto Sans CJK JP', 'DejaVu Sans'; text-anchor: start" x="419.527559" y="62.150918" transform="rotate(-0 419.527559 62.150918)">D2</text>
+   </g>
+   <g id="text_12">
+    <text style="font: 5.9px 'Noto Sans CJK JP', 'DejaVu Sans'; text-anchor: start" x="440.787402" y="61.19984" transform="rotate(-0 440.787402 61.19984)">D1 ＋ 回復 r</text>
+   </g>
+   <g id="patch_49">
+    <path d="M 185.669291 59.527559 
+Q 194.173228 59.527559 201.782738 59.527559 
+" style="fill: none; stroke: #1a1a1a; stroke-width: 0.8; stroke-linecap: round"/>
+    <path d="M 198.982738 58.127559 
+L 201.782738 59.527559 
+L 198.982738 60.927559 
+z
+" style="fill: #1a1a1a; stroke: #1a1a1a; stroke-width: 0.8; stroke-linecap: round"/>
+   </g>
+   <g id="text_13">
+    <text style="fill: #1a1a1a; font: 6.2px 'Noto Sans CJK JP', 'DejaVu Sans'; text-anchor: middle" x="194.173228" y="54.481722" transform="rotate(-0 194.173228 54.481722)">＋v</text>
+   </g>
+   <g id="patch_50">
+    <path d="M 290.551181 59.527559 
+Q 299.055118 59.527559 306.664628 59.527559 
+" style="fill: none; stroke: #1a1a1a; stroke-width: 0.8; stroke-linecap: round"/>
+    <path d="M 303.864628 58.127559 
+L 306.664628 59.527559 
+L 303.864628 60.927559 
+z
+" style="fill: #1a1a1a; stroke: #1a1a1a; stroke-width: 0.8; stroke-linecap: round"/>
+   </g>
+   <g id="text_14">
+    <text style="fill: #1a1a1a; font: 6.2px 'Noto Sans CJK JP', 'DejaVu Sans'; text-anchor: middle" x="299.055118" y="54.481722" transform="rotate(-0 299.055118 54.481722)">＋m</text>
+   </g>
+   <g id="patch_51">
+    <path d="M 395.433071 59.527559 
+Q 403.937008 59.527559 411.546518 59.527559 
+" style="fill: none; stroke: #1a1a1a; stroke-width: 0.8; stroke-linecap: round"/>
+    <path d="M 408.746518 58.127559 
+L 411.546518 59.527559 
+L 408.746518 60.927559 
+z
+" style="fill: #1a1a1a; stroke: #1a1a1a; stroke-width: 0.8; stroke-linecap: round"/>
+   </g>
+   <g id="text_15">
+    <text style="fill: #1a1a1a; font: 6.2px 'Noto Sans CJK JP', 'DejaVu Sans'; text-anchor: middle" x="403.937008" y="54.481722" transform="rotate(-0 403.937008 54.481722)">＋r</text>
+   </g>
+   <g id="text_16">
+    <text style="font: 6.2px 'Noto Sans CJK JP', 'DejaVu Sans'; text-anchor: middle" x="456.377953" y="34.863277" transform="rotate(-0 456.377953 34.863277)">→ 下流の電位の動態を順に足す</text>
+   </g>
+   <g id="text_17">
+    <text style="font: 700 9px 'Noto Sans CJK JP', 'DejaVu Sans'; text-anchor: start" x="56.692913" y="130.182414" transform="rotate(-0 56.692913 130.182414)">B</text>
+   </g>
+   <g id="text_18">
+    <text style="font: 5.9px 'Noto Sans CJK JP', 'DejaVu Sans'" transform="translate(77.952756 125.737983)">上流 2 段</text>
+    <text style="font: 5.9px 'Noto Sans CJK JP', 'DejaVu Sans'" transform="translate(77.952756 132.724689)">128 → 128</text>
+   </g>
+   <g id="text_19">
+    <text style="font: 700 9px 'Noto Sans CJK JP', 'DejaVu Sans'; text-anchor: start" x="153.070866" y="130.182414" transform="rotate(-0 153.070866 130.182414)">E</text>
+   </g>
+   <g id="text_20">
+    <text style="font: 5.9px 'Noto Sans CJK JP', 'DejaVu Sans'" transform="translate(174.330709 125.737983)">遅延特徴 400</text>
+    <text style="font: 5.9px 'Noto Sans CJK JP', 'DejaVu Sans'" transform="translate(174.330709 132.724689)">（上流なし）</text>
+   </g>
+   <g id="patch_52">
+    <path d="M 121.403419 77.847854 
+Q 104.88189 93.543307 88.36036 109.23876 
+" style="fill: none; stroke: #555555; stroke-width: 0.6; stroke-linecap: round"/>
+    <path d="M 119.264671 78.500353 
+L 121.403419 77.847854 
+L 120.64217 79.950352 
+z
+" style="fill: #555555; stroke: #555555; stroke-width: 0.6; stroke-linecap: round"/>
+    <path d="M 90.499108 108.586261 
+L 88.36036 109.23876 
+L 89.12161 107.136262 
+z
+" style="fill: #555555; stroke: #555555; stroke-width: 0.6; stroke-linecap: round"/>
+   </g>
+   <g id="patch_53">
+    <path d="M 161.96014 77.934931 
+Q 172.913386 93.543307 183.866632 109.151683 
+" style="fill: none; stroke: #555555; stroke-width: 0.6; stroke-linecap: round"/>
+    <path d="M 162.290434 80.14647 
+L 161.96014 77.934931 
+L 163.927548 78.997619 
+z
+" style="fill: #555555; stroke: #555555; stroke-width: 0.6; stroke-linecap: round"/>
+    <path d="M 183.536337 106.940144 
+L 183.866632 109.151683 
+L 181.899224 108.088995 
+z
+" style="fill: #555555; stroke: #555555; stroke-width: 0.6; stroke-linecap: round"/>
+   </g>
+   <g id="patch_54">
+    <path d="M 267.056693 77.685827 
+Q 351.496063 119.905512 435.935433 77.685827 
+" style="fill: none; stroke: #555555; stroke-width: 0.6; stroke-linecap: round"/>
+    <path d="M 268.398334 79.474681 
+L 267.056693 77.685827 
+L 269.292761 77.685827 
+z
+" style="fill: #555555; stroke: #555555; stroke-width: 0.6; stroke-linecap: round"/>
+    <path d="M 433.699365 77.685827 
+L 435.935433 77.685827 
+L 434.593792 79.474681 
+z
+" style="fill: #555555; stroke: #555555; stroke-width: 0.6; stroke-linecap: round"/>
+   </g>
+   <g id="text_21">
+    <text style="fill: #555555; font: 5.8px 'Noto Sans CJK JP', 'DejaVu Sans'; text-anchor: middle" x="351.496063" y="107.94315" transform="rotate(-0 351.496063 107.94315)">C − D2</text>
+   </g>
+   <g id="text_22">
+    <text style="fill: #1a1a1a; font: 5.9px 'Noto Sans CJK JP', 'DejaVu Sans'; text-anchor: start" x="255.11811" y="119.499181" transform="rotate(-0 255.11811 119.499181)">比較の対（設計上の順）：A−B・A−E（上流）、A−C・C−D1・D1−D2・C−D2（下流）</text>
+   </g>
+   <g id="text_23">
+    <text style="fill: #1a1a1a; font: 5.9px 'Noto Sans CJK JP', 'DejaVu Sans'; text-anchor: start" x="255.11811" y="129.036043" transform="rotate(-0 255.11811 129.036043)">構造以外：A_aux・C_aux（上流点と β を D と同じ U_D × B_D に限る）、</text>
+   </g>
+   <g id="text_24">
+    <text style="fill: #1a1a1a; font: 5.9px 'Noto Sans CJK JP', 'DejaVu Sans'; text-anchor: start" x="255.11811" y="138.390374" transform="rotate(-0 255.11811 138.390374)">　D1_sens・D2_sens（未達の有効点も代表解に許し、φ も選び直す）</text>
+   </g>
+   <g id="text_25">
+    <text style="fill: #7f7f7f; font: 5.9px 'Noto Sans CJK JP', 'DejaVu Sans'; text-anchor: start" x="255.11811" y="147.562173" transform="rotate(-0 255.11811 147.562173)">ノード数・係数の数・候補の数・推定法はそろえていない</text>
+   </g>
+   <g id="text_26">
+    <text style="font: 700 9.5px 'Noto Sans CJK JP', 'DejaVu Sans'; text-anchor: start" x="7.086614" y="190.415349" transform="rotate(-0 7.086614 190.415349)">A</text>
+   </g>
+   <g id="text_27">
+    <text style="font: 700 8.5px 'Noto Sans CJK JP', 'DejaVu Sans'; text-anchor: start" x="18.992126" y="190.467774" transform="rotate(-0 18.992126 190.467774)">単段リザバー</text>
+   </g>
+   <g id="text_28">
+    <!-- $\hat V_k = w^\top x_k$ -->
+    <g transform="translate(8.503937 211.381051)">
+     <text>
+      <tspan style="font: 7px 'DejaVu Sans'" x="5.003906 9.24834" y="-2.40625 -0.34375">̂=</tspan>
+      <tspan style="font: oblique 7px 'DejaVu Sans'" x="0 16.477344 28.884115" y="-0.34375">Vwx</tspan>
+      <tspan style="font: oblique 4.9px 'DejaVu Sans'" x="4.855566 33.026693" y="0.8046875">kk</tspan>
+      <tspan style="font: 4.9px 'DejaVu Sans'" x="23.46971" y="-3.0234375">⊤</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_29">
+    <!-- $u_k$ -->
+    <g style="fill: #1a1a1a" transform="translate(14.680197 268.440755)">
+     <text>
+      <tspan style="font: oblique 7px 'DejaVu Sans'" x="0" y="-0.171875">u</tspan>
+      <tspan style="font: oblique 4.9px 'DejaVu Sans'" x="4.436523" y="0.9765625">k</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_30">
+    <text style="fill: #1a1a1a; font: 7px 'Noto Sans CJK JP', 'DejaVu Sans'" transform="translate(49.779528 264.134935)">リザバー</text>
+    <!-- $x_k$（256） -->
+    <g style="fill: #1a1a1a" transform="translate(47.364528 272.746576)">
+     <text>
+      <tspan style="font: oblique 7px 'DejaVu Sans'" x="0" y="-0.625">x</tspan>
+      <tspan style="font: oblique 4.9px 'DejaVu Sans'" x="4.142578" y="0.5234375">k</tspan>
+      <tspan style="font: 7px 'Noto Sans CJK JP'" x="7.171582 14.171582 18.056577 21.941571 25.826566" y="-0.625">（256）</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="patch_55">
+    <path d="M 58.110236 249.448819 
+Q 63.779528 231.307087 69.215382 248.70182 
+" style="fill: none; stroke-dasharray: 1.4,1.05; stroke-dashoffset: 0; stroke: #7f7f7f; stroke-width: 0.7; stroke-linecap: round"/>
+    <path d="M 69.644898 246.053138 
+L 69.215382 248.70182 
+L 67.354146 246.768998 
+z
+" style="fill: #7f7f7f; stroke-dasharray: 1.4,1.05; stroke-dashoffset: 0; stroke: #7f7f7f; stroke-width: 0.7; stroke-linecap: round"/>
+   </g>
+   <g id="text_31">
+    <!-- $\hat V_k$ -->
+    <g style="fill: #1a1a1a" transform="translate(143.446575 269.298255)">
+     <text>
+      <tspan style="font: 7px 'DejaVu Sans'" x="5.003906" y="-2.40625">̂</tspan>
+      <tspan style="font: oblique 7px 'DejaVu Sans'" x="0" y="-0.34375">V</tspan>
+      <tspan style="font: oblique 4.9px 'DejaVu Sans'" x="4.855566" y="0.8046875">k</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="patch_56">
+    <path d="M 28.346457 266.456693 
+Q 35.433071 266.456693 41.625258 266.456693 
+" style="fill: none; stroke: #7f7f7f; stroke-width: 0.8; stroke-linecap: round"/>
+    <path d="M 38.825258 265.056693 
+L 41.625258 266.456693 
+L 38.825258 267.856693 
+z
+" style="fill: #7f7f7f; stroke: #7f7f7f; stroke-width: 0.8; stroke-linecap: round"/>
+   </g>
+   <g id="text_32">
+    <!-- $W_{in}$ -->
+    <g style="fill: #7f7f7f" transform="translate(30.287071 263.962037)">
+     <text>
+      <tspan style="font: oblique 6.2px 'DejaVu Sans'" x="0" y="-0.625">W</tspan>
+      <tspan style="font: oblique 4.34px 'DejaVu Sans'" x="6.17981 7.395325" y="0.359375">in</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="patch_57">
+    <path d="M 85.03937 266.456693 
+Q 110.551181 266.456693 134.721351 266.456693 
+" style="fill: none; stroke: #d68a00; stroke-width: 1.2; stroke-linecap: round"/>
+    <path d="M 131.921351 265.056693 
+L 134.721351 266.456693 
+L 131.921351 267.856693 
+z
+" style="fill: #d68a00; stroke: #d68a00; stroke-width: 1.2; stroke-linecap: round"/>
+   </g>
+   <g id="text_33">
+    <!-- $w$ -->
+    <g style="fill: #d68a00" transform="translate(108.009181 263.962037)">
+     <text>
+      <tspan style="font: oblique 6.2px 'DejaVu Sans'" x="0" y="-0.71875">w</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_34">
+    <!-- 固定：$W$、$W_{in}$（行列 seed 1 個） -->
+    <g style="fill: #7f7f7f" transform="translate(8.503937 319.611482)">
+     <text>
+      <tspan style="font: 6.2px 'Noto Sans CJK JP'" x="0 6.187485 12.374969 24.742264 41.261963 47.449448 53.636932 59.824417 61.210403 64.10614 67.534012 70.961884 74.798126 76.184113 79.618164 81.00415 87.191635" y="-0.296875">固定：、（行列 seed 1 個）</tspan>
+      <tspan style="font: oblique 6.2px 'DejaVu Sans'" x="18.562454 30.929749" y="-0.296875">WW</tspan>
+      <tspan style="font: oblique 4.34px 'DejaVu Sans'" x="37.109558 38.325073" y="0.6875">in</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_35">
+    <!-- 選択 φ：$h=(\alpha,$ input_scale$)\in U$（128 点）× β（35 点） -->
+    <g style="fill: #c0508f" transform="translate(8.503937 329.048535)">
+     <text>
+      <tspan style="font: 6.2px 'Noto Sans CJK JP'" x="0 6.187485 12.374969 13.760956 18.463455 46.046814 47.4328 49.134354 52.908722 56.744965 60.500763 62.83345 66.292252 69.187988 72.343613 75.827164 77.584412 95.904861 102.092346 105.526398 108.960449 112.394501 113.780487 119.967972 126.155457 132.342941 133.728928 137.63324 143.820724 147.254776 150.688828 152.074814 158.262299" y="-0.296875">選択 φ： input_scale（128 点）× β（35 点）</tspan>
+      <tspan style="font: oblique 6.2px 'DejaVu Sans'" x="24.65094 38.722595 91.330276" y="-0.296875">hαU</tspan>
+      <tspan style="font: 6.2px 'DejaVu Sans'" x="29.829773 36.284241 42.842468 81.012283 84.668289" y="-0.296875">=(,)∈</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_36">
+    <!-- 学習：$w$（256 係数、重み付きリッジ） -->
+    <g style="fill: #d68a00" transform="translate(8.503937 337.722214)">
+     <text>
+      <tspan style="font: 6.2px 'Noto Sans CJK JP'" x="0 6.187485 12.374969 23.674149 29.861633 33.295685 36.729736 40.163788 41.549774 47.737259 53.924744 60.112228 66.299713 72.487198 78.674683 84.862167 91.049652 97.237137 103.424622" y="-0.296875">学習：（256 係数、重み付きリッジ）</tspan>
+      <tspan style="font: oblique 6.2px 'DejaVu Sans'" x="18.562454" y="-0.296875">w</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_37">
+    <!-- 明示の動的状態：$x$ のみ（$\hat V$ は代数的な読み出し） -->
+    <g style="fill: #1a1a1a" transform="translate(8.503937 347.87808)">
+     <text>
+      <tspan style="font: 6.2px 'Noto Sans CJK JP'" x="0 6.187485 12.374969 18.562454 24.749939 30.937424 37.124908 43.312393 53.198608 54.584595 60.772079 66.959564 77.422562 78.808548 84.996033 91.183517 97.371002 103.558487 109.745972 115.933456 122.120941 128.308426 134.495911" y="-0.41249999999999964">明示の動的状態： のみ（ は代数的な読み出し）</tspan>
+      <tspan style="font: oblique 6.2px 'DejaVu Sans'" x="49.499878 73.147049" y="-0.41249999999999964">xV</tspan>
+      <tspan style="font: 6.2px 'DejaVu Sans'" x="77.713455" y="-2.203125">̂</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_38">
+    <text style="font: 700 9.5px 'Noto Sans CJK JP', 'DejaVu Sans'; text-anchor: start" x="180" y="190.415349" transform="rotate(-0 180 190.415349)">B</text>
+   </g>
+   <g id="text_39">
+    <text style="font: 700 8.5px 'Noto Sans CJK JP', 'DejaVu Sans'; text-anchor: start" x="191.905512" y="190.467774" transform="rotate(-0 191.905512 190.467774)">二段リザバー</text>
+   </g>
+   <g id="text_40">
+    <!-- $\hat V_k = w^\top x^V_k$（前段 $x^S$ は読み出さない） -->
+    <g transform="translate(181.417323 211.794488)">
+     <text>
+      <tspan style="font: 7px 'DejaVu Sans'" x="5.003906 9.24834" y="-2.40625 -0.34375">̂=</tspan>
+      <tspan style="font: oblique 7px 'DejaVu Sans'" x="0 16.477344 28.884115 59.450724" y="-0.34375">Vwxx</tspan>
+      <tspan style="font: oblique 4.9px 'DejaVu Sans'" x="4.855566 33.026693 33.339323 63.905933" y="0.8046875 1.5703125 -3.0234375 -3.0234375">kkVS</tspan>
+      <tspan style="font: 4.9px 'DejaVu Sans'" x="23.46971" y="-3.0234375">⊤</tspan>
+      <tspan style="font: 7px 'Noto Sans CJK JP'" x="36.882731 43.882731 50.882731 57.882731 67.20769 68.775684 75.775684 82.775684 89.775684 96.775684 103.775684 110.775684 117.775684" y="-0.34375">（前段  は読み出さない）</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_41">
+    <!-- 後段は同じフレームの $x^S_k$ を受ける -->
+    <g style="fill: #7f7f7f" transform="translate(181.417323 222.554394)">
+     <text>
+      <tspan style="font: 6.2px 'Noto Sans CJK JP'" x="0 6.187485 12.374969 18.562454 24.749939 30.937424 37.124908 43.312393 49.499878 55.687363 61.874847 70.168695 71.554681 77.742166 83.929651 90.117136" y="-0.375">後段は同じフレームの  を受ける</tspan>
+      <tspan style="font: oblique 6.2px 'DejaVu Sans'" x="63.260834" y="-0.375">x</tspan>
+      <tspan style="font: oblique 4.34px 'DejaVu Sans'" x="66.959564 67.227533" y="1.265625 -2.7578125">kS</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_42">
+    <!-- $u_k$ -->
+    <g style="fill: #1a1a1a" transform="translate(187.593583 268.440755)">
+     <text>
+      <tspan style="font: oblique 7px 'DejaVu Sans'" x="0" y="-0.171875">u</tspan>
+      <tspan style="font: oblique 4.9px 'DejaVu Sans'" x="4.436523" y="0.9765625">k</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_43">
+    <text style="fill: #1a1a1a; font: 7px 'Noto Sans CJK JP', 'DejaVu Sans'" transform="translate(218.354331 263.435755)">前段</text>
+    <!-- $x^S_k$（128） -->
+    <g style="fill: #1a1a1a" transform="translate(208.624331 273.089193)">
+     <text>
+      <tspan style="font: oblique 7px 'DejaVu Sans'" x="0" y="-0.6125000000000007">x</tspan>
+      <tspan style="font: oblique 4.9px 'DejaVu Sans'" x="4.142578 4.455208" y="1.3015624999999993 -3.3578125">kS</tspan>
+      <tspan style="font: 7px 'Noto Sans CJK JP'" x="7.756966 14.756966 18.641961 22.526955 26.41195" y="-0.6125000000000007">（128）</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_44">
+    <text style="fill: #1a1a1a; font: 7px 'Noto Sans CJK JP', 'DejaVu Sans'" transform="translate(266.543307 263.523255)">後段</text>
+    <!-- $x^V_k$（128） -->
+    <g style="fill: #1a1a1a" transform="translate(256.708307 273.001693)">
+     <text>
+      <tspan style="font: oblique 7px 'DejaVu Sans'" x="0" y="-0.625">x</tspan>
+      <tspan style="font: oblique 4.9px 'DejaVu Sans'" x="4.142578 4.455208" y="1.2890625 -3.3046875">kV</tspan>
+      <tspan style="font: 7px 'Noto Sans CJK JP'" x="7.998617 14.998617 18.883611 22.768606 26.6536" y="-0.625">（128）</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="patch_58">
+    <path d="M 219.685039 249.448819 
+Q 225.354331 231.307087 230.790185 248.70182 
+" style="fill: none; stroke-dasharray: 1.4,1.05; stroke-dashoffset: 0; stroke: #7f7f7f; stroke-width: 0.7; stroke-linecap: round"/>
+    <path d="M 231.219701 246.053138 
+L 230.790185 248.70182 
+L 228.928949 246.768998 
+z
+" style="fill: #7f7f7f; stroke-dasharray: 1.4,1.05; stroke-dashoffset: 0; stroke: #7f7f7f; stroke-width: 0.7; stroke-linecap: round"/>
+   </g>
+   <g id="patch_59">
+    <path d="M 267.874016 249.448819 
+Q 273.543307 231.307087 278.979161 248.70182 
+" style="fill: none; stroke-dasharray: 1.4,1.05; stroke-dashoffset: 0; stroke: #7f7f7f; stroke-width: 0.7; stroke-linecap: round"/>
+    <path d="M 279.408677 246.053138 
+L 278.979161 248.70182 
+L 277.117925 246.768998 
+z
+" style="fill: #7f7f7f; stroke-dasharray: 1.4,1.05; stroke-dashoffset: 0; stroke: #7f7f7f; stroke-width: 0.7; stroke-linecap: round"/>
+   </g>
+   <g id="text_45">
+    <!-- $\hat V_k$ -->
+    <g style="fill: #1a1a1a" transform="translate(319.194606 269.298255)">
+     <text>
+      <tspan style="font: 7px 'DejaVu Sans'" x="5.003906" y="-2.40625">̂</tspan>
+      <tspan style="font: oblique 7px 'DejaVu Sans'" x="0" y="-0.34375">V</tspan>
+      <tspan style="font: oblique 4.9px 'DejaVu Sans'" x="4.855566" y="0.8046875">k</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="patch_60">
+    <path d="M 201.259843 266.456693 
+Q 205.511811 266.456693 208.869352 266.456693 
+" style="fill: none; stroke: #7f7f7f; stroke-width: 0.8; stroke-linecap: round"/>
+    <path d="M 206.069352 265.056693 
+L 208.869352 266.456693 
+L 206.069352 267.856693 
+z
+" style="fill: #7f7f7f; stroke: #7f7f7f; stroke-width: 0.8; stroke-linecap: round"/>
+   </g>
+   <g id="patch_61">
+    <path d="M 240.944882 266.456693 
+Q 249.448819 266.456693 257.058329 266.456693 
+" style="fill: none; stroke: #7f7f7f; stroke-width: 0.8; stroke-linecap: round"/>
+    <path d="M 254.258329 265.056693 
+L 257.058329 266.456693 
+L 254.258329 267.856693 
+z
+" style="fill: #7f7f7f; stroke: #7f7f7f; stroke-width: 0.8; stroke-linecap: round"/>
+   </g>
+   <g id="text_46">
+    <!-- $W^{VS}$ -->
+    <g style="fill: #7f7f7f" transform="translate(243.217819 263.962037)">
+     <text>
+      <tspan style="font: oblique 6.2px 'DejaVu Sans'" x="0" y="-0.5859375">W</tspan>
+      <tspan style="font: oblique 4.34px 'DejaVu Sans'" x="6.600903 9.593762" y="-2.8828125">VS</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="patch_62">
+    <path d="M 289.133858 266.456693 
+Q 300.472441 266.456693 310.469383 266.456693 
+" style="fill: none; stroke: #d68a00; stroke-width: 1.2; stroke-linecap: round"/>
+    <path d="M 307.669383 265.056693 
+L 310.469383 266.456693 
+L 307.669383 267.856693 
+z
+" style="fill: #d68a00; stroke: #d68a00; stroke-width: 1.2; stroke-linecap: round"/>
+   </g>
+   <g id="text_47">
+    <!-- $w$ -->
+    <g style="fill: #d68a00" transform="translate(297.930441 263.962037)">
+     <text>
+      <tspan style="font: oblique 6.2px 'DejaVu Sans'" x="0" y="-0.71875">w</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_48">
+    <!-- 固定：$W^S$、$W^V$、$W_{in}$、$W^{VS}$（独立リーク $\alpha_S$、$\alpha_V$） -->
+    <g style="fill: #7f7f7f" transform="translate(181.417323 319.983482)">
+     <text>
+      <tspan style="font: 6.2px 'Noto Sans CJK JP'" x="0 6.187485 12.374969 28.10452 44.049829 60.569528 79.291937 85.479422 91.666907 97.854391 104.041876 110.229361 116.416846 124.863867 138.328146" y="-0.296875">固定：、、、（独立リーク 、）</tspan>
+      <tspan style="font: oblique 6.2px 'DejaVu Sans'" x="18.562454 34.292004 50.237314 66.757013 117.802832 131.051352" y="-0.296875">WWWWαα</tspan>
+      <tspan style="font: oblique 4.34px 'DejaVu Sans'" x="25.163358 40.892908 56.417123 57.632639 73.357916 76.350775 121.922705 135.171225" y="-2.59375 -2.59375 0.6875 0.6875 -2.59375 -2.59375 0.6875 0.6875">SVinVSSV</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_49">
+    <!-- 選択 φ：$h_B$（4 座標）$\in U_B$（128 点）× β（35 点） -->
+    <g style="fill: #c0508f" transform="translate(181.417323 328.868348)">
+     <text>
+      <tspan style="font: 6.2px 'Noto Sans CJK JP'" x="0 6.187485 12.374969 13.760956 18.463455 31.777588 37.965073 41.399124 42.78511 48.972595 55.16008 76.967255 83.154739 86.588791 90.022842 93.456894 94.84288 101.030365 107.21785 113.405334 114.791321 118.695633 124.883118 128.317169 131.751221 133.137207 139.324692" y="-0.296875">選択 φ：（4 座標）（128 点）× β（35 点）</tspan>
+      <tspan style="font: oblique 6.2px 'DejaVu Sans'" x="24.65094 69.227203" y="-0.296875">hU</tspan>
+      <tspan style="font: oblique 4.34px 'DejaVu Sans'" x="28.612122 73.801788" y="0.6875">BB</tspan>
+      <tspan style="font: 6.2px 'DejaVu Sans'" x="62.565216" y="-0.296875">∈</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_50">
+    <!-- 学習：$w$（128 係数、後段だけ、リッジ） -->
+    <g style="fill: #d68a00" transform="translate(181.417323 337.722214)">
+     <text>
+      <tspan style="font: 6.2px 'Noto Sans CJK JP'" x="0 6.187485 12.374969 23.674149 29.861633 33.295685 36.729736 40.163788 41.549774 47.737259 53.924744 60.112228 66.299713 72.487198 78.674683 84.862167 91.049652 97.237137 103.424622 109.612106" y="-0.296875">学習：（128 係数、後段だけ、リッジ）</tspan>
+      <tspan style="font: oblique 6.2px 'DejaVu Sans'" x="18.562454" y="-0.296875">w</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_51">
+    <text style="fill: #1a1a1a; font: 6.2px 'Noto Sans CJK JP', 'DejaVu Sans'; text-anchor: start" x="181.417323" y="346.79308" transform="rotate(-0 181.417323 346.79308)">ノード：前段 128 ＋ 後段 128 ＝ 計 256</text>
+   </g>
+   <g id="text_52">
+    <text style="font: 700 9.5px 'Noto Sans CJK JP', 'DejaVu Sans'; text-anchor: start" x="352.913386" y="190.415349" transform="rotate(-0 352.913386 190.415349)">C</text>
+   </g>
+   <g id="text_53">
+    <text style="font: 700 8.5px 'Noto Sans CJK JP', 'DejaVu Sans'; text-anchor: start" x="364.818898" y="190.467774" transform="rotate(-0 364.818898 190.467774)">受動電位</text>
+   </g>
+   <g id="text_54">
+    <!-- $v_k = a_v v_{k-1} + (1-a_v)\, I_k$ -->
+    <g transform="translate(354.330709 209.666051)">
+     <text>
+      <tspan style="font: oblique 7px 'DejaVu Sans'" x="0 15.764355 23.145117 63.819287 75.067503" y="-0.6875">vavaI</tspan>
+      <tspan style="font: oblique 4.9px 'DejaVu Sans'" x="4.142578 20.053906 27.287695 68.108838 77.131956" y="0.4609375">kvkvk</tspan>
+      <tspan style="font: 7px 'DejaVu Sans'" x="8.535352 40.812939 48.041943 50.7729 56.590283 71.200049" y="-0.6875">=+(1−)</tspan>
+      <tspan style="font: 4.9px 'DejaVu Sans'" x="31.079932 36.140234" y="0.4609375">−1</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_55">
+    <!-- $I_k = w^\top x_k,\ \ \hat V_k = v_k$ -->
+    <g transform="translate(354.330709 224.136956)">
+     <text>
+      <tspan style="font: oblique 7px 'DejaVu Sans'" x="0 13.68623 26.093001 41.399303 57.876647" y="-0.34375">IwxVv</tspan>
+      <tspan style="font: oblique 4.9px 'DejaVu Sans'" x="2.064453 30.235579 46.25487 62.019225" y="0.8046875">kkkk</tspan>
+      <tspan style="font: 7px 'DejaVu Sans'" x="6.457227 33.264583 46.40321 50.647643" y="-0.34375 -0.34375 -2.40625 -0.34375">=,̂=</tspan>
+      <tspan style="font: 4.9px 'DejaVu Sans'" x="20.678597" y="-3.0234375">⊤</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_56">
+    <!-- $u_k$ -->
+    <g style="fill: #1a1a1a" transform="translate(360.506969 268.440755)">
+     <text>
+      <tspan style="font: oblique 7px 'DejaVu Sans'" x="0" y="-0.171875">u</tspan>
+      <tspan style="font: oblique 4.9px 'DejaVu Sans'" x="4.436523" y="0.9765625">k</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_57">
+    <text style="fill: #1a1a1a; font: 6.5px 'Noto Sans CJK JP', 'DejaVu Sans'" transform="translate(382.433071 264.300775)">リザバー</text>
+    <!-- $x_k$（256） -->
+    <g style="fill: #1a1a1a" transform="translate(380.190571 272.297298)">
+     <text>
+      <tspan style="font: oblique 6.5px 'DejaVu Sans'" x="0" y="-0.078125">x</tspan>
+      <tspan style="font: oblique 4.55px 'DejaVu Sans'" x="3.84668" y="1.0703125">k</tspan>
+      <tspan style="font: 6.5px 'Noto Sans CJK JP'" x="6.672998 13.172998 16.780496 20.387994 23.995493" y="-0.078125">（256）</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="patch_63">
+    <path d="M 389.76378 249.448819 
+Q 395.433071 231.307087 400.868925 248.70182 
+" style="fill: none; stroke-dasharray: 1.4,1.05; stroke-dashoffset: 0; stroke: #7f7f7f; stroke-width: 0.7; stroke-linecap: round"/>
+    <path d="M 401.298441 246.053138 
+L 400.868925 248.70182 
+L 399.007689 246.768998 
+z
+" style="fill: #7f7f7f; stroke-dasharray: 1.4,1.05; stroke-dashoffset: 0; stroke: #7f7f7f; stroke-width: 0.7; stroke-linecap: round"/>
+   </g>
+   <g id="patch_64">
+    <path d="M 374.173228 266.456693 
+Q 377.007874 266.456693 378.948092 266.456693 
+" style="fill: none; stroke: #7f7f7f; stroke-width: 0.8; stroke-linecap: round"/>
+    <path d="M 376.148092 265.056693 
+L 378.948092 266.456693 
+L 376.148092 267.856693 
+z
+" style="fill: #7f7f7f; stroke: #7f7f7f; stroke-width: 0.8; stroke-linecap: round"/>
+   </g>
+   <g id="patch_65">
+    <path d="M 411.023622 266.456693 
+Q 415.84252 266.456693 419.319777 266.456693 
+" style="fill: none; stroke: #d68a00; stroke-width: 1.2; stroke-linecap: round"/>
+    <path d="M 416.519777 265.056693 
+L 419.319777 266.456693 
+L 416.519777 267.856693 
+z
+" style="fill: #d68a00; stroke: #d68a00; stroke-width: 1.2; stroke-linecap: round"/>
+   </g>
+   <g id="text_58">
+    <!-- $w$ -->
+    <g style="fill: #d68a00" transform="translate(413.30052 263.962037)">
+     <text>
+      <tspan style="font: oblique 6.2px 'DejaVu Sans'" x="0" y="-0.71875">w</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_59">
+    <!-- $I_k$ -->
+    <g transform="translate(425.111496 268.724193)">
+     <text>
+      <tspan style="font: oblique 8px 'DejaVu Sans'" x="0" y="-0.171875">I</tspan>
+      <tspan style="font: oblique 5.6px 'DejaVu Sans'" x="2.359375" y="1.140625">k</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_60">
+    <!-- $v$ -->
+    <g transform="translate(456.812598 268.724193)">
+     <text>
+      <tspan style="font: oblique 8px 'DejaVu Sans'" x="0" y="-0.625">v</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="patch_66">
+    <path d="M 452.976378 254.551181 
+Q 459.212598 234.595276 465.215382 253.804182 
+" style="fill: none; stroke-dasharray: 1.4,1.05; stroke-dashoffset: 0; stroke: #0072b2; stroke-width: 0.7; stroke-linecap: round"/>
+    <path d="M 465.644898 251.1555 
+L 465.215382 253.804182 
+L 463.354146 251.87136 
+z
+" style="fill: #0072b2; stroke-dasharray: 1.4,1.05; stroke-dashoffset: 0; stroke: #0072b2; stroke-width: 0.7; stroke-linecap: round"/>
+   </g>
+   <g id="text_61">
+    <!-- $a_v$ -->
+    <g style="fill: #0072b2" transform="translate(466.910252 246.557323)">
+     <text>
+      <tspan style="font: oblique 5.8px 'DejaVu Sans'" x="0" y="-0.640625">a</tspan>
+      <tspan style="font: oblique 4.06px 'DejaVu Sans'" x="3.52356" y="0.34375">v</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="patch_67">
+    <path d="M 435.401575 266.456693 
+Q 441.354331 266.456693 446.412659 266.456693 
+" style="fill: none; stroke: #1a1a1a; stroke-width: 0.8; stroke-linecap: round"/>
+    <path d="M 443.612659 265.056693 
+L 446.412659 266.456693 
+L 443.612659 267.856693 
+z
+" style="fill: #1a1a1a; stroke: #1a1a1a; stroke-width: 0.8; stroke-linecap: round"/>
+   </g>
+   <g id="text_62">
+    <!-- $\hat V_k$ -->
+    <g style="fill: #1a1a1a" transform="translate(492.107992 269.298255)">
+     <text>
+      <tspan style="font: 7px 'DejaVu Sans'" x="5.003906" y="-2.40625">̂</tspan>
+      <tspan style="font: oblique 7px 'DejaVu Sans'" x="0" y="-0.34375">V</tspan>
+      <tspan style="font: oblique 4.9px 'DejaVu Sans'" x="4.855566" y="0.8046875">k</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="patch_68">
+    <path d="M 471.11811 266.456693 
+Q 477.92126 266.456693 483.829982 266.456693 
+" style="fill: none; stroke: #0072b2; stroke-width: 0.8; stroke-linecap: round"/>
+    <path d="M 481.029982 265.056693 
+L 483.829982 266.456693 
+L 481.029982 267.856693 
+z
+" style="fill: #0072b2; stroke: #0072b2; stroke-width: 0.8; stroke-linecap: round"/>
+   </g>
+   <g id="text_63">
+    <text style="fill: #7f7f7f; font: 6.2px 'Noto Sans CJK JP', 'DejaVu Sans'; text-anchor: start" x="354.330709" y="319.580482" transform="rotate(-0 354.330709 319.580482)">固定：上流は A と同じ（256 ノード）</text>
+   </g>
+   <g id="text_64">
+    <!-- 選択 φ：$h\in U$（128）× $\tau_v\in G_v$（9 点）× β（35） -->
+    <g style="fill: #c0508f" transform="translate(354.330709 328.868348)">
+     <text>
+      <tspan style="font: 6.2px 'Noto Sans CJK JP'" x="0 6.187485 12.374969 13.760956 18.463455 41.066345 47.25383 50.687881 54.121933 57.555984 63.743469 69.930954 93.308884 99.496368 102.93042 104.316406 110.503891 116.691376 122.87886 124.264847 128.169159 134.356644 137.790695 141.224747" y="-0.296875">選択 φ：（128）× （9 点）× β（35）</tspan>
+      <tspan style="font: oblique 6.2px 'DejaVu Sans'" x="24.65094 36.49176 71.31694 85.71257" y="-0.296875">hUτG</tspan>
+      <tspan style="font: 6.2px 'DejaVu Sans'" x="29.829773 79.050583" y="-0.296875">∈∈</tspan>
+      <tspan style="font: oblique 4.34px 'DejaVu Sans'" x="75.079758 90.55571" y="0.6875">vv</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_65">
+    <!-- 学習：$w$（256 係数、フィルタ後の $\tilde x$ へのリッジ） -->
+    <g style="fill: #d68a00" transform="translate(354.330709 337.722214)">
+     <text>
+      <tspan style="font: 6.2px 'Noto Sans CJK JP'" x="0 6.187485 12.374969 23.674149 29.861633 33.295685 36.729736 40.163788 41.549774 47.737259 53.924744 60.112228 66.299713 72.487198 78.674683 84.862167 91.049652 97.237137 102.529373 103.915359 110.102844 116.290329 122.477814 128.665298 134.852783" y="-0.296875">学習：（256 係数、フィルタ後の  へのリッジ）</tspan>
+      <tspan style="font: oblique 6.2px 'DejaVu Sans'" x="18.562454 98.623123" y="-0.296875">wx</tspan>
+      <tspan style="font: 6.2px 'DejaVu Sans'" x="102.177811" y="-0.5250000000000004">̃</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_66">
+    <!-- 動的状態：$x$、$v$ -->
+    <g style="fill: #1a1a1a" transform="translate(354.330709 346.79308)">
+     <text>
+      <tspan style="font: 6.2px 'Noto Sans CJK JP'" x="0 6.187485 12.374969 18.562454 24.749939 34.636154" y="-0.375">動的状態：、</tspan>
+      <tspan style="font: oblique 6.2px 'DejaVu Sans'" x="30.937424 40.823639" y="-0.375">xv</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_67">
+    <text style="font: 700 9.5px 'Noto Sans CJK JP', 'DejaVu Sans'; text-anchor: start" x="7.086614" y="386.0059" transform="rotate(-0 7.086614 386.0059)">D1</text>
+   </g>
+   <g id="text_68">
+    <text style="font: 700 8.5px 'Noto Sans CJK JP', 'DejaVu Sans'; text-anchor: start" x="28.062992" y="386.058325" transform="rotate(-0 28.062992 386.058325)">電位依存増幅</text>
+   </g>
+   <g id="text_69">
+    <!-- $m_k = a_m m_{k-1} + (1-a_m)\, m_\infty(v_{k-1})$ -->
+    <g transform="translate(8.503937 403.44131)">
+     <text>
+      <tspan style="font: oblique 6.5px 'DejaVu Sans'" x="0 17.137109 25.743921 66.011572 78.209591 91.058859" y="-0.6875">mamamv</tspan>
+      <tspan style="font: oblique 4.55px 'DejaVu Sans'" x="6.331787 21.120264 32.075708 69.994727 94.905539" y="0.4609375">kmkmk</tspan>
+      <tspan style="font: 6.5px 'DejaVu Sans'" x="10.424463 44.648535 51.361182 53.89707 59.298926 74.618384 88.52297 106.212008" y="-0.6875">=+(1−)()</tspan>
+      <tspan style="font: 4.55px 'DejaVu Sans'" x="35.59707 40.295923 84.541379 98.426901 103.125754" y="0.4609375">−1∞−1</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_70">
+    <!-- $v_k = a_v v_{k-1} + (1-a_v)\,(I_k + g(m_k-m_{\mathrm{rest}}))$ -->
+    <g transform="translate(8.503937 414.779893)">
+     <text>
+      <tspan style="font: oblique 6.5px 'DejaVu Sans'" x="0 14.652002 21.519238 59.301782 72.296115 85.018429 91.680295 108.817404" y="-0.6875">vavaIgmm</tspan>
+      <tspan style="font: oblique 4.55px 'DejaVu Sans'" x="3.84668 18.635156 25.365918 63.284937 74.213107 98.012082" y="0.4609375">kvkvkk</tspan>
+      <tspan style="font: 6.5px 'DejaVu Sans'" x="7.939355 37.938745 44.651392 47.18728 52.589136 66.169019 69.760226 78.305783 89.144406 102.104757 124.165109 126.700998" y="-0.6875">=+(1−)(+(−))</tspan>
+      <tspan style="font: 4.55px 'DejaVu Sans'" x="28.88728 33.586133 115.149191 117.019845 119.819162 122.189694" y="0.4609375">−1rest</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_71">
+    <!-- $m_\infty(v)=\sigma((v-\theta)/s)$、$m_{\mathrm{rest}}=m_\infty(0)$、$\hat V_k = v_k$ -->
+    <g transform="translate(8.503937 427.775976)">
+     <text>
+      <tspan style="font: oblique 6.5px 'DejaVu Sans'" x="0 12.849268 27.21084 36.402246 48.22793 56.930566 69.35293 92.679639 118.700293 134.019141" y="-0.40625">mvσvθsmmVv</tspan>
+      <tspan style="font: 4.55px 'DejaVu Sans'" x="6.331787 75.684717 77.555371 80.354687 82.72522 99.011426" y="0.7421875">∞rest∞</tspan>
+      <tspan style="font: 6.5px 'DejaVu Sans'" x="10.313379 16.695947 20.498193 31.330469 33.866357 41.515283 52.204736 54.740625 60.317041 85.966992 102.993018 105.528906 109.664404 123.419043 127.306494" y="-0.40625 -0.40625 -0.40625 -0.40625 -0.40625 -0.40625 -0.40625 -0.40625 -0.40625 -0.40625 -0.40625 -0.40625 -0.40625 -2.40625 -0.40625">()=((−)/)=(0)̂=</tspan>
+      <tspan style="font: 6.5px 'Noto Sans CJK JP'" x="62.85293 112.200293" y="-0.40625">、、</tspan>
+      <tspan style="font: oblique 4.55px 'DejaVu Sans'" x="123.213818 137.86582" y="0.7421875">kk</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_72">
+    <!-- $u_k$ -->
+    <g style="fill: #1a1a1a" transform="translate(14.680197 464.031307)">
+     <text>
+      <tspan style="font: oblique 7px 'DejaVu Sans'" x="0" y="-0.171875">u</tspan>
+      <tspan style="font: oblique 4.9px 'DejaVu Sans'" x="4.436523" y="0.9765625">k</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_73">
+    <text style="fill: #1a1a1a; font: 6.5px 'Noto Sans CJK JP', 'DejaVu Sans'" transform="translate(33.771654 459.891326)">リザバー</text>
+    <!-- $x_k$（256） -->
+    <g style="fill: #1a1a1a" transform="translate(31.529154 467.88785)">
+     <text>
+      <tspan style="font: oblique 6.5px 'DejaVu Sans'" x="0" y="-0.078125">x</tspan>
+      <tspan style="font: oblique 4.55px 'DejaVu Sans'" x="3.84668" y="1.0703125">k</tspan>
+      <tspan style="font: 6.5px 'Noto Sans CJK JP'" x="6.672998 13.172998 16.780496 20.387994 23.995493" y="-0.078125">（256）</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="patch_69">
+    <path d="M 41.102362 445.03937 
+Q 46.771654 426.897638 52.207508 444.292371 
+" style="fill: none; stroke-dasharray: 1.4,1.05; stroke-dashoffset: 0; stroke: #7f7f7f; stroke-width: 0.7; stroke-linecap: round"/>
+    <path d="M 52.637024 441.643689 
+L 52.207508 444.292371 
+L 50.346272 442.359549 
+z
+" style="fill: #7f7f7f; stroke-dasharray: 1.4,1.05; stroke-dashoffset: 0; stroke: #7f7f7f; stroke-width: 0.7; stroke-linecap: round"/>
+   </g>
+   <g id="patch_70">
+    <path d="M 28.346457 462.047244 
+Q 29.76378 462.047244 30.286675 462.047244 
+" style="fill: none; stroke: #7f7f7f; stroke-width: 0.8; stroke-linecap: round"/>
+    <path d="M 27.486675 460.647244 
+L 30.286675 462.047244 
+L 27.486675 463.447244 
+z
+" style="fill: #7f7f7f; stroke: #7f7f7f; stroke-width: 0.8; stroke-linecap: round"/>
+   </g>
+   <g id="patch_71">
+    <path d="M 62.362205 462.047244 
+Q 67.181102 462.047244 70.658359 462.047244 
+" style="fill: none; stroke: #d68a00; stroke-width: 1.2; stroke-linecap: round"/>
+    <path d="M 67.858359 460.647244 
+L 70.658359 462.047244 
+L 67.858359 463.447244 
+z
+" style="fill: #d68a00; stroke: #d68a00; stroke-width: 1.2; stroke-linecap: round"/>
+   </g>
+   <g id="text_74">
+    <!-- $w$ -->
+    <g style="fill: #d68a00" transform="translate(64.639102 459.552588)">
+     <text>
+      <tspan style="font: oblique 6.2px 'DejaVu Sans'" x="0" y="-0.71875">w</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_75">
+    <!-- $I_k$ -->
+    <g transform="translate(76.450079 464.314744)">
+     <text>
+      <tspan style="font: oblique 8px 'DejaVu Sans'" x="0" y="-0.171875">I</tspan>
+      <tspan style="font: oblique 5.6px 'DejaVu Sans'" x="2.359375" y="1.140625">k</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_76">
+    <!-- $v$ -->
+    <g transform="translate(108.151181 464.314744)">
+     <text>
+      <tspan style="font: oblique 8px 'DejaVu Sans'" x="0" y="-0.625">v</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="patch_72">
+    <path d="M 104.598425 450.708661 
+Q 110.551181 431.659843 116.2705 449.961663 
+" style="fill: none; stroke-dasharray: 1.4,1.05; stroke-dashoffset: 0; stroke: #0072b2; stroke-width: 0.7; stroke-linecap: round"/>
+    <path d="M 116.700016 447.312981 
+L 116.2705 449.961663 
+L 114.409264 448.028841 
+z
+" style="fill: #0072b2; stroke-dasharray: 1.4,1.05; stroke-dashoffset: 0; stroke: #0072b2; stroke-width: 0.7; stroke-linecap: round"/>
+   </g>
+   <g id="text_77">
+    <!-- $a_v$ -->
+    <g style="fill: #0072b2" transform="translate(117.96537 442.714804)">
+     <text>
+      <tspan style="font: oblique 5.8px 'DejaVu Sans'" x="0" y="-0.640625">a</tspan>
+      <tspan style="font: oblique 4.06px 'DejaVu Sans'" x="3.52356" y="0.34375">v</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="patch_73">
+    <path d="M 86.740157 462.047244 
+Q 92.976378 462.047244 98.318171 462.047244 
+" style="fill: none; stroke: #1a1a1a; stroke-width: 0.8; stroke-linecap: round"/>
+    <path d="M 95.518171 460.647244 
+L 98.318171 462.047244 
+L 95.518171 463.447244 
+z
+" style="fill: #1a1a1a; stroke: #1a1a1a; stroke-width: 0.8; stroke-linecap: round"/>
+   </g>
+   <g id="text_78">
+    <!-- $m$ -->
+    <g transform="translate(86.788661 496.913169)">
+     <text>
+      <tspan style="font: oblique 8px 'DejaVu Sans'" x="0" y="-0.515625">m</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="patch_74">
+    <path d="M 85.606299 504 
+Q 90.708661 520.327559 95.577587 504.746999 
+" style="fill: none; stroke-dasharray: 1.4,1.05; stroke-dashoffset: 0; stroke: #009e73; stroke-width: 0.7; stroke-linecap: round"/>
+    <path d="M 93.716351 506.679821 
+L 95.577587 504.746999 
+L 96.007103 507.395681 
+z
+" style="fill: #009e73; stroke-dasharray: 1.4,1.05; stroke-dashoffset: 0; stroke: #009e73; stroke-width: 0.7; stroke-linecap: round"/>
+   </g>
+   <g id="text_79">
+    <!-- $a_m$ -->
+    <g style="fill: #009e73" transform="translate(70.977646 507.685039)">
+     <text>
+      <tspan style="font: oblique 5.8px 'DejaVu Sans'" x="0" y="-0.640625">a</tspan>
+      <tspan style="font: oblique 4.06px 'DejaVu Sans'" x="3.52356" y="0.34375">m</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="patch_75">
+    <path d="M 101.19685 468.850394 
+Q 93.188976 475.299213 93.512483 484.680907 
+" style="fill: none; stroke-dasharray: 2.96,1.28; stroke-dashoffset: 0; stroke: #1a1a1a; stroke-width: 0.8; stroke-linecap: round"/>
+    <path d="M 94.815157 481.834323 
+L 93.512483 484.680907 
+L 92.01682 481.930818 
+z
+" style="fill: #1a1a1a; stroke-dasharray: 2.96,1.28; stroke-dashoffset: 0; stroke: #1a1a1a; stroke-width: 0.8; stroke-linecap: round"/>
+   </g>
+   <g id="text_80">
+    <!-- $m_\infty(v_{k-1})$ -->
+    <g style="fill: #1a1a1a" transform="translate(64.322756 478.431339)">
+     <text>
+      <tspan style="font: oblique 5.8px 'DejaVu Sans'" x="0 11.361401" y="-0.453125">mv</tspan>
+      <tspan style="font: 4.06px 'DejaVu Sans'" x="5.601196 17.879285 22.035962" y="0.53125">∞−1</tspan>
+      <tspan style="font: 5.8px 'DejaVu Sans'" x="9.118115 24.760852" y="-0.453125">()</tspan>
+      <tspan style="font: oblique 4.06px 'DejaVu Sans'" x="14.764233" y="0.53125">k</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="patch_76">
+    <path d="M 99.779528 492.377953 
+Q 110.012598 485.60315 108.935096 474.276234 
+" style="fill: none; stroke: #1a1a1a; stroke-width: 0.8; stroke-linecap: round"/>
+    <path d="M 107.806548 477.196231 
+L 108.935096 474.276234 
+L 110.593964 476.931071 
+z
+" style="fill: #1a1a1a; stroke: #1a1a1a; stroke-width: 0.8; stroke-linecap: round"/>
+   </g>
+   <g id="text_81">
+    <!-- $+g(m_k-m_{\mathrm{rest}})$ -->
+    <g transform="translate(98.030118 517.832914)">
+     <text>
+      <tspan style="font: 5.8px 'DejaVu Sans'" x="0 8.467773 19.927441 39.437109" y="-0.453125">+(−)</tspan>
+      <tspan style="font: oblique 5.8px 'DejaVu Sans'" x="4.817871 10.71106 25.865552" y="-0.453125">gmm</tspan>
+      <tspan style="font: oblique 4.06px 'DejaVu Sans'" x="16.312256" y="0.53125">k</tspan>
+      <tspan style="font: 4.06px 'DejaVu Sans'" x="31.466748 33.121558 35.597876 37.694885" y="0.53125">rest</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_82">
+    <!-- $\hat V_k$ -->
+    <g style="fill: #1a1a1a" transform="translate(149.115866 464.888807)">
+     <text>
+      <tspan style="font: 7px 'DejaVu Sans'" x="5.003906" y="-2.40625">̂</tspan>
+      <tspan style="font: oblique 7px 'DejaVu Sans'" x="0" y="-0.34375">V</tspan>
+      <tspan style="font: oblique 4.9px 'DejaVu Sans'" x="4.855566" y="0.8046875">k</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="patch_77">
+    <path d="M 121.889764 462.047244 
+Q 131.811024 462.047244 140.837856 462.047244 
+" style="fill: none; stroke: #0072b2; stroke-width: 0.8; stroke-linecap: round"/>
+    <path d="M 138.037856 460.647244 
+L 140.837856 462.047244 
+L 138.037856 463.447244 
+z
+" style="fill: #0072b2; stroke: #0072b2; stroke-width: 0.8; stroke-linecap: round"/>
+   </g>
+   <g id="text_83">
+    <!-- 選択 φ：$h\in U_D$（U の先頭 2 点）× β $\in B_D$（5 点） -->
+    <g style="fill: #c0508f" transform="translate(8.503937 526.726616)">
+     <text>
+      <tspan style="font: 6.2px 'Noto Sans CJK JP'" x="0 6.187485 12.374969 13.760956 18.463455 44.599243 50.786728 55.24791 56.633896 62.821381 69.008865 75.19635 76.582336 80.016388 81.402374 87.589859 93.777344 99.964828 101.350815 105.255127 122.34137 128.528854 131.962906 133.348892 139.536377" y="-0.296875">選択 φ：（U の先頭 2 点）× β （5 点）</tspan>
+      <tspan style="font: oblique 6.2px 'DejaVu Sans'" x="24.65094 36.49176 114.520752" y="-0.296875">hUB</tspan>
+      <tspan style="font: 6.2px 'DejaVu Sans'" x="29.829773 107.858765" y="-0.296875">∈∈</tspan>
+      <tspan style="font: oblique 4.34px 'DejaVu Sans'" x="41.066345 118.808472" y="0.6875">DD</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_84">
+    <!-- 学習（非線形）：$w$、$\tau_v$、$\tau_m$、$s$、$m_{\mathrm{rest}}$、$\kappa$（計 261） -->
+    <g style="fill: #d68a00" transform="translate(8.503937 535.673482)">
+     <text>
+      <tspan style="font: 6.2px 'Noto Sans CJK JP'" x="0 6.187485 12.374969 18.562454 24.749939 30.937424 37.124908 43.312393 54.611572 67.315048 81.691193 91.134903 112.059814 121.930771 128.118256 134.30574 135.691727 139.125778 142.55983 145.993881" y="-0.296875">学習（非線形）：、、、、、（計 261）</tspan>
+      <tspan style="font: oblique 6.2px 'DejaVu Sans'" x="49.499878 60.799057 73.502533 87.878677 97.322388 118.247299" y="-0.296875">wττsmκ</tspan>
+      <tspan style="font: oblique 4.34px 'DejaVu Sans'" x="64.561874 77.26535" y="0.6875">vm</tspan>
+      <tspan style="font: 4.34px 'DejaVu Sans'" x="103.410645 105.209351 107.901001 110.180359" y="0.6875">rest</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_85">
+    <!-- $\theta$、$g$ は $(s, m_{\mathrm{rest}}, \kappa)$ から導く量 -->
+    <g style="fill: #1a1a1a" transform="translate(8.503937 544.868348)">
+     <text>
+      <tspan style="font: oblique 6.2px 'DejaVu Sans'" x="0 10.011337 25.376434 31.837006 49.778778" y="-0.390625">θgsmκ</tspan>
+      <tspan style="font: 6.2px 'Noto Sans CJK JP'" x="3.823853 13.978622 15.364609 21.552094 55.900604 57.286591 63.474075 69.66156 75.849045 82.03653" y="-0.390625">、 は  から導く量</tspan>
+      <tspan style="font: 6.2px 'DejaVu Sans'" x="22.93808 28.63266 46.574432 53.46225" y="-0.390625">(,,)</tspan>
+      <tspan style="font: 4.34px 'DejaVu Sans'" x="37.925262 39.723969 42.415619 44.694977" y="0.59375">rest</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_86">
+    <!-- 動的状態：$x$、$v$、$m$ -->
+    <g style="fill: #1a1a1a" transform="translate(8.503937 553.722214)">
+     <text>
+      <tspan style="font: 6.2px 'Noto Sans CJK JP'" x="0 6.187485 12.374969 18.562454 24.749939 34.636154 44.522369" y="-0.375">動的状態：、、</tspan>
+      <tspan style="font: oblique 6.2px 'DejaVu Sans'" x="30.937424 40.823639 50.709854" y="-0.375">xvm</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_87">
+    <text style="font: 700 9.5px 'Noto Sans CJK JP', 'DejaVu Sans'; text-anchor: start" x="180" y="386.0059" transform="rotate(-0 180 386.0059)">D2</text>
+   </g>
+   <g id="text_88">
+    <text style="font: 700 8.5px 'Noto Sans CJK JP', 'DejaVu Sans'; text-anchor: start" x="200.976378" y="386.058325" transform="rotate(-0 200.976378 386.058325)">D1 ＋ 回復状態</text>
+   </g>
+   <g id="text_89">
+    <!-- $m_k$ は D1 と同じ、$r_k = a_r r_{k-1} + (1-a_r)\, v_{k-1}$ -->
+    <g transform="translate(181.417323 403.44131)">
+     <text>
+      <tspan style="font: oblique 6.5px 'DejaVu Sans'" x="0 54.105585 67.58327 73.628485 110.236713 119.873135" y="-0.578125">mrarav</tspan>
+      <tspan style="font: oblique 4.55px 'DejaVu Sans'" x="6.331787 56.777948 71.566425 76.300848 114.219867 123.719815" y="0.5703125">kkrkrk</tspan>
+      <tspan style="font: 6.5px 'Noto Sans CJK JP'" x="9.158105 10.614099 17.114099 18.570093 23.042093 26.649591 28.105585 34.605585 41.105585 47.605585" y="-0.578125"> は D1 と同じ、</tspan>
+      <tspan style="font: 6.5px 'DejaVu Sans'" x="60.870624 88.873676 95.586322 98.122211 103.524066 116.281927" y="-0.578125">=+(1−)</tspan>
+      <tspan style="font: 4.55px 'DejaVu Sans'" x="79.822211 84.521063 127.241177 131.94003" y="0.5703125">−1−1</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_90">
+    <!-- $v_k = a_v v_{k-1} + (1-a_v)\,(I_k + g(m_k-m_{\mathrm{rest}}) - g_r r_k)$ -->
+    <g transform="translate(181.417323 414.779893)">
+     <text>
+      <tspan style="font: oblique 6.5px 'DejaVu Sans'" x="0 14.652002 21.519238 59.301782 72.296115 85.018429 91.680295 108.817404 134.680002 140.868039" y="-0.6875">vavaIgmmgr</tspan>
+      <tspan style="font: oblique 4.55px 'DejaVu Sans'" x="3.84668 18.635156 25.365918 63.284937 74.213107 98.012082 138.805978 143.540402" y="0.4609375">kvkvkkrk</tspan>
+      <tspan style="font: 6.5px 'DejaVu Sans'" x="7.939355 37.938745 44.651392 47.18728 52.589136 66.169019 69.760226 78.305783 89.144406 102.104757 124.165109 127.967355 146.36672" y="-0.6875">=+(1−)(+(−)−)</tspan>
+      <tspan style="font: 4.55px 'DejaVu Sans'" x="28.88728 33.586133 115.149191 117.019845 119.819162 122.189694" y="0.4609375">−1rest</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_91">
+    <!-- $\hat V_k = v_k$ -->
+    <g transform="translate(181.417323 427.710976)">
+     <text>
+      <tspan style="font: 6.5px 'DejaVu Sans'" x="4.71875 8.606201" y="-2.40625 -0.40625">̂=</tspan>
+      <tspan style="font: oblique 6.5px 'DejaVu Sans'" x="0 15.318848" y="-0.40625">Vv</tspan>
+      <tspan style="font: oblique 4.55px 'DejaVu Sans'" x="4.513525 19.165527" y="0.7421875">kk</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_92">
+    <!-- $u_k$ -->
+    <g style="fill: #1a1a1a" transform="translate(187.593583 464.031307)">
+     <text>
+      <tspan style="font: oblique 7px 'DejaVu Sans'" x="0" y="-0.171875">u</tspan>
+      <tspan style="font: oblique 4.9px 'DejaVu Sans'" x="4.436523" y="0.9765625">k</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_93">
+    <text style="fill: #1a1a1a; font: 6.5px 'Noto Sans CJK JP', 'DejaVu Sans'" transform="translate(206.685039 459.891326)">リザバー</text>
+    <!-- $x_k$（256） -->
+    <g style="fill: #1a1a1a" transform="translate(204.442539 467.88785)">
+     <text>
+      <tspan style="font: oblique 6.5px 'DejaVu Sans'" x="0" y="-0.078125">x</tspan>
+      <tspan style="font: oblique 4.55px 'DejaVu Sans'" x="3.84668" y="1.0703125">k</tspan>
+      <tspan style="font: 6.5px 'Noto Sans CJK JP'" x="6.672998 13.172998 16.780496 20.387994 23.995493" y="-0.078125">（256）</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="patch_78">
+    <path d="M 214.015748 445.03937 
+Q 219.685039 426.897638 225.120894 444.292371 
+" style="fill: none; stroke-dasharray: 1.4,1.05; stroke-dashoffset: 0; stroke: #7f7f7f; stroke-width: 0.7; stroke-linecap: round"/>
+    <path d="M 225.55041 441.643689 
+L 225.120894 444.292371 
+L 223.259658 442.359549 
+z
+" style="fill: #7f7f7f; stroke-dasharray: 1.4,1.05; stroke-dashoffset: 0; stroke: #7f7f7f; stroke-width: 0.7; stroke-linecap: round"/>
+   </g>
+   <g id="patch_79">
+    <path d="M 201.259843 462.047244 
+Q 202.677165 462.047244 203.200061 462.047244 
+" style="fill: none; stroke: #7f7f7f; stroke-width: 0.8; stroke-linecap: round"/>
+    <path d="M 200.400061 460.647244 
+L 203.200061 462.047244 
+L 200.400061 463.447244 
+z
+" style="fill: #7f7f7f; stroke: #7f7f7f; stroke-width: 0.8; stroke-linecap: round"/>
+   </g>
+   <g id="patch_80">
+    <path d="M 235.275591 462.047244 
+Q 240.094488 462.047244 243.571745 462.047244 
+" style="fill: none; stroke: #d68a00; stroke-width: 1.2; stroke-linecap: round"/>
+    <path d="M 240.771745 460.647244 
+L 243.571745 462.047244 
+L 240.771745 463.447244 
+z
+" style="fill: #d68a00; stroke: #d68a00; stroke-width: 1.2; stroke-linecap: round"/>
+   </g>
+   <g id="text_94">
+    <!-- $w$ -->
+    <g style="fill: #d68a00" transform="translate(237.552488 459.552588)">
+     <text>
+      <tspan style="font: oblique 6.2px 'DejaVu Sans'" x="0" y="-0.71875">w</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_95">
+    <!-- $I_k$ -->
+    <g transform="translate(249.363465 464.314744)">
+     <text>
+      <tspan style="font: oblique 8px 'DejaVu Sans'" x="0" y="-0.171875">I</tspan>
+      <tspan style="font: oblique 5.6px 'DejaVu Sans'" x="2.359375" y="1.140625">k</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_96">
+    <!-- $v$ -->
+    <g transform="translate(281.064567 464.314744)">
+     <text>
+      <tspan style="font: oblique 8px 'DejaVu Sans'" x="0" y="-0.625">v</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="patch_81">
+    <path d="M 277.511811 450.708661 
+Q 283.464567 431.659843 289.183886 449.961663 
+" style="fill: none; stroke-dasharray: 1.4,1.05; stroke-dashoffset: 0; stroke: #0072b2; stroke-width: 0.7; stroke-linecap: round"/>
+    <path d="M 289.613402 447.312981 
+L 289.183886 449.961663 
+L 287.32265 448.028841 
+z
+" style="fill: #0072b2; stroke-dasharray: 1.4,1.05; stroke-dashoffset: 0; stroke: #0072b2; stroke-width: 0.7; stroke-linecap: round"/>
+   </g>
+   <g id="text_97">
+    <!-- $a_v$ -->
+    <g style="fill: #0072b2" transform="translate(290.878756 442.714804)">
+     <text>
+      <tspan style="font: oblique 5.8px 'DejaVu Sans'" x="0" y="-0.640625">a</tspan>
+      <tspan style="font: oblique 4.06px 'DejaVu Sans'" x="3.52356" y="0.34375">v</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="patch_82">
+    <path d="M 259.653543 462.047244 
+Q 265.889764 462.047244 271.231557 462.047244 
+" style="fill: none; stroke: #1a1a1a; stroke-width: 0.8; stroke-linecap: round"/>
+    <path d="M 268.431557 460.647244 
+L 271.231557 462.047244 
+L 268.431557 463.447244 
+z
+" style="fill: #1a1a1a; stroke: #1a1a1a; stroke-width: 0.8; stroke-linecap: round"/>
+   </g>
+   <g id="text_98">
+    <!-- $m$ -->
+    <g transform="translate(259.702047 496.913169)">
+     <text>
+      <tspan style="font: oblique 8px 'DejaVu Sans'" x="0" y="-0.515625">m</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="patch_83">
+    <path d="M 258.519685 504 
+Q 263.622047 520.327559 268.490972 504.746999 
+" style="fill: none; stroke-dasharray: 1.4,1.05; stroke-dashoffset: 0; stroke: #009e73; stroke-width: 0.7; stroke-linecap: round"/>
+    <path d="M 266.629736 506.679821 
+L 268.490972 504.746999 
+L 268.920488 507.395681 
+z
+" style="fill: #009e73; stroke-dasharray: 1.4,1.05; stroke-dashoffset: 0; stroke: #009e73; stroke-width: 0.7; stroke-linecap: round"/>
+   </g>
+   <g id="text_99">
+    <!-- $a_m$ -->
+    <g style="fill: #009e73" transform="translate(243.891031 507.685039)">
+     <text>
+      <tspan style="font: oblique 5.8px 'DejaVu Sans'" x="0" y="-0.640625">a</tspan>
+      <tspan style="font: oblique 4.06px 'DejaVu Sans'" x="3.52356" y="0.34375">m</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="patch_84">
+    <path d="M 274.110236 468.850394 
+Q 266.102362 475.299213 266.425869 484.680907 
+" style="fill: none; stroke-dasharray: 2.96,1.28; stroke-dashoffset: 0; stroke: #1a1a1a; stroke-width: 0.8; stroke-linecap: round"/>
+    <path d="M 267.728543 481.834323 
+L 266.425869 484.680907 
+L 264.930206 481.930818 
+z
+" style="fill: #1a1a1a; stroke-dasharray: 2.96,1.28; stroke-dashoffset: 0; stroke: #1a1a1a; stroke-width: 0.8; stroke-linecap: round"/>
+   </g>
+   <g id="text_100">
+    <!-- $m_\infty(v_{k-1})$ -->
+    <g style="fill: #1a1a1a" transform="translate(237.236142 478.431339)">
+     <text>
+      <tspan style="font: oblique 5.8px 'DejaVu Sans'" x="0 11.361401" y="-0.453125">mv</tspan>
+      <tspan style="font: 4.06px 'DejaVu Sans'" x="5.601196 17.879285 22.035962" y="0.53125">∞−1</tspan>
+      <tspan style="font: 5.8px 'DejaVu Sans'" x="9.118115 24.760852" y="-0.453125">()</tspan>
+      <tspan style="font: oblique 4.06px 'DejaVu Sans'" x="14.764233" y="0.53125">k</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="patch_85">
+    <path d="M 272.692913 492.377953 
+Q 282.925984 485.60315 281.848482 474.276234 
+" style="fill: none; stroke: #1a1a1a; stroke-width: 0.8; stroke-linecap: round"/>
+    <path d="M 280.719934 477.196231 
+L 281.848482 474.276234 
+L 283.50735 476.931071 
+z
+" style="fill: #1a1a1a; stroke: #1a1a1a; stroke-width: 0.8; stroke-linecap: round"/>
+   </g>
+   <g id="text_101">
+    <!-- $+g(m_k-m_{\mathrm{rest}})$ -->
+    <g transform="translate(270.943504 517.832914)">
+     <text>
+      <tspan style="font: 5.8px 'DejaVu Sans'" x="0 8.467773 19.927441 39.437109" y="-0.453125">+(−)</tspan>
+      <tspan style="font: oblique 5.8px 'DejaVu Sans'" x="4.817871 10.71106 25.865552" y="-0.453125">gmm</tspan>
+      <tspan style="font: oblique 4.06px 'DejaVu Sans'" x="16.312256" y="0.53125">k</tspan>
+      <tspan style="font: 4.06px 'DejaVu Sans'" x="31.466748 33.121558 35.597876 37.694885" y="0.53125">rest</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_102">
+    <!-- $\hat V_k$ -->
+    <g style="fill: #1a1a1a" transform="translate(322.029252 464.888807)">
+     <text>
+      <tspan style="font: 7px 'DejaVu Sans'" x="5.003906" y="-2.40625">̂</tspan>
+      <tspan style="font: oblique 7px 'DejaVu Sans'" x="0" y="-0.34375">V</tspan>
+      <tspan style="font: oblique 4.9px 'DejaVu Sans'" x="4.855566" y="0.8046875">k</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="patch_86">
+    <path d="M 294.80315 462.047244 
+Q 304.724409 462.047244 313.751242 462.047244 
+" style="fill: none; stroke: #0072b2; stroke-width: 0.8; stroke-linecap: round"/>
+    <path d="M 310.951242 460.647244 
+L 313.751242 462.047244 
+L 310.951242 463.447244 
+z
+" style="fill: #0072b2; stroke: #0072b2; stroke-width: 0.8; stroke-linecap: round"/>
+   </g>
+   <g id="text_103">
+    <!-- $r$ -->
+    <g transform="translate(322.886929 496.913169)">
+     <text>
+      <tspan style="font: oblique 8px 'DejaVu Sans'" x="0" y="-0.515625">r</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_104">
+    <!-- $a_r$ -->
+    <g style="fill: #009e73" transform="translate(331.507724 482.173228)">
+     <text>
+      <tspan style="font: oblique 5.8px 'DejaVu Sans'" x="0" y="-0.640625">a</tspan>
+      <tspan style="font: oblique 4.06px 'DejaVu Sans'" x="3.52356" y="0.34375">r</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="patch_87">
+    <path d="M 319.464567 504 
+Q 324.566929 520.327559 329.435854 504.746999 
+" style="fill: none; stroke-dasharray: 1.4,1.05; stroke-dashoffset: 0; stroke: #009e73; stroke-width: 0.7; stroke-linecap: round"/>
+    <path d="M 327.574618 506.679821 
+L 329.435854 504.746999 
+L 329.86537 507.395681 
+z
+" style="fill: #009e73; stroke-dasharray: 1.4,1.05; stroke-dashoffset: 0; stroke: #009e73; stroke-width: 0.7; stroke-linecap: round"/>
+   </g>
+   <g id="patch_88">
+    <path d="M 291.968504 469.700787 
+Q 307.048819 477.226772 315.047774 491.037049 
+" style="fill: none; stroke-dasharray: 2.96,1.28; stroke-dashoffset: 0; stroke: #1a1a1a; stroke-width: 0.8; stroke-linecap: round"/>
+    <path d="M 314.855871 487.912441 
+L 315.047774 491.037049 
+L 312.432946 489.315807 
+z
+" style="fill: #1a1a1a; stroke-dasharray: 2.96,1.28; stroke-dashoffset: 0; stroke: #1a1a1a; stroke-width: 0.8; stroke-linecap: round"/>
+   </g>
+   <g id="patch_89">
+    <path d="M 320.314961 486.141732 
+Q 308.23937 469.644094 288.885438 472.408942 
+" style="fill: none; stroke: #1a1a1a; stroke-width: 0.8; stroke-linecap: round"/>
+    <path d="M 291.855286 473.398891 
+L 288.885438 472.408942 
+L 291.459306 470.627033 
+z
+" style="fill: #1a1a1a; stroke: #1a1a1a; stroke-width: 0.8; stroke-linecap: round"/>
+   </g>
+   <g id="text_105">
+    <!-- $-g_r r_k$ -->
+    <g transform="translate(297.068409 491.470709)">
+     <text>
+      <tspan style="font: 5.8px 'DejaVu Sans'" x="0" y="-0.640625">−</tspan>
+      <tspan style="font: oblique 5.8px 'DejaVu Sans'" x="4.817871 10.286646" y="-0.640625">gr</tspan>
+      <tspan style="font: oblique 4.06px 'DejaVu Sans'" x="8.467773 12.650659" y="0.34375">rk</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_106">
+    <!-- 選択 φ：D1 と同じ形（$U_D$ 2 点 × β $\in B_D$ 5 点） -->
+    <g style="fill: #c0508f" transform="translate(181.417323 526.726616)">
+     <text>
+      <tspan style="font: 6.2px 'Noto Sans CJK JP'" x="0 6.187485 12.374969 13.760956 18.463455 24.65094 28.907928 32.34198 33.727966 39.915451 46.102936 52.290421 58.477905 72.772873 74.158859 77.592911 78.978897 85.166382 86.552368 92.739853 94.125839 98.030151 115.116394 116.50238 119.936432 121.322418 127.509903" y="-0.296875">選択 φ：D1 と同じ形（ 2 点 × β  5 点）</tspan>
+      <tspan style="font: oblique 6.2px 'DejaVu Sans'" x="64.66539 107.295776" y="-0.296875">UB</tspan>
+      <tspan style="font: oblique 4.34px 'DejaVu Sans'" x="69.239975 111.583496" y="0.6875">DD</tspan>
+      <tspan style="font: 6.2px 'DejaVu Sans'" x="100.633789" y="-0.296875">∈</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_107">
+    <!-- 学習（非線形）：D1 の 261 ＋ $g_r$、$\tau_r$（計 263） -->
+    <g style="fill: #d68a00" transform="translate(181.417323 535.859482)">
+     <text>
+      <tspan style="font: 6.2px 'Noto Sans CJK JP'" x="0 6.187485 12.374969 18.562454 24.749939 30.937424 37.124908 43.312393 49.499878 53.756866 57.190918 58.576904 64.764389 66.150375 69.584427 73.018478 76.45253 77.838516 84.026001 91.342041 103.255112 109.442596 115.630081 117.016068 120.450119 123.884171 127.318222" y="-0.296875">学習（非線形）：D1 の 261 ＋ 、（計 263）</tspan>
+      <tspan style="font: oblique 6.2px 'DejaVu Sans'" x="85.411987 97.529526" y="-0.296875">gτ</tspan>
+      <tspan style="font: oblique 4.34px 'DejaVu Sans'" x="89.379272 101.292343" y="0.6875">rr</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_108">
+    <text style="fill: #7f7f7f; font: 6.2px 'Noto Sans CJK JP', 'DejaVu Sans'; text-anchor: start" x="181.417323" y="544.651348" transform="rotate(-0 181.417323 544.651348)">上流は A と同じ（固定、256 ノード）</text>
+   </g>
+   <g id="text_109">
+    <!-- 動的状態：$x$、$v$、$m$、$r$ -->
+    <g style="fill: #1a1a1a" transform="translate(181.417323 553.722214)">
+     <text>
+      <tspan style="font: 6.2px 'Noto Sans CJK JP'" x="0 6.187485 12.374969 18.562454 24.749939 34.636154 44.522369 56.798111" y="-0.375">動的状態：、、、</tspan>
+      <tspan style="font: oblique 6.2px 'DejaVu Sans'" x="30.937424 40.823639 50.709854 62.985596" y="-0.375">xvmr</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_110">
+    <text style="font: 700 9.5px 'Noto Sans CJK JP', 'DejaVu Sans'; text-anchor: start" x="352.913386" y="386.0059" transform="rotate(-0 352.913386 386.0059)">E</text>
+   </g>
+   <g id="text_111">
+    <text style="font: 700 8.5px 'Noto Sans CJK JP', 'DejaVu Sans'; text-anchor: start" x="364.818898" y="386.058325" transform="rotate(-0 364.818898 386.058325)">遅延入力（DL）</text>
+   </g>
+   <g id="text_112">
+    <!-- $\hat V_k = \sum_{j=0}^{399} w_j\, u_{k-j}$（系列の開始より前の $u$ は 0） -->
+    <g transform="translate(354.330709 411.865039)">
+     <text>
+      <tspan style="font: 7px 'DejaVu Sans'" x="5.003906 9.24834" y="-2.9171875000000007 -0.8546875000000007">̂=</tspan>
+      <tspan style="font: oblique 7px 'DejaVu Sans'" x="0 26.971191 35.38557 121.795408" y="-0.8546875000000007">Vwuu</tspan>
+      <tspan style="font: oblique 4.9px 'DejaVu Sans'" x="4.855566 16.477344 32.696289 39.822093 48.674632" y="0.2937499999999993 6.082812500000003 0.2937499999999993 0.2937499999999993 0.2937499999999993">kjjkj</tspan>
+      <tspan style="font: 4.9px 'DejaVu Sans'" x="17.477344 18.793359 20.594873 23.712402 23.853662 43.614329" y="-9.3578125 6.082812500000003 -9.3578125 -9.3578125 6.082812500000003 0.2937499999999993">3=990−</tspan>
+      <tspan style="font: 7px 'DejaVu Sans Display'" x="18.477344" y="-0.8546874999999989">∑</tspan>
+      <tspan style="font: 7px 'Noto Sans CJK JP'" x="50.227415 57.227415 64.227415 71.227415 78.227415 85.227415 92.227415 99.227415 106.227415 113.227415 120.227415 126.231932 127.799925 134.799925 136.367918 140.252913" y="-0.8546875000000007">（系列の開始より前の  は 0）</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_113">
+    <!-- $u_k$ -->
+    <g style="fill: #1a1a1a" transform="translate(360.506969 464.031307)">
+     <text>
+      <tspan style="font: oblique 7px 'DejaVu Sans'" x="0" y="-0.171875">u</tspan>
+      <tspan style="font: oblique 4.9px 'DejaVu Sans'" x="4.436523" y="0.9765625">k</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_114">
+    <text style="fill: #1a1a1a; font: 6.2px 'Noto Sans CJK JP', 'DejaVu Sans'" transform="translate(394.992913 460.010205)">遅延線（固定）</text>
+    <!-- $[u_k, u_{k-1}, \ldots, u_{k-399}]$ -->
+    <g style="fill: #1a1a1a" transform="translate(385.630913 467.598908)">
+     <text>
+      <tspan style="font: 6.2px 'DejaVu Sans'" x="0 9.097168 27.114319 30.318665 36.568665 60.152832" y="-0.4375">[,,…,]</tspan>
+      <tspan style="font: oblique 6.2px 'DejaVu Sans'" x="2.438354 12.301514 39.77301" y="-0.4375">uuu</tspan>
+      <tspan style="font: oblique 4.34px 'DejaVu Sans'" x="6.399536 16.262695 43.734192" y="0.546875">kkk</tspan>
+      <tspan style="font: 4.34px 'DejaVu Sans'" x="19.648621 24.166748 47.120117 51.638245 54.421753 57.205261" y="0.546875">−1−399</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_115">
+    <!-- $\hat V_k$ -->
+    <g style="fill: #1a1a1a" transform="translate(489.273346 464.888807)">
+     <text>
+      <tspan style="font: 7px 'DejaVu Sans'" x="5.003906" y="-2.40625">̂</tspan>
+      <tspan style="font: oblique 7px 'DejaVu Sans'" x="0" y="-0.34375">V</tspan>
+      <tspan style="font: oblique 4.9px 'DejaVu Sans'" x="4.855566" y="0.8046875">k</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="patch_90">
+    <path d="M 374.173228 462.047244 
+Q 379.84252 462.047244 384.617384 462.047244 
+" style="fill: none; stroke: #7f7f7f; stroke-width: 0.8; stroke-linecap: round"/>
+    <path d="M 381.817384 460.647244 
+L 384.617384 462.047244 
+L 381.817384 463.447244 
+z
+" style="fill: #7f7f7f; stroke: #7f7f7f; stroke-width: 0.8; stroke-linecap: round"/>
+   </g>
+   <g id="patch_91">
+    <path d="M 447.874016 462.047244 
+Q 464.88189 462.047244 480.548123 462.047244 
+" style="fill: none; stroke: #d68a00; stroke-width: 1.2; stroke-linecap: round"/>
+    <path d="M 477.748123 460.647244 
+L 480.548123 462.047244 
+L 477.748123 463.447244 
+z
+" style="fill: #d68a00; stroke: #d68a00; stroke-width: 1.2; stroke-linecap: round"/>
+   </g>
+   <g id="text_116">
+    <!-- $w$ -->
+    <g style="fill: #d68a00" transform="translate(462.33989 459.552588)">
+     <text>
+      <tspan style="font: oblique 6.2px 'DejaVu Sans'" x="0" y="-0.71875">w</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_117">
+    <text style="fill: #7f7f7f; font: 6.2px 'Noto Sans CJK JP', 'DejaVu Sans'; text-anchor: start" x="354.330709" y="515.171033" transform="rotate(-0 354.330709 515.171033)">固定：遅延の長さ L = 399（400 特徴、調整しない）</text>
+   </g>
+   <g id="text_118">
+    <text style="fill: #c0508f; font: 6.2px 'Noto Sans CJK JP', 'DejaVu Sans'; text-anchor: start" x="354.330709" y="524.433712" transform="rotate(-0 354.330709 524.433712)">選択 φ：β（35 点）</text>
+   </g>
+   <g id="text_119">
+    <!-- 学習：$w$（400 係数、リッジ） -->
+    <g style="fill: #d68a00" transform="translate(354.330709 533.312765)">
+     <text>
+      <tspan style="font: 6.2px 'Noto Sans CJK JP'" x="0 6.187485 12.374969 23.674149 29.861633 33.295685 36.729736 40.163788 41.549774 47.737259 53.924744 60.112228 66.299713 72.487198 78.674683" y="-0.296875">学習：（400 係数、リッジ）</tspan>
+      <tspan style="font: oblique 6.2px 'DejaVu Sans'" x="18.562454" y="-0.296875">w</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_120">
+    <text style="fill: #1a1a1a; font: 6.2px 'Noto Sans CJK JP', 'DejaVu Sans'; text-anchor: start" x="354.330709" y="542.383631" transform="rotate(-0 354.330709 542.383631)">動的状態：なし（上流のリザバーを使わない）</text>
+   </g>
+   <g id="text_121">
+    <text style="font: 700 7.5px 'Noto Sans CJK JP', 'DejaVu Sans'; text-anchor: start" x="8.503937" y="581.417836" transform="rotate(-0 8.503937 581.417836)">凡例と共通部分</text>
+   </g>
+   <g id="text_122">
+    <text style="font: 6.2px 'Noto Sans CJK JP', 'DejaVu Sans'; text-anchor: start" x="34.015748" y="597.032903" transform="rotate(-0 34.015748 597.032903)">固定の計算（学習しない）</text>
+   </g>
+   <g id="text_123">
+    <text style="font: 6.2px 'Noto Sans CJK JP', 'DejaVu Sans'; text-anchor: start" x="170.07874" y="597.032903" transform="rotate(-0 170.07874 597.032903)">学習集合で推定する係数・パラメータ（橙の字・矢印）</text>
+   </g>
+   <g id="text_124">
+    <text style="fill: #c0508f; font: 700 7px 'Noto Sans CJK JP', 'DejaVu Sans'; text-anchor: start" x="354.330709" y="597.315981" transform="rotate(-0 354.330709 597.315981)">φ</text>
+   </g>
+   <g id="text_125">
+    <text style="font: 6.2px 'Noto Sans CJK JP', 'DejaVu Sans'; text-anchor: start" x="365.669291" y="597.032903" transform="rotate(-0 365.669291 597.032903)">内側 CV の検証で選ぶ設定（桃の字）</text>
+   </g>
+   <g id="text_126">
+    <!-- 明示の電位状態 $v$ -->
+    <g transform="translate(34.015748 616.875423)">
+     <text>
+      <tspan style="font: 6.2px 'Noto Sans CJK JP'" x="0 6.187485 12.374969 18.562454 24.749939 30.937424 37.124908 43.312393" y="-0.375">明示の電位状態 </tspan>
+      <tspan style="font: oblique 6.2px 'DejaVu Sans'" x="44.69838" y="-0.375">v</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_127">
+    <!-- その他の動的状態（$m$、$r$） -->
+    <g transform="translate(170.07874 616.875423)">
+     <text>
+      <tspan style="font: 6.2px 'Noto Sans CJK JP'" x="0 6.187485 12.374969 18.562454 24.749939 30.937424 37.124908 43.312393 49.499878 61.77562 70.532684" y="-0.296875">その他の動的状態（、）</tspan>
+      <tspan style="font: oblique 6.2px 'DejaVu Sans'" x="55.687363 67.963104" y="-0.296875">mr</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_128">
+    <!-- $I_k$ -->
+    <g transform="translate(354.330709 617.102173)">
+     <text>
+      <tspan style="font: oblique 7px 'DejaVu Sans'" x="0" y="-0.890625">I</tspan>
+      <tspan style="font: oblique 4.9px 'DejaVu Sans'" x="2.064453" y="0.2578125">k</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_129">
+    <text style="font: 6.2px 'Noto Sans CJK JP', 'DejaVu Sans'; text-anchor: start" x="371.338583" y="616.875423" transform="rotate(-0 371.338583 616.875423)">枠なし：代数的な量</text>
+   </g>
+   <g id="patch_92">
+    <path d="M 11.338583 634.96063 
+Q 19.84252 634.96063 27.45203 634.96063 
+" style="fill: none; stroke: #1a1a1a; stroke-width: 0.8; stroke-linecap: round"/>
+    <path d="M 24.65203 633.56063 
+L 27.45203 634.96063 
+L 24.65203 636.36063 
+z
+" style="fill: #1a1a1a; stroke: #1a1a1a; stroke-width: 0.8; stroke-linecap: round"/>
+   </g>
+   <g id="text_130">
+    <!-- 同じフレーム $k$ の値への依存 -->
+    <g transform="translate(34.015748 636.717942)">
+     <text>
+      <tspan style="font: 6.2px 'Noto Sans CJK JP'" x="0 6.187485 12.374969 18.562454 24.749939 30.937424 37.124908 42.13028 43.516266 49.703751 55.891235 62.07872 68.266205 74.45369" y="-0.40625">同じフレーム  の値への依存</tspan>
+      <tspan style="font: oblique 6.2px 'DejaVu Sans'" x="38.510895" y="-0.40625">k</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="patch_93">
+    <path d="M 144.566929 634.96063 
+Q 154.488189 634.96063 163.515022 634.96063 
+" style="fill: none; stroke-dasharray: 2.96,1.28; stroke-dashoffset: 0; stroke: #1a1a1a; stroke-width: 0.8; stroke-linecap: round"/>
+    <path d="M 160.715022 633.56063 
+L 163.515022 634.96063 
+L 160.715022 636.36063 
+z
+" style="fill: #1a1a1a; stroke-dasharray: 2.96,1.28; stroke-dashoffset: 0; stroke: #1a1a1a; stroke-width: 0.8; stroke-linecap: round"/>
+   </g>
+   <g id="text_131">
+    <!-- 1 フレーム前（k−1）の値への依存（輪は自己減衰 $a_\tau$） -->
+    <g transform="translate(170.07874 636.733442)">
+     <text>
+      <tspan style="font: 6.2px 'Noto Sans CJK JP'" x="0 3.434052 4.820038 11.007523 17.195007 23.382492 29.569977 35.757462 41.944946 45.360443 48.794495 52.228546 58.416031 64.603516 70.791 76.978485 83.16597 89.353455 95.540939 101.728424 107.915909 114.103394 120.290878 126.478363 132.665848 138.853333 146.86731" y="-0.296875">1 フレーム前（k−1）の値への依存（輪は自己減衰 ）</tspan>
+      <tspan style="font: oblique 6.2px 'DejaVu Sans'" x="140.239319" y="-0.296875">a</tspan>
+      <tspan style="font: oblique 4.34px 'DejaVu Sans'" x="144.069275" y="0.6875">τ</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_132">
+    <!-- 電位の予測 $\hat V_k$ -->
+    <g transform="translate(374.173228 637.477442)">
+     <text>
+      <tspan style="font: 6.2px 'Noto Sans CJK JP'" x="0 6.187485 12.374969 18.562454 24.749939 30.937424" y="-0.41249999999999964">電位の予測 </tspan>
+      <tspan style="font: 6.2px 'DejaVu Sans'" x="36.889816" y="-2.203125">̂</tspan>
+      <tspan style="font: oblique 6.2px 'DejaVu Sans'" x="32.32341" y="-0.41249999999999964">V</tspan>
+      <tspan style="font: oblique 4.34px 'DejaVu Sans'" x="36.656345" y="0.5718750000000004">k</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_133">
+    <!-- 共通：入力 $u_k = (\log_{10} c + 10)\cdot 1[200 \leq k \leq 399]$、$\Delta t$ = 0.05 s、$a_\tau = \exp(-\Delta t/\tau)$。 -->
+    <g style="fill: #1a1a1a" transform="translate(11.338583 656.894129)">
+     <text>
+      <tspan style="font: 6px 'Noto Sans CJK JP'" x="0 6 12 18 24 30 137.628682 150.085713 151.429707 154.759709 156.103703 159.433705 161.101704 164.431706 167.761708 169.105702 171.913701 224.498954" y="-0.609375">共通：入力 、 = 0.05 s、。</tspan>
+      <tspan style="font: oblique 6px 'DejaVu Sans'" x="31.343994 63.135518 112.995869 147.733174 177.913701 214.171806 218.545829" y="-0.609375">ucktatτ</tspan>
+      <tspan style="font: oblique 4.2px 'DejaVu Sans'" x="35.146729 181.590458" y="0.375">kτ</tspan>
+      <tspan style="font: 6px 'DejaVu Sans'" x="38.911963 45.108252 47.449072 49.116064 52.786963 67.603291 73.79958 77.616963 81.434346 84.944111 88.020283 91.837666 94.178486 97.995869 101.813252 106.79958 117.639424 123.835713 127.653096 131.470478 135.287861 143.628682 185.452079 191.648368 195.339775 198.890556 202.69915 205.03997 210.067314 216.524345 222.158134" y="-0.609375">=(log+10)⋅1[200≤≤399]Δ=exp(−Δ/)</tspan>
+      <tspan style="font: 4.2px 'DejaVu Sans'" x="56.652979 59.325146" y="0.375">10</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_134">
+    <!-- 上流 $x_k = (1-\alpha)x_{k-1} + \alpha \tanh(W x_{k-1} + W_{in} u_k)$、$x_{-1}=0$（A・C・D1・D2 で共通、256 ノード、密度 0.2、$\rho_W$ = 0.9、バイアスなし）。 -->
+    <g style="fill: #1a1a1a" transform="translate(11.338583 667.218853)">
+     <text>
+      <tspan style="font: 6px 'Noto Sans CJK JP'" x="0 6 12 133.884521 160.973291 166.973291 170.621286 176.621286 180.449289 186.449289 190.577295 193.907297 199.907297 204.035303 207.365305 208.709299 214.709299 220.709299 226.709299 232.709299 236.039301 239.369302 242.699304 244.043298 250.043298 256.043298 262.043298 268.043298 274.043298 280.043298 281.387292 284.717294 286.385294 289.715295 303.840784 305.184778 308.51478 309.858774 313.188776 314.856775 318.186777 324.186777 330.186777 336.186777 342.186777 348.186777 354.186777 360.186777 366.186777" y="-0.46875">上流 、（A・C・D1・D2 で共通、256 ノード、密度 0.2、 = 0.9、バイアスなし）。</tspan>
+      <tspan style="font: oblique 6px 'DejaVu Sans'" x="13.343994 40.379736 46.675635 68.015771 87.946436 93.879053 115.219189 125.144678 139.884521 295.715295" y="-0.46875">xαxαWxWuxρ</tspan>
+      <tspan style="font: oblique 4.2px 'DejaVu Sans'" x="16.894775 50.226416 97.429834 121.151807 122.318701 128.947412 299.523889" y="0.515625">kkkinkW</tspan>
+      <tspan style="font: 6px 'DejaVu Sans'" x="20.66001 26.856299 29.197119 34.183447 44.334814 61.819482 71.97085 74.323389 78.000146 81.802881 85.605615 109.0229 131.543701 150.959619 157.155908" y="-0.46875">=(1−)+tanh(+)=0</tspan>
+      <tspan style="font: 4.2px 'DejaVu Sans'" x="53.476904 57.814307 100.680322 105.017725 143.435303 146.954443" y="0.515625">−1−1−1</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_135">
+    <text style="fill: #1a1a1a; font: 6px 'Noto Sans CJK JP', 'DejaVu Sans'; text-anchor: start" x="11.338583" y="677.153578" transform="rotate(-0 11.338583 677.153578)">ノード数・学習する係数の数・内側で選ぶ候補の数・推定法（閉じた形／非線形）はモデル間でそろえていない。同じ容量での比較ではない。</text>
+   </g>
+   <g id="text_136">
+    <text style="fill: #1a1a1a; font: 6px 'Noto Sans CJK JP', 'DejaVu Sans'; text-anchor: start" x="11.338583" y="687.358302" transform="rotate(-0 11.338583 687.358302)">状態は数理モデルの変数で、生物学的な実体との対応は仮定しない。モデル名は構造の呼び名で、機構の同定を意味しない。</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p63fc46a1fa">
+   <rect x="0" y="0" width="515.905512" height="700.15748"/>
+  </clipPath>
+ </defs>
+</svg>

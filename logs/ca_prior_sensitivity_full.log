@@ -1,0 +1,26 @@
+results/2026-11-28/ca_prior_sensitivity/042247
+正規化の事前検査：20 fold すべて通過
+未完の fold 20/20（作業領域 results/2026-11-28/ca_prior_sensitivity/042247/work）
+fold 1-4 完了（この実行で 1/20、経過 744 s）
+fold 1-3 完了（この実行で 2/20、経過 897 s）
+fold 1-2 完了（この実行で 3/20、経過 898 s）
+fold 1-1 完了（この実行で 4/20、経過 1203 s）
+見込み：この実行の全体 1.67 時間（上限 10 時間）
+fold 2-1 完了（この実行で 5/20、経過 1467 s）
+fold 2-2 完了（この実行で 6/20、経過 1762 s）
+fold 2-3 完了（この実行で 7/20、経過 1898 s）
+fold 2-4 完了（この実行で 8/20、経過 1993 s）
+fold 3-1 完了（この実行で 9/20、経過 2312 s）
+fold 3-2 完了（この実行で 10/20、経過 2450 s）
+fold 3-3 完了（この実行で 11/20、経過 2737 s）
+fold 3-4 完了（この実行で 12/20、経過 2866 s）
+fold 4-1 完了（この実行で 13/20、経過 3254 s）
+fold 4-3 完了（この実行で 14/20、経過 3442 s）
+fold 4-2 完了（この実行で 15/20、経過 3488 s）
+fold 4-4 完了（この実行で 16/20、経過 3857 s）
+fold 5-1 完了（この実行で 17/20、経過 3977 s）
+fold 5-2 完了（この実行で 18/20、経過 4182 s）
+fold 5-3 完了（この実行で 19/20、経過 4215 s）
+fold 5-4 完了（この実行で 20/20、経過 4765 s）
+results/2026-11-28/ca_prior_sensitivity/042247
+{"condition1": false, "bounds_problems": [], "no_recovery_folds": {"linear": 17, "gated": 20, "exp": 15}, "folds_all_without_recovery": 12, "condition2": true, "condition2_any": true, "false_positive_sets": {"linear": 0, "gated": 0}, "condition4": false}

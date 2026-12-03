@@ -1,0 +1,59 @@
+{
+ "config": {
+  "design": "結合モデルの簡略な確認（docs/coupled_quick_check_plan.md 確定版、2026-12-01）。探索的。駆動 I = 各 fold の凍結 V̂_A、対象は分割セット 1 の 4 fold（スクリプトに固定）。外側評価の V・Ca は採点だけに使う。",
+  "plan": {
+   "path": "docs/coupled_quick_check_plan.md",
+   "sha256": "5cc0278248d67e704857537261ddca565fb8d4cfdbf004014174bab2249be6a0"
+  },
+  "stage_a": {
+   "config": "configs/ca_stage_a.json",
+   "freeze_folder": "results/2026-11-30/ca_stage_a/045928",
+   "freeze_manifest_sha256": "7056b8d8e9d0636fae1aa7471f184c0f9df3f5951cc855322f56bf3c9efdcf13",
+   "scores": {
+    "path": "results/2026-11-30/ca_stage_a/180613/scores.csv",
+    "sha256": "081d29bcf5a94e7e5445e5823a79690627a3b40ad73bdf532ba0fb45401feb87"
+   },
+   "note": "凍結の台帳を照合してから、外側評価の Ca を読む。ゲートつき（main:A:gated）と学習平均（reference:train_mean）は凍結の予測を読む。scores は、同じ J を再計算した値との照合に使う。"
+  },
+  "tau_k": 0.4,
+  "starts": {
+   "n_starts": 4,
+   "seed": 20261201
+  },
+  "fit": {
+   "ftol": 1e-08,
+   "xtol": 1e-08,
+   "gtol": 1e-06,
+   "tol_opt": 1e-06,
+   "max_nfev": 400,
+   "jac": "3-point",
+   "x_scale": "jac",
+   "continuation": {
+    "ftol": null,
+    "xtol": null,
+    "gtol": 1e-06,
+    "max_nfev": 400
+   },
+   "note": "trf、[0, 1] の箱、Sobol 4 開始点、max_nfev 400、継続 1 回（計画書 5 節）。代表解は一次最適性 q_opt ≤ 1e-6 を満たす終点のうち損失最小。他の設定は段階 A（configs/ca_stage_a.json）と同じ。"
+  },
+  "tolerances": {
+   "boundary": 0.01,
+   "z_negative": 1e-09,
+   "consistency": 1e-09,
+   "note": "boundary：座標が範囲の幅の相対 1 % 以内なら境界解（段階 A と同じ）。z_negative：z_{t−1} < −この値のフレームを、max でクリップされたと数える（基礎状態の丸め誤差を除く）。consistency：段階 A の採点・凍結の値との照合の許容。"
+  },
+  "identification": {
+   "section_step": 0.05,
+   "jacobian_step": 0.0001,
+   "note": "1 次元の断面は [0, 1] 座標で ±0.05（計画書の追記）。ヤコビ行列は [0, 1] 座標の中心差分（刻み 1e-4）。"
+  },
+  "processes": 4
+ },
+ "args": {
+  "config": "configs/coupled_quick_check.json",
+  "stage": 1,
+  "lam": 1.0,
+  "drive_scale": 1.0,
+  "timing": false
+ }
+}

@@ -1,0 +1,119 @@
+{
+ "run": {
+  "n_starts": 4,
+  "max_nfev": 400,
+  "rho": -0.0840563908233779,
+  "e": 5.3704390504737765,
+  "a_t": 2.6852195252368882,
+  "n_records": 48,
+  "n_used": 42,
+  "w_unit_min": 0.49428902193063023,
+  "w_unit_max": 0.5023225620949665,
+  "free_first": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20,
+   21,
+   22,
+   23,
+   24,
+   25,
+   26,
+   27,
+   28
+  ],
+  "free_second": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20,
+   21,
+   22,
+   23,
+   24,
+   25,
+   26,
+   27,
+   28
+  ],
+  "seconds_read": 0.08252012310549617,
+  "seconds_features": 0.14166714088059962,
+  "seconds_ridge": 0.0016988841816782951,
+  "seconds_fit": 1026.8847434588242,
+  "sha256": {
+   "configs/coupled_stage0_timing.json": "23131f79df95fa68057e07f81a48727aebfdd7e484d16aa55dca8ef5d851488a",
+   "coupled_stage0_timing.py": "ab12dbf5f90baa3e058e2c60c43df858d5394034bfec04b2b9be8670683e4771",
+   "awa_vca/coupled_update.py": "da6bff1f7af67bbe2cd93326058927b294ffe6fa895d07b3bbe1a50a8e7ae9c6"
+  },
+  "versions": {
+   "numpy": "1.26.4",
+   "scipy": "1.13.1",
+   "pandas": "2.2.3"
+  }
+ },
+ "stages": [
+  {
+   "fit_stage": 1,
+   "n_free": 27,
+   "wall_seconds": 315.00220748083666,
+   "evaluations": 14635,
+   "nonfinite_evaluations": 0,
+   "seconds_per_evaluation": 0.021523895283965606,
+   "seconds_per_start": 78.75055187020916,
+   "n_endpoints": 8,
+   "nfev_total": 1401
+  },
+  {
+   "fit_stage": 2,
+   "n_free": 29,
+   "wall_seconds": 711.8825359779876,
+   "evaluations": 33271,
+   "nonfinite_evaluations": 0,
+   "seconds_per_evaluation": 0.02139648751098517,
+   "seconds_per_start": 177.9706339944969,
+   "n_endpoints": 8,
+   "nfev_total": 961
+  }
+ ],
+ "tally_first": {
+  "evaluations": 14635,
+  "nonfinite": 0
+ },
+ "tally_second": {
+  "evaluations": 33271,
+  "nonfinite": 0
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "python": "3.9.20",
+ "numpy": "1.26.4",
+ "scipy": "1.13.1",
+ "pandas": "2.2.3",
+ "threadpoolctl": "3.5.0",
+ "executable": "/home/kuroki/mambaforge/envs/RC/bin/python",
+ "cpu_count": 20,
+ "processes": 4,
+ "worker_threads": "OMP・OPENBLAS・MKL = 1、threadpool_limits(1)",
+ "plan_counts": {
+  "d_prep": 3,
+  "d1_fit": 9,
+  "d1_select": 3,
+  "d2c_fit": 2,
+  "d2ab_fit": 4,
+  "d2_select": 2,
+  "ac": 4,
+  "b": 1,
+  "e": 1
+ },
+ "n_tasks": 29
+}

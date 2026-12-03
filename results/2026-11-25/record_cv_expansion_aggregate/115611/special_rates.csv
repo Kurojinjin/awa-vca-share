@@ -1,0 +1,5 @@
+model,n_scored,n_special,rate
+D1,20,2,2/20
+D1_sens,20,7,7/20
+D2,20,2,2/20
+D2_sens,20,4,4/20

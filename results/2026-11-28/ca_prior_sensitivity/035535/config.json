@@ -1,0 +1,136 @@
+{
+ "design": "Ca の計画 docs/ca_record_cv_plan.md 第 3.2 版の段階 0.5（事前感度解析）。6 節・6.2.1 節・6.3 節・6.4 節の規則と数値。実データの Ca は fold ごとに外側学習 48 記録の列だけを読む。",
+ "recordings": "data/recordings.csv",
+ "record_cv": {
+  "folder": "data/record_cv",
+  "manifest_sha256": "b22d30e22886d67501774519758c22f6efcadc88c084a91386e8d80b1137c9e9"
+ },
+ "frozen": {
+  "fold_1_1_score_folder": "results/2026-11-23/record_cv_outer_score/104237",
+  "score_index": "results/2026-11-25/record_cv_expansion_score/115529/score_index.json",
+  "arm": "A",
+  "model_arms": [
+   "A",
+   "B",
+   "D1",
+   "D2"
+  ],
+  "note": "arm は段階 0.5 の推定に使う腕（主の A）。model_arms は θ_g の境界に含める V̂ の範囲を取る腕（計画 第 3.3 版 6.4 節）。"
+ },
+ "log10_concentrations": [
+  -9,
+  -8,
+  -7,
+  -6,
+  -5
+ ],
+ "tau_k": 0.4,
+ "regions": {
+  "note": "初期の想定領域（6.1 節の表、全 fold 共通）。log A の上限は log 1000。",
+  "linear": {
+   "a": [
+    0.001,
+    1000.0
+   ],
+   "tau_c": [
+    0.1,
+    30.0
+   ]
+  },
+  "gated": {
+   "theta_g": [
+    -2.0,
+    6.0
+   ],
+   "s_g": [
+    0.05,
+    5.0
+   ],
+   "g_g": [
+    0.001,
+    1000.0
+   ],
+   "tau_c": [
+    0.1,
+    30.0
+   ]
+  },
+  "exp": {
+   "log_a": [
+    -40.0,
+    6.907755278982137
+   ],
+   "s_e": [
+    0.05,
+    5.0
+   ],
+   "tau_c": [
+    0.1,
+    30.0
+   ]
+  }
+ },
+ "denominators": {
+  "w2_coefficient": 0.5,
+  "w3_ratio": 100.0,
+  "note": "d_c^T は record_cv_objective.denominators（V と同じ関数）。W2・W3 は警告の印だけで、値は V の設定と同じ。"
+ },
+ "synthetic": {
+  "n_true_points": 32,
+  "true_point_seed": 20261128,
+  "noise_seed": 20261130,
+  "n_realizations": 5,
+  "recovery_threshold": 0.1,
+  "power_center_unit": 0.5
+ },
+ "identification": {
+  "k": 2.0,
+  "weak_ratio": 0.001,
+  "step": 0.0001,
+  "min_points": 16,
+  "linearity_points": 5,
+  "expand_factor": 2.0
+ },
+ "starts": {
+  "n_starts": 16,
+  "seed": 20261129
+ },
+ "fit": {
+  "ftol": 1e-08,
+  "xtol": 1e-08,
+  "gtol": 1e-06,
+  "tol_opt": 1e-06,
+  "max_nfev": null,
+  "jac": "3-point",
+  "x_scale": "jac",
+  "continuation": {
+   "ftol": null,
+   "xtol": null,
+   "gtol": 1e-06,
+   "max_nfev": null
+  },
+  "note": "max_nfev は時間測定の後に決める（null は scipy の既定、100 × (係数の数 + 1)）。jac・x_scale は計画に無いので設定に出した値。"
+ },
+ "bounds": {
+  "folder": "configs/ca_bounds"
+ },
+ "opening": {
+  "no_recovery_folds_min": 11,
+  "false_positive_sets_min": 2,
+  "main_candidates": [
+   "linear",
+   "gated"
+  ]
+ },
+ "processes": 4,
+ "timing_limit_seconds": 300,
+ "baseline_check": {
+  "tolerance": 0.001,
+  "windows": [
+   "180_199",
+   "179_198",
+   "181_200"
+  ],
+  "note": "許容 1e-3 と、1 フレームずらした窓との比較は awa_vca/ca_data.py の定数（計画 第 3.3 版 2・6.2.1 節）。"
+ }
+}

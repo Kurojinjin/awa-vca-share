@@ -1,0 +1,100 @@
+{
+ "series": {
+  "continued": true,
+  "adopted_stage": null,
+  "status_first": 3,
+  "nfev_first": 125,
+  "njev_first": 115,
+  "seconds_first": 25.892147309030406,
+  "q_opt_first": 4.311151991210963,
+  "met_first_order_first": false,
+  "solver_success_first": true,
+  "valid_first": true,
+  "solver_warning_count_first": 0,
+  "status_cont": 0,
+  "nfev_cont": 200,
+  "njev_cont": 154,
+  "seconds_cont": 36.4174465049291,
+  "q_opt_cont": 4.296634370559806,
+  "met_first_order_cont": false,
+  "solver_success_cont": false,
+  "valid_cont": true,
+  "solver_warning_count_cont": 0
+ },
+ "points": [
+  {
+   "start": "D1-b",
+   "status": 3,
+   "message": "`xtol` termination condition is satisfied.",
+   "nfev": 125,
+   "njev": 115,
+   "optimality": 4.311151991210963,
+   "cost": 0.11593814521158642,
+   "initial_cost": 0.2308413730402031,
+   "q_opt": 4.311151991210963,
+   "met_first_order": false,
+   "solver_success": true,
+   "old_rule_converged": false,
+   "seconds": 25.892147309030406,
+   "scipy_version": "1.13.1",
+   "at_bound": [
+    "tau_v",
+    "tau_m"
+   ],
+   "start_on_bound": [],
+   "solver_warnings": [],
+   "solver_warning_count": 0,
+   "settings": {
+    "ftol": 1e-08,
+    "xtol": 1e-08,
+    "gtol": 1e-06,
+    "max_nfev": 200,
+    "tol_opt": 1e-06
+   },
+   "series": "D1-b",
+   "stage": "first",
+   "valid": true,
+   "max_abs_v": 1.4694224499359536,
+   "v_limit": 33.66221063213797,
+   "radius": 0.8024338788956453,
+   "adopted": false
+  },
+  {
+   "start": "D1-b+cont",
+   "status": 0,
+   "message": "The maximum number of function evaluations is exceeded.",
+   "nfev": 200,
+   "njev": 154,
+   "optimality": 4.296634370559806,
+   "cost": 0.11556796556290033,
+   "initial_cost": 0.11593814521158642,
+   "q_opt": 4.296634370559806,
+   "met_first_order": false,
+   "solver_success": false,
+   "old_rule_converged": false,
+   "seconds": 36.4174465049291,
+   "scipy_version": "1.13.1",
+   "at_bound": [
+    "tau_m"
+   ],
+   "start_on_bound": [],
+   "solver_warnings": [],
+   "solver_warning_count": 0,
+   "settings": {
+    "ftol": null,
+    "xtol": null,
+    "gtol": 1e-06,
+    "max_nfev": 200,
+    "tol_opt": 1e-06
+   },
+   "series": "D1-b",
+   "stage": "continued",
+   "valid": true,
+   "max_abs_v": 1.4680489831624859,
+   "v_limit": 33.66221063213797,
+   "radius": 0.8109556390242181,
+   "adopted": false
+  }
+ ],
+ "state_sha256": "78755adfd46f57ff74006a28d4e3d7fd19a0cfcdaaf30521dae1af72147c4c78"
+}

@@ -1,0 +1,651 @@
+{
+ "freeze_folder": "results/2026-11-30/ca_stage_a/045928",
+ "freeze_manifest_sha256": "7056b8d8e9d0636fae1aa7471f184c0f9df3f5951cc855322f56bf3c9efdcf13",
+ "plans": {
+  "v35": {
+   "path": "docs/ca_record_cv_plan.md",
+   "sha256": "4ad6d9e082c7c7e4fc1ffa2ad098acc789ba30b031f90a08e6ff130fe2e52b46"
+  },
+  "v4": {
+   "path": "docs/ca_record_cv_plan_v4.md",
+   "sha256": "ebaca1ff70b7128bca9522ccf5c8230cbdbe13be49a52d9469d73285074401a6"
+  },
+  "appendix": {
+   "path": "docs/ca_record_cv_plan_v4_appendix.md",
+   "sha256": "e09330dcb8e6c306ebdb81eb194ec864102421a0a8ac70206b7f149ee6551ebb"
+  },
+  "appendix_b": {
+   "path": "docs/ca_record_cv_plan_v4_appendix_b.md",
+   "sha256": "88c15da2d0cb688d28e782b8043e563df20f41abed4dde415ef4fdc805b41b41"
+  },
+  "appendix_c": {
+   "path": "docs/ca_record_cv_plan_v4_appendix_c.md",
+   "sha256": "9a0242f6469ec57df74d7d63556e0a205aece50046d38299953f26e7aebb4c97"
+  },
+  "appendix_d": {
+   "path": "docs/ca_record_cv_plan_v4_appendix_d.md",
+   "sha256": "49b3da7abbc127632b18e3d477bd0d3f44e0822fbe8dfec9821b2517ac583192"
+  },
+  "appendix_e": {
+   "path": "docs/ca_record_cv_plan_v4_appendix_e.md",
+   "sha256": "19208644bba42248da0d581fb4826729776ff8c1beb8100a2b20b4d94c26577c"
+  }
+ },
+ "scoring_code": {
+  "ca_stage_a_score.py": "30e8d99b52bad2aed4fac3b33cd90826da2e18a0a1a4f3553b7ebd768a8024c3",
+  "awa_vca/ca_stage_a_scoring.py": "2d803122628eec1a75602eb18bb21ffd6d75cbb7bcb6370a482780a63193be35",
+  "awa_vca/ca_stage_a_inputs.py": "4c054a3e16d685ec3a6dde2f3f8f49a58824d66d92c02ba5cf9b153f665642c6",
+  "awa_vca/ca_data.py": "713fbb0e009636b797cebac1b6ed857ae7b7690cdef1084f0b5d99c6775aaef8",
+  "awa_vca/ca_prior_sensitivity.py": "9c0172fb6bf1dea6b7d5574b9162f5680da02d59990cb58bfc89759127bf8f22",
+  "awa_vca/record_cv_data.py": "c1393769b56140e7aaa4531bb28e698a55a2a080150331472d0e142880c332c7",
+  "awa_vca/record_cv_scoring.py": "214164cc23c064bd3eebc87f66d6465c83d153cc427ea9083446275a14a84920",
+  "awa_vca/record_cv_objective.py": "0104e90e146925b594817d3bb0a62f32a9b041110038683dddf9fe459d192468",
+  "awa_vca/record_cv_tasks.py": "05a3fed861e64fa487d3ba160d8ff97ab5c6cc1c0e05efd736deb356892a0916",
+  "awa_vca/data.py": "a86882c45eedabe602445f2ce8945131664ab841504280d8ed954e6f0dc27bdf",
+  "awa_vca/check_folder.py": "79043abafc98faf6d48019addd9fa1793dd71c9ea1eed776ae6e0c61fdda3874",
+  "awa_vca/train.py": "6d40bc2a6ee69a0ddc6df990235ecf8ef0725375ed554987df05f6e150cabc4b",
+  "awa_vca/model.py": "3a0c6db21daf3cc4ab4f9907d00e8ebc78db389743f813c0a904334b02e7dcb2",
+  "awa_vca/calcium.py": "f0da495da08695c64ea36b1f8caefcdf6628e5f96026a734530d0be3c2532d91",
+  "awa_vca/passive_voltage.py": "63e4739da746ced77ccc0c79a7b90b4e4918c7efd9fc9ed7c7c8acd4e5a9b10e",
+  "awa_vca/voltage_amplification.py": "e9ca36cfb3c0063ee4f57c6715e4cf71af4e08ade3c2d8be5dcf451f87284804",
+  "awa_vca/voltage_fit.py": "a9f823a01e906ae84950a6e1bbcff8a49dde900485acd3d7a05cebbcba224927",
+  "awa_vca/voltage_stability.py": "dd5ecdcf9beeb3f8c853e18f941a0f2fc74548d68323c305aed439d274f25cae",
+  "awa_vca/reservoir.py": "fab4ed01455302aed1b6b24f1426f21987418ca5ccc5b7704cc6bf1e7ef6593e",
+  "awa_vca/single_reservoir.py": "82d761b207dd9c5dfe81fdc9a6d5f95f77acbe03433672d9d3b31f4131ceec94",
+  "awa_vca/delay_models.py": "cbeb3eeb4ee2d1bb4b27b666dbdd63240f7de3e3f738741827cf09ce873b2c36",
+  "awa_vca/linear_drive.py": "7fcabd2026b8aec17f24c93ad5ccbffbb5aefb58d00f41cbb554ebad48508222",
+  "awa_vca/exp_drive.py": "98382ba350cfe9aac907d3a1f00f64ae7a10b27073004787c75c094dcf675351",
+  "awa_vca/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "v_metrics.py": "3d458f8355796f83b1424bf8841567b5184a3813260a19d88251e33e53090b69"
+ },
+ "config_sha256": "c7942a25f39988852ddbf54c55328bb5465ff63393d3a718087803ebb2d32321",
+ "git": {
+  "head": "ddd302811a4eed4f828765a069093ee4d0c0936d",
+  "status": []
+ },
+ "deviations": [
+  {
+   "item": "内側 V̂ の学び直しと、その感度（外側の凍結 V̂ を内側で使う版）は実装しない（計画 第 3.5 版 3 節からの逸脱。利用者の決定、docs/ca_stage_a_scope.md 6 節の 1）",
+   "reason": "内側で選ぶのは直接 Ca の β だけで、これは V̂ に依らない",
+   "limit": "上流の点 h と D の動態が、外側学習 48 の V で選ばれていること（内側の検証記録の V の情報が残る。Ca は入らない）",
+   "cost": "計算量の見積もりから、内側 V̂ の分（D1・D2 の読み出しの学び直しなど）を外す"
+  },
+  {
+   "item": "モデル V の腕に C を感度として足した（第 3.5 版の A・B・D1・D2 からの変更。利用者の決定 2026-11-30、付録 E）。直接 Ca の上流は C 自身の上流の状態 x。E は入れていない（理由は計画書に記載なし）",
+   "reason": "C は、2026-11-27 に利用者が挙げた「図の主モデルに最も近い V（明示の電位を持つ C・D1・D2）」の一つ。外側評価の Ca を読む前の変更",
+   "limit": "検出力は腕 A でだけ確かめた。8.2 節の一致は 5 腕で判定するので、4 腕のときより定義上当たりにくい。境界は変わらない（C の V̂ の窓 W の範囲 −0.807〜2.201 は [−2, 6] の内側）"
+  },
+  {
+   "item": "exp × 広げた境界（wide_bounds）の行は、全腕・全 fold で当てない（設定の exclusions。利用者の決定 2026-11-30、付録 E の (a)）",
+   "reason": "凍結の段 035128 が、fold 2-1 × 広げた境界 × 振幅 × 1.2 × exp の当てはめで、trf のヤコビ行列の非有限値で止まった（流入の指数の最大 577 は log(float max) 709.78 より小さかった）。trf の中の積（J の列のノルム、Jᵀf、JᵀJ、½‖f‖²）で、指数の 2 倍を超える経路が無いことを確かめきれないので、境界の中での指数の最大の限界を 300 とし（付録 E）、これを超えうる広げた境界の exp（全腕で 403〜1237）を当てない。主の境界での最大は約 125",
+   "limit": "exp は感度の候補、広げた境界は感度の行なので、主の分類・判定には影響しない。広げた境界の exp の ΔJ は表に出ない"
+  },
+  {
+   "item": "観測 V（各記録）の腕の外側評価の予測は、外側評価の各記録の V′ で予測し、濃度ごとに記録で平均する（第 3.5 版 4 節の表の評価「同上」＝濃度別平均の V′ からの逸脱。利用者の決定 2026-11-30）",
+   "reason": "学習と同じ作り方（予測の平均）にするため。候補は非線形なので、平均の V′ の予測と、予測の平均は一致しない",
+   "limit": "診断の感度の腕で、判定には使わない"
+  }
+ ],
+ "eval_calcium_columns_read": {
+  "1-1": {
+   "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-5.csv": [
+    4,
+    7,
+    12,
+    15
+   ],
+   "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-6.csv": [
+    3,
+    7
+   ],
+   "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-7.csv": [
+    9,
+    10,
+    14,
+    15
+   ],
+   "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-8.csv": [
+    0,
+    2,
+    3,
+    5
+   ],
+   "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-9.csv": [
+    1,
+    5
+   ]
+  },
+  "1-2": {
+   "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-5.csv": [
+    9,
+    10,
+    11,
+    13
+   ],
+   "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-6.csv": [
+    5,
+    6
+   ],
+   "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-7.csv": [
+    2,
+    4,
+    7,
+    8
+   ],
+   "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-8.csv": [
+    7,
+    9,
+    13,
+    14
+   ],
+   "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-9.csv": [
+    0,
+    2
+   ]
+  },
+  "1-3": {
+   "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-5.csv": [
+    2,
+    5,
+    6,
+    8
+   ],
+   "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-6.csv": [
+    2,
+    4
+   ],
+   "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-7.csv": [
+    5,
+    6,
+    11,
+    12
+   ],
+   "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-8.csv": [
+    4,
+    6,
+    12,
+    15
+   ],
+   "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-9.csv": [
+    4,
+    6
+   ]
+  },
+  "1-4": {
+   "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-5.csv": [
+    0,
+    1,
+    3,
+    14
+   ],
+   "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-6.csv": [
+    0,
+    1
+   ],
+   "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-7.csv": [
+    0,
+    1,
+    3,
+    13
+   ],
+   "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-8.csv": [
+    1,
+    8,
+    10,
+    11
+   ],
+   "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-9.csv": [
+    3,
+    7
+   ]
+  },
+  "2-1": {
+   "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-5.csv": [
+    5,
+    7,
+    8,
+    12
+   ],
+   "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-6.csv": [
+    1,
+    2
+   ],
+   "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-7.csv": [
+    0,
+    3,
+    4,
+    9
+   ],
+   "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-8.csv": [
+    1,
+    5,
+    9,
+    10
+   ],
+   "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-9.csv": [
+    2,
+    4
+   ]
+  },
+  "2-2": {
+   "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-5.csv": [
+    3,
+    6,
+    11,
+    14
+   ],
+   "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-6.csv": [
+    6,
+    7
+   ],
+   "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-7.csv": [
+    1,
+    5,
+    6,
+    13
+   ],
+   "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-8.csv": [
+    2,
+    7,
+    11,
+    12
+   ],
+   "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-9.csv": [
+    1,
+    3
+   ]
+  },
+  "2-3": {
+   "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-5.csv": [
+    0,
+    1,
+    9,
+    13
+   ],
+   "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-6.csv": [
+    0,
+    3
+   ],
+   "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-7.csv": [
+    10,
+    11,
+    12,
+    14
+   ],
+   "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-8.csv": [
+    0,
+    3,
+    6,
+    8
+   ],
+   "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-9.csv": [
+    6,
+    7
+   ]
+  },
+  "2-4": {
+   "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-5.csv": [
+    2,
+    4,
+    10,
+    15
+   ],
+   "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-6.csv": [
+    4,
+    5
+   ],
+   "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-7.csv": [
+    2,
+    7,
+    8,
+    15
+   ],
+   "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-8.csv": [
+    4,
+    13,
+    14,
+    15
+   ],
+   "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-9.csv": [
+    0,
+    5
+   ]
+  },
+  "3-1": {
+   "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-5.csv": [
+    7,
+    9,
+    10,
+    11
+   ],
+   "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-6.csv": [
+    2,
+    4
+   ],
+   "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-7.csv": [
+    4,
+    7,
+    13,
+    15
+   ],
+   "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-8.csv": [
+    4,
+    6,
+    13,
+    14
+   ],
+   "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-9.csv": [
+    3,
+    6
+   ]
+  },
+  "3-2": {
+   "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-5.csv": [
+    1,
+    2,
+    3,
+    12
+   ],
+   "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-6.csv": [
+    0,
+    6
+   ],
+   "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-7.csv": [
+    1,
+    8,
+    9,
+    14
+   ],
+   "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-8.csv": [
+    1,
+    2,
+    3,
+    9
+   ],
+   "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-9.csv": [
+    2,
+    4
+   ]
+  },
+  "3-3": {
+   "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-5.csv": [
+    0,
+    6,
+    13,
+    15
+   ],
+   "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-6.csv": [
+    1,
+    3
+   ],
+   "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-7.csv": [
+    0,
+    2,
+    5,
+    12
+   ],
+   "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-8.csv": [
+    5,
+    7,
+    12,
+    15
+   ],
+   "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-9.csv": [
+    5,
+    7
+   ]
+  },
+  "3-4": {
+   "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-5.csv": [
+    4,
+    5,
+    8,
+    14
+   ],
+   "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-6.csv": [
+    5,
+    7
+   ],
+   "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-7.csv": [
+    3,
+    6,
+    10,
+    11
+   ],
+   "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-8.csv": [
+    0,
+    8,
+    10,
+    11
+   ],
+   "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-9.csv": [
+    0,
+    1
+   ]
+  },
+  "4-1": {
+   "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-5.csv": [
+    1,
+    5,
+    6,
+    15
+   ],
+   "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-6.csv": [
+    3,
+    4
+   ],
+   "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-7.csv": [
+    8,
+    10,
+    12,
+    14
+   ],
+   "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-8.csv": [
+    2,
+    6,
+    9,
+    13
+   ],
+   "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-9.csv": [
+    0,
+    1
+   ]
+  },
+  "4-2": {
+   "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-5.csv": [
+    8,
+    9,
+    10,
+    12
+   ],
+   "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-6.csv": [
+    2,
+    7
+   ],
+   "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-7.csv": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-8.csv": [
+    0,
+    1,
+    7,
+    10
+   ],
+   "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-9.csv": [
+    6,
+    7
+   ]
+  },
+  "4-3": {
+   "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-5.csv": [
+    0,
+    2,
+    11,
+    13
+   ],
+   "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-6.csv": [
+    5,
+    6
+   ],
+   "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-7.csv": [
+    0,
+    5,
+    7,
+    9
+   ],
+   "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-8.csv": [
+    4,
+    11,
+    14,
+    15
+   ],
+   "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-9.csv": [
+    2,
+    5
+   ]
+  },
+  "4-4": {
+   "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-5.csv": [
+    3,
+    4,
+    7,
+    14
+   ],
+   "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-6.csv": [
+    0,
+    1
+   ],
+   "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-7.csv": [
+    6,
+    11,
+    13,
+    15
+   ],
+   "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-8.csv": [
+    3,
+    5,
+    8,
+    12
+   ],
+   "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-9.csv": [
+    3,
+    4
+   ]
+  },
+  "5-1": {
+   "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-5.csv": [
+    1,
+    6,
+    12,
+    15
+   ],
+   "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-6.csv": [
+    0,
+    2
+   ],
+   "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-7.csv": [
+    3,
+    9,
+    10,
+    15
+   ],
+   "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-8.csv": [
+    0,
+    2,
+    14,
+    15
+   ],
+   "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-9.csv": [
+    0,
+    6
+   ]
+  },
+  "5-2": {
+   "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-5.csv": [
+    5,
+    7,
+    8,
+    13
+   ],
+   "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-6.csv": [
+    6,
+    7
+   ],
+   "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-7.csv": [
+    0,
+    4,
+    7,
+    14
+   ],
+   "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-8.csv": [
+    6,
+    7,
+    10,
+    12
+   ],
+   "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-9.csv": [
+    4,
+    7
+   ]
+  },
+  "5-3": {
+   "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-5.csv": [
+    2,
+    3,
+    9,
+    10
+   ],
+   "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-6.csv": [
+    4,
+    5
+   ],
+   "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-7.csv": [
+    1,
+    11,
+    12,
+    13
+   ],
+   "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-8.csv": [
+    1,
+    5,
+    9,
+    11
+   ],
+   "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-9.csv": [
+    3,
+    5
+   ]
+  },
+  "5-4": {
+   "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-5.csv": [
+    0,
+    4,
+    11,
+    14
+   ],
+   "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-6.csv": [
+    1,
+    3
+   ],
+   "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-7.csv": [
+    2,
+    5,
+    6,
+    8
+   ],
+   "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-8.csv": [
+    3,
+    4,
+    8,
+    13
+   ],
+   "data/source/input/Original_Data_csv/Figure1/Figure1D/GCaMP_dia10-9.csv": [
+    1,
+    2
+   ]
+  }
+ }
+}

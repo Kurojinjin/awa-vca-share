@@ -1,9 +1,0 @@
-series,method,budget,structure_a,structure_b,n_cells,n_positive,n_negative,n_zero,n_sign_agree
-current,sobol,12,S256,T128,4,4,0,0,4
-current,sobol,16,S256,T128,4,4,0,0,4
-current,tpe,12,S256,T128,4,3,1,0,3
-current,tpe,16,S256,T128,4,3,1,0,3
-wide,sobol,12,S256,T128,4,3,1,0,3
-wide,sobol,16,S256,T128,4,4,0,0,4
-wide,tpe,12,S256,T128,4,4,0,0,4
-wide,tpe,16,S256,T128,4,3,1,0,3

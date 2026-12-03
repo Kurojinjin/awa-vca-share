@@ -1,0 +1,16 @@
+row,arm,units,beta_grid_end
+main,A,20,7
+main,B,20,2
+main,C,20,10
+main,D1,20,5
+main,D2,20,3
+tau_k_0.2,A,20,7
+tau_k_0.2,B,20,1
+tau_k_0.2,C,20,10
+tau_k_0.2,D1,20,4
+tau_k_0.2,D2,20,2
+tau_k_0.8,A,20,6
+tau_k_0.8,B,20,1
+tau_k_0.8,C,20,9
+tau_k_0.8,D1,20,4
+tau_k_0.8,D2,20,3

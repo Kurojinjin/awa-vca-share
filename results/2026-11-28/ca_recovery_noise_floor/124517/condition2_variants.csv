@@ -1,0 +1,5 @@
+candidates,rule,folds_without_recovery,threshold,hit
+3 候補（事前の規則）,5 通りすべて（事前）,12,11,True
+3 候補（事前の規則）,どれか 1 回（参考）,0,11,False
+主の 2 候補（線形・ゲートつき）,5 通りすべて（事前）,17,11,True
+主の 2 候補（線形・ゲートつき）,どれか 1 回（参考）,0,11,False

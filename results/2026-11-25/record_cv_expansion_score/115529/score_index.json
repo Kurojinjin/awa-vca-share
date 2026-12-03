@@ -1,0 +1,101 @@
+{
+ "expansion_folder": "results/2026-11-24/record_cv_expansion/233355",
+ "ledger_sha256": "50b17b34e59dccc673683eb982e228dd093f88528a56ea893ca2edbf9b14f313",
+ "folds": {
+  "1-2": {
+   "score_folder": "results/2026-11-25/record_cv_outer_score/115530",
+   "returncode": 0,
+   "log": "results/2026-11-25/record_cv_expansion_score/115529/logs/1-2.log"
+  },
+  "1-3": {
+   "score_folder": "results/2026-11-25/record_cv_outer_score/115531",
+   "returncode": 0,
+   "log": "results/2026-11-25/record_cv_expansion_score/115529/logs/1-3.log"
+  },
+  "1-4": {
+   "score_folder": "results/2026-11-25/record_cv_outer_score/115532",
+   "returncode": 0,
+   "log": "results/2026-11-25/record_cv_expansion_score/115529/logs/1-4.log"
+  },
+  "2-1": {
+   "score_folder": "results/2026-11-25/record_cv_outer_score/115533",
+   "returncode": 0,
+   "log": "results/2026-11-25/record_cv_expansion_score/115529/logs/2-1.log"
+  },
+  "2-2": {
+   "score_folder": "results/2026-11-25/record_cv_outer_score/115534",
+   "returncode": 0,
+   "log": "results/2026-11-25/record_cv_expansion_score/115529/logs/2-2.log"
+  },
+  "2-3": {
+   "score_folder": "results/2026-11-25/record_cv_outer_score/115535",
+   "returncode": 0,
+   "log": "results/2026-11-25/record_cv_expansion_score/115529/logs/2-3.log"
+  },
+  "2-4": {
+   "score_folder": "results/2026-11-25/record_cv_outer_score/115536",
+   "returncode": 0,
+   "log": "results/2026-11-25/record_cv_expansion_score/115529/logs/2-4.log"
+  },
+  "3-1": {
+   "score_folder": "results/2026-11-25/record_cv_outer_score/115537",
+   "returncode": 0,
+   "log": "results/2026-11-25/record_cv_expansion_score/115529/logs/3-1.log"
+  },
+  "3-2": {
+   "score_folder": "results/2026-11-25/record_cv_outer_score/115538",
+   "returncode": 0,
+   "log": "results/2026-11-25/record_cv_expansion_score/115529/logs/3-2.log"
+  },
+  "3-3": {
+   "score_folder": "results/2026-11-25/record_cv_outer_score/115539",
+   "returncode": 0,
+   "log": "results/2026-11-25/record_cv_expansion_score/115529/logs/3-3.log"
+  },
+  "3-4": {
+   "score_folder": "results/2026-11-25/record_cv_outer_score/115540",
+   "returncode": 0,
+   "log": "results/2026-11-25/record_cv_expansion_score/115529/logs/3-4.log"
+  },
+  "4-1": {
+   "score_folder": "results/2026-11-25/record_cv_outer_score/115541",
+   "returncode": 0,
+   "log": "results/2026-11-25/record_cv_expansion_score/115529/logs/4-1.log"
+  },
+  "4-2": {
+   "score_folder": "results/2026-11-25/record_cv_outer_score/115542",
+   "returncode": 0,
+   "log": "results/2026-11-25/record_cv_expansion_score/115529/logs/4-2.log"
+  },
+  "4-3": {
+   "score_folder": "results/2026-11-25/record_cv_outer_score/115543",
+   "returncode": 0,
+   "log": "results/2026-11-25/record_cv_expansion_score/115529/logs/4-3.log"
+  },
+  "4-4": {
+   "score_folder": "results/2026-11-25/record_cv_outer_score/115544",
+   "returncode": 0,
+   "log": "results/2026-11-25/record_cv_expansion_score/115529/logs/4-4.log"
+  },
+  "5-1": {
+   "score_folder": "results/2026-11-25/record_cv_outer_score/115545",
+   "returncode": 0,
+   "log": "results/2026-11-25/record_cv_expansion_score/115529/logs/5-1.log"
+  },
+  "5-2": {
+   "score_folder": "results/2026-11-25/record_cv_outer_score/115546",
+   "returncode": 0,
+   "log": "results/2026-11-25/record_cv_expansion_score/115529/logs/5-2.log"
+  },
+  "5-3": {
+   "score_folder": "results/2026-11-25/record_cv_outer_score/115547",
+   "returncode": 0,
+   "log": "results/2026-11-25/record_cv_expansion_score/115529/logs/5-3.log"
+  },
+  "5-4": {
+   "score_folder": "results/2026-11-25/record_cv_outer_score/115548",
+   "returncode": 0,
+   "log": "results/2026-11-25/record_cv_expansion_score/115529/logs/5-4.log"
+  }
+ }
+}

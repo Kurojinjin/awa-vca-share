@@ -1,0 +1,93 @@
+--- awa_vca.passive_voltage.decay
++++ complex_step_check.decay_copy
+@@ -1,5 +1,5 @@
+-def decay(tau: float) -> float:
+-    """a_τ = exp(−Δt/τ)。τ [s] は正の有限値。"""
+-    if not (np.isfinite(tau) and tau > 0):
++def decay_copy(tau):
++    """a_τ = exp(−Δt/τ)。本体との違い：float() に変換せず型を保つ。検査は実部。"""
++    if not (np.isfinite(tau) and np.real(tau) > 0):
+         raise ValueError(f"τ は正の有限値: {tau}")
+-    return float(np.exp(-DT / tau))
++    return np.exp(-pv.DT / tau)
+
+--- awa_vca.voltage_amplification.derived
++++ complex_step_check.derived_copy
+@@ -1,3 +1,3 @@
+-def derived(m_rest: float, s: float, kappa: float) -> tuple:
++def derived_copy(m_rest, s, kappa) -> tuple:
+     """θ = −s·logit(m_rest)，g = κ s / (m_rest (1 − m_rest))。"""
+-    return -s * logit(m_rest), kappa * s / (m_rest * (1.0 - m_rest))
++    return -s * logit_copy(m_rest), kappa * s / (m_rest * (1.0 - m_rest))
+
+--- awa_vca.voltage_amplification.d1_update
++++ complex_step_check.d1_update_copy
+@@ -1,5 +1,4 @@
+-def d1_update(v, m, current, a_v, a_m, theta, s, g, m_rest) -> tuple:
+-    """(v_{k−1}, m_{k−1}, I_k) → (v_k, m_k)。"""
+-    m_new = a_m * m + (1.0 - a_m) * expit((v - theta) / s)
++def d1_update_copy(v, m, current, a_v, a_m, theta, s, g, m_rest) -> tuple:
++    m_new = a_m * m + (1.0 - a_m) * expit_copy((v - theta) / s)
+     v_new = a_v * v + (1.0 - a_v) * (current + g * (m_new - m_rest))
+     return v_new, m_new
+
+--- awa_vca.voltage_amplification.d2_update
++++ complex_step_check.d2_update_copy
+@@ -1,6 +1,5 @@
+-def d2_update(v, m, r, current, a_v, a_m, a_r, theta, s, g, m_rest, g_r) -> tuple:
+-    """(v_{k−1}, m_{k−1}, r_{k−1}, I_k) → (v_k, m_k, r_k)。r_k は v_{k−1} から作る。"""
+-    m_new = a_m * m + (1.0 - a_m) * expit((v - theta) / s)
++def d2_update_copy(v, m, r, current, a_v, a_m, a_r, theta, s, g, m_rest, g_r) -> tuple:
++    m_new = a_m * m + (1.0 - a_m) * expit_copy((v - theta) / s)
+     r_new = a_r * r + (1.0 - a_r) * v
+     v_new = a_v * v + (1.0 - a_v) * (current + g * (m_new - m_rest) - g_r * r_new)
+     return v_new, m_new, r_new
+
+--- awa_vca.voltage_amplification.d1_forward
++++ complex_step_check.d1_forward_copy
+@@ -1,12 +1,13 @@
+-def d1_forward(p: np.ndarray, x: np.ndarray) -> tuple:
+-    """p (n + 5,)、x (T, n) → (v (T,), m (T,))。"""
+-    w, tau_v, tau_m, s, m_rest, kappa = d1_unpack(p)
+-    theta, g = derived(m_rest, s, kappa)
+-    a_v, a_m = decay(tau_v), decay(tau_m)
++def d1_forward_copy(p: np.ndarray, x: np.ndarray) -> tuple:
++    """p (n + 5,)（実数か複素数）、x (T, n) → (v (T,), m (T,))。型は np.result_type(p, x)。"""
++    w, tau_v, tau_m, s, m_rest, kappa = va.d1_unpack(p)
++    theta, g = derived_copy(m_rest, s, kappa)
++    a_v, a_m = decay_copy(tau_v), decay_copy(tau_m)
+     current = x @ w
+-    v, m = np.empty(len(x)), np.empty(len(x))
++    dtype = np.result_type(p, x)
++    v, m = np.empty(len(x), dtype=dtype), np.empty(len(x), dtype=dtype)
+     v_k, m_k = 0.0, m_rest
+     for k in range(len(x)):
+-        v_k, m_k = d1_update(v_k, m_k, current[k], a_v, a_m, theta, s, g, m_rest)
++        v_k, m_k = d1_update_copy(v_k, m_k, current[k], a_v, a_m, theta, s, g, m_rest)
+         v[k], m[k] = v_k, m_k
+     return v, m
+
+--- awa_vca.voltage_amplification.d2_forward
++++ complex_step_check.d2_forward_copy
+@@ -1,12 +1,13 @@
+-def d2_forward(p: np.ndarray, x: np.ndarray) -> tuple:
+-    """p (n + 7,)、x (T, n) → (v (T,), m (T,), r (T,))。"""
+-    w, tau_v, tau_m, s, m_rest, kappa, g_r, tau_r = d2_unpack(p)
+-    theta, g = derived(m_rest, s, kappa)
+-    a_v, a_m, a_r = decay(tau_v), decay(tau_m), decay(tau_r)
++def d2_forward_copy(p: np.ndarray, x: np.ndarray) -> tuple:
++    """p (n + 7,)（実数か複素数）、x (T, n) → (v (T,), m (T,), r (T,))。"""
++    w, tau_v, tau_m, s, m_rest, kappa, g_r, tau_r = va.d2_unpack(p)
++    theta, g = derived_copy(m_rest, s, kappa)
++    a_v, a_m, a_r = decay_copy(tau_v), decay_copy(tau_m), decay_copy(tau_r)
+     current = x @ w
+-    v, m, r = np.empty(len(x)), np.empty(len(x)), np.empty(len(x))
++    dtype = np.result_type(p, x)
++    v, m, r = np.empty(len(x), dtype=dtype), np.empty(len(x), dtype=dtype), np.empty(len(x), dtype=dtype)
+     v_k, m_k, r_k = 0.0, m_rest, 0.0
+     for k in range(len(x)):
+-        v_k, m_k, r_k = d2_update(v_k, m_k, r_k, current[k], a_v, a_m, a_r, theta, s, g, m_rest, g_r)
++        v_k, m_k, r_k = d2_update_copy(v_k, m_k, r_k, current[k], a_v, a_m, a_r, theta, s, g, m_rest, g_r)
+         v[k], m[k], r[k] = v_k, m_k, r_k
+     return v, m, r
+

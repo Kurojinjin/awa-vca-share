@@ -1,0 +1,35 @@
+{
+ "plan": {
+  "path": "docs/ca_record_cv_plan.md",
+  "sha256": "334e0f03724d3e3fbdedcf4afa5544608ccccb17121a521e0f9c1cffe7f2ed7d",
+  "status": "**状態**：第 3.4 版（2026-11-28）。第 1 回の承認済み（段階 0.5 の実装・合成の確認・短い時間測定）。段階 A は未承認・未実行。critic は第 1 版で 1 回（13 節）、第 2.1 版の 6・8 節に絞って 1 回（14 節）。第 3 版以降は critic を通していない（利用者の指示）。"
+ },
+ "sha256": {
+  "configs/ca_prior_sensitivity.json": "ec3a8e00fc9fa61b3856fc49857bb937a89cfd5add893adf386ca9ed979eb3ec",
+  "ca_prior_sensitivity.py": "f0df880b698c2cca647c40c530aee10fbde170182d5cb92582b77706ce28aebc",
+  "awa_vca/ca_prior_sensitivity.py": "9c0172fb6bf1dea6b7d5574b9162f5680da02d59990cb58bfc89759127bf8f22",
+  "awa_vca/ca_data.py": "713fbb0e009636b797cebac1b6ed857ae7b7690cdef1084f0b5d99c6775aaef8",
+  "awa_vca/calcium.py": "f0da495da08695c64ea36b1f8caefcdf6628e5f96026a734530d0be3c2532d91",
+  "awa_vca/linear_drive.py": "7fcabd2026b8aec17f24c93ad5ccbffbb5aefb58d00f41cbb554ebad48508222",
+  "awa_vca/exp_drive.py": "98382ba350cfe9aac907d3a1f00f64ae7a10b27073004787c75c094dcf675351",
+  "awa_vca/record_cv_data.py": "c1393769b56140e7aaa4531bb28e698a55a2a080150331472d0e142880c332c7",
+  "awa_vca/record_cv_objective.py": "0104e90e146925b594817d3bb0a62f32a9b041110038683dddf9fe459d192468",
+  "awa_vca/record_cv_scoring.py": "214164cc23c064bd3eebc87f66d6465c83d153cc427ea9083446275a14a84920",
+  "awa_vca/data.py": "a86882c45eedabe602445f2ce8945131664ab841504280d8ed954e6f0dc27bdf",
+  "awa_vca/check_folder.py": "79043abafc98faf6d48019addd9fa1793dd71c9ea1eed776ae6e0c61fdda3874",
+  "v_metrics.py": "3d458f8355796f83b1424bf8841567b5184a3813260a19d88251e33e53090b69"
+ },
+ "git": {
+  "head": "94742860239efa639e57e92799a361dbe3dfc0b1",
+  "status": [
+   "?? awa_vca/ca_data.py",
+   "?? awa_vca/ca_prior_sensitivity.py",
+   "?? awa_vca/record_cv_data.py",
+   "?? awa_vca/record_cv_objective.py",
+   "?? awa_vca/record_cv_scoring.py",
+   "?? ca_prior_sensitivity.py",
+   "?? configs/ca_prior_sensitivity.json",
+   "?? docs/ca_record_cv_plan.md"
+  ]
+ }
+}

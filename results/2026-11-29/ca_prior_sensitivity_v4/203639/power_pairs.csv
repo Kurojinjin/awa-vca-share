@@ -1,0 +1,13 @@
+row,pair,forward,backward,has_power,beta_alt_at_grid_end_folds
+alternate_truth,direct-linear,1.0,0.7,False,0
+alternate_truth,direct-gated,1.0,0.75,False,0
+alternate_truth,linear-gated,0.15,0.0,False,0
+main,direct-linear,1.0,0.75,False,-
+main,direct-gated,0.9,0.8,True,-
+main,linear-gated,0.25,1.0,False,-
+noise_x0.5,direct-linear,1.0,0.65,False,-
+noise_x0.5,direct-gated,1.0,0.7,False,-
+noise_x0.5,linear-gated,0.15,1.0,False,-
+noise_x1.5,direct-linear,0.6,0.75,False,-
+noise_x1.5,direct-gated,0.15,0.8,False,-
+noise_x1.5,linear-gated,0.1,0.6,False,-

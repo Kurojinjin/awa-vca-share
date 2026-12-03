@@ -1,0 +1,91 @@
+{
+ "plans": {
+  "v35": {
+   "path": "docs/ca_record_cv_plan.md",
+   "sha256": "4ad6d9e082c7c7e4fc1ffa2ad098acc789ba30b031f90a08e6ff130fe2e52b46"
+  },
+  "v4": {
+   "path": "docs/ca_record_cv_plan_v4.md",
+   "sha256": "ebaca1ff70b7128bca9522ccf5c8230cbdbe13be49a52d9469d73285074401a6"
+  },
+  "appendix": {
+   "path": "docs/ca_record_cv_plan_v4_appendix.md",
+   "sha256": "e09330dcb8e6c306ebdb81eb194ec864102421a0a8ac70206b7f149ee6551ebb"
+  },
+  "appendix_b": {
+   "path": "docs/ca_record_cv_plan_v4_appendix_b.md",
+   "sha256": "88c15da2d0cb688d28e782b8043e563df20f41abed4dde415ef4fdc805b41b41"
+  },
+  "appendix_c": {
+   "path": "docs/ca_record_cv_plan_v4_appendix_c.md",
+   "sha256": "9a0242f6469ec57df74d7d63556e0a205aece50046d38299953f26e7aebb4c97"
+  }
+ },
+ "sha256": {
+  "configs/ca_prior_sensitivity_v4.json": "93fc8153799aa2686abf70d1414c01a2e38b0826f2e6be7a95a4a4da6f901f30",
+  "ca_prior_sensitivity_v4.py": "afdf0ac49b10196041b44a6325f71831691e7e9a6cf01d4fad47967d96f3e3a6",
+  "awa_vca/ca_power_synthesis.py": "147c524e976a372fe3c493b50e85bb920096fbe7e650e979f7c97c2f9091d931",
+  "awa_vca/direct_ca_inner.py": "ba467d048ec54523592ec5a725755286b72402b6f254b07c9e36eb0e7486254f",
+  "awa_vca/direct_ca.py": "acc5906a6ea9e10f45d58b971dec0e6ef13dfc6ef824dee0f5ed28e7a18bae7a",
+  "awa_vca/ca_data.py": "713fbb0e009636b797cebac1b6ed857ae7b7690cdef1084f0b5d99c6775aaef8",
+  "awa_vca/ca_prior_sensitivity.py": "9c0172fb6bf1dea6b7d5574b9162f5680da02d59990cb58bfc89759127bf8f22",
+  "ca_prior_sensitivity.py": "f0df880b698c2cca647c40c530aee10fbde170182d5cb92582b77706ce28aebc",
+  "ca_stage05_decision.py": "7ddc3efb8256ee7eebe03bf171bed3c5672c1749c5f14faa0af50a0f079f5e83",
+  "awa_vca/calcium.py": "f0da495da08695c64ea36b1f8caefcdf6628e5f96026a734530d0be3c2532d91",
+  "awa_vca/linear_drive.py": "7fcabd2026b8aec17f24c93ad5ccbffbb5aefb58d00f41cbb554ebad48508222",
+  "awa_vca/exp_drive.py": "98382ba350cfe9aac907d3a1f00f64ae7a10b27073004787c75c094dcf675351",
+  "awa_vca/train.py": "6d40bc2a6ee69a0ddc6df990235ecf8ef0725375ed554987df05f6e150cabc4b",
+  "awa_vca/record_cv_data.py": "c1393769b56140e7aaa4531bb28e698a55a2a080150331472d0e142880c332c7",
+  "awa_vca/record_cv_objective.py": "0104e90e146925b594817d3bb0a62f32a9b041110038683dddf9fe459d192468",
+  "awa_vca/record_cv_scoring.py": "214164cc23c064bd3eebc87f66d6465c83d153cc427ea9083446275a14a84920",
+  "awa_vca/record_cv_tasks.py": "05a3fed861e64fa487d3ba160d8ff97ab5c6cc1c0e05efd736deb356892a0916",
+  "awa_vca/data.py": "a86882c45eedabe602445f2ce8945131664ab841504280d8ed954e6f0dc27bdf",
+  "awa_vca/check_folder.py": "79043abafc98faf6d48019addd9fa1793dd71c9ea1eed776ae6e0c61fdda3874",
+  "v_metrics.py": "3d458f8355796f83b1424bf8841567b5184a3813260a19d88251e33e53090b69"
+ },
+ "git": {
+  "head": "94742860239efa639e57e92799a361dbe3dfc0b1",
+  "status": [
+   "?? awa_vca/ca_data.py",
+   "?? awa_vca/ca_power_synthesis.py",
+   "?? awa_vca/ca_prior_sensitivity.py",
+   "?? awa_vca/direct_ca_inner.py",
+   "?? awa_vca/record_cv_data.py",
+   "?? awa_vca/record_cv_objective.py",
+   "?? awa_vca/record_cv_scoring.py",
+   "?? awa_vca/record_cv_tasks.py",
+   "?? ca_prior_sensitivity.py",
+   "?? ca_prior_sensitivity_v4.py",
+   "?? ca_stage05_decision.py",
+   "?? configs/ca_prior_sensitivity_v4.json",
+   "?? docs/ca_record_cv_plan.md",
+   "?? docs/ca_record_cv_plan_v4.md",
+   "?? docs/ca_record_cv_plan_v4_appendix.md",
+   "?? docs/ca_record_cv_plan_v4_appendix_b.md",
+   "?? docs/ca_record_cv_plan_v4_appendix_c.md"
+  ]
+ },
+ "seeds": {
+  "new": {
+   "true_points": 20261221,
+   "diagnosis_noise": 20261222,
+   "equivalent": 20261223,
+   "power": 20261224,
+   "false_positive": 20261225
+  },
+  "starts": 20261129,
+  "v34": {
+   "true_points": 20261128,
+   "noise": 20261130,
+   "starts": 20261129
+  }
+ },
+ "n_power_sets": 20,
+ "n_false_positive_sets": 40,
+ "amplitude_delay_row": {
+  "run": false,
+  "false_positive_run": false
+ },
+ "max_nfev": 800,
+ "bounds_folder": "configs/ca_bounds_v4"
+}

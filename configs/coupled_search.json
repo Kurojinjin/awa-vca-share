@@ -1,0 +1,149 @@
+{
+ "design": "結合モデルと比べる相手の探索（第 1 段。docs/coupled_evaluation_plan.md 2 節・6 節・6.1 節）。split_set 1 の 4 fold × 探索用の seed 3 個で、モデルと r ごとに、12 回の J_V + J_Ca の平均が最小の点を選ぶ。外側評価の V・Ca は採点にだけ使う。 対応表は data/recordings.csv（v_ca_record_covariation.load が読む）。",
+ "splits": "data/record_cv/splits.csv",
+ "split_set": 1,
+ "outer_folds": [
+  1,
+  2,
+  3,
+  4
+ ],
+ "seeds": [
+  20261211,
+  20261212,
+  20261213
+ ],
+ "reservoir": {
+  "n_nodes": 128,
+  "density": 0.2,
+  "spectral_radius": 0.9
+ },
+ "stimulus_concentrations": [
+  -9,
+  -8,
+  -7,
+  -6,
+  -5
+ ],
+ "train_concentrations": [
+  -8,
+  -7,
+  -6,
+  -5
+ ],
+ "tau_k": 0.4,
+ "e_factor": 2.0,
+ "beta": 0.0001,
+ "denominators": {
+  "w2_coefficient": 0.5,
+  "w3_ratio": 100.0
+ },
+ "starts": {
+  "n_starts": 4
+ },
+ "fit": {
+  "ftol": 1e-08,
+  "xtol": 1e-08,
+  "gtol": 1e-06,
+  "tol_opt": 1e-06,
+  "max_nfev": 400,
+  "jac": "3-point",
+  "x_scale": "jac",
+  "continuation": {
+   "ftol": null,
+   "xtol": null,
+   "gtol": 1e-06,
+   "max_nfev": 400
+  },
+  "note": "configs/coupled_stage0_timing.json の fit と同じ（trf、[0, 1] の箱、Sobol、継続 1 回）。max_nfev は継続も同じ値にする。"
+ },
+ "bounds": {
+  "chi_zm_high": 100.0,
+  "note": "χ_zm = c_zm E τ_z の上限（主・一方向・k_q = 0・直接の経路）。G5 の χ_n の上限も 100。m_rest の下限 1e-3 は awa_vca/coupled_update.py の範囲。"
+ },
+ "tolerances": {
+  "boundary": 0.01
+ },
+ "grid": {
+  "r": [
+   3,
+   5,
+   10,
+   20
+  ],
+  "alpha": [
+   0.01,
+   0.03,
+   0.1,
+   0.3,
+   1.0
+  ],
+  "input_scale": [
+   0.03,
+   0.1,
+   0.3,
+   1.0
+  ],
+  "note": "主・一方向・k_q = 0・G5・直接の経路に共通（80 点）。"
+ },
+ "tandem_grid": {
+  "alpha_s": [
+   0.03,
+   0.1,
+   0.3
+  ],
+  "alpha_v": [
+   0.03,
+   0.1,
+   0.3
+  ],
+  "input_scale": [
+   0.03,
+   0.1,
+   0.3
+  ],
+  "inter_scale": [
+   0.1,
+   0.3,
+   1.0
+  ],
+  "note": "二段のリザバー（81 点）。1 段目の行列は結合モデルと共有、2 段目は同じ seed から別に作る。リッジの β は内側 3 fold で選ぶ（候補は configs/record_cv_outer.json の beta_main）。"
+ },
+ "filter": {
+  "n": 16,
+  "tau_min": 0.05,
+  "tau_max": 50.0,
+  "note": "線形フィルタ（1 点）。対数の間隔の固定の時定数（s）。乱数を使わない。"
+ },
+ "smoke": {
+  "n_starts": 1,
+  "max_nfev": 5,
+  "outer_folds": [
+   1
+  ],
+  "n_seeds": 1,
+  "r": [
+   3
+  ],
+  "alpha": [
+   0.1
+  ],
+  "input_scale": [
+   0.3
+  ],
+  "tandem": {
+   "alpha_s": [
+    0.1
+   ],
+   "alpha_v": [
+    0.1
+   ],
+   "input_scale": [
+    0.1
+   ],
+   "inter_scale": [
+    0.3
+   ]
+  }
+ }
+}

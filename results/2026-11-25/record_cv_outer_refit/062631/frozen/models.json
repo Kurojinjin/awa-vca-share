@@ -1,0 +1,232 @@
+{
+ "A": {
+  "model": "A",
+  "role": "main",
+  "phi": {
+   "h": 12,
+   "alpha": 0.12630723970833618,
+   "input_scale": 0.15537228445592,
+   "alpha_s": null,
+   "alpha_v": null,
+   "inter_scale": null,
+   "tau_index": null,
+   "tau_v": null,
+   "beta_index": 15,
+   "beta": 3.1622776601683795e-05
+  },
+  "task": "ac:A",
+  "scoreable": true,
+  "reason": "",
+  "prediction": "A"
+ },
+ "A_aux": {
+  "model": "A_aux",
+  "role": "aux",
+  "phi": {
+   "h": 1,
+   "alpha": 0.05304258492059861,
+   "input_scale": 0.07893652427486043,
+   "alpha_s": null,
+   "alpha_v": null,
+   "inter_scale": null,
+   "tau_index": null,
+   "tau_v": null,
+   "beta_index": 0,
+   "beta": 1e-08
+  },
+  "task": "ac:A_aux",
+  "scoreable": true,
+  "reason": "",
+  "prediction": "A_aux"
+ },
+ "B": {
+  "model": "B",
+  "role": "main",
+  "phi": {
+   "h": 2,
+   "alpha": null,
+   "input_scale": 0.031940083418218544,
+   "alpha_s": 0.10507763106420952,
+   "alpha_v": 0.5761219393371488,
+   "inter_scale": 0.34265863027940746,
+   "tau_index": null,
+   "tau_v": null,
+   "beta_index": 18,
+   "beta": 0.001
+  },
+  "task": "b",
+  "scoreable": true,
+  "reason": "",
+  "prediction": "B"
+ },
+ "C": {
+  "model": "C",
+  "role": "main",
+  "phi": {
+   "h": 103,
+   "alpha": 0.36920414692417086,
+   "input_scale": 0.07708378480627169,
+   "alpha_s": null,
+   "alpha_v": null,
+   "inter_scale": null,
+   "tau_index": 8,
+   "tau_v": 10.0,
+   "beta_index": 4,
+   "beta": 9.999999999999999e-11
+  },
+  "task": "ac:C",
+  "scoreable": true,
+  "reason": "",
+  "prediction": "C"
+ },
+ "C_aux": {
+  "model": "C_aux",
+  "role": "aux",
+  "phi": {
+   "h": 1,
+   "alpha": 0.05304258492059861,
+   "input_scale": 0.07893652427486043,
+   "alpha_s": null,
+   "alpha_v": null,
+   "inter_scale": null,
+   "tau_index": 2,
+   "tau_v": 0.056234132519034905,
+   "beta_index": 0,
+   "beta": 1e-08
+  },
+  "task": "ac:C_aux",
+  "scoreable": true,
+  "reason": "",
+  "prediction": "C_aux"
+ },
+ "E": {
+  "model": "E",
+  "role": "main",
+  "phi": {
+   "h": null,
+   "alpha": null,
+   "input_scale": null,
+   "alpha_s": null,
+   "alpha_v": null,
+   "inter_scale": null,
+   "tau_index": null,
+   "tau_v": null,
+   "beta_index": 24,
+   "beta": 1.0
+  },
+  "task": "e",
+  "scoreable": true,
+  "reason": "",
+  "prediction": "E"
+ },
+ "D1": {
+  "model": "D1",
+  "role": "main",
+  "phi": {
+   "h": 1,
+   "alpha": 0.05304258492059861,
+   "input_scale": 0.07893652427486043,
+   "alpha_s": null,
+   "alpha_v": null,
+   "inter_scale": null,
+   "tau_index": null,
+   "tau_v": null,
+   "beta_index": 4,
+   "beta": 1.0
+  },
+  "task": "d1_select:h1:b4",
+  "scoreable": true,
+  "reason": "",
+  "prediction": "D1",
+  "label": "最適化解",
+  "representative": "D1-a+cont",
+  "sensitivity_representative": "D1-a+cont"
+ },
+ "D1_sens": {
+  "model": "D1_sens",
+  "role": "sens",
+  "phi": {
+   "h": 1,
+   "alpha": 0.05304258492059861,
+   "input_scale": 0.07893652427486043,
+   "alpha_s": null,
+   "alpha_v": null,
+   "inter_scale": null,
+   "tau_index": null,
+   "tau_v": null,
+   "beta_index": 4,
+   "beta": 1.0
+  },
+  "task": "d1_select:h1:b4",
+  "scoreable": true,
+  "reason": "",
+  "prediction": "D1_sens",
+  "label": "最適化解",
+  "representative": "D1-a+cont",
+  "sensitivity_representative": "D1-a+cont"
+ },
+ "D2": {
+  "model": "D2",
+  "role": "main",
+  "phi": {
+   "h": 1,
+   "alpha": 0.05304258492059861,
+   "input_scale": 0.07893652427486043,
+   "alpha_s": null,
+   "alpha_v": null,
+   "inter_scale": null,
+   "tau_index": null,
+   "tau_v": null,
+   "beta_index": 3,
+   "beta": 0.01
+  },
+  "task": "d2_select:h1:b3",
+  "scoreable": true,
+  "reason": "",
+  "prediction": "D2",
+  "label": "最適化解",
+  "representative": "D2-a+cont",
+  "sensitivity_representative": "D2-a+cont"
+ },
+ "D2_sens": {
+  "model": "D2_sens",
+  "role": "sens",
+  "phi": {
+   "h": 1,
+   "alpha": 0.05304258492059861,
+   "input_scale": 0.07893652427486043,
+   "alpha_s": null,
+   "alpha_v": null,
+   "inter_scale": null,
+   "tau_index": null,
+   "tau_v": null,
+   "beta_index": 2,
+   "beta": 0.0001
+  },
+  "task": "d2_select:h1:b2",
+  "scoreable": true,
+  "reason": "",
+  "prediction": "D2_sens",
+  "label": "最適化解",
+  "representative": "D2-b+cont",
+  "sensitivity_representative": "D2-b+cont"
+ },
+ "ref_zero": {
+  "model": "ref_zero",
+  "role": "reference",
+  "phi": null,
+  "task": null,
+  "scoreable": true,
+  "reason": "",
+  "prediction": "ref_zero"
+ },
+ "ref_train_mean": {
+  "model": "ref_train_mean",
+  "role": "reference",
+  "phi": null,
+  "task": null,
+  "scoreable": true,
+  "reason": "",
+  "prediction": "ref_train_mean"
+ }
+}

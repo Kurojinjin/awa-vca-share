@@ -1,0 +1,4 @@
+fold,stage,task,inner_fold,chain,main_representative,sensitivity_representative,warned_point,warned_point_used_main,warned_point_used_sens,same_series_used,models_with_this_phi
+3-4,refit,d1_fit:h1:b3:D1-b,,d1_select:h1:b3,D1-a+cont,D1-a+cont,D1-b+cont,False,False,False,D2
+4-1,inner,d1_fit:k2:h1:b4:D1-c,2.0,d1_select:h1:b4,S_C,D1-b+cont,D1-c+cont,False,False,False,D1_sens
+4-1,inner,d2ab_fit:k3:h1:b4:D2-a,3.0,d2_select:h1:b4,S_D1,D2-a,D2-a+cont,False,False,True,

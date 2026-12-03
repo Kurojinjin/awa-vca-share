@@ -1,0 +1,133 @@
+{
+ "created_jst": "2026-11-30 05:29:55",
+ "files": {
+  "frozen/arm_differences.csv": "d25f0318dd2fa6d6f419887b70bd4fe651897f44b2d5d3eed19bd4082798bd6f",
+  "frozen/denominators.csv": "a4958d9373c235e22abf9981e551a0554cf6d7a2edea1ebccf8b85d61d2ad3ef",
+  "frozen/fits.csv": "5c7b5610a7c7877efd2620d7899b008c5c1ff144706962c423fd5631a6264109",
+  "frozen/perturbation_size.csv": "6804d7cc34560b1d528a1702db943e06f9912767201e11621179e75cd015d6c9",
+  "frozen/prediction_summary.csv": "e1fa204368fe43d906746f45da0aceb238d03577dc6a855b96bd17a021ec164e",
+  "frozen/swaps.csv": "27052bda20635bb8994d056b4a9ef845de9e65a3bb7fbd1240180286a76185dd",
+  "frozen/voltage_error.csv": "d48ecb960e51540b9e4eb847099061c89b662ab678cd10dfc4893b30e3db766d",
+  "frozen/voltage_negative.csv": "45c5f3b199edc511ae8e52cf80469e9c6bc9fbd4c83bfc230545dfaad91f3c64",
+  "frozen/predictions/1-1.npz": "1d2939cc2b5d9f9e577aeb43f7a25c29918e2e678c1f9a4a45262583ce4cbf87",
+  "frozen/predictions/1-2.npz": "47d17d13651e866b7c888bd752f0ef45385bda5c5a12357f7abbb5d7bbb6d2b4",
+  "frozen/predictions/1-3.npz": "7041e351a8cf0807cd519b24615f6485bfee3b0e9eff17d97872159eaffde743",
+  "frozen/predictions/1-4.npz": "15c4901be7ac0b95bf68a74f131d2325079ff614355faff1ba9c5e4d0727cf07",
+  "frozen/predictions/2-1.npz": "31744e06de5c85331a395c23a4ce1a0d0f8b25f16fe7bdf4970b4502d2b34813",
+  "frozen/predictions/2-2.npz": "d697692cf95e448c3a4a8cf113c0341a510b38754cce3fa1ce2fde0d8295d35f",
+  "frozen/predictions/2-3.npz": "6101647bb8ce9d29d653391c677ff320667a491e3fa09c68f4721c646371c9dc",
+  "frozen/predictions/2-4.npz": "19588a60c1dbc27cf8ae68a3ed442066aba16f3fae1114e340b435152e092e24",
+  "frozen/predictions/3-1.npz": "75777afd5f2c54b2409b11804a6d992a4508bb474c35a2ffa33691fccf718775",
+  "frozen/predictions/3-2.npz": "9124308579cb3268cf7cad6ca9e43a914f21d0084dcda10968ba06e431162430",
+  "frozen/predictions/3-3.npz": "d228d4d63b1df0e9b861ae985f13838d74c17c43906923a55a3524f3a21d1f60",
+  "frozen/predictions/3-4.npz": "f38d6dd59db87cf45abcd1472506f58c6c825147684d3119249949a4da7d8455",
+  "frozen/predictions/4-1.npz": "2f6a07948574f946a544dc8160fcc30eef58f221caac342e6f949aba8182cb54",
+  "frozen/predictions/4-2.npz": "d8c219e8f63b6f3e68815a1e13bb95f50d7f2e972c5d5116a7b3ff9620952714",
+  "frozen/predictions/4-3.npz": "cc72094b8a1d512eb9f2a0920bcd306ce7066f770247b9aeb8dd131ed5d5f388",
+  "frozen/predictions/4-4.npz": "ff22a5d097300bf2502414e73d000d198c22b9092a6bee8143e943d2f8eae871",
+  "frozen/predictions/5-1.npz": "bc06ecb8cc02026eb7fe71f4b8ffa5d24e92137a4f68a5357738bed5ad9fcd7e",
+  "frozen/predictions/5-2.npz": "76558be5ee4086598db68c94d0451941599829db5ad6fcbb95da5cbd41f1e941",
+  "frozen/predictions/5-3.npz": "a82d6cc83f23a05a43ee962b991fa12316f377deacefef8acff0481329dbe061",
+  "frozen/predictions/5-4.npz": "c2dddf3458f864b6d1e27fca55861abfdffa557b8480b06542cc73458e41dda7"
+ },
+ "predictions_listing_sha256": "7755e3a0ad824aa2c2b66064589bfb4ae2599633621d5b7f8601c188eca7f4e8",
+ "n_prediction_files": 20,
+ "scoring_code": {
+  "ca_stage_a_score.py": "30e8d99b52bad2aed4fac3b33cd90826da2e18a0a1a4f3553b7ebd768a8024c3",
+  "awa_vca/ca_stage_a_scoring.py": "2d803122628eec1a75602eb18bb21ffd6d75cbb7bcb6370a482780a63193be35",
+  "awa_vca/ca_stage_a_inputs.py": "4c054a3e16d685ec3a6dde2f3f8f49a58824d66d92c02ba5cf9b153f665642c6",
+  "awa_vca/ca_data.py": "713fbb0e009636b797cebac1b6ed857ae7b7690cdef1084f0b5d99c6775aaef8",
+  "awa_vca/ca_prior_sensitivity.py": "9c0172fb6bf1dea6b7d5574b9162f5680da02d59990cb58bfc89759127bf8f22",
+  "awa_vca/record_cv_data.py": "c1393769b56140e7aaa4531bb28e698a55a2a080150331472d0e142880c332c7",
+  "awa_vca/record_cv_scoring.py": "214164cc23c064bd3eebc87f66d6465c83d153cc427ea9083446275a14a84920",
+  "awa_vca/record_cv_objective.py": "0104e90e146925b594817d3bb0a62f32a9b041110038683dddf9fe459d192468",
+  "awa_vca/record_cv_tasks.py": "05a3fed861e64fa487d3ba160d8ff97ab5c6cc1c0e05efd736deb356892a0916",
+  "awa_vca/data.py": "a86882c45eedabe602445f2ce8945131664ab841504280d8ed954e6f0dc27bdf",
+  "awa_vca/check_folder.py": "79043abafc98faf6d48019addd9fa1793dd71c9ea1eed776ae6e0c61fdda3874",
+  "awa_vca/train.py": "6d40bc2a6ee69a0ddc6df990235ecf8ef0725375ed554987df05f6e150cabc4b",
+  "awa_vca/model.py": "3a0c6db21daf3cc4ab4f9907d00e8ebc78db389743f813c0a904334b02e7dcb2",
+  "awa_vca/calcium.py": "f0da495da08695c64ea36b1f8caefcdf6628e5f96026a734530d0be3c2532d91",
+  "awa_vca/passive_voltage.py": "63e4739da746ced77ccc0c79a7b90b4e4918c7efd9fc9ed7c7c8acd4e5a9b10e",
+  "awa_vca/voltage_amplification.py": "e9ca36cfb3c0063ee4f57c6715e4cf71af4e08ade3c2d8be5dcf451f87284804",
+  "awa_vca/voltage_fit.py": "a9f823a01e906ae84950a6e1bbcff8a49dde900485acd3d7a05cebbcba224927",
+  "awa_vca/voltage_stability.py": "dd5ecdcf9beeb3f8c853e18f941a0f2fc74548d68323c305aed439d274f25cae",
+  "awa_vca/reservoir.py": "fab4ed01455302aed1b6b24f1426f21987418ca5ccc5b7704cc6bf1e7ef6593e",
+  "awa_vca/single_reservoir.py": "82d761b207dd9c5dfe81fdc9a6d5f95f77acbe03433672d9d3b31f4131ceec94",
+  "awa_vca/delay_models.py": "cbeb3eeb4ee2d1bb4b27b666dbdd63240f7de3e3f738741827cf09ce873b2c36",
+  "awa_vca/linear_drive.py": "7fcabd2026b8aec17f24c93ad5ccbffbb5aefb58d00f41cbb554ebad48508222",
+  "awa_vca/exp_drive.py": "98382ba350cfe9aac907d3a1f00f64ae7a10b27073004787c75c094dcf675351",
+  "awa_vca/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "v_metrics.py": "3d458f8355796f83b1424bf8841567b5184a3813260a19d88251e33e53090b69"
+ },
+ "freeze_code": {
+  "ca_stage_a.py": "5ad3c192eb89d10c22c352467af8c4ff477ea067b68b841a921c574f64037539",
+  "ca_prior_sensitivity.py": "f0df880b698c2cca647c40c530aee10fbde170182d5cb92582b77706ce28aebc",
+  "awa_vca/ca_stage_a.py": "82f40ad20779b9f5038dd34b64fd88c72fa9a6f17cd80f31bdc479ce64748cf7",
+  "awa_vca/direct_ca.py": "acc5906a6ea9e10f45d58b971dec0e6ef13dfc6ef824dee0f5ed28e7a18bae7a",
+  "awa_vca/direct_ca_inner.py": "ba467d048ec54523592ec5a725755286b72402b6f254b07c9e36eb0e7486254f"
+ },
+ "config_path": "configs/ca_stage_a.json",
+ "config_sha256": "c7942a25f39988852ddbf54c55328bb5465ff63393d3a718087803ebb2d32321",
+ "plans": {
+  "v35": {
+   "path": "docs/ca_record_cv_plan.md",
+   "sha256": "4ad6d9e082c7c7e4fc1ffa2ad098acc789ba30b031f90a08e6ff130fe2e52b46"
+  },
+  "v4": {
+   "path": "docs/ca_record_cv_plan_v4.md",
+   "sha256": "ebaca1ff70b7128bca9522ccf5c8230cbdbe13be49a52d9469d73285074401a6"
+  },
+  "appendix": {
+   "path": "docs/ca_record_cv_plan_v4_appendix.md",
+   "sha256": "e09330dcb8e6c306ebdb81eb194ec864102421a0a8ac70206b7f149ee6551ebb"
+  },
+  "appendix_b": {
+   "path": "docs/ca_record_cv_plan_v4_appendix_b.md",
+   "sha256": "88c15da2d0cb688d28e782b8043e563df20f41abed4dde415ef4fdc805b41b41"
+  },
+  "appendix_c": {
+   "path": "docs/ca_record_cv_plan_v4_appendix_c.md",
+   "sha256": "9a0242f6469ec57df74d7d63556e0a205aece50046d38299953f26e7aebb4c97"
+  },
+  "appendix_d": {
+   "path": "docs/ca_record_cv_plan_v4_appendix_d.md",
+   "sha256": "49b3da7abbc127632b18e3d477bd0d3f44e0822fbe8dfec9821b2517ac583192"
+  },
+  "appendix_e": {
+   "path": "docs/ca_record_cv_plan_v4_appendix_e.md",
+   "sha256": "19208644bba42248da0d581fb4826729776ff8c1beb8100a2b20b4d94c26577c"
+  }
+ },
+ "git": {
+  "head": "ddd302811a4eed4f828765a069093ee4d0c0936d",
+  "status": []
+ },
+ "eval_calcium": {
+  "read": false,
+  "columns_read_total": 0,
+  "folds": 20
+ },
+ "deviations": [
+  {
+   "item": "内側 V̂ の学び直しと、その感度（外側の凍結 V̂ を内側で使う版）は実装しない（計画 第 3.5 版 3 節からの逸脱。利用者の決定、docs/ca_stage_a_scope.md 6 節の 1）",
+   "reason": "内側で選ぶのは直接 Ca の β だけで、これは V̂ に依らない",
+   "limit": "上流の点 h と D の動態が、外側学習 48 の V で選ばれていること（内側の検証記録の V の情報が残る。Ca は入らない）",
+   "cost": "計算量の見積もりから、内側 V̂ の分（D1・D2 の読み出しの学び直しなど）を外す"
+  },
+  {
+   "item": "モデル V の腕に C を感度として足した（第 3.5 版の A・B・D1・D2 からの変更。利用者の決定 2026-11-30、付録 E）。直接 Ca の上流は C 自身の上流の状態 x。E は入れていない（理由は計画書に記載なし）",
+   "reason": "C は、2026-11-27 に利用者が挙げた「図の主モデルに最も近い V（明示の電位を持つ C・D1・D2）」の一つ。外側評価の Ca を読む前の変更",
+   "limit": "検出力は腕 A でだけ確かめた。8.2 節の一致は 5 腕で判定するので、4 腕のときより定義上当たりにくい。境界は変わらない（C の V̂ の窓 W の範囲 −0.807〜2.201 は [−2, 6] の内側）"
+  },
+  {
+   "item": "exp × 広げた境界（wide_bounds）の行は、全腕・全 fold で当てない（設定の exclusions。利用者の決定 2026-11-30、付録 E の (a)）",
+   "reason": "凍結の段 035128 が、fold 2-1 × 広げた境界 × 振幅 × 1.2 × exp の当てはめで、trf のヤコビ行列の非有限値で止まった（流入の指数の最大 577 は log(float max) 709.78 より小さかった）。trf の中の積（J の列のノルム、Jᵀf、JᵀJ、½‖f‖²）で、指数の 2 倍を超える経路が無いことを確かめきれないので、境界の中での指数の最大の限界を 300 とし（付録 E）、これを超えうる広げた境界の exp（全腕で 403〜1237）を当てない。主の境界での最大は約 125",
+   "limit": "exp は感度の候補、広げた境界は感度の行なので、主の分類・判定には影響しない。広げた境界の exp の ΔJ は表に出ない"
+  },
+  {
+   "item": "観測 V（各記録）の腕の外側評価の予測は、外側評価の各記録の V′ で予測し、濃度ごとに記録で平均する（第 3.5 版 4 節の表の評価「同上」＝濃度別平均の V′ からの逸脱。利用者の決定 2026-11-30）",
+   "reason": "学習と同じ作り方（予測の平均）にするため。候補は非線形なので、平均の V′ の予測と、予測の平均は一致しない",
+   "limit": "診断の感度の腕で、判定には使わない"
+  }
+ ]
+}

@@ -1,0 +1,10 @@
+check,ok,detail
+"件数の手計算例 [−1, 0, 2, −3]",True,"{'n_folds': 4, 'n_former_lower': 2, 'n_tie': 1, 'n_latter_lower': 1}"
+セット平均の手計算例（セット s の値 10s+1..10s+4 → 10s+2.5）,True,12.5;22.5;32.5;42.5;52.5
+差の符号：保存の delta = J_out(前者) − J_out(後者)（summary_by_fold から再計算）,True,最大の差 9.89e-17（120 行）
+セット平均の差 = セット平均どうしの差（primary_set_means）,True,最大の差 2.91e-16
+前者が低い fold 数と平均が集計（primary_common_fold_summary）と一致,True,全対一致
+10⁻⁹ で E が予測 0 より大きい fold 数（scores_by_fold の q から手で数え直す）,True,手計算 17、表 17
+Q_c に 0 以下の値が無い（対数軸で全点を描ける）,True,最小 0.09981、0 以下 0 件
+代表解の種類が凍結記録の met と一致（最適化解 = met True、未達 = met False、特殊解 = met None）,True,80/80
+特殊解の数が補足（supplement 115746）と一致：D1 2、D2 2、D1_sens 0、D2_sens 0,True,"{'D1': 2, 'D2': 2, 'D1_sens': 0, 'D2_sens': 0}"

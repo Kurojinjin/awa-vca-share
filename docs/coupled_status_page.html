@@ -1,0 +1,245 @@
+<title>結合モデルの現状</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work（研究室内の進捗報告）
+   IDEA 主モデルの構造図と同じ色の約束（紫＝上流、赤＝電位、橙＝途中の量、緑＝Ca）
+   PICTURE 結合モデルの 1 フレームの更新を描いた構造図。第 2 段の帰還は破線
+   COLOUR 白地、墨、赤 #c8282d・橙 #d97a1f・緑 #178a46、未実行は灰の破線
+   TYPE Noto Sans JP 800 + Noto Sans JP
+   LAYOUT 見出しと結論の一文 → 構造図を全幅 → 段の進み具合 → 数 → 波形 → 診断 → 限界と決めること */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121416);--ink:light-dark(#16191c,#e8eaec);--sub:light-dark(#5b636b,#a3abb3);--line:light-dark(#d9dde1,#33393f);--panel:light-dark(#f5f6f7,#1b1f22);--v:light-dark(#c8282d,#ff6b6f);--m:light-dark(#c4690f,#f2a24e);--ca:light-dark(#178a46,#4fd08a);--up:light-dark(#6a3fb0,#b294f0);--off:light-dark(#8a939b,#7a838b)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans JP",system-ui,sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(24px,3.5vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1180px;margin:0 auto}
+h1{font-size:clamp(30px,4.4vw,46px);line-height:1.1;letter-spacing:-.02em;margin:0 0 12px;font-weight:800}
+h2{font-size:24px;line-height:1.3;margin:0 0 12px;font-weight:800}
+h3{font-size:17px;margin:20px 0 6px}
+p{margin:0 0 10px;max-width:72ch}
+.lead{font-size:18px;max-width:64ch}
+.note{color:var(--sub);font-size:14px}
+.warn{border-left:3px solid var(--off);padding:6px 12px;background:var(--panel);font-size:14px;max-width:none}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th{font-weight:700;color:var(--sub);font-size:13px}
+td:first-child,th:first-child{text-align:left}
+.good{color:var(--ca);font-weight:700}
+.bad{color:var(--v);font-weight:700}
+.dia{border:1px solid var(--line);border-radius:6px;background:var(--panel);padding:8px}
+.dia svg{display:block;width:100%;min-width:640px;height:auto}
+.dia text{font-family:"Noto Sans JP",system-ui,sans-serif;fill:var(--ink)}
+.key{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:10px 24px;margin-top:14px;font-size:14px}
+.key b{display:inline-block;min-width:1.6em}
+.chain{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:14px;margin:6px 0 14px}
+.chain span{border:1px solid var(--line);border-radius:4px;padding:3px 8px;background:var(--bg)}
+.chain i{color:var(--sub);font-style:normal}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,30em),1fr));gap:24px 40px}
+.steps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(10.5em,1fr));gap:8px}
+.steps li{border-top:4px solid var(--ca);padding:8px 4px 0;font-size:14px}
+.steps li.wait{border-top-color:var(--m)}
+.steps li.no{border-top:4px dashed var(--off);color:var(--sub)}
+.steps b{display:block;font-size:15px}
+.figs{display:grid;gap:18px}
+.figs img{width:100%;border:1px solid var(--line);border-radius:4px;background:#fff}
+.figs figcaption{font-size:14px;color:var(--sub)}
+details summary{cursor:pointer;font-weight:700;margin:8px 0}
+ul{margin:0 0 10px;padding-left:1.3em;max-width:76ch}
+li{margin-bottom:4px}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 5px}}
+</style>
+
+<header class="band"><div class="in">
+<h1>結合モデルの現状：第 1 段（帰還なし）</h1>
+<p class="lead">途中の量（m と v）から Ca の流入を作る結合モデルを、I を凍結 V̂_A に固定して 4 fold で当てはめた。<b>J_Ca は 4 fold すべてで段階 A のゲートつきより高く</b>、J_V は凍結 V̂_A とほぼ同じ（低いのは 2/4）。事前の記述の基準（両方で 3/4 以上）は満たさなかった。</p>
+<p class="warn">探索的な簡略確認で、修論の主張や判定には使わない。外側評価の Ca は段階 A で読み済みで、構想案も段階 A の結果を見たあとに作った。結果フォルダ：results/2026-12-01/coupled_quick_check/081854/（2026-12-01 08:18 JST、コミット 4b96ad6）。</p>
+</div></header>
+
+<section class="band" style="padding-top:0"><div class="in">
+<h2>構造：1 フレームの更新（今回当てはめたのは実線、破線は第 2 段）</h2>
+<div class="dia scroll">
+<svg viewBox="0 0 960 360" role="img" aria-label="結合モデルの構造図">
+<defs>
+<marker id="aK" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--ink)"/></marker>
+<marker id="aV" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--v)"/></marker>
+<marker id="aM" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--m)"/></marker>
+<marker id="aC" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--ca)"/></marker>
+<marker id="aO" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--off)"/></marker>
+</defs>
+<!-- 帰還（第 2 段、未実行） -->
+<path d="M700 62V28H330V62" fill="none" stroke="var(--off)" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#aO)"/>
+<text x="515" y="20" text-anchor="middle" font-size="13" fill="var(--sub)" style="fill:var(--sub)">h(z) = 1/(1 + c_zm·max(z,0))：m の不活性化（第 2 段・未実行）</text>
+<path d="M700 118V280H352V256" fill="none" stroke="var(--off)" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#aO)"/>
+<text x="525" y="298" text-anchor="middle" font-size="13" style="fill:var(--sub)">−g_z z：再分極（第 2 段・未実行）</text>
+<!-- 駆動 -->
+<rect x="20" y="198" width="168" height="60" rx="5" fill="var(--bg)" stroke="var(--up)" stroke-width="2"/>
+<text x="104" y="223" text-anchor="middle" font-size="14" font-weight="700">I_t ＝ 凍結 V̂_A</text>
+<text x="104" y="244" text-anchor="middle" font-size="12" style="fill:var(--sub)">腕 A の wᵀx、学び直さない</text>
+<line x1="188" y1="228" x2="300" y2="228" stroke="var(--up)" stroke-width="2.5" marker-end="url(#aK)"/>
+<text x="244" y="218" text-anchor="middle" font-size="13">＋I</text>
+<!-- v -> m -->
+<line x1="330" y1="198" x2="330" y2="120" stroke="var(--m)" stroke-width="2.5" marker-end="url(#aM)"/>
+<text x="320" y="156" text-anchor="end" font-size="13">σ((v_{t−1} − θ)/s)</text>
+<text x="320" y="173" text-anchor="end" font-size="12" style="fill:var(--sub)">τ_m で追従</text>
+<!-- m -> q, v -> q -->
+<line x1="360" y1="90" x2="490" y2="90" stroke="var(--m)" stroke-width="2.5" marker-end="url(#aM)"/>
+<text x="425" y="80" text-anchor="middle" font-size="13">m</text>
+<line x1="352" y1="208" x2="497" y2="110" stroke="var(--v)" stroke-width="2" marker-end="url(#aV)"/>
+<text x="398" y="146" text-anchor="end" font-size="13">E − v_{t−1}</text>
+<!-- q -> v -->
+<path d="M520 120V228H362" fill="none" stroke="var(--m)" stroke-width="2.5" marker-end="url(#aM)"/>
+<text x="440" y="246" text-anchor="middle" font-size="13">＋k_q q</text>
+<!-- q -> z -->
+<line x1="550" y1="90" x2="670" y2="90" stroke="var(--ca)" stroke-width="2.5" marker-end="url(#aC)"/>
+<text x="610" y="80" text-anchor="middle" font-size="13">τ_z で蓄積</text>
+<!-- z -> yC -->
+<line x1="730" y1="90" x2="796" y2="90" stroke="var(--ca)" stroke-width="2.5" marker-end="url(#aC)"/>
+<rect x="800" y="62" width="146" height="56" rx="5" fill="var(--bg)" stroke="var(--ca)" stroke-width="2"/>
+<text x="873" y="86" text-anchor="middle" font-size="14" font-weight="700">ŷ_C = b_C·K[z]</text>
+<text x="873" y="106" text-anchor="middle" font-size="12" style="fill:var(--sub)">τ_K = 0.4 s 固定</text>
+<!-- v -> yV -->
+<path d="M330 258V330H873V258" fill="none" stroke="var(--v)" stroke-width="2.5" marker-end="url(#aV)"/>
+<rect x="800" y="202" width="146" height="54" rx="5" fill="var(--bg)" stroke="var(--v)" stroke-width="2"/>
+<text x="873" y="234" text-anchor="middle" font-size="14" font-weight="700">ŷ_V = v</text>
+<!-- 節 -->
+<circle cx="330" cy="90" r="28" fill="var(--bg)" stroke="var(--m)" stroke-width="3"/><text x="330" y="97" text-anchor="middle" font-size="20" font-weight="800">m</text>
+<circle cx="520" cy="90" r="28" fill="var(--bg)" stroke="var(--m)" stroke-width="3"/><text x="520" y="97" text-anchor="middle" font-size="20" font-weight="800">q</text>
+<circle cx="700" cy="90" r="28" fill="var(--bg)" stroke="var(--ca)" stroke-width="3"/><text x="700" y="97" text-anchor="middle" font-size="20" font-weight="800">z</text>
+<circle cx="330" cy="228" r="28" fill="var(--bg)" stroke="var(--v)" stroke-width="3"/><text x="330" y="235" text-anchor="middle" font-size="20" font-weight="800">v</text>
+</svg>
+</div>
+<div class="key">
+<div><b style="color:var(--v)">v</b> 電位。v_t = a_v v + (1−a_v)[I + k_q q − g_z z]</div>
+<div><b style="color:var(--m)">m</b> 電位で開く開き具合。m_t = a_m m + (1−a_m) σ((v−θ)/s)·h(z)</div>
+<div><b style="color:var(--m)">q</b> 有効な Ca 流入。q_t = m_t(E − v_{t−1}) − m_rest E（g_q = 1 に固定）</div>
+<div><b style="color:var(--ca)">z</b> Ca の蓄積。z_t = a_z z + τ_z(1−a_z) q_t</div>
+</div>
+<p class="note" style="margin-top:12px">a_τ = exp(−Δt/τ)、Δt = 0.05 s、θ = −s·logit(m_rest)。基礎状態 v = 0・m = m_rest・z = 0・q = 0 は固定点。損失 L = J_V + λ J_Ca（λ = 1）。</p>
+
+<h3>段階 A との違い</h3>
+<div class="chain"><b style="min-width:6em">段階 A</b><span>x</span><i>→</i><span style="border-color:var(--v)">V̂（完成形・凍結）</span><i>→</i><span>J = f(V̂)</span><i>→</i><span style="border-color:var(--ca)">C（τ_C）</span><i>→</i><span>K</span><i>→</i><span>ŷ_C</span><i>　Ca だけで当てはめ、V に戻らない</i></div>
+<div class="chain"><b style="min-width:6em">結合（今回）</b><span>I（凍結 V̂_A）</span><i>→</i><span style="border-color:var(--m)">m・v の途中の量</span><i>→</i><span style="border-color:var(--m)">q</span><i>→</i><span style="border-color:var(--ca)">z</span><i>→</i><span>b_C·K</span><i>→</i><span>ŷ_C</span><i>　同じ q が v も押し上げる。V と Ca を一緒に当てはめ</i></div>
+<p class="note">係数の数：段階 A のゲートつき 4（θ・s・g・τ_C）、結合・帰還なし 8（τ_v・τ_m・s・m_rest・E・κ_q・τ_z・b_C）、帰還あり 10。差は係数の数の違いと区別できない。</p>
+</div></section>
+
+<section class="band" style="background:var(--panel)"><div class="in">
+<h2>どこまで進んだか</h2>
+<ol class="steps">
+<li><b>構想案</b>ページ節 10・シミュレーター（12-01）</li>
+<li><b>critic 1 回</b>brief 第 2 版で査読</li>
+<li><b>計画の確定</b>docs/coupled_quick_check_plan.md</li>
+<li><b>実装・テスト</b>implementer、21 passed、4b96ad6</li>
+<li><b>第 1 段 完了</b>帰還なし、4 fold、約 3 分</li>
+<li class="wait"><b>第 2 段</b>帰還あり。利用者の判断待ち</li>
+<li class="no"><b>感度</b>I ×0.8・×1.2、λ 0.5・2。未実行</li>
+</ol>
+</div></section>
+
+<section class="band"><div class="in two">
+<div>
+<h2>J は fold ごとにこうだった</h2>
+<div class="scroll"><table>
+<thead><tr><th>fold</th><th>結合 J_V</th><th>V̂_A J_V</th><th>結合 J_Ca</th><th>ゲートつき J_Ca</th><th>学習平均 J_Ca</th></tr></thead>
+<tbody id="jt"></tbody>
+</table></div>
+<p class="note">外側評価 16 記録の濃度別平均に対する J（窓 200〜599、学習側の振幅で正規化）。緑は比べる相手以下、赤は上。</p>
+</div>
+<div>
+<h2>基準（3/4 fold）を通ったもの</h2>
+<div class="scroll"><table>
+<thead><tr><th>モデル</th><th>J_V</th><th>J_Ca</th><th>整合</th></tr></thead>
+<tbody>
+<tr><td>結合・帰還なし</td><td class="bad">2/4</td><td class="bad">0/4</td><td>しない</td></tr>
+<tr><td>学習平均（帰無）</td><td class="bad">0/4</td><td class="good">4/4</td><td>しない</td></tr>
+<tr><td>濃度入れ替え Ca（帰無）</td><td>対象外</td><td class="bad">0/4</td><td>—</td></tr>
+</tbody></table></div>
+<p class="note">偶然でも 1 指標で 3/4 以上になる確率は 5/16（約 31 %）、両方で約 10 %。検定ではなく記述。学習平均が Ca でどのモデルより低いのは段階 A と同じ傾向。</p>
+</div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="in">
+<h2>当てはめた結合モデルは、ほぼ静的な形に寄った</h2>
+<div class="two">
+<div class="scroll"><table>
+<thead><tr><th>係数</th><th>範囲</th><th>1-1</th><th>1-2</th><th>1-3</th><th>1-4</th><th>端</th></tr></thead>
+<tbody id="ct"></tbody>
+</table></div>
+<div>
+<ul>
+<li>4 fold とも τ_v・τ_m が下限、m_rest が下限、E が上限。時間を持たない増幅に寄り、凍結 D1 と同じ傾向。</li>
+<li>E が上限なので q ≈ E(m − m_rest)。駆動力 (E − v) による頭打ちは効いていない。</li>
+<li>κ_q = k_q E は 0.18〜0.27。±0.05 動かしても損失の変化は 0.001〜0.004 で、k_q q は V をほとんど変えていない（刺激後の下振れ・山の比も V̂_A とほぼ同じ）。</li>
+<li>τ_z は 0.26〜1.7 s と短く、fold で大きく違う。</li>
+<li>4 fold とも代表解は一次最適性 q_opt ≤ 10⁻⁶ を満たした。非有限 0。</li>
+</ul>
+</div>
+</div>
+</div></section>
+
+<section class="band" style="background:var(--panel)"><div class="in">
+<h2>波形：結合の Ca は山が低く、刺激の後に負へ下がる</h2>
+<p>fold 1-1 の図で、10⁻⁶・10⁻⁵ の Ca の山は観測とゲートつきより低く、減衰が速い。刺激が切れる 20 s 付近で負に下がり（z &lt; 0）、v にも小さな振れが出る。V は凍結 V̂_A（青）にほぼ重なる。他の fold は図で確かめてほしい。</p>
+<figure class="figs" id="figs"></figure>
+</div></section>
+
+<section class="band"><div class="in two">
+<div>
+<h2>診断</h2>
+<h3>z が負でクリップされた時間の割合（窓 200〜599）</h3>
+<div class="scroll"><table>
+<thead><tr><th>fold</th><th>10⁻⁹</th><th>10⁻⁸</th><th>10⁻⁷</th><th>10⁻⁶</th><th>10⁻⁵</th></tr></thead>
+<tbody id="zt"></tbody>
+</table></div>
+<p class="note">帰還なしでは h(z) を使わないので、クリップは損失に効いていない。第 2 段では、fold 1-1・1-3 の 10⁻⁹ で max(z, 0) が実質的に効く見込み。</p>
+</div>
+<div>
+<h2>識別</h2>
+<ul>
+<li>JᵀJ の最小固有値の比は 2×10⁻⁹〜1×10⁻⁸。方向は主に E（負荷 0.98）と b_C（0.21）。<b>E は識別されていない</b>（上限に張り付き）。</li>
+<li>±0.05 の断面の Δ損失：κ_q 0.001〜0.004（弱い）、τ_z 0.03〜0.06、b_C 0.1〜0.6。</li>
+<li>開始点によるばらつき（[0, 1] 座標の幅）：τ_m 0.65、τ_z 0.50、b_C 0.20。</li>
+<li>b_C と g_z の組の確認は、g_z を当てはめる第 2 段まで対象外。</li>
+</ul>
+</div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="in two">
+<div>
+<h2>言えること・言えないこと</h2>
+<p><b>言える：</b>I を固定した 4 fold で、途中の量から流入を作る結合構造（帰還なし）は、段階 A のゲートつきより J_Ca が 4/4 fold で高かった。J_V は凍結 V̂_A とほぼ同じ。</p>
+<p><b>言えない：</b>独立な検証、帰還の存在、途中の量から流入を作ることの必要性や不要性、機構の同定、汎化。</p>
+<h3>限界</h3>
+<ul>
+<li>最適化の努力が段階 A より小さい（4 開始点・max_nfev 400 対 16・800）。Ca の差にどれだけ効いたかは分からない。</li>
+<li>Sobol の seed 20261201 は implementer が計画外で選んだ値。</li>
+<li>帰還の有無は、このデータ（fold あたり 5 本の波形）では区別できない見込みが高いと先に記録した。</li>
+</ul>
+</div>
+<div>
+<h2>次に決めること</h2>
+<ul>
+<li><b>第 2 段（帰還あり）に進むか。</b>帰還なしで Ca は悪くなり、k_q の経路は V にほとんど効いていない。</li>
+<li><b>先に、最適化の努力を段階 A にそろえて再実行するか</b>（16 開始点・800）。合意済みの設計の設定変更だが、計画には無い。</li>
+<li><b>感度（I ×0.8・×1.2、λ 0.5・2）を走らせるか。</b></li>
+<li>E の上限（20·A_T）に張り付くことの扱い。範囲を広げるのは計画の変更になる。</li>
+</ul>
+<p class="note">記録：docs/handoff.md（2026-12-01 08:18 の項）、REPORT.md、計画 docs/coupled_quick_check_plan.md。</p>
+</div>
+</div></section>
+
+<script>
+{
+const J=[["1-1",1.07,1.08,1.77,1.65,1.33],["1-2",0.81,0.776,0.492,0.358,0.257],["1-3",1.12,1.14,0.511,0.42,0.283],["1-4",1.37,1.33,2.16,2.08,1.07]];
+const cls=(a,b)=>a<=b?"good":"bad";
+document.getElementById("jt").innerHTML=J.map(r=>`<tr><td>${r[0]}</td><td class="${cls(r[1],r[2])}">${r[1]}</td><td>${r[2]}</td><td class="${cls(r[3],r[4])}">${r[3]}</td><td>${r[4]}</td><td>${r[5]}</td></tr>`).join("");
+const C=[["τ_v (s)","0.01〜10",[0.01,0.01,0.01,0.01],"下限"],["τ_m (s)","0.05〜10",[0.05,0.05,0.05,0.05],"下限"],["s","0.05〜2·A_T",[0.513,0.552,0.498,0.469],""],["m_rest","0.1〜0.5",[0.1,0.1,0.1,0.1],"下限"],["E","1.1·V_max〜20·A_T",[53.7,48.0,46.8,57.1],"上限"],["κ_q = k_q E","10⁻³〜10",[0.238,0.268,0.178,0.217],""],["τ_z (s)","0.1〜30",[0.444,1.73,1.43,0.261],""],["b_C","10⁻³〜10³",[0.549,0.211,0.347,1.03],""]];
+document.getElementById("ct").innerHTML=C.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td>${r[2].map(v=>`<td>${v}</td>`).join("")}<td class="${r[3]?"bad":""}">${r[3]||"—"}</td></tr>`).join("");
+const Z=[["1-1",[0.83,0.38,0.34,0.32,0.28]],["1-2",[0.35,0.26,0.25,0.27,0.28]],["1-3",[0.71,0.29,0.27,0.26,0.25]],["1-4",[0.24,0.28,0.26,0.26,0.26]]];
+document.getElementById("zt").innerHTML=Z.map(r=>`<tr><td>${r[0]}</td>${r[1].map(v=>`<td>${v.toFixed(2)}</td>`).join("")}</tr>`).join("");
+document.getElementById("figs").innerHTML=["1-1","1-2","1-3","1-4"].map(f=>`<div><img src="waveforms_${f}.png" alt="fold ${f} の V と Ca の再現波形" loading="eager"><figcaption>fold ${f}。上段 V（黒 観測＝外側評価の平均、青 凍結 V̂_A、赤 結合の v）、下段 Ca（黒 観測、青 段階 A ゲートつき、赤 結合 b_C·K[z]、灰破線 学習平均）。</figcaption></div>`).join("");
+}
+</script>

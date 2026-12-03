@@ -1,0 +1,7 @@
+{
+ "expansion_folder": "results/2026-11-24/record_cv_expansion/233355",
+ "ledger_sha256": "50b17b34e59dccc673683eb982e228dd093f88528a56ea893ca2edbf9b14f313",
+ "code": {
+  "record_cv_expansion_ledger_report.py": "fd925253d4a4d394535517011f072956e6e291762a1066bbe9c1285b699d410d"
+ }
+}

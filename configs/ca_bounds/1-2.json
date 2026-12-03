@@ -1,0 +1,242 @@
+{
+ "design": "段階 0.5 の実行のコードが作った境界（docs/ca_record_cv_plan.md 6.4・6.5 節）。以後変えない。",
+ "split_set": 1,
+ "outer_fold": 2,
+ "arm": "A",
+ "tau_k": 0.4,
+ "source_run": "results/2026-11-28/ca_prior_sensitivity/042247",
+ "rules": {
+  "identification": {
+   "k": 2.0,
+   "weak_ratio": 0.001,
+   "step": 0.0001,
+   "min_points": 16,
+   "linearity_points": 5,
+   "expand_factor": 2.0
+  },
+  "synthetic": {
+   "n_true_points": 32,
+   "true_point_seed": 20261128,
+   "noise_seed": 20261130,
+   "n_realizations": 5,
+   "recovery_threshold": 0.1,
+   "power_center_unit": 0.5
+  },
+  "starts": {
+   "n_starts": 16,
+   "seed": 20261129
+  },
+  "fit": {
+   "ftol": 1e-08,
+   "xtol": 1e-08,
+   "gtol": 1e-06,
+   "tol_opt": 1e-06,
+   "max_nfev": 800,
+   "jac": "3-point",
+   "x_scale": "jac",
+   "continuation": {
+    "ftol": null,
+    "xtol": null,
+    "gtol": 1e-06,
+    "max_nfev": 800
+   },
+   "note": "max_nfev = 800 は、時間測定 results/2026-11-28/ca_prior_sensitivity/035535 で一次最適性の基準を満たした終点の nfev の最大（ゲートつき 391、線形 37。exp は測定の上限に達して未測定）の 2 倍を 100 の倍数に切り上げた値。全候補・継続の段に同じ値（計画 第 3.3 版 6.2.1 節）。jac・x_scale は計画に無いので設定に出した値。"
+  },
+  "regions": {
+   "note": "初期の想定領域（6.1 節の表、全 fold 共通）。log A の上限は log 1000。",
+   "linear": {
+    "a": [
+     0.001,
+     1000.0
+    ],
+    "tau_c": [
+     0.1,
+     30.0
+    ]
+   },
+   "gated": {
+    "theta_g": [
+     -2.0,
+     6.0
+    ],
+    "s_g": [
+     0.05,
+     5.0
+    ],
+    "g_g": [
+     0.001,
+     1000.0
+    ],
+    "tau_c": [
+     0.1,
+     30.0
+    ]
+   },
+   "exp": {
+    "log_a": [
+     -40.0,
+     6.907755278982137
+    ],
+    "s_e": [
+     0.05,
+     5.0
+    ],
+    "tau_c": [
+     0.1,
+     30.0
+    ]
+   }
+  }
+ },
+ "candidates": {
+  "linear": {
+   "n_recovered_points": 0,
+   "status": "合成で回復しなかった",
+   "unidentified_coefficients": [
+    "tau_c"
+   ],
+   "coefficients": {
+    "a": {
+     "low": 0.001,
+     "high": 1000.0,
+     "widened_low": 0.0001,
+     "widened_high": 10000.0,
+     "status": "合成で回復しなかった",
+     "initial": [
+      0.001,
+      1000.0
+     ],
+     "beyond_initial": false
+    },
+    "tau_c": {
+     "low": 0.1,
+     "high": 30.0,
+     "widened_low": 0.01,
+     "widened_high": 300.0,
+     "status": "合成で回復しなかった",
+     "initial": [
+      0.1,
+      30.0
+     ],
+     "beyond_initial": false
+    }
+   }
+  },
+  "gated": {
+   "n_recovered_points": 0,
+   "status": "合成で回復しなかった",
+   "unidentified_coefficients": [
+    "theta_g",
+    "s_g",
+    "g_g",
+    "tau_c"
+   ],
+   "coefficients": {
+    "theta_g": {
+     "low": -2.0,
+     "high": 6.0,
+     "widened_low": -10.0,
+     "widened_high": 14.0,
+     "status": "合成で回復しなかった",
+     "initial": [
+      -2.0,
+      6.0
+     ],
+     "beyond_initial": false,
+     "v_window_range": [
+      -0.4273562002461413,
+      1.6944925482971696
+     ],
+     "v_arms_range": [
+      -0.5363562702558529,
+      2.0918014957774034
+     ],
+     "extended_by_v_range": false
+    },
+    "s_g": {
+     "low": 0.05,
+     "high": 5.0,
+     "widened_low": 0.005,
+     "widened_high": 50.0,
+     "status": "合成で回復しなかった",
+     "initial": [
+      0.05,
+      5.0
+     ],
+     "beyond_initial": false
+    },
+    "g_g": {
+     "low": 0.001,
+     "high": 1000.0,
+     "widened_low": 0.0001,
+     "widened_high": 10000.0,
+     "status": "合成で回復しなかった",
+     "initial": [
+      0.001,
+      1000.0
+     ],
+     "beyond_initial": false
+    },
+    "tau_c": {
+     "low": 0.1,
+     "high": 30.0,
+     "widened_low": 0.01,
+     "widened_high": 300.0,
+     "status": "合成で回復しなかった",
+     "initial": [
+      0.1,
+      30.0
+     ],
+     "beyond_initial": false
+    }
+   }
+  },
+  "exp": {
+   "n_recovered_points": 1,
+   "status": "回復した点あり",
+   "unidentified_coefficients": [
+    "log_a",
+    "s_e",
+    "tau_c"
+   ],
+   "coefficients": {
+    "log_a": {
+     "low": -18.540143517778134,
+     "high": -18.540143517778134,
+     "widened_low": -18.540143517778134,
+     "widened_high": -18.540143517778134,
+     "status": "絞った",
+     "initial": [
+      -40.0,
+      6.907755278982137
+     ],
+     "beyond_initial": false
+    },
+    "s_e": {
+     "low": 0.0051553194508216485,
+     "high": 0.5155319450821648,
+     "widened_low": 0.0005155319450821648,
+     "widened_high": 5.155319450821648,
+     "status": "絞った",
+     "initial": [
+      0.05,
+      5.0
+     ],
+     "beyond_initial": true
+    },
+    "tau_c": {
+     "low": 0.03235409375567669,
+     "high": 3.2354093755676687,
+     "widened_low": 0.003235409375567669,
+     "widened_high": 32.354093755676686,
+     "status": "絞った",
+     "initial": [
+      0.1,
+      30.0
+     ],
+     "beyond_initial": true
+    }
+   }
+  }
+ }
+}

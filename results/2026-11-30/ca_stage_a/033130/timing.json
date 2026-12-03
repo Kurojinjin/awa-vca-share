@@ -1,0 +1,15 @@
+{
+ "fold": "1-1",
+ "limit_seconds": 300.0,
+ "elapsed_seconds": 145.6130316099152,
+ "limit_reached": false,
+ "projection": {
+  "seconds_per_fold": 414.7025568652668,
+  "cpu_hours": 2.3039030936959266,
+  "wall_hours": 0.5759757734239817,
+  "processes": 4,
+  "formula": "T_fold = t_読み込み + t_文脈 + t_記述 + Σ_(行, 腕, 候補) t(境界, 腕の種類, 候補)（直接 Ca は t_直接。固定の行は、固定で当てはめ直す fold の割合を掛ける。σ の入れ替えは当てはめなし）；壁時計 = 20 · T_fold / processes。腕の種類 = 標準（モデル V・観測 V（濃度別平均）・摂動）か、観測 V（各記録）。内側 V̂ の学び直しは含めない。",
+  "condition3_hours": 30,
+  "condition3_hit": false
+ }
+}

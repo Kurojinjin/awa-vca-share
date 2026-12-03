@@ -1,0 +1,9 @@
+{
+ "source": "results/2026-11-28/ca_prior_sensitivity/042247",
+ "reproduction_max_rel_diff": {
+  "loss": 6.3533543225566356e-12,
+  "r": 3.858215635251745e-09
+ },
+ "threshold": 0.1,
+ "n_realizations": 5
+}

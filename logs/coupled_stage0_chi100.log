@@ -1,0 +1,23 @@
+results/2026-12-02/coupled_stage0_timing/233442
+| fit_stage | n_free | wall_seconds | evaluations | nonfinite_evaluations | seconds_per_evaluation | seconds_per_start | n_endpoints | nfev_total |
+|---|---|---|---|---|---|---|---|---|
+| 1 | 27 | 322 | 14635 | 0 | 0.022 | 80.6 | 8 | 1401 |
+| 2 | 29 | 372 | 16843 | 0 | 0.0221 | 93 | 8 | 1759 |
+| start | fit_stage | stage | status | nfev | seconds | loss | q_opt | met | valid | solver_warnings | n_at_bound | at_bound |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 0 | 1 | first | 2 | 43 | 46 | 0.288 | 0.000971 | False | True | 0 | 2 | tau_m:low s:low |
+| 0 | 1 | continued | 0 | 400 | 35.7 | 0.288 | 7.38e-06 | False | True | 674 | 2 | tau_m:low s:low |
+| 1 | 1 | first | 2 | 43 | 48.3 | 0.31 | 0.000306 | False | True | 0 | 3 | s:low kappa_q:low tau_z:low |
+| 1 | 1 | continued | 1 | 16 | 15.8 | 0.31 | 5.61e-07 | True | True | 0 | 3 | s:low kappa_q:low tau_z:low |
+| 2 | 1 | first | 2 | 56 | 62.6 | 0.288 | 0.00177 | False | True | 0 | 2 | tau_m:low s:low |
+| 2 | 1 | continued | 0 | 400 | 32.8 | 0.288 | 1.36e-05 | False | True | 665 | 2 | tau_m:low s:low |
+| 3 | 1 | first | 2 | 43 | 45.5 | 0.288 | 0.0017 | False | True | 0 | 2 | tau_m:low s:low |
+| 3 | 1 | continued | 0 | 400 | 35.5 | 0.288 | 1.54e-05 | False | True | 672 | 2 | tau_m:low s:low |
+| 0 | 2 | first | 2 | 31 | 39.4 | 0.238 | 0.00225 | False | True | 0 | 3 | tau_m:low m_rest:low chi_zm:high |
+| 0 | 2 | continued | 0 | 400 | 52.9 | 0.238 | 9.07e-06 | False | True | 609 | 3 | tau_m:low m_rest:low chi_zm:high |
+| 1 | 2 | first | 2 | 64 | 74.2 | 0.262 | 7.61e-05 | False | True | 0 | 6 | s:low m_rest:low kappa_q:high tau_z:low gamma_z:low chi_zm:high |
+| 1 | 2 | continued | 0 | 400 | 21.6 | 0.262 | 1.6e-06 | False | True | 695 | 6 | s:low m_rest:low kappa_q:high tau_z:low gamma_z:low chi_zm:high |
+| 2 | 2 | first | 2 | 32 | 40.4 | 0.238 | 0.000774 | False | True | 0 | 3 | tau_m:low m_rest:low chi_zm:high |
+| 2 | 2 | continued | 0 | 400 | 49.9 | 0.238 | 5e-06 | False | True | 619 | 3 | tau_m:low m_rest:low chi_zm:high |
+| 3 | 2 | first | 2 | 32 | 40.2 | 0.238 | 0.0018 | False | True | 0 | 3 | tau_m:low m_rest:low chi_zm:high |
+| 3 | 2 | continued | 0 | 400 | 53.1 | 0.238 | 2.53e-05 | False | True | 611 | 3 | tau_m:low m_rest:low chi_zm:high |

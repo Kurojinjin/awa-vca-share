@@ -1,0 +1,4 @@
+candidate,folds_refit,rate_before,rate_after,unidentified_directions_before,unidentified_directions_after
+exp,0,0.0078125,0.0078125,2.140625,0.0
+gated,0,0.0,0.0,3.15,0.0
+linear,20,0.0703125,0.1390625,0.9984375,0.396875

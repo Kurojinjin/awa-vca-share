@@ -1,0 +1,7 @@
+truth,fitted,truth_lower
+exp,gated,1
+exp,linear,0
+gated,exp,0
+gated,linear,0
+linear,exp,0
+linear,gated,2

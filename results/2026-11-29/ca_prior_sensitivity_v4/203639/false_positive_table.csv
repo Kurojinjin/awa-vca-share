@@ -1,0 +1,4 @@
+row,candidate,n_sets,k,rate,upper_95
+main,direct,40,1,0.025,0.11318836094473754
+main,gated,40,1,0.025,0.11318836094473754
+main,linear,40,1,0.025,0.11318836094473754

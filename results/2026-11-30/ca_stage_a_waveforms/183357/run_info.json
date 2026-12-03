@@ -1,0 +1,81 @@
+{
+ "freeze_folder": "results/2026-11-30/ca_stage_a/045928",
+ "freeze_manifest_sha256": "7056b8d8e9d0636fae1aa7471f184c0f9df3f5951cc855322f56bf3c9efdcf13",
+ "scoring_folder": "results/2026-11-30/ca_stage_a/180613",
+ "input_files_sha256": {
+  "results/2026-11-30/ca_stage_a/045928/frozen/predictions/1-1.npz": "1d2939cc2b5d9f9e577aeb43f7a25c29918e2e678c1f9a4a45262583ce4cbf87",
+  "results/2026-11-30/ca_stage_a/045928/frozen/predictions/1-2.npz": "47d17d13651e866b7c888bd752f0ef45385bda5c5a12357f7abbb5d7bbb6d2b4",
+  "results/2026-11-30/ca_stage_a/045928/frozen/predictions/1-3.npz": "7041e351a8cf0807cd519b24615f6485bfee3b0e9eff17d97872159eaffde743",
+  "results/2026-11-30/ca_stage_a/045928/frozen/predictions/1-4.npz": "15c4901be7ac0b95bf68a74f131d2325079ff614355faff1ba9c5e4d0727cf07",
+  "results/2026-11-30/ca_stage_a/045928/frozen/predictions/2-1.npz": "31744e06de5c85331a395c23a4ce1a0d0f8b25f16fe7bdf4970b4502d2b34813",
+  "results/2026-11-30/ca_stage_a/045928/frozen/predictions/2-2.npz": "d697692cf95e448c3a4a8cf113c0341a510b38754cce3fa1ce2fde0d8295d35f",
+  "results/2026-11-30/ca_stage_a/045928/frozen/predictions/2-3.npz": "6101647bb8ce9d29d653391c677ff320667a491e3fa09c68f4721c646371c9dc",
+  "results/2026-11-30/ca_stage_a/045928/frozen/predictions/2-4.npz": "19588a60c1dbc27cf8ae68a3ed442066aba16f3fae1114e340b435152e092e24",
+  "results/2026-11-30/ca_stage_a/045928/frozen/predictions/3-1.npz": "75777afd5f2c54b2409b11804a6d992a4508bb474c35a2ffa33691fccf718775",
+  "results/2026-11-30/ca_stage_a/045928/frozen/predictions/3-2.npz": "9124308579cb3268cf7cad6ca9e43a914f21d0084dcda10968ba06e431162430",
+  "results/2026-11-30/ca_stage_a/045928/frozen/predictions/3-3.npz": "d228d4d63b1df0e9b861ae985f13838d74c17c43906923a55a3524f3a21d1f60",
+  "results/2026-11-30/ca_stage_a/045928/frozen/predictions/3-4.npz": "f38d6dd59db87cf45abcd1472506f58c6c825147684d3119249949a4da7d8455",
+  "results/2026-11-30/ca_stage_a/045928/frozen/predictions/4-1.npz": "2f6a07948574f946a544dc8160fcc30eef58f221caac342e6f949aba8182cb54",
+  "results/2026-11-30/ca_stage_a/045928/frozen/predictions/4-2.npz": "d8c219e8f63b6f3e68815a1e13bb95f50d7f2e972c5d5116a7b3ff9620952714",
+  "results/2026-11-30/ca_stage_a/045928/frozen/predictions/4-3.npz": "cc72094b8a1d512eb9f2a0920bcd306ce7066f770247b9aeb8dd131ed5d5f388",
+  "results/2026-11-30/ca_stage_a/045928/frozen/predictions/4-4.npz": "ff22a5d097300bf2502414e73d000d198c22b9092a6bee8143e943d2f8eae871",
+  "results/2026-11-30/ca_stage_a/045928/frozen/predictions/5-1.npz": "bc06ecb8cc02026eb7fe71f4b8ffa5d24e92137a4f68a5357738bed5ad9fcd7e",
+  "results/2026-11-30/ca_stage_a/045928/frozen/predictions/5-2.npz": "76558be5ee4086598db68c94d0451941599829db5ad6fcbb95da5cbd41f1e941",
+  "results/2026-11-30/ca_stage_a/045928/frozen/predictions/5-3.npz": "a82d6cc83f23a05a43ee962b991fa12316f377deacefef8acff0481329dbe061",
+  "results/2026-11-30/ca_stage_a/045928/frozen/predictions/5-4.npz": "c2dddf3458f864b6d1e27fca55861abfdffa557b8480b06542cc73458e41dda7",
+  "results/2026-11-30/ca_stage_a/180613/scores.csv": "081d29bcf5a94e7e5445e5823a79690627a3b40ad73bdf532ba0fb45401feb87",
+  "configs/ca_stage_a.json": "c7942a25f39988852ddbf54c55328bb5465ff63393d3a718087803ebb2d32321",
+  "data/recordings.csv": "35314cf5ee2bc3379cf50dcadfaa9e1566b7fc7e754def0c2b8ecb12ea157f41",
+  "data/record_cv/splits.csv": "b2fd7733222dc1cfc693346b4671759dd2bef7ed31b4d152430dd3dcdd063d08"
+ },
+ "figures": {
+  "fig1": "concentration_waveforms.png",
+  "fig2": "individual_folds.png",
+  "fig3": "prediction_minus_observation.png",
+  "fig4": "arm_comparison.png"
+ },
+ "captions": {
+  "fig1": "Row: main. Arm: A. Predictions: 20 outer folds (5 split sets x 4 folds), frozen run 045928; line = median, band = 10-90th percentile across folds. Observed: concentration means of the held-out records pooled over the 4 folds of one split set (each record held out once per set; 64 records; 10^-9: 8, 10^-8: 16, 10^-7: 16, 10^-6: 8, 10^-5: 16); band = SE across records. Scale: Ca in %\u0394F/F0, the same observation and prediction arrays that enter J_Ca, before division by the frozen per-concentration denominator d_c (J_Ca = mean over concentrations of MSE over frames 200-599 / d_c^2). Shaded: stimulus (10-20 s). Frames 0-199 (0-10 s) are outside the scoring window; model predictions (direct, gated, linear, exp) are 0 there by construction, the train mean is not.",
+  "fig2": "Row: main. Arm: A. Folds chosen by a rule fixed before plotting: fold 1-1, delta J closest to the 20-fold median, largest and smallest delta J (delta J = J_direct - J_gated from the scoring run 180613). Observed: the 16 held-out records of that fold (mean \u00b1 SE across records; records per concentration: 10^-9: 2, 10^-8: 4, 10^-7: 4, 10^-6: 2, 10^-5: 4). Scale: Ca in %\u0394F/F0, the same observation and prediction arrays that enter J_Ca, before division by the frozen per-concentration denominator d_c (J_Ca = mean over concentrations of MSE over frames 200-599 / d_c^2). Shaded: stimulus (10-20 s). Frames 0-199 (0-10 s) are outside the scoring window; model predictions (direct, gated, linear, exp) are 0 there by construction, the train mean is not.",
+  "fig3": "Row: main. Arm: A. 20 outer folds; each fold uses its own 16 held-out records as the observation. Top: prediction - observation. Bottom: |gated - observation| - |direct - observation|. Scale: Ca in %\u0394F/F0, the same observation and prediction arrays that enter J_Ca, before division by the frozen per-concentration denominator d_c (J_Ca = mean over concentrations of MSE over frames 200-599 / d_c^2). Shaded: stimulus (10-20 s). Frames 0-199 (0-10 s) are outside the scoring window; model predictions (direct, gated, linear, exp) are 0 there by construction, the train mean is not.",
+  "fig4": "Row: main. Arms A, B, C, D1, D2 (direct uses each arm's own upstream state). Lines = median across 20 folds. Bottom: diagnostic arm obs_mean (observed V, concentration-wise mean) with gated (median, 10-90%), direct of arm A for reference. Observed: concentration means of the held-out records pooled over the 4 folds of one split set (each record held out once per set; 64 records; 10^-9: 8, 10^-8: 16, 10^-7: 16, 10^-6: 8, 10^-5: 16); band = SE across records. Scale: Ca in %\u0394F/F0, the same observation and prediction arrays that enter J_Ca, before division by the frozen per-concentration denominator d_c (J_Ca = mean over concentrations of MSE over frames 200-599 / d_c^2). Shaded: stimulus (10-20 s). Frames 0-199 (0-10 s) are outside the scoring window; model predictions (direct, gated, linear, exp) are 0 there by construction, the train mean is not."
+ },
+ "footer": "Post-hoc exploratory description after scoring. Not used for judgment or classification.",
+ "checks": {
+  "prediction_keys": [
+   "main:A:direct",
+   "main:A:gated",
+   "main:A:linear",
+   "main:A:exp",
+   "reference:train_mean",
+   "reference:zero",
+   "main:A:direct",
+   "main:B:direct",
+   "main:C:direct",
+   "main:D1:direct",
+   "main:D2:direct",
+   "main:A:gated",
+   "main:B:gated",
+   "main:C:gated",
+   "main:D1:gated",
+   "main:D2:gated",
+   "main:obs_mean:gated"
+  ],
+  "prediction_array_shape": [
+   20,
+   17,
+   5,
+   600
+  ],
+  "prediction_non_finite": 0,
+  "observed_non_finite": 0,
+  "pooled_records": 64,
+  "pooled_records_by_concentration": {
+   "-9": 8,
+   "-8": 16,
+   "-7": 16,
+   "-6": 8,
+   "-5": 16
+  }
+ }
+}

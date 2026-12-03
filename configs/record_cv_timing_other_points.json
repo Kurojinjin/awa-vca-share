@@ -1,0 +1,30 @@
+{
+ "design": "記録単位 CV の時間測定：未測定の上流の点 1→2→3 と β = 1e-4 での、時間・一次最適性の達成・継続の発生の確認（2026-11-22、利用者の承認、1 回）。β = 1e-4 は事前に固定した B_D の中の未測定の点で、学習の cost の優劣で選んだものではない。停止と継続は設計草案 第 5 版（configs/record_cv_timing_continuation.json と同じ）。測定専用の設定で、本実験の設定として確定しない",
+ "recordings": "data/recordings.csv",
+ "validated_code": "results/2026-11-22/formal_numeric_checks/200843/code_sha256.csv",
+ "pairs": {
+  "method": "濃度を -9, -8, -7, -6, -5 の順に回し、各濃度の recording_id を名前の昇順に並べ、1 つの Generator（default_rng(seed)）の permutation で並べ替えて先頭から counts 本を取る",
+  "seed": 2026112201,
+  "log10_concentrations": [-9, -8, -7, -6, -5],
+  "counts": [4, 8, 8, 4, 8],
+  "pair_ids": ["Fig1D_N2_c-9_col06", "Fig1D_N2_c-9_col04", "Fig1D_N2_c-9_col00", "Fig1D_N2_c-9_col01",
+               "Fig1D_N2_c-8_col13", "Fig1D_N2_c-8_col14", "Fig1D_N2_c-8_col00", "Fig1D_N2_c-8_col05", "Fig1D_N2_c-8_col04", "Fig1D_N2_c-8_col09", "Fig1D_N2_c-8_col08", "Fig1D_N2_c-8_col07",
+               "Fig1D_N2_c-7_col01", "Fig1D_N2_c-7_col00", "Fig1D_N2_c-7_col09", "Fig1D_N2_c-7_col06", "Fig1D_N2_c-7_col15", "Fig1D_N2_c-7_col14", "Fig1D_N2_c-7_col10", "Fig1D_N2_c-7_col11",
+               "Fig1D_N2_c-6_col00", "Fig1D_N2_c-6_col05", "Fig1D_N2_c-6_col03", "Fig1D_N2_c-6_col04",
+               "Fig1D_N2_c-5_col08", "Fig1D_N2_c-5_col09", "Fig1D_N2_c-5_col02", "Fig1D_N2_c-5_col01", "Fig1D_N2_c-5_col07", "Fig1D_N2_c-5_col05", "Fig1D_N2_c-5_col14", "Fig1D_N2_c-5_col12"]
+ },
+ "upstream": {"matrix_seed": 20261190, "n": 256, "density": 0.2, "spectral_radius": 0.9,
+              "points_note": "各点の座標は (alpha = 漏れ率 α, input_scale = 入力の重みの尺度)。{0.03, 0.3}² の 4 点",
+              "points": [{"alpha": 0.3, "input_scale": 0.3}, {"alpha": 0.03, "input_scale": 0.3},
+                         {"alpha": 0.3, "input_scale": 0.03}, {"alpha": 0.03, "input_scale": 0.03}]},
+ "betas": [1e-4],
+ "combo_order_note": "(上流の点の番号, β) の実行順。点 1 の一式（上流の状態 → C の格子 → C の初期解 → 特殊解 → D1 の全系列・代表解 → D2 の全系列・代表解）が終わってから点 2、点 3 へ進む。300 秒で全て終わる必要はなく、未完了・未着手はそのまま記録する",
+ "combo_order": [[1, 1e-4], [2, 1e-4], [3, 1e-4]],
+ "c_grid": {"tau_low": 0.01, "tau_high": 10.0, "n_tau": 9, "beta_low": 1e-12, "beta_high": 1e5, "n_beta": 35},
+ "objective": {"w2_coefficient": 0.5, "w3_ratio": 100.0, "eps_abs": 1e-12, "eps_rel": 1e-9},
+ "fit": {"ftol": 1e-8, "xtol": 1e-8, "gtol": 1e-6, "tol_opt": 1e-6, "max_nfev": 200,
+         "continuation": {"ftol": null, "xtol": null, "gtol": 1e-6, "max_nfev": 200}},
+ "d1_starts": ["D1-a", "D1-b", "D1-c"],
+ "d2_starts": ["D2-a", "D2-b", "D2-c"],
+ "limit_seconds": 300
+}

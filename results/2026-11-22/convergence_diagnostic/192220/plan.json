@@ -1,0 +1,88 @@
+[
+ {
+  "id": "load_data",
+  "kind": "load_data",
+  "model": null,
+  "start": null,
+  "point": 0,
+  "beta": null,
+  "depends_on": []
+ },
+ {
+  "id": "upstream:h0",
+  "kind": "upstream",
+  "model": null,
+  "start": null,
+  "point": 0,
+  "beta": null,
+  "depends_on": [
+   "load_data"
+  ]
+ },
+ {
+  "id": "c_init:h0",
+  "kind": "c_init",
+  "model": null,
+  "start": null,
+  "point": 0,
+  "beta": null,
+  "depends_on": [
+   "upstream:h0"
+  ]
+ },
+ {
+  "id": "d1_special:h0",
+  "kind": "d1_special",
+  "model": null,
+  "start": null,
+  "point": 0,
+  "beta": null,
+  "depends_on": [
+   "c_init:h0"
+  ]
+ },
+ {
+  "id": "reproduce:D1-a",
+  "kind": "reproduce",
+  "model": "D1",
+  "start": "D1-a",
+  "point": 0,
+  "beta": null,
+  "depends_on": [
+   "c_init:h0"
+  ]
+ },
+ {
+  "id": "continue:D1-a",
+  "kind": "continue",
+  "model": "D1",
+  "start": "D1-a",
+  "point": 0,
+  "beta": null,
+  "depends_on": [
+   "reproduce:D1-a"
+  ]
+ },
+ {
+  "id": "reproduce:D2-a",
+  "kind": "reproduce",
+  "model": "D2",
+  "start": "D2-a",
+  "point": 0,
+  "beta": null,
+  "depends_on": [
+   "d1_special:h0"
+  ]
+ },
+ {
+  "id": "continue:D2-a",
+  "kind": "continue",
+  "model": "D2",
+  "start": "D2-a",
+  "point": 0,
+  "beta": null,
+  "depends_on": [
+   "reproduce:D2-a"
+  ]
+ }
+]

@@ -1,0 +1,27 @@
+{
+ "aggregate_folder": "results/2026-11-25/record_cv_expansion_aggregate/115611",
+ "supplement_folder": "results/2026-11-25/record_cv_expansion_supplement/115746",
+ "expansion_folder": "results/2026-11-24/record_cv_expansion/233355",
+ "ledger_sha256": "50b17b34e59dccc673683eb982e228dd093f88528a56ea893ca2edbf9b14f313",
+ "input_sha256": {
+  "results/2026-11-25/record_cv_expansion_aggregate/115611/primary_common_fold_differences.csv": "a326326b47c23bad651695fe23b12c74f2fb5c7edf4fd71fa7cff6f2ce5693c1",
+  "results/2026-11-25/record_cv_expansion_aggregate/115611/primary_common_fold_summary.csv": "93a396a6a46a0fb59f308cab03794f7fbe20cb4dc430f9e2bca80afb492cf283",
+  "results/2026-11-25/record_cv_expansion_aggregate/115611/primary_reference_difference.csv": "febe2e7f004f057847cf6b0825d03ff8e14bdd3f6508497ca71866fee7123808",
+  "results/2026-11-25/record_cv_expansion_aggregate/115611/primary_reference_counts.csv": "81c59f2b6744e42c6b5d8eb4242a5554a18e4ebd6afc218626c21569b9d9ad13",
+  "results/2026-11-25/record_cv_expansion_aggregate/115611/primary_set_means.csv": "d466380fb8a5cd0bbf7fd55f6cbad1bc9efade878a3da5b0733e5129bafeaf9c",
+  "results/2026-11-25/record_cv_expansion_aggregate/115611/summary_by_fold.csv": "6fbbbd7abed3ccda0c6d789ba0d20b80ebae2826416d69f21a5fb38f1a15eca4",
+  "results/2026-11-25/record_cv_expansion_aggregate/115611/scores_by_fold.csv": "06c923511cbbfea81662582d61760f037dda0beac39620dc37b9f6065d1aff0f",
+  "results/2026-11-25/record_cv_expansion_aggregate/115611/reference_difference_by_concentration.csv": "08c0734d75970c90d30caa7e04a17d6c97956193a18a2edf241058442860660d",
+  "results/2026-11-25/record_cv_expansion_aggregate/115611/denominators_by_fold.csv": "c50984686b81ad5c3d9bc8a86056e0e26d4c40f71124aaf8c770650fe0c7bc09",
+  "results/2026-11-25/record_cv_expansion_aggregate/115611/d_representatives_by_fold.csv": "5fbe3d3d43fc0d8a564ab5170b9993535a0ca29e465bbb0a43377affa9321a1e",
+  "results/2026-11-25/record_cv_expansion_aggregate/115611/sensitivity_common_fold_differences.csv": "c522f62d80e53ae448f5ec94fa614db638e6b804eadf86e239ed1e87cff997fc",
+  "results/2026-11-25/record_cv_expansion_aggregate/115611/sensitivity_reference_difference.csv": "be0ba7646da64ee980d273988694db9b580fa02def565e44a8b56acf773d2748",
+  "results/2026-11-25/record_cv_expansion_supplement/115746/d_representatives_used.csv": "463f7a7652e289cca0eb482c27add3bfb07b6ac25b66e2a2c35f98595167548e"
+ },
+ "checked_frozen_records": "台帳の各 fold の refit/frozen/models.json・d_representatives.json（照合だけ。図の値には使わない）",
+ "code_sha256": {
+  "record_cv_expansion_figures.py": "76ca0b8068e3e00f5b5c27740da4f31ec09246ac8248e851504334990b314c59"
+ },
+ "matplotlib": "3.9.2",
+ "pandas": "2.2.3"
+}

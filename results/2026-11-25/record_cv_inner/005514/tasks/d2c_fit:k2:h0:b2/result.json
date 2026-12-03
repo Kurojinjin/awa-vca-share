@@ -1,0 +1,56 @@
+{
+ "series": {
+  "continued": false,
+  "adopted_stage": "first",
+  "status_first": 1,
+  "nfev_first": 29,
+  "njev_first": 28,
+  "seconds_first": 7.365840118029155,
+  "q_opt_first": 9.613147671389281e-07,
+  "met_first_order_first": true,
+  "solver_success_first": true,
+  "valid_first": true,
+  "solver_warning_count_first": 0
+ },
+ "points": [
+  {
+   "start": "D2-c",
+   "status": 1,
+   "message": "`gtol` termination condition is satisfied.",
+   "nfev": 29,
+   "njev": 28,
+   "optimality": 9.613147671389281e-07,
+   "cost": 0.15571009470876068,
+   "initial_cost": 0.20837766413782,
+   "q_opt": 9.613147671389281e-07,
+   "met_first_order": true,
+   "solver_success": true,
+   "old_rule_converged": true,
+   "seconds": 7.365840118029155,
+   "scipy_version": "1.13.1",
+   "at_bound": [
+    "tau_v",
+    "tau_m",
+    "kappa"
+   ],
+   "start_on_bound": [],
+   "solver_warnings": [],
+   "solver_warning_count": 0,
+   "settings": {
+    "ftol": 1e-08,
+    "xtol": 1e-08,
+    "gtol": 1e-06,
+    "max_nfev": 200,
+    "tol_opt": 1e-06
+   },
+   "series": "D2-c",
+   "stage": "first",
+   "valid": true,
+   "max_abs_v": 1.4568846749283881,
+   "v_limit": 31.495896081749642,
+   "radius": 0.9634540675342707,
+   "adopted": true
+  }
+ ],
+ "state_sha256": "c63f404b112b1dce09ad28ecf83a6f471d57e75dd2d1e3be22e97e6d2e5a6ad4"
+}

@@ -1,0 +1,9 @@
+table,rows,folds,rows_per_fold_min,rows_per_fold_max,numeric_nan
+arm_differences.csv,400,20,20,20,0
+denominators.csv,400,20,20,20,0
+fits.csv,4260,20,213,213,17340
+perturbation_size.csv,400,20,20,20,0
+prediction_summary.csv,21300,20,1065,1065,0
+swaps.csv,440,20,22,22,431
+voltage_error.csv,500,20,25,25,0
+voltage_negative.csv,2200,20,110,110,0

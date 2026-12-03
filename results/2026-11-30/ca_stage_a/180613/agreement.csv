@@ -1,0 +1,7 @@
+pair,metric,category,n_directional,label_A,label_B,label_C,label_D1,label_D2,side_A,side_B,side_C,side_D1,side_D2,changed_from_main
+direct-gated,j,同じ向き,4,前者が低い,前者が低い,前者が低い,前者が低い,一貫した向きなし,front/front,front/front,front/front,front/front,front/front,False
+direct-gated,j_without_-9,同じ向き,1,前者が低い,一貫した向きなし,一貫した向きなし,一貫した向きなし,一貫した向きなし,front/front,front/front,front/front,front/front,front/front,False
+direct-gated,j_without_-8,同じ向き,4,前者が低い,前者が低い,前者が低い,前者が低い,一貫した向きなし,front/front,front/front,front/front,front/front,front/front,False
+direct-gated,j_without_-7,同じ向き,4,前者が低い,前者が低い,前者が低い,前者が低い,一貫した向きなし,front/front,front/front,front/front,front/front,front/front,False
+direct-gated,j_without_-6,同じ向き,4,前者が低い,前者が低い,前者が低い,前者が低い,一貫した向きなし,front/front,front/front,front/front,front/front,front/front,False
+direct-gated,j_without_-5,同じ向き,4,前者が低い,前者が低い,前者が低い,前者が低い,一貫した向きなし,front/front,front/front,front/front,front/front,front/front,False

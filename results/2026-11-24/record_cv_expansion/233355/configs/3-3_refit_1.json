@@ -1,0 +1,146 @@
+{
+ "design": "記録単位 CV の展開（分割セット 3・外側 fold 3 の外側の再学習）。docs/v_record_cv_expansion_plan.md。科学的な仕様は configs/record_cv_inner.json・configs/record_cv_outer.json と同じ値で、split だけが違う。",
+ "selection": {
+  "path": "results/2026-11-25/record_cv_inner/051103/selection.json",
+  "sha256": "25b83b4af4771a7cc4a1d3d8016915cce2fa6b6859523253ce1288028732aaad"
+ },
+ "inner_run": "results/2026-11-25/record_cv_inner/051103",
+ "recordings": "data/recordings.csv",
+ "validated_code": "results/2026-11-22/formal_numeric_checks/200843/code_sha256.csv",
+ "record_cv": {
+  "folder": "data/record_cv",
+  "manifest_sha256": "b22d30e22886d67501774519758c22f6efcadc88c084a91386e8d80b1137c9e9"
+ },
+ "split": {
+  "split_set": 3,
+  "outer_fold": 3,
+  "split_seed": 2026112313
+ },
+ "log10_concentrations": [
+  -9,
+  -8,
+  -7,
+  -6,
+  -5
+ ],
+ "sobol": {
+  "m": 7,
+  "n_points": 128,
+  "bounds": [
+   0.01,
+   1.0
+  ],
+  "upstream_seed": 2026112301,
+  "two_stage_seed": 2026112302,
+  "n_d_points": 2,
+  "note": "U・U_B とも全座標が [0.01, 1] の対数一様。U_D = U の先頭 2 点。inter_scale の下限は 0.01（利用者の確定）"
+ },
+ "upstream": {
+  "matrix_seed": 20261201,
+  "n": 256,
+  "density": 0.2,
+  "spectral_radius": 0.9,
+  "note": "A・C・D は single_reservoir、B は reservoir.make_matrices に同じ整数。行列 seed は 1 個"
+ },
+ "candidates": {
+  "beta_main": [
+   1e-12,
+   3.162277660168379e-12,
+   1e-11,
+   3.162277660168379e-11,
+   9.999999999999999e-11,
+   3.162277660168379e-10,
+   9.999999999999999e-10,
+   3.162277660168379e-09,
+   1e-08,
+   3.162277660168379e-08,
+   1e-07,
+   3.162277660168379e-07,
+   1e-06,
+   3.162277660168379e-06,
+   9.999999999999999e-06,
+   3.1622776601683795e-05,
+   9.999999999999999e-05,
+   0.00031622776601683794,
+   0.001,
+   0.0031622776601683794,
+   0.01,
+   0.03162277660168379,
+   0.09999999999999999,
+   0.31622776601683794,
+   1.0,
+   3.162277660168379,
+   10.0,
+   31.622776601683796,
+   100.0,
+   316.2277660168379,
+   1000.0,
+   3162.277660168379,
+   10000.0,
+   31622.776601683796,
+   100000.0
+  ],
+  "beta_d": [
+   1e-08,
+   1e-06,
+   0.0001,
+   0.01,
+   1.0
+  ],
+  "g_v": [
+   0.01,
+   0.023713737056616554,
+   0.056234132519034905,
+   0.1333521432163324,
+   0.31622776601683794,
+   0.7498942093324559,
+   1.7782794100389228,
+   4.216965034285822,
+   10.0
+  ],
+  "two_stage": {
+   "n_upstream": 128,
+   "n_voltage": 128,
+   "n_total": 256,
+   "density": 0.2,
+   "spectral_radius": 0.9,
+   "readout": "xV のみ",
+   "n_features": 128
+  },
+  "delay": {
+   "max_lag": 399,
+   "n_features": 400
+  }
+ },
+ "objective": {
+  "w2_coefficient": 0.5,
+  "w3_ratio": 100.0,
+  "eps_abs": 1e-12,
+  "eps_rel": 1e-09
+ },
+ "fit": {
+  "ftol": 1e-08,
+  "xtol": 1e-08,
+  "gtol": 1e-06,
+  "tol_opt": 1e-06,
+  "max_nfev": 200,
+  "continuation": {
+   "ftol": null,
+   "xtol": null,
+   "gtol": 1e-06,
+   "max_nfev": 200
+  }
+ },
+ "d1_starts": [
+  "D1-a",
+  "D1-b",
+  "D1-c"
+ ],
+ "d2_starts": [
+  "D2-a",
+  "D2-b",
+  "D2-c"
+ ],
+ "processes": 4,
+ "limit_seconds": 12548.81082182494
+}

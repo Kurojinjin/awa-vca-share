@@ -1,0 +1,53 @@
+{
+ "config_path": "configs/coupled_quick_check.json",
+ "plan": {
+  "path": "docs/coupled_quick_check_plan.md",
+  "sha256": "5cc0278248d67e704857537261ddca565fb8d4cfdbf004014174bab2249be6a0"
+ },
+ "sha256": {
+  "configs/coupled_quick_check.json": "ac236fed73be4737b94d6f97ca11f42720d9dd82784ad583595e696a4341b08f",
+  "coupled_quick_check.py": "74e5fa8ca298e9212fef8e8d6f442d738714e7057f964849fdbd0705568cabdb",
+  "awa_vca/coupled_model.py": "48c9abaca77bde463c1beb293f6f64b6e2b315fe355f9aba51edb7bbe5eef429",
+  "docs/coupled_quick_check_plan.md": "5cc0278248d67e704857537261ddca565fb8d4cfdbf004014174bab2249be6a0"
+ },
+ "git": {
+  "head": "3b410c15fce5bd923c77d38095d8598dcf6dc63d",
+  "status": [
+   "?? awa_vca/coupled_model.py",
+   "?? configs/coupled_quick_check.json",
+   "?? coupled_quick_check.py",
+   "?? docs/coupled_quick_check_plan.md"
+  ]
+ },
+ "args": {
+  "config": "configs/coupled_quick_check.json",
+  "stage": 1,
+  "lam": 1.0,
+  "drive_scale": 1.0,
+  "timing": true
+ },
+ "folds": [
+  [
+   1,
+   1
+  ],
+  [
+   1,
+   2
+  ],
+  [
+   1,
+   3
+  ],
+  [
+   1,
+   4
+  ]
+ ],
+ "freeze_manifest_sha256": "7056b8d8e9d0636fae1aa7471f184c0f9df3f5951cc855322f56bf3c9efdcf13",
+ "versions": {
+  "numpy": "1.26.4",
+  "scipy": "1.13.1",
+  "pandas": "2.2.3"
+ }
+}
