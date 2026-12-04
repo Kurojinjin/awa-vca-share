@@ -10,3 +10,4 @@
 | 14:16:06 | [fig5_coupled_search/](fig5_coupled_search/)（最後の実行 141606） | Fig5AB の N2 での結合モデルと比べる相手の探索：第 1 段（案 B、split_set 1、seed [20261211, 20261212, 20261213]） | 完了 |
 | 15:33:03 | [fig5_coupled_evaluation/](fig5_coupled_evaluation/)（最後の実行 153303） | Fig5AB の N2 での結合モデルと比べる相手の本評価：第 2 段（案 B、5 点 × 20 fold × seed 5） | 完了 |
 | 15:40:15 | [fig5_coupled_judgment/](fig5_coupled_judgment/)（最後の実行 154015） | Fig5AB の N2 での当てはめ直しの判定の集計（案 A results/2026-12-04/fig5_coupled_evaluation/152645、案 B results/2026-12-04/fig5_coupled_evaluation/153303、fold 20） | 完了 |
+| 19:52:04 | [null_noise_comparison/](null_noise_comparison/)（最後の実行 195204） | 雑音を除いた帰無（差し引き・平滑化）での帰無比較のやり直し（Fig1D 231132、Fig5AB 152645・153303） | 完了 |
