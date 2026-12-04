@@ -1,0 +1,5 @@
+hypothesis,r,primary,main,opponent,judged,delta_med,delta_p,label_common,label_all,gate_ok_main,gate_ok_opponent,label,delta_p_v,delta_p_ca,label_v,label_ca,bad_v,bad_ca,direct_not_better
+H1,3,True,main_r3,oneway_r3,J,-0.007671480730570529,0.053179886357121064,保留,保留,True,True,保留,0.035767842673153305,0.016730499835712245,区別できない,保留,False,False,
+H2,3,True,main_r3,kq_zero_r3,peak,-0.6535433433980816,0.45584704463155834,支持,支持,True,True,支持,,,,,,,
+H5,3,True,main_r3,g5_r3,post,-0.016701593320363396,0.07571071405833829,保留,保留,True,False,保留,,,,,,,
+upstream,3,True,main_r3,direct_r3,J,-0.020594149569446055,0.0678020979742383,保留,保留,True,True,保留,,,,,,,True

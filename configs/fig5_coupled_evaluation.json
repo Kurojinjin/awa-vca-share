@@ -1,0 +1,95 @@
+{
+ "design": "Fig5AB の N2 での結合モデルと比べる相手の本評価（第 2 段。docs/fig5_coupled_plan.md 3 節）。第 1 段の選択の点（案 A は Fig1D の第 1 段、案 B は Fig5AB の第 1 段）の r = 3 の 5 モデルで、全 20 fold × 評価用の seed 5 個を当てはめて採点・保存する。判定の集計は含めない。共通の設定（SHARED、分割表を除く）は第 1 段の config.json と同じでなければならない（実行の前に照合する）。対応表は data/fig5_refit_recordings.csv（117 記録）。",
+ "splits": "data/fig5_record_cv/splits.csv",
+ "recordings": "data/fig5_refit_recordings.csv",
+ "groups": [
+  "main_r3",
+  "oneway_r3",
+  "kq_zero_r3",
+  "g5_r3",
+  "direct_r3"
+ ],
+ "reservoir": {
+  "n_nodes": 128,
+  "density": 0.2,
+  "spectral_radius": 0.9
+ },
+ "stimulus_concentrations": [
+  -9,
+  -8,
+  -7,
+  -6,
+  -5
+ ],
+ "train_concentrations": [
+  -8,
+  -7,
+  -6,
+  -5
+ ],
+ "tau_k": 0.4,
+ "e_factor": 2.0,
+ "beta": 0.0001,
+ "denominators": {
+  "w2_coefficient": 0.5,
+  "w3_ratio": 100.0
+ },
+ "starts": {
+  "n_starts": 4
+ },
+ "fit": {
+  "ftol": 1e-08,
+  "xtol": 1e-08,
+  "gtol": 1e-06,
+  "tol_opt": 1e-06,
+  "max_nfev": 400,
+  "jac": "3-point",
+  "x_scale": "jac",
+  "continuation": {
+   "ftol": null,
+   "xtol": null,
+   "gtol": 1e-06,
+   "max_nfev": 400
+  },
+  "note": "configs/coupled_stage0_timing.json の fit と同じ（trf、[0, 1] の箱、Sobol、継続 1 回）。max_nfev は継続も同じ値にする。"
+ },
+ "bounds": {
+  "chi_zm_high": 100.0,
+  "note": "χ_zm = c_zm E τ_z の上限（主・一方向・k_q = 0・直接の経路）。G5 の χ_n の上限も 100。m_rest の下限 1e-3 は awa_vca/coupled_update.py の範囲。"
+ },
+ "tolerances": {
+  "boundary": 0.01
+ },
+ "filter": {
+  "n": 16,
+  "tau_min": 0.05,
+  "tau_max": 50.0,
+  "note": "線形フィルタ（1 点）。対数の間隔の固定の時定数（s）。乱数を使わない。"
+ },
+ "split_sets": [
+  1,
+  2,
+  3,
+  4,
+  5
+ ],
+ "outer_folds": [
+  1,
+  2,
+  3,
+  4
+ ],
+ "seeds": [
+  20261221,
+  20261222,
+  20261223,
+  20261224,
+  20261225
+ ],
+ "smoke": {
+  "n_starts": 1,
+  "max_nfev": 5,
+  "n_folds": 1,
+  "n_seeds": 1
+ }
+}

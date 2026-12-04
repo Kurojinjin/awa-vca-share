@@ -35,6 +35,7 @@ N_DYNAMIC = len(DYNAMIC)
 FEEDBACK = ("gamma_z", "chi_zm")
 IS_LOG = np.array([True, True, True, True, True, True, False, False, True])
 STATUS_NONFINITE_START = -2                                          # 開始点で残差が有限でなかったので、当てはめを始めなかった
+STATUS_NONFINITE_DURING = -3                                         # 当てはめの途中で残差かヤコビアンが有限でなくなり、least_squares が止まった
 
 
 # ---------------------------------------------------------------- 範囲と座標
@@ -181,18 +182,29 @@ def make_residual(problem: dict, region: cps.Region, free: np.ndarray, tally: di
 
 
 # ---------------------------------------------------------------- 当てはめ
-def nonfinite_endpoint(u_free: np.ndarray) -> dict:
-    """開始点で残差が有限でなかったときの終点の記録（当てはめは始めない。有効でない終点として残す）。"""
+def nonfinite_endpoint(u_free: np.ndarray, status: int = STATUS_NONFINITE_START) -> dict:
+    """残差が有限でなかったときの終点の記録（有効でない終点として残す）。開始点なら当てはめを始めない（STATUS_NONFINITE_START）。"""
     nan = float("nan")
-    return dict(u_free=u_free, status=STATUS_NONFINITE_START, nfev=0, seconds=0.0, optimality=nan, cost=nan, loss=nan, q_opt=nan, valid=False, met=False,
+    return dict(u_free=u_free, status=status, nfev=0, seconds=0.0, optimality=nan, cost=nan, loss=nan, q_opt=nan, valid=False, met=False,
                 solver_warnings=0, stage="first")
+
+
+def fit_series_or_nonfinite(residual, u0: np.ndarray, settings: dict) -> list:
+    """cps.fit_series。途中で残差かヤコビアンが有限でなくなり least_squares が止まったら、開始点 u0 の有効でない終点 1 つ（STATUS_NONFINITE_DURING）を返す。
+    その開始点の系列（継続を含む）は全部捨てる。ほかの ValueError はそのまま上げる（2026-12-04 利用者が承認した扱い）。"""
+    try:
+        return cps.fit_series(residual, u0, settings)
+    except ValueError as error:
+        if "infs or NaNs" not in str(error):
+            raise
+        return [nonfinite_endpoint(u0, STATUS_NONFINITE_DURING)]
 
 
 def fit_stage(residual, starts: np.ndarray, free: np.ndarray, n: int, settings: dict, fit_stage_number: int) -> list:
     """starts (n_starts, len(free)) の各開始点から cps.fit_series で当てはめる。終点の記録のリスト（start、fit_stage、u（全 n 座標）を足す）。"""
     endpoints = []
     for k, u0 in enumerate(starts):
-        series = cps.fit_series(residual, u0, settings) if np.isfinite(residual(u0)).all() else [nonfinite_endpoint(u0)]
+        series = fit_series_or_nonfinite(residual, u0, settings) if np.isfinite(residual(u0)).all() else [nonfinite_endpoint(u0)]
         endpoints += [dict(end, start=k, fit_stage=fit_stage_number, u=full_unit(end["u_free"], free, n)) for end in series]
     return endpoints
 

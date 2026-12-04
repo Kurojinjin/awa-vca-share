@@ -110,6 +110,13 @@ scripts/
 | coupled_judgment.py | record_cv/ | 本評価の判定の集計（共通の基準、関門、H1 の 1 本抜き、直接の項の大きさ） | 現役・部品 | null_comparison.py が import | coupled_evaluation_plan.md 3・4・8・9 節 | 2026-12-04/coupled_judgment/014927 |
 | null_comparison.py | record_cv/ | 学習平均（帰無）との組比較と、収束の有無による再集計 | 完了 | — | null_comparison_plan.md | 2026-12-04/null_comparison/100038 |
 | coupled_waveforms.py | record_cv/ | 本評価の再現波形の列挙（段 = モデル、列 = 濃度、V と Ca。記述） | 完了 | — | — | 2026-12-04/coupled_waveforms/101657 |
+| v_peak_alignment.py | record_cv/ | Fig1D の V の刺激直後の山を記録ごとに見る（山の時刻をそろえた平均、記述） | 完了 | — | fig5_coupled_plan.md の前段（利用者が承認した進め方の ②） | 2026-12-04/v_peak_alignment/140550 |
+| v_drive_decomposition.py | record_cv/ | 結合モデルの V を駆動の 3 項（入力・流入・ブレーキ）の寄与に分ける（保存した係数で順方向に計算し直す、記述） | 完了 | — | 利用者が承認した進め方の ④ | 2026-12-04/v_drive_decomposition/141129 |
+| fig5_record_cv_splits.py | transfer/ | Fig5AB の N2（117 記録）の記録単位 CV の分割表（data/fig5_record_cv/） | 完了 | fig5_data.py が import | fig5_coupled_plan.md | data/fig5_record_cv/manifest.json |
+| fig5_data.py | transfer/ | Fig5AB の記録の読み込み・分割の選び方・fold のデータ・判定の入力 | 部品 | fig5_coupled_* が import | fig5_coupled_plan.md | — |
+| fig5_coupled_search.py | transfer/ | Fig5AB での第 1 段の探索（案 B、r = 3 の 5 モデル） | 現役 | — | fig5_coupled_plan.md | 2026-12-04/fig5_coupled_search/141606 |
+| fig5_coupled_evaluation.py | transfer/ | Fig5AB での本評価（案 A・B） | 現役 | — | fig5_coupled_plan.md | 2026-12-04/fig5_coupled_evaluation/ |
+| fig5_coupled_judgment.py | transfer/ | Fig5AB の判定・帰無との比較・関門・波形・山の比・Fig1D との並べた表 | 現役 | — | fig5_coupled_plan.md | 2026-12-04/fig5_coupled_judgment/154015 |
 | ca_v_arm_figure.py | record_cv/ | V の各構造に付けた Ca の図 | 完了 | figures/v_method/make_method_figures.py を import | ca_stage_a_report.md | 2026-11-30/ca_v_arm_figure/214416（214355 は凡例のはみ出しで差し替え） |
 | ca_stage_a_ca_internals_figure.py | record_cv/ | Ca の段の中身の図 | 完了 | figures/v_method/make_method_figures.py を import | ca_stage_a_report.md | 2026-11-30/ca_stage_a_ca_internals_figure/221916（221835・221858 は差し替え） |
 | ca_stage_a_page_data.py | record_cv/ | 報告ページ用の数値 | 完了 | — | — | 2026-11-30/ca_stage_a_page_data/233751 |

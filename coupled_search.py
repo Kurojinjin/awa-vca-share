@@ -173,6 +173,7 @@ def fit_info(solution: dict, tolerance: float) -> dict:
                 nfev_total=sum(e["nfev"] for e in endpoints), solver_warnings=sum(e["solver_warnings"] for e in endpoints),
                 evaluations=fitted["tally_first"]["evaluations"] + fitted["tally_second"]["evaluations"],
                 nonfinite_evaluations=fitted["tally_first"]["nonfinite"] + fitted["tally_second"]["nonfinite"],
+                nonfinite_stops=sum(e["status"] == cu.STATUS_NONFINITE_DURING for e in endpoints),
                 n_at_bound=len(flags), at_bound=" ".join(flags), start_losses=json.dumps([e["loss"] for e in cu.last_endpoints(fitted["second"])]),
                 coefficients=json.dumps(dict(zip(region.names, solution["x"].tolist()))))
 
@@ -293,7 +294,8 @@ def model_summary(jobs: pd.DataFrame) -> pd.DataFrame:
     for model, g in jobs.groupby("model", sort=False):
         row = dict(model=model, n_jobs=len(g), seconds_median=g.seconds.median(), seconds_max=g.seconds.max(), j_v_median=g.j_v.median(), j_ca_median=g.j_ca.median())
         if "met" in g and g.met.notna().any():
-            row.update(met_fraction=g.met.astype(float).mean(), at_bound_mean=g.n_at_bound.mean(), nonfinite_evaluations=int(g.nonfinite_evaluations.sum()))
+            row.update(met_fraction=g.met.astype(float).mean(), at_bound_mean=g.n_at_bound.mean(), nonfinite_evaluations=int(g.nonfinite_evaluations.sum()),
+                       nonfinite_stops=int(g.nonfinite_stops.sum()))
         rows.append(row)
     return pd.DataFrame(rows)
 

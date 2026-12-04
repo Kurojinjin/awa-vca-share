@@ -1,0 +1,117 @@
+{
+ "design": "Fig5AB の N2 での結合モデルと比べる相手の探索（第 1 段、案 B。docs/fig5_coupled_plan.md 3 節）。split_set 1 の 4 fold × 探索用の seed 3 個で、モデルごとに、12 回の J_V + J_Ca の平均が最小の点を選ぶ（r = 3 の 5 モデル）。外側評価の V・Ca は採点にだけ使う。対応表は data/fig5_refit_recordings.csv（117 記録）。",
+ "splits": "data/fig5_record_cv/splits.csv",
+ "recordings": "data/fig5_refit_recordings.csv",
+ "models": [
+  "main",
+  "oneway",
+  "kq_zero",
+  "g5",
+  "direct"
+ ],
+ "split_set": 1,
+ "outer_folds": [
+  1,
+  2,
+  3,
+  4
+ ],
+ "seeds": [
+  20261211,
+  20261212,
+  20261213
+ ],
+ "reservoir": {
+  "n_nodes": 128,
+  "density": 0.2,
+  "spectral_radius": 0.9
+ },
+ "stimulus_concentrations": [
+  -9,
+  -8,
+  -7,
+  -6,
+  -5
+ ],
+ "train_concentrations": [
+  -8,
+  -7,
+  -6,
+  -5
+ ],
+ "tau_k": 0.4,
+ "e_factor": 2.0,
+ "beta": 0.0001,
+ "denominators": {
+  "w2_coefficient": 0.5,
+  "w3_ratio": 100.0
+ },
+ "starts": {
+  "n_starts": 4
+ },
+ "fit": {
+  "ftol": 1e-08,
+  "xtol": 1e-08,
+  "gtol": 1e-06,
+  "tol_opt": 1e-06,
+  "max_nfev": 400,
+  "jac": "3-point",
+  "x_scale": "jac",
+  "continuation": {
+   "ftol": null,
+   "xtol": null,
+   "gtol": 1e-06,
+   "max_nfev": 400
+  },
+  "note": "configs/coupled_stage0_timing.json の fit と同じ（trf、[0, 1] の箱、Sobol、継続 1 回）。max_nfev は継続も同じ値にする。"
+ },
+ "bounds": {
+  "chi_zm_high": 100.0,
+  "note": "χ_zm = c_zm E τ_z の上限（主・一方向・k_q = 0・直接の経路）。G5 の χ_n の上限も 100。m_rest の下限 1e-3 は awa_vca/coupled_update.py の範囲。"
+ },
+ "tolerances": {
+  "boundary": 0.01
+ },
+ "grid": {
+  "r": [
+   3
+  ],
+  "alpha": [
+   0.01,
+   0.03,
+   0.1,
+   0.3,
+   1.0
+  ],
+  "input_scale": [
+   0.03,
+   0.1,
+   0.3,
+   1.0
+  ],
+  "note": "主・一方向・k_q = 0・G5・直接の経路に共通（20 点、r = 3 だけ）。α・input_scale は Fig1D と同じ値。"
+ },
+ "filter": {
+  "n": 16,
+  "tau_min": 0.05,
+  "tau_max": 50.0,
+  "note": "線形フィルタ（1 点）。対数の間隔の固定の時定数（s）。乱数を使わない。"
+ },
+ "smoke": {
+  "n_starts": 1,
+  "max_nfev": 5,
+  "outer_folds": [
+   1
+  ],
+  "n_seeds": 1,
+  "r": [
+   3
+  ],
+  "alpha": [
+   0.1
+  ],
+  "input_scale": [
+   0.3
+  ]
+ }
+}

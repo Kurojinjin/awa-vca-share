@@ -109,3 +109,22 @@ def test_numba_matches_numpy_reference():
         fast, slow = cu.simulate(xi, x, 5.0, 0.4), cu.simulate_reference(xi, x, 5.0, 0.4)
         for key in ("v", "m", "q", "z", "ca"):
             np.testing.assert_allclose(fast[key], slow[key], rtol=1e-12, atol=1e-12)
+
+
+SERIES_SETTINGS = dict(ftol=1e-8, xtol=1e-8, gtol=1e-8, max_nfev=50, tol_opt=1e-6, jac="2-point", x_scale=1.0,
+                       continuation=dict(gtol=1e-10, max_nfev=50))
+
+
+def test_nonfinite_during_fit_is_recorded_not_raised():
+    """開始点では有限で、動かすと NaN になる残差：止めずに有効でない終点 1 つ（STATUS_NONFINITE_DURING）。"""
+    u0 = np.array([0.5, 0.5])
+    residual = lambda u: np.array([1.0, 2.0]) if np.array_equal(u, u0) else np.full(2, np.nan)
+    series = cu.fit_series_or_nonfinite(residual, u0, SERIES_SETTINGS)
+    assert len(series) == 1 and series[0]["status"] == cu.STATUS_NONFINITE_DURING and not series[0]["valid"]
+
+
+def test_other_value_errors_still_raise():
+    def residual(u):
+        raise ValueError("別の誤り")
+    with pytest.raises(ValueError, match="別の誤り"):
+        cu.fit_series_or_nonfinite(residual, np.array([0.5]), SERIES_SETTINGS)

@@ -1,0 +1,21 @@
+{
+ "args": {
+  "config": "configs/coupled_judgment.json",
+  "eval_folder": "results/2026-12-03/coupled_evaluation/231132",
+  "draft": null
+ },
+ "groups": [
+  "main_r3",
+  "g5_r3",
+  "direct_r3",
+  "oneway_r3",
+  "kq_zero_r3"
+ ],
+ "sha256": {
+  "configs/coupled_judgment.json": "81edbee9a3a36a408498b0bad3233f782bcf3d0715565a1831834dc70daed83a",
+  "v_drive_decomposition.py": "630fb289dd1f70bb2902ad54bf9fe51b6f2b2783d0fa67eae1af5ae242fa220f",
+  "coupled_judgment.py": "5fcadce33de41bef5b74cba632c29e11da6d604a4b97bbe5231848f15a0abd69",
+  "coupled_search.py": "fb7b20181dd98c0f1507c43cef7998ee1eda4d17c5bcb89b12b9f2fd504e83c0",
+  "jobs.csv": "faabe33c1e68dd7192943690a95a92c72f2984c971185aaee62bc6c8dbf42bdc"
+ }
+}

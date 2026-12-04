@@ -1,0 +1,29 @@
+{
+ "created_jst": "2026-12-04T14:07:00+09:00",
+ "script_sha256": "440c57bcdcfdf209596fb1127f62f15ed8dea0cd0a6c78ce1f00e3029c9d0a94",
+ "recordings": "data/fig5_refit_recordings.csv",
+ "recordings_sha256": "e444b744c1eb45cd0528ebdb9d550c93fee0ed3c2d1cfc5210d29b3577efa663",
+ "files": {
+  "splits.csv": "48ab8ac3d1063390442fa3fe72340c89c059d70315760a3cbe5e6850294c194d"
+ },
+ "parameters": {
+  "counts": {
+   "-9": 18,
+   "-8": 30,
+   "-7": 21,
+   "-6": 29,
+   "-5": 19
+  },
+  "n_sets": 5,
+  "n_outer": 4,
+  "n_inner": 3,
+  "seeds": {
+   "1": 2026120411,
+   "2": 2026120412,
+   "3": 2026120413,
+   "4": 2026120414,
+   "5": 2026120415
+  },
+  "method": "record_cv_splits.py と同じ層化・引く順。余りは np.array_split の大きさで先頭の fold から 1 本ずつ"
+ }
+}

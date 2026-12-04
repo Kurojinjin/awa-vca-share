@@ -1,0 +1,15 @@
+{
+ "peak_frames": [
+  200,
+  280
+ ],
+ "noise_frames": [
+  100,
+  180
+ ],
+ "sha256": {
+  "v_peak_alignment.py": "ecc8c141757cb103ee4db56dff9c5de73815c31447c6c91a8654b91623499439",
+  "v_ca_record_covariation.py": "232d0f2f04596c29ee94cb968aebace5963a2abf7b958a625cd6051e1c3b5245",
+  "data/recordings.csv": "35314cf5ee2bc3379cf50dcadfaa9e1566b7fc7e754def0c2b8ecb12ea157f41"
+ }
+}
