@@ -1,0 +1,31 @@
+group,n_jobs,met_fraction,at_bound_mean,no_bound_fraction,panel
+direct_r10,100,0.35,2.94,0.0,Fig1D
+direct_r20,100,0.24,3.09,0.0,Fig1D
+direct_r3,100,0.55,2.71,0.0,Fig1D
+direct_r5,100,0.23,2.65,0.0,Fig1D
+g5_r10,100,0.58,2.24,0.0,Fig1D
+g5_r20,100,0.75,2.17,0.0,Fig1D
+g5_r3,100,0.81,2.08,0.0,Fig1D
+g5_r5,100,0.63,1.7,0.0,Fig1D
+kq_zero_r10,100,0.99,3.33,0.0,Fig1D
+kq_zero_r20,100,0.99,3.78,0.0,Fig1D
+kq_zero_r3,100,1.0,2.92,0.0,Fig1D
+kq_zero_r5,100,1.0,3.11,0.0,Fig1D
+main_r10,100,0.84,3.87,0.0,Fig1D
+main_r20,100,0.88,4.11,0.0,Fig1D
+main_r3,100,0.78,3.24,0.0,Fig1D
+main_r5,100,0.69,3.31,0.0,Fig1D
+oneway_r10,100,0.99,2.78,0.0,Fig1D
+oneway_r20,100,0.98,2.92,0.0,Fig1D
+oneway_r3,100,0.97,2.36,0.0,Fig1D
+oneway_r5,100,0.98,2.42,0.0,Fig1D
+direct_r3,100,0.3,3.81,0.0,Fig5AB 案 A
+g5_r3,100,0.77,2.44,0.0,Fig5AB 案 A
+kq_zero_r3,100,0.87,3.42,0.0,Fig5AB 案 A
+main_r3,100,0.73,3.33,0.01,Fig5AB 案 A
+oneway_r3,100,0.87,2.62,0.0,Fig5AB 案 A
+direct_r3,100,0.64,3.21,0.01,Fig5AB 案 B
+g5_r3,100,0.94,1.18,0.0,Fig5AB 案 B
+kq_zero_r3,100,1.0,2.21,0.0,Fig5AB 案 B
+main_r3,100,0.68,1.96,0.05,Fig5AB 案 B
+oneway_r3,100,0.95,2.44,0.0,Fig5AB 案 B

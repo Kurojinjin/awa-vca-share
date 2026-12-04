@@ -110,6 +110,7 @@ scripts/
 | coupled_judgment.py | record_cv/ | 本評価の判定の集計（共通の基準、関門、H1 の 1 本抜き、直接の項の大きさ） | 現役・部品 | null_comparison.py が import | coupled_evaluation_plan.md 3・4・8・9 節 | 2026-12-04/coupled_judgment/014927 |
 | null_comparison.py | record_cv/ | 学習平均（帰無）との組比較と、収束の有無による再集計 | 完了・部品 | null_noise_comparison.py が import | null_comparison_plan.md | 2026-12-04/null_comparison/100038 |
 | null_noise_comparison.py | record_cv/ | 雑音を除いた帰無（差し引き・平滑化）での帰無比較のやり直し（Fig1D と Fig5AB 案 A・B） | 完了 | — | null_noise_plan.md | 2026-12-04/null_noise_comparison/195204 |
+| bound_summary.py | record_cv/ | 本評価の係数の境界への張り付きの一覧（Fig1D・Fig5AB 案 A・B、記述） | 完了 | — | （⑥ の判断材料、利用者の依頼） | 2026-12-04/bound_summary/195753 |
 | coupled_waveforms.py | record_cv/ | 本評価の再現波形の列挙（段 = モデル、列 = 濃度、V と Ca。記述） | 完了 | — | — | 2026-12-04/coupled_waveforms/101657 |
 | v_peak_alignment.py | record_cv/ | Fig1D の V の刺激直後の山を記録ごとに見る（山の時刻をそろえた平均、記述） | 完了 | — | fig5_coupled_plan.md の前段（利用者が承認した進め方の ②） | 2026-12-04/v_peak_alignment/140550 |
 | v_drive_decomposition.py | record_cv/ | 結合モデルの V を駆動の 3 項（入力・流入・ブレーキ）の寄与に分ける（保存した係数で順方向に計算し直す、記述） | 完了 | — | 利用者が承認した進め方の ④ | 2026-12-04/v_drive_decomposition/141129 |

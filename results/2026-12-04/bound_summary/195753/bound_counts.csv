@@ -1,0 +1,256 @@
+group,coefficient,side,n_jobs,fraction,range,panel
+direct_r10,tau_m,low,95,0.95,0.05〜10 s,Fig1D
+direct_r10,kappa_q,high,74,0.74,1e-3〜10,Fig1D
+direct_r10,tau_v,low,42,0.42,0.01〜10 s,Fig1D
+direct_r10,tau_z,low,39,0.39,0.1〜30 s,Fig1D
+direct_r10,gamma_z,low,24,0.24,0〜10,Fig1D
+direct_r10,chi_zm,low,9,0.09,0〜100,Fig1D
+direct_r10,chi_zm,high,4,0.04,0〜100,Fig1D
+direct_r10,m_rest,low,3,0.03,1e-3〜0.5,Fig1D
+direct_r10,gamma_z,high,1,0.01,0〜10,Fig1D
+direct_r10,s,low,1,0.01,0.05 A_T〜2 A_T,Fig1D
+direct_r10,tau_v,high,1,0.01,0.01〜10 s,Fig1D
+direct_r10,tau_m,high,1,0.01,0.05〜10 s,Fig1D
+direct_r20,chi_zm,low,86,0.86,0〜100,Fig1D
+direct_r20,gamma_z,low,55,0.55,0〜10,Fig1D
+direct_r20,tau_m,low,37,0.37,0.05〜10 s,Fig1D
+direct_r20,tau_z,low,22,0.22,0.1〜30 s,Fig1D
+direct_r20,tau_v,low,17,0.17,0.01〜10 s,Fig1D
+direct_r20,kappa_q,low,17,0.17,1e-3〜10,Fig1D
+direct_r20,kappa_q,high,15,0.15,1e-3〜10,Fig1D
+direct_r20,m_rest,low,15,0.15,1e-3〜0.5,Fig1D
+direct_r20,gamma_z,high,13,0.13,0〜10,Fig1D
+direct_r20,tau_m,high,11,0.11,0.05〜10 s,Fig1D
+direct_r20,s,low,9,0.09,0.05 A_T〜2 A_T,Fig1D
+direct_r20,m_rest,high,8,0.08,1e-3〜0.5,Fig1D
+direct_r20,s,high,2,0.02,0.05 A_T〜2 A_T,Fig1D
+direct_r20,tau_v,high,1,0.01,0.01〜10 s,Fig1D
+direct_r20,tau_z,high,1,0.01,0.1〜30 s,Fig1D
+direct_r3,tau_m,low,99,0.99,0.05〜10 s,Fig1D
+direct_r3,kappa_q,high,74,0.74,1e-3〜10,Fig1D
+direct_r3,chi_zm,high,59,0.59,0〜100,Fig1D
+direct_r3,tau_v,low,11,0.11,0.01〜10 s,Fig1D
+direct_r3,tau_z,low,8,0.08,0.1〜30 s,Fig1D
+direct_r3,gamma_z,low,7,0.07,0〜10,Fig1D
+direct_r3,chi_zm,low,3,0.03,0〜100,Fig1D
+direct_r3,m_rest,high,3,0.03,1e-3〜0.5,Fig1D
+direct_r3,gamma_z,high,2,0.02,0〜10,Fig1D
+direct_r3,s,high,2,0.02,0.05 A_T〜2 A_T,Fig1D
+direct_r3,m_rest,low,2,0.02,1e-3〜0.5,Fig1D
+direct_r3,tau_m,high,1,0.01,0.05〜10 s,Fig1D
+direct_r5,tau_m,low,97,0.97,0.05〜10 s,Fig1D
+direct_r5,kappa_q,high,79,0.79,1e-3〜10,Fig1D
+direct_r5,gamma_z,low,46,0.46,0〜10,Fig1D
+direct_r5,tau_z,low,28,0.28,0.1〜30 s,Fig1D
+direct_r5,chi_zm,high,7,0.07,0〜100,Fig1D
+direct_r5,tau_v,low,4,0.04,0.01〜10 s,Fig1D
+direct_r5,chi_zm,low,3,0.03,0〜100,Fig1D
+direct_r5,kappa_q,low,1,0.01,1e-3〜10,Fig1D
+g5_r10,tau_m,low,87,0.87,0.05〜10 s,Fig1D
+g5_r10,tau_v,low,74,0.74,0.01〜10 s,Fig1D
+g5_r10,tau_z,low,13,0.13,0.1〜30 s,Fig1D
+g5_r10,kappa_q,low,11,0.11,1e-3〜10,Fig1D
+g5_r10,gamma_n,high,10,0.1,0〜10,Fig1D
+g5_r10,gamma_n,low,8,0.08,0〜10,Fig1D
+g5_r10,m_rest,low,7,0.07,1e-3〜0.5,Fig1D
+g5_r10,s,low,5,0.05,0.05 A_T〜2 A_T,Fig1D
+g5_r10,b_c,high,3,0.03,1e-3〜1e3,Fig1D
+g5_r10,chi_n,high,3,0.03,0〜100,Fig1D
+g5_r10,kappa_q,high,2,0.02,1e-3〜10,Fig1D
+g5_r10,tau_v,high,1,0.01,0.01〜10 s,Fig1D
+g5_r20,tau_m,low,95,0.95,0.05〜10 s,Fig1D
+g5_r20,m_rest,low,56,0.56,1e-3〜0.5,Fig1D
+g5_r20,gamma_n,high,31,0.31,0〜10,Fig1D
+g5_r20,chi_n,high,10,0.1,0〜100,Fig1D
+g5_r20,kappa_q,low,7,0.07,1e-3〜10,Fig1D
+g5_r20,tau_z,low,5,0.05,0.1〜30 s,Fig1D
+g5_r20,gamma_n,low,4,0.04,0〜10,Fig1D
+g5_r20,b_c,high,3,0.03,1e-3〜1e3,Fig1D
+g5_r20,s,low,2,0.02,0.05 A_T〜2 A_T,Fig1D
+g5_r20,kappa_q,high,2,0.02,1e-3〜10,Fig1D
+g5_r20,chi_n,low,1,0.01,0〜100,Fig1D
+g5_r20,tau_n,low,1,0.01,0.1〜30 s,Fig1D
+g5_r3,tau_m,low,96,0.96,0.05〜10 s,Fig1D
+g5_r3,tau_v,low,88,0.88,0.01〜10 s,Fig1D
+g5_r3,s,low,8,0.08,0.05 A_T〜2 A_T,Fig1D
+g5_r3,chi_n,high,8,0.08,0〜100,Fig1D
+g5_r3,tau_z,low,4,0.04,0.1〜30 s,Fig1D
+g5_r3,m_rest,low,3,0.03,1e-3〜0.5,Fig1D
+g5_r3,kappa_q,low,1,0.01,1e-3〜10,Fig1D
+g5_r5,tau_m,low,71,0.71,0.05〜10 s,Fig1D
+g5_r5,gamma_n,high,29,0.29,0〜10,Fig1D
+g5_r5,tau_z,low,29,0.29,0.1〜30 s,Fig1D
+g5_r5,kappa_q,low,21,0.21,1e-3〜10,Fig1D
+g5_r5,s,low,12,0.12,0.05 A_T〜2 A_T,Fig1D
+g5_r5,m_rest,low,5,0.05,1e-3〜0.5,Fig1D
+g5_r5,kappa_q,high,3,0.03,1e-3〜10,Fig1D
+kq_zero_r10,tau_m,low,100,1.0,0.05〜10 s,Fig1D
+kq_zero_r10,m_rest,low,86,0.86,1e-3〜0.5,Fig1D
+kq_zero_r10,chi_zm,high,78,0.78,0〜100,Fig1D
+kq_zero_r10,gamma_z,low,53,0.53,0〜10,Fig1D
+kq_zero_r10,tau_v,low,12,0.12,0.01〜10 s,Fig1D
+kq_zero_r10,gamma_z,high,4,0.04,0〜10,Fig1D
+kq_zero_r20,tau_m,low,100,1.0,0.05〜10 s,Fig1D
+kq_zero_r20,m_rest,low,90,0.9,1e-3〜0.5,Fig1D
+kq_zero_r20,chi_zm,high,86,0.86,0〜100,Fig1D
+kq_zero_r20,gamma_z,high,51,0.51,0〜10,Fig1D
+kq_zero_r20,gamma_z,low,36,0.36,0〜10,Fig1D
+kq_zero_r20,tau_v,low,10,0.1,0.01〜10 s,Fig1D
+kq_zero_r20,tau_v,high,4,0.04,0.01〜10 s,Fig1D
+kq_zero_r20,s,low,1,0.01,0.05 A_T〜2 A_T,Fig1D
+kq_zero_r3,tau_m,low,100,1.0,0.05〜10 s,Fig1D
+kq_zero_r3,chi_zm,high,80,0.8,0〜100,Fig1D
+kq_zero_r3,m_rest,low,78,0.78,1e-3〜0.5,Fig1D
+kq_zero_r3,gamma_z,high,21,0.21,0〜10,Fig1D
+kq_zero_r3,s,low,13,0.13,0.05 A_T〜2 A_T,Fig1D
+kq_zero_r5,tau_m,low,99,0.99,0.05〜10 s,Fig1D
+kq_zero_r5,m_rest,low,79,0.79,1e-3〜0.5,Fig1D
+kq_zero_r5,gamma_z,high,61,0.61,0〜10,Fig1D
+kq_zero_r5,chi_zm,high,51,0.51,0〜100,Fig1D
+kq_zero_r5,s,low,17,0.17,0.05 A_T〜2 A_T,Fig1D
+kq_zero_r5,tau_v,low,3,0.03,0.01〜10 s,Fig1D
+kq_zero_r5,tau_z,low,1,0.01,0.1〜30 s,Fig1D
+main_r10,chi_zm,high,95,0.95,0〜100,Fig1D
+main_r10,tau_v,low,78,0.78,0.01〜10 s,Fig1D
+main_r10,tau_m,low,71,0.71,0.05〜10 s,Fig1D
+main_r10,gamma_z,high,47,0.47,0〜10,Fig1D
+main_r10,m_rest,low,40,0.4,1e-3〜0.5,Fig1D
+main_r10,tau_z,low,29,0.29,0.1〜30 s,Fig1D
+main_r10,kappa_q,high,16,0.16,1e-3〜10,Fig1D
+main_r10,b_c,high,4,0.04,1e-3〜1e3,Fig1D
+main_r10,gamma_z,low,4,0.04,0〜10,Fig1D
+main_r10,kappa_q,low,2,0.02,1e-3〜10,Fig1D
+main_r10,s,low,1,0.01,0.05 A_T〜2 A_T,Fig1D
+main_r20,chi_zm,high,96,0.96,0〜100,Fig1D
+main_r20,gamma_z,high,79,0.79,0〜10,Fig1D
+main_r20,tau_m,low,77,0.77,0.05〜10 s,Fig1D
+main_r20,m_rest,low,55,0.55,1e-3〜0.5,Fig1D
+main_r20,tau_v,low,43,0.43,0.01〜10 s,Fig1D
+main_r20,tau_z,low,23,0.23,0.1〜30 s,Fig1D
+main_r20,kappa_q,low,14,0.14,1e-3〜10,Fig1D
+main_r20,gamma_z,low,12,0.12,0〜10,Fig1D
+main_r20,kappa_q,high,7,0.07,1e-3〜10,Fig1D
+main_r20,tau_v,high,3,0.03,0.01〜10 s,Fig1D
+main_r20,s,low,2,0.02,0.05 A_T〜2 A_T,Fig1D
+main_r3,gamma_z,high,87,0.87,0〜10,Fig1D
+main_r3,chi_zm,high,71,0.71,0〜100,Fig1D
+main_r3,tau_m,low,60,0.6,0.05〜10 s,Fig1D
+main_r3,tau_v,low,28,0.28,0.01〜10 s,Fig1D
+main_r3,tau_z,low,28,0.28,0.1〜30 s,Fig1D
+main_r3,m_rest,low,26,0.26,1e-3〜0.5,Fig1D
+main_r3,s,low,23,0.23,0.05 A_T〜2 A_T,Fig1D
+main_r3,kappa_q,low,1,0.01,1e-3〜10,Fig1D
+main_r5,chi_zm,high,88,0.88,0〜100,Fig1D
+main_r5,gamma_z,high,84,0.84,0〜10,Fig1D
+main_r5,tau_m,low,53,0.53,0.05〜10 s,Fig1D
+main_r5,m_rest,low,46,0.46,1e-3〜0.5,Fig1D
+main_r5,tau_z,low,46,0.46,0.1〜30 s,Fig1D
+main_r5,s,low,12,0.12,0.05 A_T〜2 A_T,Fig1D
+main_r5,kappa_q,low,2,0.02,1e-3〜10,Fig1D
+oneway_r10,tau_m,low,100,1.0,0.05〜10 s,Fig1D
+oneway_r10,m_rest,low,83,0.83,1e-3〜0.5,Fig1D
+oneway_r10,chi_zm,high,82,0.82,0〜100,Fig1D
+oneway_r10,tau_v,low,13,0.13,0.01〜10 s,Fig1D
+oneway_r20,tau_m,low,100,1.0,0.05〜10 s,Fig1D
+oneway_r20,chi_zm,high,92,0.92,0〜100,Fig1D
+oneway_r20,m_rest,low,82,0.82,1e-3〜0.5,Fig1D
+oneway_r20,tau_v,low,14,0.14,0.01〜10 s,Fig1D
+oneway_r20,tau_v,high,4,0.04,0.01〜10 s,Fig1D
+oneway_r3,chi_zm,high,100,1.0,0〜100,Fig1D
+oneway_r3,tau_m,low,100,1.0,0.05〜10 s,Fig1D
+oneway_r3,s,low,31,0.31,0.05 A_T〜2 A_T,Fig1D
+oneway_r3,m_rest,low,5,0.05,1e-3〜0.5,Fig1D
+oneway_r5,chi_zm,high,100,1.0,0〜100,Fig1D
+oneway_r5,tau_m,low,99,0.99,0.05〜10 s,Fig1D
+oneway_r5,s,low,31,0.31,0.05 A_T〜2 A_T,Fig1D
+oneway_r5,m_rest,low,11,0.11,1e-3〜0.5,Fig1D
+oneway_r5,tau_z,low,1,0.01,0.1〜30 s,Fig1D
+direct_r3,tau_m,low,94,0.94,0.05〜10 s,Fig5AB 案 A
+direct_r3,tau_v,low,80,0.8,0.01〜10 s,Fig5AB 案 A
+direct_r3,chi_zm,high,73,0.73,0〜100,Fig5AB 案 A
+direct_r3,gamma_z,low,69,0.69,0〜10,Fig5AB 案 A
+direct_r3,s,low,25,0.25,0.05 A_T〜2 A_T,Fig5AB 案 A
+direct_r3,chi_zm,low,22,0.22,0〜100,Fig5AB 案 A
+direct_r3,tau_z,low,16,0.16,0.1〜30 s,Fig5AB 案 A
+direct_r3,m_rest,low,2,0.02,1e-3〜0.5,Fig5AB 案 A
+g5_r3,tau_m,low,74,0.74,0.05〜10 s,Fig5AB 案 A
+g5_r3,tau_v,low,35,0.35,0.01〜10 s,Fig5AB 案 A
+g5_r3,gamma_n,low,26,0.26,0〜10,Fig5AB 案 A
+g5_r3,tau_z,low,25,0.25,0.1〜30 s,Fig5AB 案 A
+g5_r3,tau_n,high,19,0.19,0.1〜30 s,Fig5AB 案 A
+g5_r3,tau_m,high,14,0.14,0.05〜10 s,Fig5AB 案 A
+g5_r3,kappa_q,high,10,0.1,1e-3〜10,Fig5AB 案 A
+g5_r3,kappa_q,low,10,0.1,1e-3〜10,Fig5AB 案 A
+g5_r3,tau_v,high,8,0.08,0.01〜10 s,Fig5AB 案 A
+g5_r3,s,low,7,0.07,0.05 A_T〜2 A_T,Fig5AB 案 A
+g5_r3,gamma_n,high,7,0.07,0〜10,Fig5AB 案 A
+g5_r3,chi_n,high,5,0.05,0〜100,Fig5AB 案 A
+g5_r3,b_c,high,3,0.03,1e-3〜1e3,Fig5AB 案 A
+g5_r3,m_rest,low,1,0.01,1e-3〜0.5,Fig5AB 案 A
+kq_zero_r3,m_rest,low,85,0.85,1e-3〜0.5,Fig5AB 案 A
+kq_zero_r3,tau_m,low,85,0.85,0.05〜10 s,Fig5AB 案 A
+kq_zero_r3,gamma_z,low,71,0.71,0〜10,Fig5AB 案 A
+kq_zero_r3,s,low,45,0.45,0.05 A_T〜2 A_T,Fig5AB 案 A
+kq_zero_r3,chi_zm,high,20,0.2,0〜100,Fig5AB 案 A
+kq_zero_r3,tau_z,low,10,0.1,0.1〜30 s,Fig5AB 案 A
+kq_zero_r3,b_c,high,10,0.1,1e-3〜1e3,Fig5AB 案 A
+kq_zero_r3,tau_m,high,7,0.07,0.05〜10 s,Fig5AB 案 A
+kq_zero_r3,tau_v,high,6,0.06,0.01〜10 s,Fig5AB 案 A
+kq_zero_r3,gamma_z,high,2,0.02,0〜10,Fig5AB 案 A
+kq_zero_r3,tau_v,low,1,0.01,0.01〜10 s,Fig5AB 案 A
+main_r3,tau_m,low,82,0.82,0.05〜10 s,Fig5AB 案 A
+main_r3,tau_v,low,74,0.74,0.01〜10 s,Fig5AB 案 A
+main_r3,chi_zm,high,70,0.7,0〜100,Fig5AB 案 A
+main_r3,gamma_z,low,37,0.37,0〜10,Fig5AB 案 A
+main_r3,s,low,29,0.29,0.05 A_T〜2 A_T,Fig5AB 案 A
+main_r3,gamma_z,high,15,0.15,0〜10,Fig5AB 案 A
+main_r3,kappa_q,high,13,0.13,1e-3〜10,Fig5AB 案 A
+main_r3,m_rest,low,10,0.1,1e-3〜0.5,Fig5AB 案 A
+main_r3,tau_m,high,3,0.03,0.05〜10 s,Fig5AB 案 A
+oneway_r3,tau_m,low,88,0.88,0.05〜10 s,Fig5AB 案 A
+oneway_r3,m_rest,low,82,0.82,1e-3〜0.5,Fig5AB 案 A
+oneway_r3,s,low,45,0.45,0.05 A_T〜2 A_T,Fig5AB 案 A
+oneway_r3,chi_zm,high,21,0.21,0〜100,Fig5AB 案 A
+oneway_r3,tau_m,high,8,0.08,0.05〜10 s,Fig5AB 案 A
+oneway_r3,b_c,high,8,0.08,1e-3〜1e3,Fig5AB 案 A
+oneway_r3,tau_z,low,6,0.06,0.1〜30 s,Fig5AB 案 A
+oneway_r3,tau_v,high,3,0.03,0.01〜10 s,Fig5AB 案 A
+oneway_r3,tau_v,low,1,0.01,0.01〜10 s,Fig5AB 案 A
+direct_r3,tau_m,low,96,0.96,0.05〜10 s,Fig5AB 案 B
+direct_r3,chi_zm,high,64,0.64,0〜100,Fig5AB 案 B
+direct_r3,gamma_z,low,59,0.59,0〜10,Fig5AB 案 B
+direct_r3,m_rest,low,53,0.53,1e-3〜0.5,Fig5AB 案 B
+direct_r3,s,low,22,0.22,0.05 A_T〜2 A_T,Fig5AB 案 B
+direct_r3,tau_v,low,13,0.13,0.01〜10 s,Fig5AB 案 B
+direct_r3,gamma_z,high,5,0.05,0〜10,Fig5AB 案 B
+direct_r3,tau_v,high,5,0.05,0.01〜10 s,Fig5AB 案 B
+direct_r3,chi_zm,low,2,0.02,0〜100,Fig5AB 案 B
+direct_r3,tau_z,low,1,0.01,0.1〜30 s,Fig5AB 案 B
+direct_r3,b_c,high,1,0.01,1e-3〜1e3,Fig5AB 案 B
+g5_r3,tau_m,low,93,0.93,0.05〜10 s,Fig5AB 案 B
+g5_r3,tau_z,low,7,0.07,0.1〜30 s,Fig5AB 案 B
+g5_r3,kappa_q,low,5,0.05,1e-3〜10,Fig5AB 案 B
+g5_r3,tau_n,high,5,0.05,0.1〜30 s,Fig5AB 案 B
+g5_r3,tau_m,high,4,0.04,0.05〜10 s,Fig5AB 案 B
+g5_r3,chi_n,high,2,0.02,0〜100,Fig5AB 案 B
+g5_r3,gamma_n,low,2,0.02,0〜10,Fig5AB 案 B
+kq_zero_r3,s,low,79,0.79,0.05 A_T〜2 A_T,Fig5AB 案 B
+kq_zero_r3,chi_zm,high,58,0.58,0〜100,Fig5AB 案 B
+kq_zero_r3,m_rest,low,46,0.46,1e-3〜0.5,Fig5AB 案 B
+kq_zero_r3,tau_m,low,30,0.3,0.05〜10 s,Fig5AB 案 B
+kq_zero_r3,gamma_z,high,3,0.03,0〜10,Fig5AB 案 B
+kq_zero_r3,tau_v,high,3,0.03,0.01〜10 s,Fig5AB 案 B
+kq_zero_r3,tau_z,low,2,0.02,0.1〜30 s,Fig5AB 案 B
+main_r3,tau_m,low,79,0.79,0.05〜10 s,Fig5AB 案 B
+main_r3,chi_zm,high,69,0.69,0〜100,Fig5AB 案 B
+main_r3,s,low,20,0.2,0.05 A_T〜2 A_T,Fig5AB 案 B
+main_r3,gamma_z,high,13,0.13,0〜10,Fig5AB 案 B
+main_r3,gamma_z,low,6,0.06,0〜10,Fig5AB 案 B
+main_r3,tau_v,low,4,0.04,0.01〜10 s,Fig5AB 案 B
+main_r3,chi_zm,low,3,0.03,0〜100,Fig5AB 案 B
+main_r3,kappa_q,high,2,0.02,1e-3〜10,Fig5AB 案 B
+oneway_r3,tau_m,low,98,0.98,0.05〜10 s,Fig5AB 案 B
+oneway_r3,m_rest,low,65,0.65,1e-3〜0.5,Fig5AB 案 B
+oneway_r3,chi_zm,high,46,0.46,0〜100,Fig5AB 案 B
+oneway_r3,s,low,34,0.34,0.05 A_T〜2 A_T,Fig5AB 案 B
+oneway_r3,tau_z,low,1,0.01,0.1〜30 s,Fig5AB 案 B

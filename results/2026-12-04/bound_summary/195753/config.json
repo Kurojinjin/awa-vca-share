@@ -1,0 +1,14 @@
+{
+ "runs": {
+  "Fig1D": "results/2026-12-03/coupled_evaluation/231132",
+  "Fig5AB 案 A": "results/2026-12-04/fig5_coupled_evaluation/152645",
+  "Fig5AB 案 B": "results/2026-12-04/fig5_coupled_evaluation/153303"
+ },
+ "tolerance": "範囲の幅の 1 %（単位座標、対数の係数は対数で）",
+ "sha256": {
+  "results/2026-12-03/coupled_evaluation/231132/jobs.csv": "faabe33c1e68dd7192943690a95a92c72f2984c971185aaee62bc6c8dbf42bdc",
+  "results/2026-12-04/fig5_coupled_evaluation/152645/jobs.csv": "57feeb60bd3f64cdb262cd30f5ff4e4a8ee156c2639265d2b22c416298cc3e7b",
+  "results/2026-12-04/fig5_coupled_evaluation/153303/jobs.csv": "622a18a74de1064357163ef6dc0ada9939dea22d0074970f5dcf1efbc15eb532",
+  "bound_summary.py": "4e3e0a3b91661ab4de32bb48128c265bbd8ee63993bb4c5651c145b00278a34e"
+ }
+}
