@@ -105,6 +105,11 @@ scripts/
 | ca_split_figure.py | record_cv/ | Ca 段階 A の分割の方法図 | 完了 | figures/v_method/make_method_figures.py を import | — | 2026-11-30/ca_split_figure/201802（201743 は見出しの重なりで差し替え） |
 | ca_stage_a_report_materials.py | record_cv/ | 段階 A の報告の材料 | 完了 | figures/v_method/make_method_figures.py を import | ca_stage_a_report.md | 2026-11-30/ca_stage_a_report_materials/212230（212158 は接続図の重なりで差し替え） |
 | coupled_quick_check.py | record_cv/ | 結合モデルの簡略確認（凍結 V̂_A 駆動、分割セット 1 の 4 fold） | 実装済み・本番未実行 | awa_vca/coupled_model.py、ca_stage_a_score.py・ca_prior_sensitivity.py を import | coupled_quick_check_plan.md | 時間測定のみ 2026-12-01/coupled_quick_check/081607 |
+| coupled_search.py | record_cv/ | 結合モデルと比べる相手の第 1 段の探索（split_set 1 で設定を選ぶ） | 完了・部品 | coupled_evaluation.py・coupled_judgment.py が import | coupled_evaluation_plan.md | 2026-12-03/coupled_search/121543 |
+| coupled_evaluation.py | record_cv/ | 第 2 段の本評価（22 点 × 20 fold × seed 5） | 完了 | — | coupled_evaluation_plan.md | 2026-12-03/coupled_evaluation/231132 |
+| coupled_judgment.py | record_cv/ | 本評価の判定の集計（共通の基準、関門、H1 の 1 本抜き、直接の項の大きさ） | 現役・部品 | null_comparison.py が import | coupled_evaluation_plan.md 3・4・8・9 節 | 2026-12-04/coupled_judgment/014927 |
+| null_comparison.py | record_cv/ | 学習平均（帰無）との組比較と、収束の有無による再集計 | 完了 | — | null_comparison_plan.md | 2026-12-04/null_comparison/100038 |
+| coupled_waveforms.py | record_cv/ | 本評価の再現波形の列挙（段 = モデル、列 = 濃度、V と Ca。記述） | 完了 | — | — | 2026-12-04/coupled_waveforms/101657 |
 | ca_v_arm_figure.py | record_cv/ | V の各構造に付けた Ca の図 | 完了 | figures/v_method/make_method_figures.py を import | ca_stage_a_report.md | 2026-11-30/ca_v_arm_figure/214416（214355 は凡例のはみ出しで差し替え） |
 | ca_stage_a_ca_internals_figure.py | record_cv/ | Ca の段の中身の図 | 完了 | figures/v_method/make_method_figures.py を import | ca_stage_a_report.md | 2026-11-30/ca_stage_a_ca_internals_figure/221916（221835・221858 は差し替え） |
 | ca_stage_a_page_data.py | record_cv/ | 報告ページ用の数値 | 完了 | — | — | 2026-11-30/ca_stage_a_page_data/233751 |

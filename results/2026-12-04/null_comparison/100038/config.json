@@ -1,0 +1,72 @@
+{
+ "config": {
+  "design": "結合モデルの本評価（第 2 段）の判定の集計（docs/coupled_evaluation_plan.md 3・4・8 節、docs/coupled_implementation_spec.md 13 節の 1・14 節）。新しい当てはめはしない。保存した予測・係数と、データ・分割表から計算し直した量だけを使う。対応表は data/recordings.csv（v_ca_record_covariation.load が読む）。",
+  "main_group": "main_r{r}",
+  "opponents": {
+   "H1": "oneway_r{r}",
+   "H2": "kq_zero_r{r}",
+   "H5": "g5_r{r}",
+   "H6": "tandem",
+   "upstream": "direct_r{r}"
+  },
+  "r_primary": 3,
+  "r_sensitivity": [
+   5,
+   10,
+   20
+  ],
+  "judge_split_sets": [
+   2,
+   3,
+   4,
+   5
+  ],
+  "criteria": {
+   "judge": {
+    "min_wins": 12,
+    "sensitivity_wins": [
+     11,
+     14
+    ],
+    "min_sets": 3
+   },
+   "all": {
+    "min_wins": 15,
+    "min_sets": 4
+   }
+  },
+  "delta": {
+   "q_quantile": 0.75
+  },
+  "gate": {
+   "log10_c": -9,
+   "min_folds": 18
+  },
+  "peak": {
+   "log10_c": -6,
+   "start": 200,
+   "stop": 240
+  },
+  "post": {
+   "start": 400,
+   "stop": 600
+  }
+ },
+ "args": {
+  "config": "configs/coupled_judgment.json",
+  "eval_folder": "results/2026-12-03/coupled_evaluation/231132"
+ },
+ "sha256": {
+  "jobs.csv": "faabe33c1e68dd7192943690a95a92c72f2984c971185aaee62bc6c8dbf42bdc",
+  "predictions.npz": "3ca72e03563b5c2816399da59aed177defe4ea1de07ca04a532bcafa256c9960",
+  "folds.npz": "3d6983beacd8096e80e1be6e02161289d13b353f94c5c011f00063a9a6ef96af",
+  "configs/coupled_judgment.json": "81edbee9a3a36a408498b0bad3233f782bcf3d0715565a1831834dc70daed83a",
+  "null_comparison.py": "5ab0e5a93a1d2aa3249a4e00c2fdcdcdfda0dff3fb5b59b5a6f3709499a10093",
+  "coupled_judgment.py": "5fcadce33de41bef5b74cba632c29e11da6d604a4b97bbe5231848f15a0abd69",
+  "coupled_search.py": "fb7b20181dd98c0f1507c43cef7998ee1eda4d17c5bcb89b12b9f2fd504e83c0"
+ },
+ "versions": {
+  "numpy": "1.26.4",
+  "pandas": "2.2.3"
+ }
+}
