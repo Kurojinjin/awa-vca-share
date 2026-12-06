@@ -1,0 +1,212 @@
+{
+ "settings": {
+  "plan": "docs/data_properties_plan.md（第 4 版、11 節）",
+  "policy": "C：採否のラベルを付けない",
+  "concentrations": [
+   -9,
+   -8,
+   -7,
+   -6,
+   -5
+  ],
+  "pooled": [
+   -8,
+   -7,
+   -6,
+   -5
+  ],
+  "pairs": [
+   [
+    -8,
+    -7
+   ],
+   [
+    -7,
+    -6
+   ],
+   [
+    -6,
+    -5
+   ]
+  ],
+  "shape_window": [
+   10.0,
+   30.0
+  ],
+  "peak_window": [
+   10.0,
+   15.0
+  ],
+  "sustained_window": [
+   15.0,
+   20.0
+  ],
+  "post_window": [
+   20.0,
+   25.0
+  ],
+  "covariation_windows": [
+   [
+    "onset",
+    [
+     10.0,
+     13.0
+    ],
+    [
+     8.0,
+     10.0
+    ],
+    "response"
+   ],
+   [
+    "sustained",
+    [
+     13.0,
+     20.0
+    ],
+    [
+     8.0,
+     10.0
+    ],
+    "response"
+   ],
+   [
+    "fake_onset_1",
+    [
+     2.0,
+     5.0
+    ],
+    [
+     0.0,
+     2.0
+    ],
+    "fake"
+   ],
+   [
+    "fake_onset_2",
+    [
+     4.0,
+     7.0
+    ],
+    [
+     2.0,
+     4.0
+    ],
+    "fake"
+   ],
+   [
+    "fake_onset_3",
+    [
+     7.0,
+     10.0
+    ],
+    [
+     5.0,
+     7.0
+    ],
+    "fake"
+   ],
+   [
+    "fake_sustained",
+    [
+     3.0,
+     10.0
+    ],
+    [
+     0.0,
+     2.0
+    ],
+    "fake"
+   ]
+  ],
+  "baseline_modes": [
+   "local",
+   "linear"
+  ],
+  "bleach_modes": [
+   "median",
+   "record"
+  ],
+  "strength_limits": [
+   2.0,
+   3.0,
+   5.0
+  ],
+  "strength_main": 3.0,
+  "sigmas_frames": {
+   "none": 0,
+   "sigma0.1": 2,
+   "sigma0.25": 5
+  },
+  "peak_sigma_frames": 5,
+  "amplitude_factor": 3.0,
+  "n_resample": 2000,
+  "n_synthetic": 200,
+  "streams": {
+   "shape_split": {
+    "seed": 20261208,
+    "spawn_key_head": 0
+   },
+   "permutation": {
+    "seed": 20261208,
+    "spawn_key_head": 1
+   },
+   "timing_halves": {
+    "seed": 20261208,
+    "spawn_key_head": 2
+   },
+   "synthetic_peak": {
+    "seed": 20261209,
+    "spawn_key_head": 0
+   },
+   "synthetic_scale": {
+    "seed": 20261209,
+    "spawn_key_head": 1
+   },
+   "synthetic_common": {
+    "seed": 20261209,
+    "spawn_key_head": 2
+   },
+   "synthetic_shift": {
+    "seed": 20261209,
+    "spawn_key_head": 3
+   }
+  },
+  "stream_path": "spawn_key = (用途の番号, パネル（0 Fig1D、1 Fig5AB）, 信号か褪色の番号, 項目の番号…)",
+  "peak_levels": [
+   0.0,
+   0.25,
+   0.5,
+   1.0
+  ],
+  "scale_levels": [
+   0.5,
+   2.0
+  ],
+  "common_levels": [
+   0.0,
+   0.1,
+   0.25,
+   0.5
+  ],
+  "shift_frames": [
+   0,
+   2,
+   6
+  ],
+  "window_rule": "半開区間 [a, b)、フレーム k は a ≤ 0.05k < b"
+ },
+ "commit": "74c65b5a3c39470d1d0f9991f60dec74f50822e9",
+ "sha256": {
+  "data_properties.py": "c127e9754f6cfcb6def254628c087caf1bbb5bc7a36bd1bc9c8229f44100599f",
+  "v_ca_record_covariation.py": "232d0f2f04596c29ee94cb968aebace5963a2abf7b958a625cd6051e1c3b5245",
+  "fig5_data.py": "5f09b24cd669111a8346be22540879496f1c39cd35e5bf97d306a9c008435e06",
+  "data/recordings.csv": "35314cf5ee2bc3379cf50dcadfaa9e1566b7fc7e754def0c2b8ecb12ea157f41",
+  "data/fig5_refit_recordings.csv": "e444b744c1eb45cd0528ebdb9d550c93fee0ed3c2d1cfc5210d29b3577efa663",
+  "docs/data_properties_plan.md": "73cab08841e178f08e07e52d82d4c052c54655bbc123b8ab53ed8fcfab392099"
+ },
+ "records": {
+  "Fig1D": 64,
+  "Fig5AB": 117
+ }
+}
