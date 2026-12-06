@@ -111,6 +111,7 @@ scripts/
 | null_comparison.py | record_cv/ | 学習平均（帰無）との組比較と、収束の有無による再集計 | 完了・部品 | null_noise_comparison.py が import | null_comparison_plan.md | 2026-12-04/null_comparison/100038 |
 | null_noise_comparison.py | record_cv/ | 雑音を除いた帰無（差し引き・平滑化）での帰無比較のやり直し（Fig1D と Fig5AB 案 A・B） | 完了 | — | null_noise_plan.md | 2026-12-04/null_noise_comparison/195204 |
 | bound_summary.py | record_cv/ | 本評価の係数の境界への張り付きの一覧（Fig1D・Fig5AB 案 A・B、記述） | 完了 | — | （⑥ の判断材料、利用者の依頼） | 2026-12-04/bound_summary/195753 |
+| chi_zm_sensitivity.py | record_cv/ | χ_zm の上限を 1000 に広げた感度確認（main_r3・direct_r3、Fig1D・Fig5AB 案 B） | 完了 | — | chi_zm_sensitivity_plan.md | 2026-12-04/chi_zm_sensitivity/200755 |
 | coupled_waveforms.py | record_cv/ | 本評価の再現波形の列挙（段 = モデル、列 = 濃度、V と Ca。記述） | 完了 | — | — | 2026-12-04/coupled_waveforms/101657 |
 | v_peak_alignment.py | record_cv/ | Fig1D の V の刺激直後の山を記録ごとに見る（山の時刻をそろえた平均、記述） | 完了 | — | fig5_coupled_plan.md の前段（利用者が承認した進め方の ②） | 2026-12-04/v_peak_alignment/140550 |
 | v_drive_decomposition.py | record_cv/ | 結合モデルの V を駆動の 3 項（入力・流入・ブレーキ）の寄与に分ける（保存した係数で順方向に計算し直す、記述） | 完了 | — | 利用者が承認した進め方の ④ | 2026-12-04/v_drive_decomposition/141129 |
@@ -119,6 +120,7 @@ scripts/
 | fig5_coupled_search.py | transfer/ | Fig5AB での第 1 段の探索（案 B、r = 3 の 5 モデル） | 現役 | — | fig5_coupled_plan.md | 2026-12-04/fig5_coupled_search/141606 |
 | fig5_coupled_evaluation.py | transfer/ | Fig5AB での本評価（案 A・B） | 現役 | — | fig5_coupled_plan.md | 2026-12-04/fig5_coupled_evaluation/ |
 | fig5_coupled_judgment.py | transfer/ | Fig5AB の判定・帰無との比較・関門・波形・山の比・Fig1D との並べた表 | 現役 | — | fig5_coupled_plan.md | 2026-12-04/fig5_coupled_judgment/154015 |
+| fig5_coupled_waveforms.py | transfer/ | Fig5AB の再現波形の列挙（案 A・B、Fig1D の coupled_waveforms と同じ図・同じ検証の名前） | 完了 | — | fig5_coupled_plan.md 4 節 | 2026-12-05/coupled_waveforms/045609 |
 | ca_v_arm_figure.py | record_cv/ | V の各構造に付けた Ca の図 | 完了 | figures/v_method/make_method_figures.py を import | ca_stage_a_report.md | 2026-11-30/ca_v_arm_figure/214416（214355 は凡例のはみ出しで差し替え） |
 | ca_stage_a_ca_internals_figure.py | record_cv/ | Ca の段の中身の図 | 完了 | figures/v_method/make_method_figures.py を import | ca_stage_a_report.md | 2026-11-30/ca_stage_a_ca_internals_figure/221916（221835・221858 は差し替え） |
 | ca_stage_a_page_data.py | record_cv/ | 報告ページ用の数値 | 完了 | — | — | 2026-11-30/ca_stage_a_page_data/233751 |

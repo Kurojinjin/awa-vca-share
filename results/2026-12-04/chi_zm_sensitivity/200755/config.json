@@ -1,0 +1,44 @@
+{
+ "chi_zm_high": 1000.0,
+ "groups": [
+  "main_r3",
+  "direct_r3"
+ ],
+ "panels": [
+  {
+   "name": "fig1d",
+   "label": "Fig1D",
+   "config": "configs/coupled_evaluation.json",
+   "judgment": "configs/coupled_judgment.json",
+   "search": "results/2026-12-03/coupled_search/121543",
+   "original": "results/2026-12-03/coupled_evaluation/231132",
+   "null_noise": "fig1d"
+  },
+  {
+   "name": "fig5_case_b",
+   "label": "Fig5AB 案 B",
+   "config": "configs/fig5_coupled_evaluation.json",
+   "judgment": "configs/fig5_coupled_judgment.json",
+   "search": "results/2026-12-04/fig5_coupled_search/141606",
+   "original": "results/2026-12-04/fig5_coupled_evaluation/153303",
+   "null_noise": "fig5_case_b"
+  }
+ ],
+ "processes": 9,
+ "sha256": {
+  "chi_zm_sensitivity.py": "934e6bf8846c753a64ec294d7f61baf88219018692f4c0af00afd62e284acaed",
+  "coupled_search.py": "bd98cffe83db059cd4e2ac3c764d891ebbfd10271d10ef05e399d40fef2c558a",
+  "coupled_evaluation.py": "de0065bf434a0f8682895a1090f93da650181917184f82b7b52d6cafafab2afc",
+  "coupled_judgment.py": "5fcadce33de41bef5b74cba632c29e11da6d604a4b97bbe5231848f15a0abd69",
+  "fig5_coupled_evaluation.py": "a04391f8921135686af6f3a41e0be5874d293b86a8e798f76920c2bb665204d0",
+  "fig5_data.py": "5f09b24cd669111a8346be22540879496f1c39cd35e5bf97d306a9c008435e06",
+  "awa_vca/coupled_update.py": "d2dd28c23c830aeba6f5915a3e19722126c27dd18389a4ad721e96a15f367ff7",
+  "awa_vca/coupled_direct.py": "2e3c09fff58e1ce35cab5ae86e047ef2a9b28493fc14d59a79a04117b02b2c4e",
+  "configs/coupled_evaluation.json": "eb9e1ce16352b6b16047879740ae9f0c447c7ec454544cb437860567d433b257",
+  "configs/fig5_coupled_evaluation.json": "79f2e6bf441c5c5b3ca0544668d07501d746e72f81a2ea04d089bbb15fd7ae40",
+  "configs/coupled_judgment.json": "81edbee9a3a36a408498b0bad3233f782bcf3d0715565a1831834dc70daed83a",
+  "configs/fig5_coupled_judgment.json": "2f02e25a3557aed1fc7d9dcabd46f98701922eb9837af976c455daaa225529c7",
+  "results/2026-12-03/coupled_evaluation/231132/jobs.csv": "faabe33c1e68dd7192943690a95a92c72f2984c971185aaee62bc6c8dbf42bdc",
+  "results/2026-12-04/fig5_coupled_evaluation/153303/jobs.csv": "622a18a74de1064357163ef6dc0ada9939dea22d0074970f5dcf1efbc15eb532"
+ }
+}

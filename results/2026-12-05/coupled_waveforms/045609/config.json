@@ -1,0 +1,16 @@
+{
+ "config": "configs/fig5_coupled_judgment.json",
+ "cases": {
+  "case_a": "results/2026-12-04/fig5_coupled_evaluation/152645",
+  "case_b": "results/2026-12-04/fig5_coupled_evaluation/153303"
+ },
+ "sha256": {
+  "configs/fig5_coupled_judgment.json": "2f02e25a3557aed1fc7d9dcabd46f98701922eb9837af976c455daaa225529c7",
+  "fig5_coupled_waveforms.py": "2fb53993292567d0b0ef582ce24b34ca96830d3a0c32e3e84be05a8559590f21",
+  "fig5_coupled_judgment.py": "3bfa6512345f1788b67352af248f47d7dc77f930d48175e42aa972bb1a9588e1",
+  "coupled_waveforms.py": "307b37dc03157c6617c28ada588d0750c1ddbe50e79c2962982e0bf0873f06d5",
+  "fig5_data.py": "5f09b24cd669111a8346be22540879496f1c39cd35e5bf97d306a9c008435e06",
+  "results/2026-12-04/fig5_coupled_evaluation/152645/jobs.csv": "57feeb60bd3f64cdb262cd30f5ff4e4a8ee156c2639265d2b22c416298cc3e7b",
+  "results/2026-12-04/fig5_coupled_evaluation/153303/jobs.csv": "622a18a74de1064357163ef6dc0ada9939dea22d0074970f5dcf1efbc15eb532"
+ }
+}
