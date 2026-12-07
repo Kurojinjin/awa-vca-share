@@ -1,0 +1,46 @@
+{
+ "code_commit": "efb7e971cb2f9a1a9aa2be1d8860248f51ef4a7d",
+ "cases": {
+  "Fig1D": [
+   "results/2026-12-03/coupled_evaluation/231132",
+   "configs/coupled_judgment.json",
+   "results/2026-12-04/coupled_judgment/014927/hypothesis_verdicts.csv"
+  ],
+  "Fig5AB_case_a": [
+   "results/2026-12-04/fig5_coupled_evaluation/152645",
+   "configs/fig5_coupled_judgment.json",
+   "results/2026-12-04/fig5_coupled_judgment/154015/case_a/hypothesis_verdicts.csv"
+  ],
+  "Fig5AB_case_b": [
+   "results/2026-12-04/fig5_coupled_evaluation/153303",
+   "configs/fig5_coupled_judgment.json",
+   "results/2026-12-04/fig5_coupled_judgment/154015/case_b/hypothesis_verdicts.csv"
+  ]
+ },
+ "main": "main_r3",
+ "opponent": "kq_zero_r3",
+ "sigmas": {
+  "none": 0,
+  "sigma0.1": 2
+ },
+ "smoothing": "gaussian_filter1d mode=reflect truncate=4.0",
+ "sha256": {
+  "h2_peak_checks.py": "8a28993d3171b44d5ec86cb3a9efad175c01e3f194626daae1456fbf0127ebec",
+  "coupled_judgment.py": "5fcadce33de41bef5b74cba632c29e11da6d604a4b97bbe5231848f15a0abd69",
+  "fig5_data.py": "5f09b24cd669111a8346be22540879496f1c39cd35e5bf97d306a9c008435e06",
+  "configs/coupled_judgment.json": "81edbee9a3a36a408498b0bad3233f782bcf3d0715565a1831834dc70daed83a",
+  "results/2026-12-04/coupled_judgment/014927/hypothesis_verdicts.csv": "39e0abcb210e05d0f3c20ebe74e5dfbbb0fa9056f61b8ba6cd2d0ec32d78129a",
+  "results/2026-12-03/coupled_evaluation/231132/jobs.csv": "faabe33c1e68dd7192943690a95a92c72f2984c971185aaee62bc6c8dbf42bdc",
+  "results/2026-12-03/coupled_evaluation/231132/predictions.npz": "3ca72e03563b5c2816399da59aed177defe4ea1de07ca04a532bcafa256c9960",
+  "results/2026-12-03/coupled_evaluation/231132/folds.npz": "3d6983beacd8096e80e1be6e02161289d13b353f94c5c011f00063a9a6ef96af",
+  "configs/fig5_coupled_judgment.json": "2f02e25a3557aed1fc7d9dcabd46f98701922eb9837af976c455daaa225529c7",
+  "results/2026-12-04/fig5_coupled_judgment/154015/case_a/hypothesis_verdicts.csv": "c999a5b40bd324896f1f65418ab2cd3ad1661b17b111b385b7a0077ef06f893c",
+  "results/2026-12-04/fig5_coupled_evaluation/152645/jobs.csv": "57feeb60bd3f64cdb262cd30f5ff4e4a8ee156c2639265d2b22c416298cc3e7b",
+  "results/2026-12-04/fig5_coupled_evaluation/152645/predictions.npz": "17f020b5081cb80c331691f7f3675c5bdd14cb213894db52835c669e6a9f91c3",
+  "results/2026-12-04/fig5_coupled_evaluation/152645/folds.npz": "7fb240f7721a56ae12e26271dc85fc6ae6ada7a3a06637d8a30655786ded6e3f",
+  "results/2026-12-04/fig5_coupled_judgment/154015/case_b/hypothesis_verdicts.csv": "d0977e14c4a067df5fd6652a7ecc4a5f629705350c66cc0bbbcb8e9663c8ee6f",
+  "results/2026-12-04/fig5_coupled_evaluation/153303/jobs.csv": "622a18a74de1064357163ef6dc0ada9939dea22d0074970f5dcf1efbc15eb532",
+  "results/2026-12-04/fig5_coupled_evaluation/153303/predictions.npz": "19fbf931011ee1ef516a41f09cae6ac5805a7fbdfb2b0b81e17214140f17ab37",
+  "results/2026-12-04/fig5_coupled_evaluation/153303/folds.npz": "7fb240f7721a56ae12e26271dc85fc6ae6ada7a3a06637d8a30655786ded6e3f"
+ }
+}
