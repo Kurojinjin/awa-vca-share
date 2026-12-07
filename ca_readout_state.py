@@ -2,10 +2,10 @@
 
 比較の相手は保存した main_r3（Fig1D 231132、Fig5AB 案 B 153303）。設定・点・fold・seed は、その結果フォルダの config.json と jobs.csv から読む（同じ値を使うため）。
 段は 2 つ（計画 6 節）：
-- train_check（段 2）：split_set 1 の 4 fold × 5 seed。学習側だけを見る（評価側の J は計算しない）。
-  学習側の量：損失（main との差、入れ子の破れ）、met、τ_c・τ_z、境界、nfev、学習側の Ca の t50 の誤差 |e₅₀|（新・main、対象の濃度）。
+- train_check（段 2）：split_set 1 の 4 fold × 5 seed。実装・動作の確認だけ（評価側の J・t50・分類は計算しない）。
+  量：学習損失（main との比、入れ子の破れの件数と原因）、met、τ_c の境界、nfev、非有限、所要時間。
 - evaluation（段 3）：判定の 20 fold × 5 seed。jobs.csv に評価側の J も入れ（coupled_search.score_row）、coupled_judgment.read_run で読める形で書く。判定は別のスクリプト。
-結果：results/<日付>/ca_readout_state/<時刻>/（jobs.csv、predictions.npz、folds.csv・folds.npz、cells.csv（train_check）、config.json、REPORT.md）。
+結果：results/<日付>/ca_readout_state/<時刻>/（jobs.csv、predictions.npz、folds.csv・folds.npz、pairs.csv（train_check）、config.json、REPORT.md）。
 
 使い方（リポジトリの直下で。本番は利用者の確認のあと）：
     source "$(conda info --base)/etc/profile.d/conda.sh" && conda activate RC
@@ -31,7 +31,6 @@ import scipy
 
 import coupled_search as cs
 import fig5_data
-import prediction_timing as pt
 from awa_vca import coupled_readout_state as cr
 from awa_vca import data
 from awa_vca.ca_stage_a_scoring import markdown_table
@@ -44,9 +43,7 @@ MAIN_GROUP = "main_r3"
 PANELS = dict(Fig1D=dict(folder="results/2026-12-03/coupled_evaluation/231132", read_folds=cs.read_folds, eligible=[-8, -6, -5]),
               Fig5AB_case_b=dict(folder="results/2026-12-04/fig5_coupled_evaluation/153303", read_folds=fig5_data.read_folds, eligible=[-5]))
 NEST_TOLERANCE = 1e-6               # 新の学習損失 > main の学習損失 × (1 + 1e-6) を入れ子の破れと数える
-NEAR_LOG_RATIO = np.log(1.5)        # |ln(τ_c/τ_z)| < ln 1.5 を「τ_c が τ_z の近く」とする（段 2 の確認の目安）
-CODE_FILES = ["ca_readout_state.py", "awa_vca/coupled_readout_state.py", "awa_vca/coupled_update.py", "coupled_search.py", "fig5_data.py", "prediction_timing.py",
-              "data_properties.py"]
+CODE_FILES = ["ca_readout_state.py", "awa_vca/coupled_readout_state.py", "awa_vca/coupled_update.py", "coupled_search.py", "fig5_data.py"]
 
 
 # ---------------------------------------------------------------- 入力（保存した main）
@@ -87,7 +84,7 @@ def run_job(job: dict) -> dict:
     train = dict(train_j_v=cs.j_score(v_hat[FOUR_INDEX], scales_v["mean"], scales_v["d"]), train_j_ca=cs.j_score(ca_hat[FOUR_INDEX], scales_ca["mean"], scales_ca["d"]))
     scores = cs.score_row(v_hat, ca_hat, fold) if c["stage"] == "evaluation" else train
     row = dict(job=job["job"], model="readout_state", group="readout_state_r3", point=json.dumps(point), split_set=job["split_set"], outer_fold=job["outer_fold"],
-               seed=job["seed"], **scores, **cs.fit_info(solution, c["tolerance"]), e=e, tau_c=x["tau_c"], tau_z=x["tau_z"],
+               seed=job["seed"], **scores, **cs.fit_info(solution, c["tolerance"]), end_status=end_statuses(solution), e=e, tau_c=x["tau_c"], tau_z=x["tau_z"],
                seconds=time.perf_counter() - started)
     return dict(row=row, v_hat=v_hat, ca_hat=ca_hat)
 
@@ -108,8 +105,8 @@ def run_jobs(jobs: list, context: dict, processes: int) -> list:
 def paired_rows(jobs: pd.DataFrame, main: dict) -> pd.DataFrame:
     """(fold, seed) で新と main を対応させた行：学習損失、met、nfev、τ_c・τ_z、入れ子の破れ。"""
     keys = ["split_set", "outer_fold", "seed"]
-    columns = keys + ["fit_loss", "met", "nfev_total", "train_j_v", "train_j_ca"]
-    pair = jobs[columns + ["tau_c", "tau_z", "at_bound"]].merge(main["jobs"][columns], on=keys, suffixes=("", "_main"), validate="one_to_one")
+    columns = keys + ["fit_loss", "met", "status", "n_met", "nfev_total", "train_j_v", "train_j_ca"]
+    pair = jobs[columns + ["tau_c", "tau_z", "at_bound", "end_status", "seconds", "nonfinite_evaluations", "nonfinite_stops"]].merge(main["jobs"][columns], on=keys, suffixes=("", "_main"), validate="one_to_one")
     if len(pair) != len(jobs):
         raise ValueError(f"main と対応しない仕事がある: {len(jobs) - len(pair)} 個")
     log_ratio = np.log(pair.tau_c / pair.tau_z)
@@ -117,36 +114,19 @@ def paired_rows(jobs: pd.DataFrame, main: dict) -> pd.DataFrame:
                        tau_c_at_bound=pair.at_bound.fillna("").str.contains("tau_c:"))
 
 
-def train_cells(results: list, main: dict, folds: dict, eligible: list) -> pd.DataFrame:
-    """学習側の Ca の t50 の誤差：e₅₀ = t50(予測) − t50(学習側の濃度平均)、対象の濃度ごと。新と main の両方。平滑化なしの版。"""
-    rows = []
-    main_index = {(r.split_set, r.outer_fold, r.seed): i for i, r in enumerate(main["jobs"].itertuples())}
-    for result in results:
-        row = result["row"]
-        key = (row["split_set"], row["outer_fold"], row["seed"])
-        target = folds[key[:2]]["scales"]["ca"]["mean"]
-        for log10_c in eligible:
-            obs = pt.read_t50(target[FOUR.index(log10_c)], "none")
-            new = pt.read_t50(result["ca_hat"][cs.ALL_C.index(log10_c)], "none")
-            old = pt.read_t50(main["ca_hat"][main_index[key]][cs.ALL_C.index(log10_c)], "none")
-            rows.append(dict(split_set=key[0], outer_fold=key[1], seed=key[2], c=log10_c, obs_t50=obs["t50"], obs_status=obs["status"],
-                             e50_new=new["t50"] - obs["t50"], status_new=new["status"], end_new=new["peak_at_end"],
-                             e50_main=old["t50"] - obs["t50"], status_main=old["status"], end_main=old["peak_at_end"]))
-    cells = pd.DataFrame(rows)
-    return cells.assign(d=cells.e50_new.abs() - cells.e50_main.abs())
+def end_statuses(solution: dict) -> str:
+    """第 2 段の開始点ごとの最後の終点の status（0 = max_nfev で打ち切り、正 = 収束の判定で終了、負 = 非有限）を空白区切りで。"""
+    return " ".join(str(int(e["status"])) for e in cr.cu.last_endpoints(solution["fitted"]["second"]))
 
 
-def train_summary(pair: pd.DataFrame, cells: pd.DataFrame) -> pd.DataFrame:
-    """段 2 の一覧（1 行）。"""
+def train_summary(pair: pd.DataFrame) -> pd.DataFrame:
+    """段 2 の一覧（1 行）：収束、入れ子の破れ、τ_c の境界、nfev、非有限、所要時間。評価側の量・t50 は含めない。"""
     return pd.DataFrame([dict(
         n_jobs=len(pair), met_new=int(pair.met.sum()), met_main=int(pair.met_main.sum()), met_both=int((pair.met & pair.met_main).sum()),
         nest_broken=int(pair.nest_broken.sum()), loss_ratio_median=float((pair.fit_loss / pair.fit_loss_main).median()),
         nfev_new_median=float(pair.nfev_total.median()), nfev_main_median=float(pair.nfev_total_main.median()),
-        tau_c_median=float(pair.tau_c.median()), tau_z_median=float(pair.tau_z.median()), log_ratio_median=float(pair.log_ratio.median()),
-        near_tau_z=int((pair.log_ratio.abs() < NEAR_LOG_RATIO).sum()), tau_c_at_bound=int(pair.tau_c_at_bound.sum()),
-        cells=len(cells), comparable=int(cells.d.notna().sum()), only_new=int((cells.e50_new.notna() & cells.e50_main.isna()).sum()),
-        only_main=int((cells.e50_new.isna() & cells.e50_main.notna()).sum()), d_median=float(cells.d.median()),
-        e50_new_median=float(cells.e50_new.median()), e50_main_median=float(cells.e50_main.median()))])
+        tau_c_at_bound=int(pair.tau_c_at_bound.sum()), nonfinite_evaluations=int(pair.nonfinite_evaluations.sum()), nonfinite_stops=int(pair.nonfinite_stops.sum()),
+        seconds_median=float(pair.seconds.median()), seconds_max=float(pair.seconds.max()))])
 
 
 # ---------------------------------------------------------------- 実行
@@ -164,9 +144,10 @@ def report_text(args: argparse.Namespace, out: str, main: dict, info: dict, tabl
     if args.stage == "train_check":
         lines += ["", "## 学習側の一覧（評価側は計算していない）", "", markdown_table(tables["summary"], 4), "",
                   f"- nest_broken：新の学習損失が main の学習損失 × (1 + {NEST_TOLERANCE:g}) を超えた仕事の数（入れ子の破れ。最適化の結果で、構造の効果とは読めない）。",
-                  f"- near_tau_z：|ln(τ_c/τ_z)| < ln 1.5 の仕事の数。tau_c_at_bound：τ_c が範囲の幅の 1 % 以内に張り付いた仕事の数。",
-                  "- cells：仕事 × 対象の濃度。e₅₀ = t50(予測の Ca) − t50(学習側の Ca の濃度平均)（平滑化なし）。d = |e₅₀(新)| − |e₅₀(main)|、両方で算出できたセルだけ。"
-                  "only_new・only_main：片方だけ算出できたセルの数。セルごとの値は cells.csv、仕事ごとの対応は pairs.csv。"]
+                  "- tau_c_at_bound：τ_c が範囲の幅の 1 % 以内に張り付いた仕事の数。nfev：全終点の関数評価の合計の中央値。seconds：1 仕事の壁時計。",
+                  "- 位置づけ：実装・動作の確認（計画 6 節の段 2）。評価側の J・t50・分類は計算していない。新しいモデルの改善の根拠にはしない。仕事ごとの対応は pairs.csv。",
+                  "", "## 入れ子の破れの仕事（原因の記録。end_status は第 2 段の開始点ごとの最後の終点の status：0 = max_nfev で打ち切り）", "",
+                  markdown_table(tables["broken"], 6) if len(tables["broken"]) else "なし"]
     return "\n".join(lines) + "\n"
 
 
@@ -192,10 +173,10 @@ def run(args: argparse.Namespace) -> None:
         tables = {}
         if args.stage == "train_check":
             pair = paired_rows(table, main)
-            cells = train_cells(results, main, folds, PANELS[args.panel]["eligible"])
             pair.to_csv(os.path.join(out, "pairs.csv"), index=False)
-            cells.to_csv(os.path.join(out, "cells.csv"), index=False)
-            tables["summary"] = train_summary(pair, cells)
+            tables["summary"] = train_summary(pair)
+            tables["broken"] = pair[pair.nest_broken][["split_set", "outer_fold", "seed", "fit_loss", "fit_loss_main", "met", "met_main", "status", "n_met", "end_status",
+                                                       "nfev_total", "nfev_total_main"]]
         info = dict(n_jobs=len(jobs), folds=[f"{s}-{o}" for s, o in keys], seeds=seeds, processes=args.processes, seconds_total=time.perf_counter() - started,
                     e_factor=e_factor, beta=beta, tau_k=config["tau_k"], n_starts=n_starts, max_nfev=max_nfev, main_folder=main["folder"],
                     sha256={path: data.file_sha256(path) for path in CODE_FILES}, versions=dict(numpy=np.__version__, scipy=scipy.__version__, pandas=pd.__version__))
