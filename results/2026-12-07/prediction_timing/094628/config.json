@@ -1,0 +1,63 @@
+{
+ "code_commit": "df889d6c4c2e02389f40ea46a9ed57bfe4ef898e",
+ "cases": {
+  "Fig1D": [
+   "results/2026-12-03/coupled_evaluation/231132",
+   "configs/coupled_judgment.json"
+  ],
+  "Fig5AB_case_a": [
+   "results/2026-12-04/fig5_coupled_evaluation/152645",
+   "configs/fig5_coupled_judgment.json"
+  ],
+  "Fig5AB_case_b": [
+   "results/2026-12-04/fig5_coupled_evaluation/153303",
+   "configs/fig5_coupled_judgment.json"
+  ]
+ },
+ "groups": [
+  "main_r3",
+  "oneway_r3",
+  "kq_zero_r3",
+  "g5_r3",
+  "direct_r3"
+ ],
+ "stage1_eligible": {
+  "Fig1D": [
+   -8,
+   -6,
+   -5
+  ],
+  "Fig5AB_case_a": [
+   -5
+  ],
+  "Fig5AB_case_b": [
+   -5
+  ]
+ },
+ "versions": {
+  "none": 0,
+  "sigma0.1": 2,
+  "sigma0.25": 5
+ },
+ "peak_window": [
+  10.0,
+  15.0
+ ],
+ "peak_sigma": 5,
+ "sha256": {
+  "prediction_timing.py": "489e51f5a2b24605fc2bfddc21492ddde0945ad6004dbc8c84a55d06810accd0",
+  "data_properties.py": "c127e9754f6cfcb6def254628c087caf1bbb5bc7a36bd1bc9c8229f44100599f",
+  "coupled_judgment.py": "5fcadce33de41bef5b74cba632c29e11da6d604a4b97bbe5231848f15a0abd69",
+  "configs/coupled_judgment.json": "81edbee9a3a36a408498b0bad3233f782bcf3d0715565a1831834dc70daed83a",
+  "results/2026-12-03/coupled_evaluation/231132/jobs.csv": "faabe33c1e68dd7192943690a95a92c72f2984c971185aaee62bc6c8dbf42bdc",
+  "results/2026-12-03/coupled_evaluation/231132/predictions.npz": "3ca72e03563b5c2816399da59aed177defe4ea1de07ca04a532bcafa256c9960",
+  "results/2026-12-03/coupled_evaluation/231132/folds.npz": "3d6983beacd8096e80e1be6e02161289d13b353f94c5c011f00063a9a6ef96af",
+  "configs/fig5_coupled_judgment.json": "2f02e25a3557aed1fc7d9dcabd46f98701922eb9837af976c455daaa225529c7",
+  "results/2026-12-04/fig5_coupled_evaluation/152645/jobs.csv": "57feeb60bd3f64cdb262cd30f5ff4e4a8ee156c2639265d2b22c416298cc3e7b",
+  "results/2026-12-04/fig5_coupled_evaluation/152645/predictions.npz": "17f020b5081cb80c331691f7f3675c5bdd14cb213894db52835c669e6a9f91c3",
+  "results/2026-12-04/fig5_coupled_evaluation/152645/folds.npz": "7fb240f7721a56ae12e26271dc85fc6ae6ada7a3a06637d8a30655786ded6e3f",
+  "results/2026-12-04/fig5_coupled_evaluation/153303/jobs.csv": "622a18a74de1064357163ef6dc0ada9939dea22d0074970f5dcf1efbc15eb532",
+  "results/2026-12-04/fig5_coupled_evaluation/153303/predictions.npz": "19fbf931011ee1ef516a41f09cae6ac5805a7fbdfb2b0b81e17214140f17ab37",
+  "results/2026-12-04/fig5_coupled_evaluation/153303/folds.npz": "7fb240f7721a56ae12e26271dc85fc6ae6ada7a3a06637d8a30655786ded6e3f"
+ }
+}
