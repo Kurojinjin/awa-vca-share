@@ -1,0 +1,2 @@
+n_usable_folds,n_excluded_cells,delta_p_t,both,new_missing,main_missing,both_missing,obs_missing,label,x_median,wins,losses,set_neg,set_pos,c,late_to_early,early_to_late,e50_new_median,e50_main_median,without_broken,met_both_only
+16,0,0.1617333380885242,80,0,0,0,0,保留,-0.0010184659189524936,8,8,3,1,-5,0,0,0.9033810465775236,0.9156036194748998,区別できない,区別できない

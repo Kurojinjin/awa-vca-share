@@ -1,0 +1,2 @@
+panel,classification,time,j_ca,j_v,peak,j,n_judged_jobs,met_new,met_main,nonconverged,tau_c_bound,boundary_concentration,nest_broken,nest_broken_half,gate_new,gate_main
+Fig1D,一貫した改善を確認できず,満たさない,保留,保留,保留,保留,80,59,62,False,31,False,9,False,True,True

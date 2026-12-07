@@ -1,0 +1,71 @@
+{
+ "config": {
+  "design": "Fig5AB の N2 での当てはめ直し（docs/fig5_coupled_plan.md）の判定の集計。coupled_judgment・null_comparison と同じ量と共通の基準（H6 と r の感度は無い）。新しい当てはめはしない。保存した予測・係数と、データ・分割表から計算し直した量だけを使う。対応表は data/fig5_refit_recordings.csv（117 記録）。",
+  "main_group": "main_r{r}",
+  "opponents": {
+   "H1": "oneway_r{r}",
+   "H2": "kq_zero_r{r}",
+   "H5": "g5_r{r}",
+   "upstream": "direct_r{r}"
+  },
+  "r_primary": 3,
+  "r_sensitivity": [],
+  "judge_split_sets": [
+   2,
+   3,
+   4,
+   5
+  ],
+  "criteria": {
+   "judge": {
+    "min_wins": 12,
+    "sensitivity_wins": [
+     11,
+     14
+    ],
+    "min_sets": 3
+   },
+   "all": {
+    "min_wins": 15,
+    "min_sets": 4
+   }
+  },
+  "delta": {
+   "q_quantile": 0.75
+  },
+  "gate": {
+   "log10_c": -9,
+   "min_folds": 18
+  },
+  "peak": {
+   "log10_c": -6,
+   "start": 200,
+   "stop": 240
+  },
+  "post": {
+   "start": 400,
+   "stop": 600
+  },
+  "peak_ratio": {
+   "numerator_log10_c": -6,
+   "denominator_log10_c": -5,
+   "start": 200,
+   "stop": 280
+  },
+  "fig1d_reference": {
+   "judgment": "results/2026-12-04/coupled_judgment/014927",
+   "null": "results/2026-12-04/null_comparison/100038"
+  }
+ },
+ "args": {
+  "panel": "Fig5AB_case_b",
+  "new_folder": "results/2026-12-07/ca_readout_state/111833"
+ },
+ "sha256": {
+  "ca_readout_judgment.py": "d2df48e80c55a8b058271bc915f9c5c7329b6915559e7876563b8e2c99f9e46c",
+  "coupled_judgment.py": "5fcadce33de41bef5b74cba632c29e11da6d604a4b97bbe5231848f15a0abd69",
+  "prediction_timing.py": "489e51f5a2b24605fc2bfddc21492ddde0945ad6004dbc8c84a55d06810accd0",
+  "data_properties.py": "c127e9754f6cfcb6def254628c087caf1bbb5bc7a36bd1bc9c8229f44100599f",
+  "configs/fig5_coupled_judgment.json": "2f02e25a3557aed1fc7d9dcabd46f98701922eb9837af976c455daaa225529c7"
+ }
+}
