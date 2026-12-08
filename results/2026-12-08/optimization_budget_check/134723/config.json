@@ -1,0 +1,87 @@
+{
+ "plan": {
+  "n_starts": 64,
+  "n_current": 4,
+  "de_maxiter": 1000,
+  "budgets": {
+   "A1": 400,
+   "A2": 2000,
+   "A3": 2000,
+   "B": 2000
+  }
+ },
+ "args": {
+  "processes": 18,
+  "smoke": false,
+  "timing": false,
+  "out": null
+ },
+ "panels": {
+  "Fig1D": "results/2026-12-03/coupled_evaluation/231132",
+  "Fig5AB_case_b": "results/2026-12-04/fig5_coupled_evaluation/153303"
+ },
+ "split_set": 1,
+ "folds": [
+  1,
+  2,
+  3,
+  4
+ ],
+ "seeds": [
+  20261211,
+  20261212
+ ],
+ "widths": {
+  "Fig1D|-7": [
+   0.436,
+   0.227
+  ],
+  "Fig1D|-6": [
+   0.343,
+   0.263
+  ],
+  "Fig1D|-5": [
+   0.351,
+   0.199
+  ],
+  "Fig5AB_case_b|-7": [
+   0.285,
+   0.078
+  ],
+  "Fig5AB_case_b|-6": [
+   0.297,
+   0.168
+  ],
+  "Fig5AB_case_b|-5": [
+   0.489,
+   0.21
+  ]
+ },
+ "points": {
+  "Fig1D": {
+   "r": 3,
+   "alpha": 0.03,
+   "input_scale": 0.1
+  },
+  "Fig5AB_case_b": {
+   "r": 3,
+   "alpha": 0.3,
+   "input_scale": 0.1
+  }
+ },
+ "sha256": {
+  "optimization_budget_check.py": "e72611791ffa15c69e6030d699c990252694be552eb6bb8ee2b4cd358c5b1d2e",
+  "coupled_search.py": "bd98cffe83db059cd4e2ac3c764d891ebbfd10271d10ef05e399d40fef2c558a",
+  "fig5_data.py": "5f09b24cd669111a8346be22540879496f1c39cd35e5bf97d306a9c008435e06",
+  "awa_vca/coupled_update.py": "d2dd28c23c830aeba6f5915a3e19722126c27dd18389a4ad721e96a15f367ff7",
+  "awa_vca/ca_prior_sensitivity.py": "9c0172fb6bf1dea6b7d5574b9162f5680da02d59990cb58bfc89759127bf8f22",
+  "train_side_fit.py": "2dfcba8e42756b4486bc4ddadd2dcbb43ad8de3161ee9f61418a781f724a294b",
+  "prediction_timing.py": "489e51f5a2b24605fc2bfddc21492ddde0945ad6004dbc8c84a55d06810accd0"
+ },
+ "seconds": 1053.5014366309624,
+ "versions": {
+  "numpy": "1.26.4",
+  "scipy": "1.13.1",
+  "pandas": "2.2.3"
+ }
+}

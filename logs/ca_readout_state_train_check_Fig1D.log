@@ -1,0 +1,30 @@
+results/2026-12-07/ca_readout_state/110825
+仕事 20 個、プロセス 18
+1/20 18s job 12 fold 1-3 seed 20261223 17.9s met True τ_c 7.51 τ_z 5.14
+2/20 18s job 8 fold 1-2 seed 20261224 18.1s met False τ_c 5.66 τ_z 4.68
+3/20 19s job 10 fold 1-3 seed 20261221 18.9s met True τ_c 7.6 τ_z 5.76
+4/20 19s job 5 fold 1-2 seed 20261221 19.1s met True τ_c 5.74 τ_z 5.02
+5/20 20s job 14 fold 1-3 seed 20261225 19.8s met True τ_c 0.1 τ_z 0.843
+6/20 20s job 7 fold 1-2 seed 20261223 20.2s met True τ_c 5.68 τ_z 4.41
+7/20 21s job 13 fold 1-3 seed 20261224 21.2s met True τ_c 7.49 τ_z 4.95
+8/20 23s job 2 fold 1-1 seed 20261223 23.0s met True τ_c 0.1 τ_z 0.662
+9/20 23s job 11 fold 1-3 seed 20261222 23.3s met True τ_c 7.65 τ_z 6.24
+10/20 24s job 9 fold 1-2 seed 20261225 24.1s met True τ_c 0.1 τ_z 0.845
+11/20 25s job 17 fold 1-4 seed 20261223 24.8s met False τ_c 5.66 τ_z 4.74
+12/20 26s job 0 fold 1-1 seed 20261221 25.4s met False τ_c 6.03 τ_z 5.09
+13/20 26s job 6 fold 1-2 seed 20261222 26.3s met True τ_c 0.1 τ_z 0.912
+14/20 28s job 3 fold 1-1 seed 20261224 27.9s met True τ_c 6.01 τ_z 5.12
+15/20 29s job 15 fold 1-4 seed 20261221 29.0s met False τ_c 5.7 τ_z 5.2
+16/20 30s job 4 fold 1-1 seed 20261225 29.5s met True τ_c 0.1 τ_z 0.508
+17/20 30s job 1 fold 1-1 seed 20261222 29.8s met True τ_c 0.1 τ_z 0.479
+18/20 34s job 16 fold 1-4 seed 20261222 34.3s met True τ_c 0.1 τ_z 0.995
+19/20 37s job 19 fold 1-4 seed 20261225 18.5s met True τ_c 0.1 τ_z 0.91
+20/20 43s job 18 fold 1-4 seed 20261224 24.5s met True τ_c 5.58 τ_z 4.73
+| n_jobs | met_new | met_main | met_both | nest_broken | loss_ratio_median | nfev_new_median | nfev_main_median | tau_c_at_bound | nonfinite_evaluations | nonfinite_stops | seconds_median | seconds_max |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 20 | 16 | 16 | 14 | 3 | 0.9963 | 3194 | 1291 | 8 | 0 | 0 | 23.69 | 34.28 |
+| split_set | outer_fold | seed | fit_loss | fit_loss_main | met | met_main | status | n_met | end_status | nfev_total | nfev_total_main |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | 1 | 20261222 | 0.3946 | 0.3067 | True | True | 1 | 1 | 0 0 0 1 | 3994 | 799 |
+| 1 | 1 | 20261225 | 0.3988 | 0.308 | True | True | 1 | 1 | 0 0 1 0 | 3678 | 881 |
+| 1 | 3 | 20261225 | 0.2613 | 0.2065 | True | False | 1 | 1 | 0 0 1 0 | 3226 | 1875 |

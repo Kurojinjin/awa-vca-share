@@ -1,0 +1,17 @@
+panel,setting,rule,n_loss,loss_pass,n_ca,ca_pass,n_secondary_folds,secondary_pass,n_cells_improved,n_cells_unreachable,n_cells_undefined,n_problems,loss_verdict,ca_verdict,hold_met_reading
+Fig1D,A1,best_loss,0,False,0,False,0,False,0,0,0,8,満たさない,満たさない,C の対象外（A1）
+Fig1D,A1,best_met,0,False,0,False,0,False,0,0,0,8,満たさない,満たさない,C の対象外（A1）
+Fig1D,A2,best_loss,0,False,0,False,0,False,0,0,0,8,満たさない,満たさない,保留しない
+Fig1D,A2,best_met,0,False,0,False,0,False,0,0,0,8,満たさない,満たさない,保留しない
+Fig1D,A3,best_loss,0,False,0,False,0,False,0,0,0,8,満たさない,満たさない,保留しない
+Fig1D,A3,best_met,0,False,0,False,0,False,0,0,0,8,満たさない,満たさない,保留しない
+Fig1D,B,best_loss,0,False,0,False,0,False,0,0,0,8,満たさない,満たさない,保留しない
+Fig1D,B,best_met,0,False,0,False,0,False,0,0,0,8,満たさない,満たさない,保留しない
+Fig5AB_case_b,A1,best_loss,2,False,0,False,0,False,0,0,0,8,満たさない,満たさない,C の対象外（A1）
+Fig5AB_case_b,A1,best_met,1,False,0,False,0,False,0,0,0,8,満たさない,満たさない,C の対象外（A1）
+Fig5AB_case_b,A2,best_loss,2,False,0,False,0,False,0,0,0,8,満たさない,満たさない,保留
+Fig5AB_case_b,A2,best_met,1,False,0,False,0,False,0,0,0,8,満たさない,満たさない,保留
+Fig5AB_case_b,A3,best_loss,2,False,1,False,0,False,2,0,0,8,満たさない,満たさない,保留
+Fig5AB_case_b,A3,best_met,2,False,1,False,0,False,2,0,0,8,満たさない,満たさない,保留
+Fig5AB_case_b,B,best_loss,2,False,1,False,0,False,3,0,0,8,満たさない,満たさない,保留
+Fig5AB_case_b,B,best_met,2,False,1,False,0,False,3,0,0,8,満たさない,満たさない,保留
