@@ -1,0 +1,4 @@
+panel,kind,hypothesis,quantity,group,null,old_label,new_label,category,old_over_delta_p,new_over_delta_p,fraction_improved
+fig5_a,pair,upstream,J_V,,,保留,保留,向きの反転,0.08419659605926852,0.7720664480445023,main:0.013 direct:0.037
+fig5_b,pair,H1,J_V,,,区別できない,保留,向きの反転,0.10432805968190824,0.21332530482493176,main:0.138 oneway:0.000
+fig5_b,null_noise,,J_V,main_r3,noise_corrected,区別できない,保留,分類の変化,0.7622134982021929,1.637542983739982,main:0.138

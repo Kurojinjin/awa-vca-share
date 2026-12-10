@@ -1,0 +1,11 @@
+panel,model,n_nesting_violation,n_reference_wins,k_ge3_share,changed_median,changed_max,reading,affected
+fig1d,main,0,0,1.0,False,False,足りている,
+fig1d,oneway,0,0,1.0,False,False,足りている,
+fig1d,kq_zero,0,0,1.0,False,False,足りている,
+fig1d,g5,0,0,1.0,False,True,判定には足りている（最悪の場合に注意）,H5:post:max
+fig1d,direct,0,0,0.9875,False,False,足りている,
+fig5_b,main,0,1,0.9125,False,True,判定には足りている（最悪の場合に注意）,H1:J:max H1:J_V:max H2:J:max H2:J_V:max H5:J:max H5:J_V:max upstream:J:max upstream:J_V:max
+fig5_b,oneway,0,0,1.0,False,False,足りている,
+fig5_b,kq_zero,0,0,0.9875,False,False,足りている,
+fig5_b,g5,0,0,1.0,False,False,足りている,
+fig5_b,direct,0,1,0.9875,False,True,判定には足りている（最悪の場合に注意）,upstream:J_V:max

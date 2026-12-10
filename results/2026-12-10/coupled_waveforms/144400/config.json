@@ -1,0 +1,26 @@
+{
+ "runs": {
+  "fig1d": "results/2026-12-09/search_coverage_check/214527",
+  "fig5_a": "results/2026-12-09/search_coverage_check/225619",
+  "fig5_b": "results/2026-12-10/search_coverage_check/001203"
+ },
+ "rules": [
+  "best_loss",
+  "best_met"
+ ],
+ "sha256": {
+  "search_coverage_waveforms.py": "7d342c196e33f01f48a8a83f4041216e080a77188c4d8c0da12e60a91f480d97",
+  "coupled_waveforms.py": "307b37dc03157c6617c28ada588d0750c1ddbe50e79c2962982e0bf0873f06d5",
+  "fig5_coupled_judgment.py": "3bfa6512345f1788b67352af248f47d7dc77f930d48175e42aa972bb1a9588e1",
+  "coupled_judgment.py": "5fcadce33de41bef5b74cba632c29e11da6d604a4b97bbe5231848f15a0abd69",
+  "fig5_data.py": "5f09b24cd669111a8346be22540879496f1c39cd35e5bf97d306a9c008435e06",
+  "configs/coupled_judgment.json": "81edbee9a3a36a408498b0bad3233f782bcf3d0715565a1831834dc70daed83a",
+  "results/2026-12-09/search_coverage_check/214527/best_loss/jobs.csv": "ca5fac870f70fe151c67e6e4d5782dc26bfd62e322a3ad4383797939056d54d0",
+  "results/2026-12-09/search_coverage_check/214527/best_met/jobs.csv": "ce1a2852ca80fc5c7997dda99e308b9539dad2b817533b1f788d01109288eb53",
+  "configs/fig5_coupled_judgment.json": "2f02e25a3557aed1fc7d9dcabd46f98701922eb9837af976c455daaa225529c7",
+  "results/2026-12-09/search_coverage_check/225619/best_loss/jobs.csv": "6475d7ace8110dfe3d4724beab966f5a76719d7bd92bf7bcb9b78c79ef28af76",
+  "results/2026-12-09/search_coverage_check/225619/best_met/jobs.csv": "f183e2fb708ae38bd8bb69c6bb723123f62996105d7f394b4faf77aadb794440",
+  "results/2026-12-10/search_coverage_check/001203/best_loss/jobs.csv": "c24382bb41235a51d16d1562ffae777d4b0c6a0c78b72e6719e9286566e65fd7",
+  "results/2026-12-10/search_coverage_check/001203/best_met/jobs.csv": "c69095393a6af9a799092d25f608298cd599cb201c1c7bf807d9f110ec09e192"
+ }
+}

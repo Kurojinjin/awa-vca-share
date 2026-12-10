@@ -1121,3 +1121,17 @@
   - 生成物：docs/code_dependencies.md（code_map_tables.py が書く。テスト tests/test_code_map_tables.py）。
   - 旧版は docs/history/code_map_2026-12-07.md に移した（12-03 の削除一覧は旧版の 5 節）。
   - 構造上の注意のうち、記述用スクリプト（beta_scale_check など）の定数を本流が借りている点と、awa_vca がルートの v_metrics を import する点は、直していない（直すなら凍結の manifest への影響を先に確かめる計画から）。
+- 2026-12-09〜10：探し方の十分性の確認（計画 docs/search_coverage_check_plan.md 第 3 版。critic 3・4 と外部レビューのあと利用者が承認。会話では開始点 64 の側を「Ver.2」と呼んだ）。
+  - 当てはめ（search_coverage_check.py、Sobol 64 開始点、先頭 4 点は元の開始点）：Fig1D results/2026-12-09/search_coverage_check/214527、案 A 225619、案 B results/2026-12-10/search_coverage_check/001203。各 80 仕事 × 5 モデル。全 1,200 仕事で先頭 4 終点の損失が元と一致した。
+  - 参照（search_reference_check.py、第 2 段だけ 64 開始点と DE → trf）：results/2026-12-10/search_reference_check/013511。Fig1D・案 B × split_set 2〜5 の outer fold 1 × 5 モデル = 40 問題。35/40 で 64 開始点と同じ解。参照の勝ち 1 % 以上は案 B main（split_set 4、4.9 %、別の谷）と案 B direct（1.3 %）。
+  - 集計（search_sufficiency_summary.py）：results/2026-12-10/search_sufficiency_summary/135212。
+    - 逸脱：先の 120221 は、64 開始点の判定（16 fold）に 20 fold 用の 10⁻⁹ の関門 18 を当て、③④ の最終判定が無効になった。18/20 の比を保って 15/16 に直した（scaled_gate）。4 開始点の判定は 20 fold・18 で正しかった。120221 は README に逸脱として残した。
+    - 読み（best_loss）：Fig1D は g5 だけ「判定には足りている（最悪の場合に注意）」（H5 の post）、他は「足りている」。案 B は main（H1・H2・H5・upstream の J・J_V）と direct（upstream の J_V）が「最悪の場合に注意」、他は「足りている」。「足りない」は無い。案 A は (b) の k だけで読む（全モデル k ≥ 3 が 75 % 以上）。
+    - g ≥ 1 % の仕事：Fig1D direct 1/80、案 A direct 3・g5 4・main 1、案 B main 11（13.8 %）・direct 4・kq_zero 1。32 → 64 での未飽和は無い。64 開始点での入れ子の破れは 0。
+    - 最終判定で開始点の数（4 → 64、best_loss）によって変わったのは、案 A の upstream（保留 → 支持）だけ。J_V の向きの反転（|ΔX|/δ_P 0.08 → 0.77）で、関わる仕事の改善の割合は main 1.3 %・direct 3.7 %。開始点の数に依存する結果として扱う。代表解の選び方の効果（best_loss ↔ best_met）は開始点の効果より大きい（Fig1D H1・H2 は best_loss で支持、best_met で保留）。
+  - 波形（search_coverage_waveforms.py）：results/2026-12-10/coupled_waveforms/144400（3 データ × best_loss・best_met、V・Ca）。4 開始点の図とほぼ重なる。
+  - critic 5（材料 docs/search_sufficiency_result_critic_brief.md）：受けた指摘は、結論をデータごとに分ける、境界への張り付き、参照が少ない、関門を直してから結論、規則の効果が開始点の効果より大きい、比 0.5〜1 の行の列挙、案 A・B が同じ記録を使う、入れ子の余裕。材料の誤り：「main の打ち切り 0.56」は全終点の値で、最良の終点では Fig1D 0.78・案 A 0.44・案 B 0.49。
+  - 利用者の判断（外部レビュー、2026-12-10。計画 11.9 節）：① 関門を 15/16 に直して再集計（済）。② 案 B main の追加の参照は、16 fold × seed 1 の一様抽出で診断に限る（計画案を出した。未承認・未実行。search_reference_check.py に outer fold の引数を足す必要がある）。③ 係数の範囲は広げず限界として書く。
+  - 範囲と構造の議論（会話、未保存の部分あり）：最良の端点の張り付きは τ_m 下限（全データ）、χ_zm 上限（上限 100 でも）、γ_z は Fig1D 上限・案 A 下限。極限側の張り付き（τ_m・χ_zm・s・τ_v）は「機構は使われるが値は決まらない」、0 側（γ_z の案 A）は「そのデータでは要らない」と読む案。確かめる候補（a_m = 0、γ_z だけ 0、χ_zm = 0）は、どれも計画を出していない。
+  - 未了：結果の解釈（critic を通すか利用者の判断待ち）、修論の文への反映。
+- 2026-12-10：EGL-19 の変異の扱いの計画 docs/egl19_perturbation_plan.md 第 2 版（流入の項 q に g_E を掛ける。N2 の係数は固定、当てはめなし）。外部の査読 3 回を反映。着手の条件（0 節）のうち、探し方の確認は済んだ。残りは、Fig4A を対応表に載せる合意、アレルと刺激の時刻の確認（原論文 Tokunaga et al. 2024 の Supplementary Table 1）、前処理の確認。実装・critic は未着手。

@@ -1,0 +1,13 @@
+hypothesis,r,main,opponent,original,best_loss_4,best_loss_64,best_met_64,panel
+H1,3,main_r3,oneway_r3,保留,支持,保留（10⁻⁹ の関門）,保留,fig1d
+H2,3,main_r3,kq_zero_r3,保留,支持,保留（10⁻⁹ の関門）,保留,fig1d
+H5,3,main_r3,g5_r3,区別できない,保留,保留,区別できない,fig1d
+upstream,3,main_r3,direct_r3,保留（相手の 10⁻⁹ の関門）,保留（相手の 10⁻⁹ の関門）,保留（相手の 10⁻⁹ の関門）,保留（相手の 10⁻⁹ の関門）,fig1d
+H1,3,main_r3,oneway_r3,区別できない,保留,保留,区別できない,fig5_a
+H2,3,main_r3,kq_zero_r3,保留,保留,保留,保留,fig5_a
+H5,3,main_r3,g5_r3,保留,保留,保留,保留,fig5_a
+upstream,3,main_r3,direct_r3,保留,保留,保留（10⁻⁹ の関門）,保留（10⁻⁹ の関門）,fig5_a
+H1,3,main_r3,oneway_r3,保留,保留,保留,保留,fig5_b
+H2,3,main_r3,kq_zero_r3,支持,支持,保留（10⁻⁹ の関門）,保留（10⁻⁹ の関門）,fig5_b
+H5,3,main_r3,g5_r3,保留,保留,保留,保留,fig5_b
+upstream,3,main_r3,direct_r3,保留,保留,保留,保留,fig5_b

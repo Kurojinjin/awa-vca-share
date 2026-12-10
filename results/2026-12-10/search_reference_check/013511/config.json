@@ -1,0 +1,65 @@
+{
+ "plan": {
+  "n_starts": 64,
+  "de_maxiter": 1000,
+  "budgets": {
+   "A3": 2000,
+   "B": 2000
+  }
+ },
+ "args": {
+  "processes": 18,
+  "models": [
+   "main",
+   "oneway",
+   "kq_zero",
+   "g5",
+   "direct"
+  ],
+  "problems": [
+   2,
+   3,
+   4,
+   5
+  ],
+  "smoke": false,
+  "timing": false,
+  "out": null
+ },
+ "seed": 20261221,
+ "outer_fold": 1,
+ "split_sets": [
+  2,
+  3,
+  4,
+  5
+ ],
+ "datasets": [
+  "fig1d",
+  "fig5_b"
+ ],
+ "seconds": 668.8948395389598,
+ "sha256": {
+  "coupled_search.py": "bd98cffe83db059cd4e2ac3c764d891ebbfd10271d10ef05e399d40fef2c558a",
+  "awa_vca/coupled_update.py": "d2dd28c23c830aeba6f5915a3e19722126c27dd18389a4ad721e96a15f367ff7",
+  "awa_vca/coupled_voltage_brake.py": "e7c684461b75352fe520a4192222c5941ab6b8df79d3e6cb1fa26779da84ad08",
+  "awa_vca/coupled_direct.py": "2e3c09fff58e1ce35cab5ae86e047ef2a9b28493fc14d59a79a04117b02b2c4e",
+  "awa_vca/tandem_readout.py": "4f9a05d6c1b7d30815d60378407a0cc3fe2def539c2de2475d36fd8b473cb477",
+  "awa_vca/filter_readout.py": "a8e7749a9d83a128dbed074ed751be50290e38a313a8e0a7819aaff594a7ce8f",
+  "beta_scale_check.py": "d0b39776413c6e4b02d89b729de415bb85a00495fd7bd75d032106dba5f2b260",
+  "concentration_weight_check.py": "1302db40d762a882970dad46fb73dce6c676abe322fc07f4b33ab536953db6f2",
+  "configs/record_cv_outer.json": "c966f1b774832ca94d942c1b136cb86a0dfdf73643c4386bb71a671eff539239",
+  "coupled_evaluation.py": "de0065bf434a0f8682895a1090f93da650181917184f82b7b52d6cafafab2afc",
+  "fig5_coupled_evaluation.py": "a04391f8921135686af6f3a41e0be5874d293b86a8e798f76920c2bb665204d0",
+  "fig5_data.py": "5f09b24cd669111a8346be22540879496f1c39cd35e5bf97d306a9c008435e06",
+  "optimization_budget_check.py": "e72611791ffa15c69e6030d699c990252694be552eb6bb8ee2b4cd358c5b1d2e",
+  "representative_rule_sensitivity.py": "ac5df88c1e324c74f39b0b4b18844c00390d9f20da7e803b54d94e3257baa494",
+  "search_coverage_check.py": "4b365f155acae116f4661c066582b5115f52925ad68e43fd4cebe78ee5516a12",
+  "search_reference_check.py": "9158778a8d42fcf05c05136999461cbc5c6c9803043a74b180e15c4876487001"
+ },
+ "versions": {
+  "numpy": "1.26.4",
+  "scipy": "1.13.1",
+  "pandas": "2.2.3"
+ }
+}

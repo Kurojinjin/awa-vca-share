@@ -1,0 +1,37 @@
+transition,meaning,panel,kind,分類の変化,同じ,向きの反転,小さな動き
+best_loss_4 → best_loss_64,開始点の効果（best_loss）,fig1d,null_noise,0,44,0,1
+best_loss_4 → best_loss_64,開始点の効果（best_loss）,fig1d,null_train_mean,0,15,0,0
+best_loss_4 → best_loss_64,開始点の効果（best_loss）,fig1d,pair,0,14,0,0
+best_loss_4 → best_loss_64,開始点の効果（best_loss）,fig5_a,null_noise,0,45,0,0
+best_loss_4 → best_loss_64,開始点の効果（best_loss）,fig5_a,null_train_mean,0,15,0,0
+best_loss_4 → best_loss_64,開始点の効果（best_loss）,fig5_a,pair,0,12,1,1
+best_loss_4 → best_loss_64,開始点の効果（best_loss）,fig5_b,null_noise,1,43,0,1
+best_loss_4 → best_loss_64,開始点の効果（best_loss）,fig5_b,null_train_mean,0,15,0,0
+best_loss_4 → best_loss_64,開始点の効果（best_loss）,fig5_b,pair,0,13,1,0
+best_loss_64 → best_met_64,規則の効果（64 開始点）,fig1d,null_noise,1,41,2,1
+best_loss_64 → best_met_64,規則の効果（64 開始点）,fig1d,null_train_mean,1,13,1,0
+best_loss_64 → best_met_64,規則の効果（64 開始点）,fig1d,pair,2,3,2,7
+best_loss_64 → best_met_64,規則の効果（64 開始点）,fig5_a,null_noise,0,43,2,0
+best_loss_64 → best_met_64,規則の効果（64 開始点）,fig5_a,null_train_mean,0,14,1,0
+best_loss_64 → best_met_64,規則の効果（64 開始点）,fig5_a,pair,2,9,2,1
+best_loss_64 → best_met_64,規則の効果（64 開始点）,fig5_b,null_noise,0,45,0,0
+best_loss_64 → best_met_64,規則の効果（64 開始点）,fig5_b,null_train_mean,0,15,0,0
+best_loss_64 → best_met_64,規則の効果（64 開始点）,fig5_b,pair,1,11,1,1
+original → best_loss_4,規則の効果（4 開始点）,fig1d,null_noise,0,42,2,1
+original → best_loss_4,規則の効果（4 開始点）,fig1d,null_train_mean,0,13,1,1
+original → best_loss_4,規則の効果（4 開始点）,fig1d,pair,6,4,1,3
+original → best_loss_4,規則の効果（4 開始点）,fig5_a,null_noise,1,44,0,0
+original → best_loss_4,規則の効果（4 開始点）,fig5_a,null_train_mean,0,15,0,0
+original → best_loss_4,規則の効果（4 開始点）,fig5_a,pair,2,9,2,1
+original → best_loss_4,規則の効果（4 開始点）,fig5_b,null_noise,0,45,0,0
+original → best_loss_4,規則の効果（4 開始点）,fig5_b,null_train_mean,0,15,0,0
+original → best_loss_4,規則の効果（4 開始点）,fig5_b,pair,0,12,1,1
+original → best_met_64,開始点の効果（best_met）,fig1d,null_noise,0,45,0,0
+original → best_met_64,開始点の効果（best_met）,fig1d,null_train_mean,0,15,0,0
+original → best_met_64,開始点の効果（best_met）,fig1d,pair,3,9,1,1
+original → best_met_64,開始点の効果（best_met）,fig5_a,null_noise,0,43,2,0
+original → best_met_64,開始点の効果（best_met）,fig5_a,null_train_mean,0,14,1,0
+original → best_met_64,開始点の効果（best_met）,fig5_a,pair,3,9,1,1
+original → best_met_64,開始点の効果（best_met）,fig5_b,null_noise,1,43,0,1
+original → best_met_64,開始点の効果（best_met）,fig5_b,null_train_mean,0,15,0,0
+original → best_met_64,開始点の効果（best_met）,fig5_b,pair,0,10,1,3

@@ -8,3 +8,4 @@
 | 11:51:49 | [coupling_scale_check/](coupling_scale_check/)（最後の実行 115149） | 結合モデルの強さの係数のスケール（κ_q・γ_z が A_T でそろっていないこと）と、ブレーキの反転の上界を、保存済みの係数で確かめる | 完了 |
 | 11:53:46 | [representative_rule_comparison/](representative_rule_comparison/)（最後の実行 115346） | 代表解の規則の感度：best_loss の本評価（results/2026-12-09/representative_rule_sensitivity/093744, results/2026-12-09/representative_rule_sensitivity/104235, results/2026-12-09/representative_rule_sensitivity/104858）に既存の判定を当て、元と 4 段で比べる | 完了 |
 | 12:16:50 | [representative_rule_followup/](representative_rule_followup/)（最後の実行 121650） | 代表解の規則の感度への critic・外部レビューの指摘を、保存済みの結果で確かめる（入れ子の大小、入れ替わった仕事の ΔJ、δ_P の交差確認、外側の探索の食い違い） | 完了 |
+| 22:56:19 | [search_coverage_check/](search_coverage_check/)（最後の実行 225619） | 探し方の確認：開始点 64（Fig5AB 案 A、判定の 16 fold × seed 5 × 5 モデル、元 results/2026-12-09/representative_rule_sensitivity/104235） | 完了 |

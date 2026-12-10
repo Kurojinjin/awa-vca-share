@@ -1,0 +1,5 @@
+k,opponent,n_jobs,fraction_main_le,n_violation
+4,oneway,80,1.0,0
+4,kq_zero,80,1.0,0
+64,oneway,80,1.0,0
+64,kq_zero,80,1.0,0

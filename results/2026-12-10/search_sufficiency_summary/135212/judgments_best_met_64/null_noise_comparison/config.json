@@ -1,0 +1,51 @@
+{
+ "runs": [
+  {
+   "name": "fig1d",
+   "label": "Fig1D",
+   "config": "results/2026-12-10/search_sufficiency_summary/135212/judgment_config_fig1d.json",
+   "folder": "results/2026-12-09/search_coverage_check/214527/best_met"
+  },
+  {
+   "name": "fig5_case_a",
+   "label": "Fig5AB 案 A",
+   "config": "results/2026-12-10/search_sufficiency_summary/135212/judgment_config_fig5.json",
+   "folder": "results/2026-12-09/search_coverage_check/225619/best_met"
+  },
+  {
+   "name": "fig5_case_b",
+   "label": "Fig5AB 案 B",
+   "config": "results/2026-12-10/search_sufficiency_summary/135212/judgment_config_fig5.json",
+   "folder": "results/2026-12-10/search_coverage_check/001203/best_met"
+  }
+ ],
+ "sigma_s": [
+  0.05,
+  0.1,
+  0.25,
+  0.5,
+  1.0
+ ],
+ "window": [
+  200,
+  600
+ ],
+ "sha256": {
+  "results/2026-12-09/search_coverage_check/214527/best_met/jobs.csv": "ce1a2852ca80fc5c7997dda99e308b9539dad2b817533b1f788d01109288eb53",
+  "results/2026-12-09/search_coverage_check/214527/best_met/predictions.npz": "4efe1d11fc18f87d17ecffb8c991c49c825ea75de7a7120e28f9e9774e38a7c8",
+  "results/2026-12-09/search_coverage_check/214527/best_met/folds.npz": "d262c463fbbcc4da017987f1da02fb2ecadd4b4c5cb713c5acc964ab358b07ed",
+  "results/2026-12-09/search_coverage_check/225619/best_met/jobs.csv": "f183e2fb708ae38bd8bb69c6bb723123f62996105d7f394b4faf77aadb794440",
+  "results/2026-12-09/search_coverage_check/225619/best_met/predictions.npz": "7dbc2a9756f3d11f40c68420cd2ebd7b24485fba7c036ef3a35c5f02c7fb745f",
+  "results/2026-12-09/search_coverage_check/225619/best_met/folds.npz": "1ffad851d89054394ea785eae106df3b3bded5d3da6c1edbf3a310a0d45a82dd",
+  "results/2026-12-10/search_coverage_check/001203/best_met/jobs.csv": "c69095393a6af9a799092d25f608298cd599cb201c1c7bf807d9f110ec09e192",
+  "results/2026-12-10/search_coverage_check/001203/best_met/predictions.npz": "2c8f4848838bc1ec94d8beb27d8bb32e2db28773c60ecce9c41d372eb7623275",
+  "results/2026-12-10/search_coverage_check/001203/best_met/folds.npz": "1ffad851d89054394ea785eae106df3b3bded5d3da6c1edbf3a310a0d45a82dd",
+  "null_noise_comparison.py": "e504efd76523dd545798ebdd413e2f7ade9e4b10e72d9fca2b2bb577b0cbfaca",
+  "null_comparison.py": "5ab0e5a93a1d2aa3249a4e00c2fdcdcdfda0dff3fb5b59b5a6f3709499a10093",
+  "coupled_judgment.py": "5fcadce33de41bef5b74cba632c29e11da6d604a4b97bbe5231848f15a0abd69",
+  "coupled_search.py": "bd98cffe83db059cd4e2ac3c764d891ebbfd10271d10ef05e399d40fef2c558a",
+  "fig5_data.py": "5f09b24cd669111a8346be22540879496f1c39cd35e5bf97d306a9c008435e06",
+  "results/2026-12-10/search_sufficiency_summary/135212/judgment_config_fig1d.json": "25b886a97c67a148ec7c38e84d01d00e8f864058f094d872fc0c42ec16f3585c",
+  "results/2026-12-10/search_sufficiency_summary/135212/judgment_config_fig5.json": "ccc3f5916f47600b8b804847b0a34fb3bfdeff22e3518f26bd32fb96304eb9d6"
+ }
+}

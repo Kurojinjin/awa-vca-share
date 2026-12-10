@@ -81,6 +81,8 @@ tests/（pytest。環境 RC）
 | optimization_budget_check → optimization_budget_followup | 12-08/134723 → 140947 | — |
 | coupling_scale_check | 12-09/115149 | — |
 | representative_rule_sensitivity → representative_rule_comparison → representative_rule_followup | 12-09/093744・104235・104858 → 115346 → 121650 | 121543、141606、014927、100038、195204、154015 |
+| search_coverage_check（開始点 64）、search_reference_check（別系統の参照）→ search_sufficiency_summary | 12-09/214527・225619、12-10/001203、013511 → 12-10/135212（120221 は関門の逸脱で無効の部分あり） | 093744・104235・104858、115346 |
+| search_coverage_waveforms | 12-10/coupled_waveforms/144400 | 214527・225619・001203 |
 
 ### G. 構成図（12-03、12-09）
 

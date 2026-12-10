@@ -1,0 +1,75 @@
+results/2026-12-10/search_sufficiency_summary/135212
+results/2026-12-10/search_sufficiency_summary/135212/judgments_best_loss_64/coupled_judgment
+| hypothesis | judged | delta_med | delta_p | label |
+|---|---|---|---|---|
+| H1 | J | -0.08087 | 0.007517 | 支持 |
+| H2 | peak | -1.294 | 0.2116 | 支持 |
+| H5 | post | -0.0168 | 0.01616 | 保留 |
+| upstream | J | 0.04289 | 0.005749 | 保留（相手の 10⁻⁹ の関門） |
+results/2026-12-10/search_sufficiency_summary/135212/judgments_best_loss_64/null_comparison
+results/2026-12-10/search_sufficiency_summary/135212/judgments_best_loss_64/fig5_coupled_judgment
+| n_folds | n_pass | ratio_v_max | ratio_ca_max | ratio_v_median | ratio_ca_median |
+|---|---|---|---|---|---|
+| 16 | 16 | 0.7277 | 0.8521 | 0.6113 | 0.6341 |
+| kind | name | label_fig1d | label_a | label_b | delta_med_fig1d | delta_med_a | delta_med_b |
+|---|---|---|---|---|---|---|---|
+| hypothesis | H1 | 保留 | 保留 | 保留 | -0.02156 | -0.02827 | -0.02597 |
+| hypothesis | H2 | 保留 | 保留 | 支持 | -0.4395 | -1.433 | -0.6736 |
+| hypothesis | H5 | 区別できない | 保留 | 保留 | 0.002512 | -0.03296 | -0.01566 |
+| hypothesis | upstream | 保留（相手の 10⁻⁹ の関門） | 支持 | 保留 | 0.06831 | -0.04028 | -0.03981 |
+| null | direct_r3 J | 帰無より良い | 帰無より良い | 帰無より良い | -0.08491 | -0.5777 | -0.6139 |
+| null | direct_r3 J_V | 帰無より良い | 帰無より良い | 帰無より良い | -0.0478 | -0.5434 | -0.5601 |
+| null | direct_r3 J_Ca | 保留 | 保留 | 帰無より良い | -0.028 | -0.02405 | -0.04591 |
+| null | g5_r3 J | 区別できない | 帰無より良い | 帰無より良い | 0.02833 | -0.6734 | -0.5605 |
+| null | g5_r3 J_V | 保留 | 帰無より良い | 帰無より良い | -0.03203 | -0.5538 | -0.4898 |
+| null | g5_r3 J_Ca | 帰無より悪い | 帰無より良い | 帰無より良い | 0.04936 | -0.04881 | -0.04283 |
+| null | kq_zero_r3 J | 区別できない | 帰無より良い | 帰無より良い | 0.02377 | -0.6335 | -0.5839 |
+| null | kq_zero_r3 J_V | 区別できない | 帰無より良い | 帰無より良い | 0.004542 | -0.5059 | -0.5002 |
+| null | kq_zero_r3 J_Ca | 区別できない | 帰無より良い | 帰無より良い | 0.03164 | -0.06498 | -0.05894 |
+| null | main_r3 J | 区別できない | 帰無より良い | 帰無より良い | 0.03142 | -0.6443 | -0.6733 |
+| null | main_r3 J_V | 保留 | 帰無より良い | 帰無より良い | -0.04119 | -0.5607 | -0.5599 |
+| null | main_r3 J_Ca | 区別できない | 帰無より良い | 帰無より良い | 0.06481 | -0.07974 | -0.0776 |
+| null | oneway_r3 J | 区別できない | 帰無より良い | 帰無より良い | 0.07384 | -0.6393 | -0.6657 |
+| null | oneway_r3 J_V | 区別できない | 帰無より良い | 帰無より良い | 0.01236 | -0.5044 | -0.588 |
+| null | oneway_r3 J_Ca | 帰無より悪い | 帰無より良い | 帰無より良い | 0.05088 | -0.07133 | -0.07143 |
+results/2026-12-10/search_sufficiency_summary/135212/judgments_best_loss_64/null_noise_comparison
+Fig1D done
+Fig5AB 案 A done
+Fig5AB 案 B done
+results/2026-12-10/search_sufficiency_summary/135212/judgments_best_met_64/coupled_judgment
+| hypothesis | judged | delta_med | delta_p | label |
+|---|---|---|---|---|
+| H1 | J | -0.01917 | 0.009438 | 保留 |
+| H2 | peak | -0.2954 | 0.3048 | 保留 |
+| H5 | post | 0.006343 | 0.02084 | 区別できない |
+| upstream | J | 0.04685 | 0.02621 | 保留（相手の 10⁻⁹ の関門） |
+results/2026-12-10/search_sufficiency_summary/135212/judgments_best_met_64/null_comparison
+results/2026-12-10/search_sufficiency_summary/135212/judgments_best_met_64/fig5_coupled_judgment
+| n_folds | n_pass | ratio_v_max | ratio_ca_max | ratio_v_median | ratio_ca_median |
+|---|---|---|---|---|---|
+| 16 | 16 | 0.7277 | 0.8521 | 0.6113 | 0.6341 |
+| kind | name | label_fig1d | label_a | label_b | delta_med_fig1d | delta_med_a | delta_med_b |
+|---|---|---|---|---|---|---|---|
+| hypothesis | H1 | 保留 | 区別できない | 保留 | -0.02156 | -0.005322 | -0.02339 |
+| hypothesis | H2 | 保留 | 保留 | 支持 | -0.4395 | -0.8881 | -0.6736 |
+| hypothesis | H5 | 区別できない | 保留 | 保留 | 0.002512 | -0.03789 | -0.01566 |
+| hypothesis | upstream | 保留（相手の 10⁻⁹ の関門） | 支持 | 保留 | 0.06831 | -0.04682 | -0.04032 |
+| null | direct_r3 J | 帰無より良い | 帰無より良い | 帰無より良い | -0.08491 | -0.5126 | -0.6043 |
+| null | direct_r3 J_V | 帰無より良い | 帰無より良い | 帰無より良い | -0.0478 | -0.5382 | -0.537 |
+| null | direct_r3 J_Ca | 保留 | 区別できない | 帰無より良い | -0.028 | 0.005173 | -0.04591 |
+| null | g5_r3 J | 区別できない | 帰無より良い | 帰無より良い | 0.02833 | -0.6104 | -0.5723 |
+| null | g5_r3 J_V | 保留 | 帰無より良い | 帰無より良い | -0.03203 | -0.5525 | -0.4898 |
+| null | g5_r3 J_Ca | 帰無より悪い | 帰無より良い | 帰無より良い | 0.04936 | -0.05441 | -0.04283 |
+| null | kq_zero_r3 J | 区別できない | 帰無より良い | 帰無より良い | 0.02377 | -0.6339 | -0.5839 |
+| null | kq_zero_r3 J_V | 区別できない | 帰無より良い | 帰無より良い | 0.004542 | -0.506 | -0.5002 |
+| null | kq_zero_r3 J_Ca | 区別できない | 帰無より良い | 帰無より良い | 0.03164 | -0.06498 | -0.05894 |
+| null | main_r3 J | 区別できない | 帰無より良い | 帰無より良い | 0.03142 | -0.6249 | -0.644 |
+| null | main_r3 J_V | 保留 | 帰無より良い | 帰無より良い | -0.04119 | -0.5291 | -0.546 |
+| null | main_r3 J_Ca | 区別できない | 帰無より良い | 帰無より良い | 0.06481 | -0.07988 | -0.07153 |
+| null | oneway_r3 J | 区別できない | 帰無より良い | 帰無より良い | 0.07384 | -0.6398 | -0.6657 |
+| null | oneway_r3 J_V | 区別できない | 帰無より良い | 帰無より良い | 0.01236 | -0.5044 | -0.588 |
+| null | oneway_r3 J_Ca | 帰無より悪い | 帰無より良い | 帰無より良い | 0.05088 | -0.07133 | -0.06997 |
+results/2026-12-10/search_sufficiency_summary/135212/judgments_best_met_64/null_noise_comparison
+Fig1D done
+Fig5AB 案 A done
+Fig5AB 案 B done

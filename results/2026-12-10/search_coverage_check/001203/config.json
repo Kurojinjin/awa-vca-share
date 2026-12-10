@@ -1,0 +1,177 @@
+{
+ "config": {
+  "design": "Fig5AB の N2 での結合モデルと比べる相手の本評価（第 2 段。docs/fig5_coupled_plan.md 3 節）。第 1 段の選択の点（案 A は Fig1D の第 1 段、案 B は Fig5AB の第 1 段）の r = 3 の 5 モデルで、全 20 fold × 評価用の seed 5 個を当てはめて採点・保存する。判定の集計は含めない。共通の設定（SHARED、分割表を除く）は第 1 段の config.json と同じでなければならない（実行の前に照合する）。対応表は data/fig5_refit_recordings.csv（117 記録）。",
+  "splits": "data/fig5_record_cv/splits.csv",
+  "recordings": "data/fig5_refit_recordings.csv",
+  "groups": [
+   "main_r3",
+   "oneway_r3",
+   "kq_zero_r3",
+   "g5_r3",
+   "direct_r3"
+  ],
+  "reservoir": {
+   "n_nodes": 128,
+   "density": 0.2,
+   "spectral_radius": 0.9
+  },
+  "stimulus_concentrations": [
+   -9,
+   -8,
+   -7,
+   -6,
+   -5
+  ],
+  "train_concentrations": [
+   -8,
+   -7,
+   -6,
+   -5
+  ],
+  "tau_k": 0.4,
+  "e_factor": 2.0,
+  "beta": 0.0001,
+  "denominators": {
+   "w2_coefficient": 0.5,
+   "w3_ratio": 100.0
+  },
+  "starts": {
+   "n_starts": 64
+  },
+  "fit": {
+   "ftol": 1e-08,
+   "xtol": 1e-08,
+   "gtol": 1e-06,
+   "tol_opt": 1e-06,
+   "max_nfev": 400,
+   "jac": "3-point",
+   "x_scale": "jac",
+   "continuation": {
+    "ftol": null,
+    "xtol": null,
+    "gtol": 1e-06,
+    "max_nfev": 400
+   },
+   "note": "configs/coupled_stage0_timing.json の fit と同じ（trf、[0, 1] の箱、Sobol、継続 1 回）。max_nfev は継続も同じ値にする。"
+  },
+  "bounds": {
+   "chi_zm_high": 100.0,
+   "note": "χ_zm = c_zm E τ_z の上限（主・一方向・k_q = 0・直接の経路）。G5 の χ_n の上限も 100。m_rest の下限 1e-3 は awa_vca/coupled_update.py の範囲。"
+  },
+  "tolerances": {
+   "boundary": 0.01
+  },
+  "filter": {
+   "n": 16,
+   "tau_min": 0.05,
+   "tau_max": 50.0,
+   "note": "線形フィルタ（1 点）。対数の間隔の固定の時定数（s）。乱数を使わない。"
+  },
+  "split_sets": [
+   2,
+   3,
+   4,
+   5
+  ],
+  "outer_folds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "seeds": [
+   20261221,
+   20261222,
+   20261223,
+   20261224,
+   20261225
+  ],
+  "smoke": {
+   "n_starts": 1,
+   "max_nfev": 5,
+   "n_folds": 1,
+   "n_seeds": 1
+  }
+ },
+ "args": {
+  "case": "B",
+  "dataset": "fig5_b",
+  "processes": 18,
+  "smoke": false
+ },
+ "effective_fit": {
+  "ftol": 1e-08,
+  "xtol": 1e-08,
+  "gtol": 1e-06,
+  "tol_opt": 1e-06,
+  "max_nfev": 400,
+  "jac": "3-point",
+  "x_scale": "jac",
+  "continuation": {
+   "ftol": null,
+   "xtol": null,
+   "gtol": 1e-06,
+   "max_nfev": 400
+  },
+  "note": "configs/coupled_stage0_timing.json の fit と同じ（trf、[0, 1] の箱、Sobol、継続 1 回）。max_nfev は継続も同じ値にする。"
+ },
+ "run": {
+  "n_jobs": 400,
+  "folds": [
+   "2-1",
+   "2-2",
+   "2-3",
+   "2-4",
+   "3-1",
+   "3-2",
+   "3-3",
+   "3-4",
+   "4-1",
+   "4-2",
+   "4-3",
+   "4-4",
+   "5-1",
+   "5-2",
+   "5-3",
+   "5-4"
+  ],
+  "seeds": [
+   20261221,
+   20261222,
+   20261223,
+   20261224,
+   20261225
+  ],
+  "processes": 18,
+  "smoke": false,
+  "seconds_total": 4983.022210452938,
+  "n_starts": 64,
+  "max_nfev": 400,
+  "search_folder": "results/2026-12-04/fig5_coupled_search/141606",
+  "original": "results/2026-12-09/representative_rule_sensitivity/104858",
+  "sha256": {
+   "configs/fig5_coupled_evaluation.json": "79f2e6bf441c5c5b3ca0544668d07501d746e72f81a2ea04d089bbb15fd7ae40",
+   "configs/coupled_judgment.json": "81edbee9a3a36a408498b0bad3233f782bcf3d0715565a1831834dc70daed83a",
+   "coupled_search.py": "bd98cffe83db059cd4e2ac3c764d891ebbfd10271d10ef05e399d40fef2c558a",
+   "awa_vca/coupled_update.py": "d2dd28c23c830aeba6f5915a3e19722126c27dd18389a4ad721e96a15f367ff7",
+   "awa_vca/coupled_voltage_brake.py": "e7c684461b75352fe520a4192222c5941ab6b8df79d3e6cb1fa26779da84ad08",
+   "awa_vca/coupled_direct.py": "2e3c09fff58e1ce35cab5ae86e047ef2a9b28493fc14d59a79a04117b02b2c4e",
+   "awa_vca/tandem_readout.py": "4f9a05d6c1b7d30815d60378407a0cc3fe2def539c2de2475d36fd8b473cb477",
+   "awa_vca/filter_readout.py": "a8e7749a9d83a128dbed074ed751be50290e38a313a8e0a7819aaff594a7ce8f",
+   "beta_scale_check.py": "d0b39776413c6e4b02d89b729de415bb85a00495fd7bd75d032106dba5f2b260",
+   "concentration_weight_check.py": "1302db40d762a882970dad46fb73dce6c676abe322fc07f4b33ab536953db6f2",
+   "configs/record_cv_outer.json": "c966f1b774832ca94d942c1b136cb86a0dfdf73643c4386bb71a671eff539239",
+   "coupled_evaluation.py": "de0065bf434a0f8682895a1090f93da650181917184f82b7b52d6cafafab2afc",
+   "fig5_coupled_evaluation.py": "a04391f8921135686af6f3a41e0be5874d293b86a8e798f76920c2bb665204d0",
+   "fig5_data.py": "5f09b24cd669111a8346be22540879496f1c39cd35e5bf97d306a9c008435e06",
+   "optimization_budget_check.py": "e72611791ffa15c69e6030d699c990252694be552eb6bb8ee2b4cd358c5b1d2e",
+   "representative_rule_sensitivity.py": "ac5df88c1e324c74f39b0b4b18844c00390d9f20da7e803b54d94e3257baa494",
+   "search_coverage_check.py": "4b365f155acae116f4661c066582b5115f52925ad68e43fd4cebe78ee5516a12"
+  },
+  "versions": {
+   "numpy": "1.26.4",
+   "scipy": "1.13.1",
+   "pandas": "2.2.3"
+  }
+ }
+}

@@ -1,0 +1,5 @@
+hypothesis,r,primary,main,opponent,judged,delta_med,delta_p,label_common,label_all,gate_ok_main,gate_ok_opponent,label,delta_p_v,delta_p_ca,label_v,label_ca,bad_v,bad_ca,direct_not_better
+H1,3,True,main_r3,oneway_r3,J,-0.08086932198608608,0.007517182182360735,支持,支持,False,False,保留（10⁻⁹ の関門）,0.006256027778859308,0.009596688821016858,支持,支持,False,False,
+H2,3,True,main_r3,kq_zero_r3,peak,-1.2940109640496884,0.21163048465775736,支持,支持,False,False,保留（10⁻⁹ の関門）,,,,,,,
+H5,3,True,main_r3,g5_r3,post,-0.016803567053976974,0.016155510346164248,保留,保留,False,False,保留,,,,,,,
+upstream,3,True,main_r3,direct_r3,J,0.04288531062970986,0.00574894932334899,悪い,区別できない,False,False,保留（相手の 10⁻⁹ の関門）,,,,,,,False

@@ -1,0 +1,70 @@
+{
+ "config": {
+  "design": "結合モデルの本評価（第 2 段）の判定の集計（docs/coupled_evaluation_plan.md 3・4・8 節、docs/coupled_implementation_spec.md 13 節の 1・14 節）。新しい当てはめはしない。保存した予測・係数と、データ・分割表から計算し直した量だけを使う。対応表は data/recordings.csv（v_ca_record_covariation.load が読む）。",
+  "main_group": "main_r{r}",
+  "opponents": {
+   "H1": "oneway_r{r}",
+   "H2": "kq_zero_r{r}",
+   "H5": "g5_r{r}",
+   "upstream": "direct_r{r}"
+  },
+  "r_primary": 3,
+  "r_sensitivity": [],
+  "judge_split_sets": [
+   2,
+   3,
+   4,
+   5
+  ],
+  "criteria": {
+   "judge": {
+    "min_wins": 12,
+    "sensitivity_wins": [
+     11,
+     14
+    ],
+    "min_sets": 3
+   },
+   "all": {
+    "min_wins": 15,
+    "min_sets": 4
+   }
+  },
+  "delta": {
+   "q_quantile": 0.75
+  },
+  "gate": {
+   "log10_c": -9,
+   "min_folds": 15
+  },
+  "peak": {
+   "log10_c": -6,
+   "start": 200,
+   "stop": 240
+  },
+  "post": {
+   "start": 400,
+   "stop": 600
+  }
+ },
+ "args": {
+  "config": "results/2026-12-10/search_sufficiency_summary/135212/judgment_config_fig1d.json",
+  "eval_folder": "results/2026-12-09/search_coverage_check/214527/best_met"
+ },
+ "sha256": {
+  "jobs.csv": "ce1a2852ca80fc5c7997dda99e308b9539dad2b817533b1f788d01109288eb53",
+  "predictions.npz": "4efe1d11fc18f87d17ecffb8c991c49c825ea75de7a7120e28f9e9774e38a7c8",
+  "folds.npz": "d262c463fbbcc4da017987f1da02fb2ecadd4b4c5cb713c5acc964ab358b07ed",
+  "results/2026-12-10/search_sufficiency_summary/135212/judgment_config_fig1d.json": "25b886a97c67a148ec7c38e84d01d00e8f864058f094d872fc0c42ec16f3585c",
+  "coupled_judgment.py": "5fcadce33de41bef5b74cba632c29e11da6d604a4b97bbe5231848f15a0abd69",
+  "coupled_search.py": "bd98cffe83db059cd4e2ac3c764d891ebbfd10271d10ef05e399d40fef2c558a",
+  "awa_vca/coupled_direct.py": "2e3c09fff58e1ce35cab5ae86e047ef2a9b28493fc14d59a79a04117b02b2c4e",
+  "awa_vca/coupled_update.py": "d2dd28c23c830aeba6f5915a3e19722126c27dd18389a4ad721e96a15f367ff7",
+  "beta_scale_check.py": "d0b39776413c6e4b02d89b729de415bb85a00495fd7bd75d032106dba5f2b260",
+  "concentration_weight_check.py": "1302db40d762a882970dad46fb73dce6c676abe322fc07f4b33ab536953db6f2"
+ },
+ "versions": {
+  "numpy": "1.26.4",
+  "pandas": "2.2.3"
+ }
+}
