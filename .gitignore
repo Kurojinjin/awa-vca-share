@@ -108,3 +108,5 @@ __pycache__/
 /results/2026-12-02/pc_readout_reconstruction/054427/scores.csv
 /results/2026-12-03/coupled_evaluation/231132/jobs.csv
 /results/2026-12-03/coupled_search/121543/jobs.csv
+# 2026-12-10 に足した 1 MB 以上の CSV
+/results/2026-12-09/representative_rule_sensitivity/093744/jobs.csv

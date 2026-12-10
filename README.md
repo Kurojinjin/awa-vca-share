@@ -26,7 +26,7 @@ AWA ニューロンの V（paQuasAr3）と Ca（GCaMP6f）の応答を、固定�
 
 ## 構成
 
-本探索の仕様と根拠は `docs/structure_search_128_spec.md`。スクリプトを検証の近さ（モデルの形成 → V の側・Ca の側 → 個別の比較）で分けた地図と、移す予定の場所は `docs/code_map.md` にある（2026-11-11。まだ移していない）。終わった実行の log は `logs/` に置く。
+本探索の仕様と根拠は `docs/structure_search_128_spec.md`。コードの層と検証の系列ごとの結果の受け渡しは `docs/code_map.md`（手書き）、スクリプトごとの import と実行フォルダの間の参照の全表は `docs/code_dependencies.md`（`python code_map_tables.py` で作り直す生成物）にある（2026-12-09。11-11 の移動案と旧版は `docs/history/code_map_2026-12-07.md`）。終わった実行の log は `logs/` に置く。
 
 | パス | 中身 |
 |---|---|

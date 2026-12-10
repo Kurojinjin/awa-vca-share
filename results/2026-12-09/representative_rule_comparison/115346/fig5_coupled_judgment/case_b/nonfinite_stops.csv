@@ -1,0 +1,3 @@
+group,split_set,outer_fold,seed,nonfinite_stops,n_valid,n_starts,met
+main_r3,3,2,20261224,1,4,4,False
+direct_r3,3,2,20261224,1,4,4,False

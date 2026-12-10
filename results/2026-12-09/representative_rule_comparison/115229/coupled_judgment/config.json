@@ -1,0 +1,75 @@
+{
+ "config": {
+  "design": "結合モデルの本評価（第 2 段）の判定の集計（docs/coupled_evaluation_plan.md 3・4・8 節、docs/coupled_implementation_spec.md 13 節の 1・14 節）。新しい当てはめはしない。保存した予測・係数と、データ・分割表から計算し直した量だけを使う。対応表は data/recordings.csv（v_ca_record_covariation.load が読む）。",
+  "main_group": "main_r{r}",
+  "opponents": {
+   "H1": "oneway_r{r}",
+   "H2": "kq_zero_r{r}",
+   "H5": "g5_r{r}",
+   "H6": "tandem",
+   "upstream": "direct_r{r}"
+  },
+  "r_primary": 3,
+  "r_sensitivity": [
+   5,
+   10,
+   20
+  ],
+  "judge_split_sets": [
+   2,
+   3,
+   4,
+   5
+  ],
+  "criteria": {
+   "judge": {
+    "min_wins": 12,
+    "sensitivity_wins": [
+     11,
+     14
+    ],
+    "min_sets": 3
+   },
+   "all": {
+    "min_wins": 15,
+    "min_sets": 4
+   }
+  },
+  "delta": {
+   "q_quantile": 0.75
+  },
+  "gate": {
+   "log10_c": -9,
+   "min_folds": 18
+  },
+  "peak": {
+   "log10_c": -6,
+   "start": 200,
+   "stop": 240
+  },
+  "post": {
+   "start": 400,
+   "stop": 600
+  }
+ },
+ "args": {
+  "config": "configs/coupled_judgment.json",
+  "eval_folder": "results/2026-12-09/representative_rule_sensitivity/093744"
+ },
+ "sha256": {
+  "jobs.csv": "4343e29fe1fbdea6c5df806f0e66e8d858340d526322b29f6832844e1f652e89",
+  "predictions.npz": "4235cc38aa6cc8a597f6d1b5b4b1163de18d4c3cb6f8b44230b1cc8d8f0c09f7",
+  "folds.npz": "3d6983beacd8096e80e1be6e02161289d13b353f94c5c011f00063a9a6ef96af",
+  "configs/coupled_judgment.json": "81edbee9a3a36a408498b0bad3233f782bcf3d0715565a1831834dc70daed83a",
+  "coupled_judgment.py": "5fcadce33de41bef5b74cba632c29e11da6d604a4b97bbe5231848f15a0abd69",
+  "coupled_search.py": "bd98cffe83db059cd4e2ac3c764d891ebbfd10271d10ef05e399d40fef2c558a",
+  "awa_vca/coupled_direct.py": "2e3c09fff58e1ce35cab5ae86e047ef2a9b28493fc14d59a79a04117b02b2c4e",
+  "awa_vca/coupled_update.py": "d2dd28c23c830aeba6f5915a3e19722126c27dd18389a4ad721e96a15f367ff7",
+  "beta_scale_check.py": "d0b39776413c6e4b02d89b729de415bb85a00495fd7bd75d032106dba5f2b260",
+  "concentration_weight_check.py": "1302db40d762a882970dad46fb73dce6c676abe322fc07f4b33ab536953db6f2"
+ },
+ "versions": {
+  "numpy": "1.26.4",
+  "pandas": "2.2.3"
+ }
+}

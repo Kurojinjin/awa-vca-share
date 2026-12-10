@@ -1,0 +1,13 @@
+panel,rule,opponent,n,main_le_opponent
+fig1d,best_met,oneway_r3,80,0.5875
+fig1d,best_met,kq_zero_r3,80,0.5875
+fig1d,best_loss,oneway_r3,80,1.0
+fig1d,best_loss,kq_zero_r3,80,1.0
+fig5_a,best_met,oneway_r3,80,0.85
+fig5_a,best_met,kq_zero_r3,80,0.85
+fig5_a,best_loss,oneway_r3,80,1.0
+fig5_a,best_loss,kq_zero_r3,80,1.0
+fig5_b,best_met,oneway_r3,80,0.95
+fig5_b,best_met,kq_zero_r3,80,0.9875
+fig5_b,best_loss,oneway_r3,80,0.975
+fig5_b,best_loss,kq_zero_r3,80,0.9875

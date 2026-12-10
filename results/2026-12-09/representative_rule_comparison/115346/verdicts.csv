@@ -1,0 +1,29 @@
+panel,hypothesis,r,main,opponent,primary,old_label,new_label
+fig1d,H1,3,main_r3,oneway_r3,True,保留,支持
+fig1d,H1,5,main_r5,oneway_r5,False,保留,支持
+fig1d,H1,10,main_r10,oneway_r10,False,区別できない,保留
+fig1d,H1,20,main_r20,oneway_r20,False,区別できない,区別できない
+fig1d,H2,3,main_r3,kq_zero_r3,True,保留,支持
+fig1d,H2,5,main_r5,kq_zero_r5,False,保留,支持
+fig1d,H2,10,main_r10,kq_zero_r10,False,保留,支持
+fig1d,H2,20,main_r20,kq_zero_r20,False,支持,支持
+fig1d,H5,3,main_r3,g5_r3,True,区別できない,保留
+fig1d,H5,5,main_r5,g5_r5,False,保留,保留
+fig1d,H5,10,main_r10,g5_r10,False,保留,支持
+fig1d,H5,20,main_r20,g5_r20,False,区別できない,区別できない
+fig1d,H6,3,main_r3,tandem,True,非劣性を満たさない,非劣性を満たさない
+fig1d,H6,5,main_r5,tandem,False,非劣性を満たさない,非劣性を満たさない
+fig1d,H6,10,main_r10,tandem,False,非劣性を満たさない,非劣性を満たさない
+fig1d,H6,20,main_r20,tandem,False,非劣性を満たさない,非劣性を満たさない
+fig1d,upstream,3,main_r3,direct_r3,True,保留（相手の 10⁻⁹ の関門）,保留（相手の 10⁻⁹ の関門）
+fig1d,upstream,5,main_r5,direct_r5,False,悪い,悪い
+fig1d,upstream,10,main_r10,direct_r10,False,悪い,悪い
+fig1d,upstream,20,main_r20,direct_r20,False,保留（相手の 10⁻⁹ の関門）,区別できない
+fig5_a,H1,3,main_r3,oneway_r3,True,区別できない,保留
+fig5_a,H2,3,main_r3,kq_zero_r3,True,保留,保留
+fig5_a,H5,3,main_r3,g5_r3,True,保留,保留
+fig5_a,upstream,3,main_r3,direct_r3,True,保留,保留
+fig5_b,H1,3,main_r3,oneway_r3,True,保留,保留
+fig5_b,H2,3,main_r3,kq_zero_r3,True,支持,支持
+fig5_b,H5,3,main_r3,g5_r3,True,保留,保留
+fig5_b,upstream,3,main_r3,direct_r3,True,保留,保留

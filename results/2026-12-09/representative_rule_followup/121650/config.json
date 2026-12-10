@@ -1,0 +1,39 @@
+{
+ "panels": {
+  "fig1d": [
+   "results/2026-12-03/coupled_evaluation/231132",
+   "results/2026-12-09/representative_rule_sensitivity/093744"
+  ],
+  "fig5_a": [
+   "results/2026-12-04/fig5_coupled_evaluation/152645",
+   "results/2026-12-09/representative_rule_sensitivity/104235"
+  ],
+  "fig5_b": [
+   "results/2026-12-04/fig5_coupled_evaluation/153303",
+   "results/2026-12-09/representative_rule_sensitivity/104858"
+  ]
+ },
+ "comparison": "results/2026-12-09/representative_rule_comparison/115346/comparison.csv",
+ "searches": {
+  "fig1d": "results/2026-12-03/coupled_search/121543",
+  "fig5_b": "results/2026-12-04/fig5_coupled_search/141606"
+ },
+ "relative": 1e-09,
+ "argv": [
+  "representative_rule_followup.py"
+ ],
+ "script_sha256": "47d5d1c861e06d7c0139558b538545526c65577481aed492e911ebe6c83fbeb1",
+ "inputs_sha256": {
+  "results/2026-12-03/coupled_evaluation/231132/jobs.csv": "faabe33c1e68dd7192943690a95a92c72f2984c971185aaee62bc6c8dbf42bdc",
+  "results/2026-12-09/representative_rule_sensitivity/093744/jobs.csv": "4343e29fe1fbdea6c5df806f0e66e8d858340d526322b29f6832844e1f652e89",
+  "results/2026-12-04/fig5_coupled_evaluation/152645/jobs.csv": "57feeb60bd3f64cdb262cd30f5ff4e4a8ee156c2639265d2b22c416298cc3e7b",
+  "results/2026-12-09/representative_rule_sensitivity/104235/jobs.csv": "9201aaaa56db891b3f55199a8887d1addc6a84efc51eb2f129c4aa822616550e",
+  "results/2026-12-04/fig5_coupled_evaluation/153303/jobs.csv": "622a18a74de1064357163ef6dc0ada9939dea22d0074970f5dcf1efbc15eb532",
+  "results/2026-12-09/representative_rule_sensitivity/104858/jobs.csv": "cfdc7dfa815749c70e8e7a06472b9393ecf501be41bcdf45a4decf05621bd6a3",
+  "results/2026-12-09/representative_rule_comparison/115346/comparison.csv": "ec47147960fc43fe2bf67bc1ebc2231d7e61bd485a1a81e6ac74f521a3475be0",
+  "results/2026-12-03/coupled_search/121543/jobs.csv": "6e09df5ecb07aa54cec1a6b66ad484c1837c760396f62fbe7f7af18bea5eace7",
+  "results/2026-12-03/coupled_search/121543/selection.csv": "16f2116198c7e6f100b7cf24cee2d2e8283e895fdbd60f6f6a0beb79ef1621de",
+  "results/2026-12-04/fig5_coupled_search/141606/jobs.csv": "f0153b7d90f08be65c87aa2d6eb7a9963c158155528099ebe5c97e14c759ce7e",
+  "results/2026-12-04/fig5_coupled_search/141606/selection.csv": "72e1229dbc2859f07aed36f456dd4499d79c55cc983f47ac4821f9819a275ea4"
+ }
+}

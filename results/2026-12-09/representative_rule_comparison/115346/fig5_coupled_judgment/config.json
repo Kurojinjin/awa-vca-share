@@ -1,0 +1,90 @@
+{
+ "config": {
+  "design": "Fig5AB の N2 での当てはめ直し（docs/fig5_coupled_plan.md）の判定の集計。coupled_judgment・null_comparison と同じ量と共通の基準（H6 と r の感度は無い）。新しい当てはめはしない。保存した予測・係数と、データ・分割表から計算し直した量だけを使う。対応表は data/fig5_refit_recordings.csv（117 記録）。",
+  "main_group": "main_r{r}",
+  "opponents": {
+   "H1": "oneway_r{r}",
+   "H2": "kq_zero_r{r}",
+   "H5": "g5_r{r}",
+   "upstream": "direct_r{r}"
+  },
+  "r_primary": 3,
+  "r_sensitivity": [],
+  "judge_split_sets": [
+   2,
+   3,
+   4,
+   5
+  ],
+  "criteria": {
+   "judge": {
+    "min_wins": 12,
+    "sensitivity_wins": [
+     11,
+     14
+    ],
+    "min_sets": 3
+   },
+   "all": {
+    "min_wins": 15,
+    "min_sets": 4
+   }
+  },
+  "delta": {
+   "q_quantile": 0.75
+  },
+  "gate": {
+   "log10_c": -9,
+   "min_folds": 18
+  },
+  "peak": {
+   "log10_c": -6,
+   "start": 200,
+   "stop": 240
+  },
+  "post": {
+   "start": 400,
+   "stop": 600
+  },
+  "peak_ratio": {
+   "numerator_log10_c": -6,
+   "denominator_log10_c": -5,
+   "start": 200,
+   "stop": 280
+  },
+  "fig1d_reference": {
+   "judgment": "results/2026-12-04/coupled_judgment/014927",
+   "null": "results/2026-12-04/null_comparison/100038"
+  }
+ },
+ "args": {
+  "config": "configs/fig5_coupled_judgment.json",
+  "eval_a": "results/2026-12-09/representative_rule_sensitivity/104235",
+  "eval_b": "results/2026-12-09/representative_rule_sensitivity/104858"
+ },
+ "sha256": {
+  "A": {
+   "jobs.csv": "9201aaaa56db891b3f55199a8887d1addc6a84efc51eb2f129c4aa822616550e",
+   "predictions.npz": "f79d2340cb6dab31be0d781ebd1072bf3b52f553552bd9f1770b8f7c190c6457",
+   "folds.npz": "7fb240f7721a56ae12e26271dc85fc6ae6ada7a3a06637d8a30655786ded6e3f"
+  },
+  "B": {
+   "jobs.csv": "cfdc7dfa815749c70e8e7a06472b9393ecf501be41bcdf45a4decf05621bd6a3",
+   "predictions.npz": "d383ba3b6c6435904582f238d4006309d019fa81b22c1e8908e39b7b1847a097",
+   "folds.npz": "7fb240f7721a56ae12e26271dc85fc6ae6ada7a3a06637d8a30655786ded6e3f"
+  },
+  "code": {
+   "configs/fig5_coupled_judgment.json": "2f02e25a3557aed1fc7d9dcabd46f98701922eb9837af976c455daaa225529c7",
+   "fig5_coupled_judgment.py": "3bfa6512345f1788b67352af248f47d7dc77f930d48175e42aa972bb1a9588e1",
+   "fig5_data.py": "5f09b24cd669111a8346be22540879496f1c39cd35e5bf97d306a9c008435e06",
+   "coupled_judgment.py": "5fcadce33de41bef5b74cba632c29e11da6d604a4b97bbe5231848f15a0abd69",
+   "null_comparison.py": "5ab0e5a93a1d2aa3249a4e00c2fdcdcdfda0dff3fb5b59b5a6f3709499a10093",
+   "coupled_waveforms.py": "307b37dc03157c6617c28ada588d0750c1ddbe50e79c2962982e0bf0873f06d5",
+   "coupled_search.py": "bd98cffe83db059cd4e2ac3c764d891ebbfd10271d10ef05e399d40fef2c558a"
+  }
+ },
+ "versions": {
+  "numpy": "1.26.4",
+  "pandas": "2.2.3"
+ }
+}

@@ -1,0 +1,21 @@
+hypothesis,r,primary,main,opponent,judged,delta_med,delta_p,label_common,label_all,gate_ok_main,gate_ok_opponent,label,delta_p_v,delta_p_ca,label_v,label_ca,bad_v,bad_ca,direct_not_better
+H1,3,True,main_r3,oneway_r3,J,-0.08086858464186358,0.00751867867505325,支持,支持,True,True,支持,0.006260285885795164,0.00959698250078303,支持,支持,False,False,
+H1,5,False,main_r5,oneway_r5,J,-0.05881377722873802,0.009226919208383227,支持,支持,True,True,支持,0.009739563526205558,0.004478790599824298,支持,保留,False,False,
+H1,10,False,main_r10,oneway_r10,J,-0.00716053284244406,0.029381053705518426,保留,保留,True,True,保留,0.014765586817810955,0.012199250121815039,保留,区別できない,False,False,
+H1,20,False,main_r20,oneway_r20,J,0.0024276728463959564,0.022285338512471373,区別できない,区別できない,True,True,区別できない,0.014819078917365835,0.011833781143973321,支持,区別できない,False,False,
+H2,3,True,main_r3,kq_zero_r3,peak,-1.2940187146713547,0.21162944953153384,支持,支持,True,True,支持,,,,,,,
+H2,5,False,main_r5,kq_zero_r5,peak,-1.2470223197812875,0.03474687239952157,支持,支持,True,True,支持,,,,,,,
+H2,10,False,main_r10,kq_zero_r10,peak,-0.6617248414057364,0.3055347291481312,支持,支持,True,True,支持,,,,,,,
+H2,20,False,main_r20,kq_zero_r20,peak,-0.5238873634359493,0.14888191645160692,支持,支持,True,True,支持,,,,,,,
+H5,3,True,main_r3,g5_r3,post,-0.016803437715126136,0.016155633216604876,保留,保留,True,True,保留,,,,,,,
+H5,5,False,main_r5,g5_r5,post,-0.004485383561836187,0.003638040019195446,保留,保留,True,True,保留,,,,,,,
+H5,10,False,main_r10,g5_r10,post,-0.015882391735402963,0.010103621033106552,支持,支持,True,True,支持,,,,,,,
+H5,20,False,main_r20,g5_r20,post,0.0030395056043514665,0.01946820604696299,区別できない,区別できない,True,False,区別できない,,,,,,,
+H6,3,True,main_r3,tandem,J,0.046982054614555145,0.01094885733263913,区別できない,悪い,True,False,非劣性を満たさない,,,,,,,
+H6,5,False,main_r5,tandem,J,0.04808746310685848,0.019782578864372416,悪い,悪い,True,False,非劣性を満たさない,,,,,,,
+H6,10,False,main_r10,tandem,J,0.06513000092237964,0.026119177704223673,悪い,悪い,True,False,非劣性を満たさない,,,,,,,
+H6,20,False,main_r20,tandem,J,0.08076300645217321,0.014844637626874449,悪い,悪い,True,False,非劣性を満たさない,,,,,,,
+upstream,3,True,main_r3,direct_r3,J,0.042884996936844784,0.00574773483392841,悪い,悪い,True,False,保留（相手の 10⁻⁹ の関門）,,,,,,,False
+upstream,5,False,main_r5,direct_r5,J,0.05807835774832082,0.014490475905091227,悪い,悪い,True,True,悪い,,,,,,,False
+upstream,10,False,main_r10,direct_r10,J,0.05423476933480001,0.013474785587338112,悪い,悪い,True,True,悪い,,,,,,,False
+upstream,20,False,main_r20,direct_r20,J,0.06480120748824225,0.023935290059443545,区別できない,悪い,True,False,区別できない,,,,,,,True

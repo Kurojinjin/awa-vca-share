@@ -1,0 +1,32 @@
+{
+ "runs": {
+  "Fig1D": "results/2026-12-03/coupled_evaluation/231132",
+  "Fig5AB_case_A": "results/2026-12-04/fig5_coupled_evaluation/152645",
+  "Fig5AB_case_B": "results/2026-12-04/fig5_coupled_evaluation/153303"
+ },
+ "judge_sets": [
+  2,
+  3,
+  4,
+  5
+ ],
+ "reversal_limit": 0.05,
+ "argv": [
+  "coupling_scale_check.py"
+ ],
+ "script_sha256": "dcc9a33405fe7151cd3889fffdc70657711d7b5ec0fd53e2ab397245e95d58c4",
+ "inputs_sha256": {
+  "Fig1D": {
+   "jobs.csv": "faabe33c1e68dd7192943690a95a92c72f2984c971185aaee62bc6c8dbf42bdc",
+   "predictions.npz": "3ca72e03563b5c2816399da59aed177defe4ea1de07ca04a532bcafa256c9960"
+  },
+  "Fig5AB_case_A": {
+   "jobs.csv": "57feeb60bd3f64cdb262cd30f5ff4e4a8ee156c2639265d2b22c416298cc3e7b",
+   "predictions.npz": "17f020b5081cb80c331691f7f3675c5bdd14cb213894db52835c669e6a9f91c3"
+  },
+  "Fig5AB_case_B": {
+   "jobs.csv": "622a18a74de1064357163ef6dc0ada9939dea22d0074970f5dcf1efbc15eb532",
+   "predictions.npz": "19fbf931011ee1ef516a41f09cae6ac5805a7fbdfb2b0b81e17214140f17ab37"
+  }
+ }
+}

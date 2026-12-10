@@ -1102,3 +1102,22 @@
     - met の基準は信頼できない。
   - 計画の外：本評価の代表解は、Fig1D の main_r3 で 33/80 の仕事が 4 開始点の最良より 1 % 以上悪かった（oneway・kq_zero は 0）。H1・H2 は main に不利な側に偏っていた可能性がある。
   - 利用者の判断（外部レビューを受けて）：H1・H2 の best_loss による感度分析は、計画を立ててから。範囲の拡張と、目的関数の側の新しい解析は見送る（計画 15 節）。
+- 2026-12-09：代表解の規則の感度（計画 docs/representative_rule_sensitivity_plan.md 第 4 版、critic と外部レビュー 3 回のあと利用者が承認）。
+  - 当てはめ直し：representative_rule_sensitivity.py → results/2026-12-09/representative_rule_sensitivity/093744（Fig1D）・104235（案 A）・104858（案 B）。3 つとも再現の確認で許容 1e-9 超は 0。
+  - 比較：representative_rule_comparison.py → results/2026-12-09/representative_rule_comparison/115346（完了）。
+    - 先の 115229 は失敗：null_comparison・fig5_coupled_judgment の main にスクリプト名つきの引数を渡した誤り。2 か所を直して実行し直した。事前の自己比較のテストは終わらせておらず、この誤りを見つけられなかった。
+    - Fig1D の H1・H2・H5 の ΔJ の中央値・勝ち数・δ_P は、jobs.csv から独立に計算し直して一致した。
+  - r = 3 の最終の判定で変わったもの：Fig1D H1 保留→支持、H2 保留→支持、H5 区別できない→保留、Fig5AB 案 A H1 区別できない→保留。Fig1D の δ_P は H1 の J で 0.059→0.0075 と小さくなった。代表解の入れ替わりは Fig1D main 33/80、oneway・kq_zero 0。
+  - 事前の読みの規則では、これらの比較は「代表解の選び方に依存する」。既存の判定は置き換えない。解釈は critic（材料 docs/representative_rule_sensitivity_result_critic_brief.md）のあと、利用者と決める。
+- 2026-12-09：強さの係数のスケールの確認（外部レビューの指摘を受けて。保存済みの係数の集計だけ）：coupling_scale_check.py → results/2026-12-09/coupling_scale_check/115149。
+  - κ_q・γ_z は A_T でそろっていない（k_q = κ_q/E）。上限 10 は A_T でそろえると Fig1D 3.9、Fig5AB 9.9 にあたる。main_r3 の γ_z の張り付きは Fig1D 0.875、Fig5AB 0.16・0.13。χ_zm は 0.70〜0.73。
+  - Fig1D の H5 は、ブレーキの上限が main 側だけに効く条件での比較（g5 の γ_n の張り付きは 0）。
+  - ブレーキの反転の上界が A_T の 0.05 以上の仕事がある（main は案 B の 1 仕事、direct は複数）。事前の分かれ目を満たさなかったので、z の時系列の確認（③B）は短い計画を出してから行う（外部レビューの勧め：感度の読みのあと、超えた仕事すべてを対象に）。
+  - 扱いは、修論の限界として書く方向（強さの定義の作り直しはしない）。利用者の最終の確認は未了。
+- 2026-12-09：利用者の確認。各記録は別々の個体への 1 回の刺激である（同じ個体への複数刺激は、適応を避けるため実験の段階で行っていない）。記録の間のばらつきは個体の間のばらつきとして扱う。ただし 1 個体 1 試行なので、個体の中の揺らぎとは分けられない。
+- 2026-12-09：資料。比較モデルのまとめ docs/compared_models.md、スライド、構造図の英語版（results/2026-12-09/model_structure_figures_en/103038）、機械学習の作法の図（model_architecture_ml/103058）、設計のページ（claude.ai の文書「比較モデルの構造と検証の設計」）。V の 10⁻⁶ の山を「発火の確率」から見る議論は、まとめを会話で渡した（未保存。案 A〜D はどれも未着手）。
+- 2026-12-09：コードと結果の地図を作り直した（利用者が案 1「地図にまとめる。コードは変えない」を選んだ）。
+  - 手書き：docs/code_map.md（層、系列 A〜H、構造上の注意 5 点）。
+  - 生成物：docs/code_dependencies.md（code_map_tables.py が書く。テスト tests/test_code_map_tables.py）。
+  - 旧版は docs/history/code_map_2026-12-07.md に移した（12-03 の削除一覧は旧版の 5 節）。
+  - 構造上の注意のうち、記述用スクリプト（beta_scale_check など）の定数を本流が借りている点と、awa_vca がルートの v_metrics を import する点は、直していない（直すなら凍結の manifest への影響を先に確かめる計画から）。

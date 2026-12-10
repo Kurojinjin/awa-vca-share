@@ -1,0 +1,34 @@
+{
+ "new": {
+  "fig1d": "results/2026-12-09/representative_rule_sensitivity/093744",
+  "fig5_a": "results/2026-12-09/representative_rule_sensitivity/104235",
+  "fig5_b": "results/2026-12-09/representative_rule_sensitivity/104858"
+ },
+ "old": {
+  "original": {
+   "fig1d": "results/2026-12-03/coupled_evaluation/231132",
+   "fig5_a": "results/2026-12-04/fig5_coupled_evaluation/152645",
+   "fig5_b": "results/2026-12-04/fig5_coupled_evaluation/153303"
+  },
+  "pairs": {
+   "fig1d": "results/2026-12-04/coupled_judgment/014927",
+   "fig5_a": "results/2026-12-04/fig5_coupled_judgment/154015/case_a",
+   "fig5_b": "results/2026-12-04/fig5_coupled_judgment/154015/case_b"
+  },
+  "nulls": {
+   "fig1d": "results/2026-12-04/null_comparison/100038",
+   "fig5_a": "results/2026-12-04/fig5_coupled_judgment/154015/case_a",
+   "fig5_b": "results/2026-12-04/fig5_coupled_judgment/154015/case_b"
+  },
+  "noise": "results/2026-12-04/null_noise_comparison/195204"
+ },
+ "min_wins": 12,
+ "near_wins": 1,
+ "near_delta": 0.1,
+ "judge_sets": [
+  2,
+  3,
+  4,
+  5
+ ]
+}
