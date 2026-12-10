@@ -1,4 +1,4 @@
-"""record_cv_splits.py と awa_vca/record_cv/data.py のテスト。合成の対応表・波形だけ（実データは読まない）。
+"""analyses/splits/fig1d.py と awa_vca/record_cv/data.py のテスト。合成の対応表・波形だけ（実データは読まない）。
 
 分割表：pair_id を単位とした V–Ca の対応、濃度ごとの層化、fold の重なりの無さ、seed での決定性、上書きの拒否、波形を読まないこと。
 候補集合：Sobol の点（128 点、先頭を除かない、対数一様）、U_B が既存モデルの制約と両立すること。
@@ -12,7 +12,7 @@ import pandas as pd
 import pytest
 from scipy.stats import qmc
 
-import record_cv_splits as sp
+from analyses.splits import fig1d as sp
 from awa_vca.base import data
 from awa_vca.record_cv import data as rd
 from awa_vca.reservoir import reservoir
@@ -130,7 +130,7 @@ def test_create_refuses_to_overwrite_and_does_not_read_waveforms(tmp_path, monke
 
 def test_manifest_records_parameters_and_hashes(world):
     manifest = json.load(open(os.path.join(world, "record_cv", "manifest.json")))
-    assert manifest["script_sha256"] == data.file_sha256("record_cv_splits.py")
+    assert manifest["script_sha256"] == data.file_sha256("analyses/splits/fig1d.py")
     assert manifest["recordings_sha256"] == data.file_sha256(os.path.join(world, "recordings.csv"))
     assert {f: data.file_sha256(os.path.join(world, "record_cv", f)) for f in manifest["files"]} == manifest["files"]
     p = manifest["parameters"]

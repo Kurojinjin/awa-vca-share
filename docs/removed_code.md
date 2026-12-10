@@ -178,3 +178,49 @@ awa_vca の B1 固有の部品（結果フォルダは出さない。run.py と 
 | 早い山の比 early_ratio | train_side_fit.py | optimization_budget_check.py |
 
 （2026-12-10 追記）Markdown の表を作る `markdown_table` を `awa_vca/calcium/stage_a_scoring.py` から `awa_vca/base/markdown.py` に移した（Ca と関係なく、結合モデルの判定などのスクリプトが使うため）。
+
+
+## ルートのスクリプトを analyses/ に移したもの（2026-12-10、消してはいない。git mv で名前を変えた）
+
+- 計画：`docs/common_base_plan.md` 5 節。リポジトリの根から `python -m analyses.<系列>.<名前> …` で実行する。引数は変わらない。run_folder に渡す検証の名前（results の並び）も変わらない。
+- 過去の REPORT・計画書・handoff・docs/history に書いた旧い実行コマンド（`python <旧名>.py …`）は直していない。次の表で新しい実行コマンドに読み替える。
+- sha256 を記録する一覧（CODE_FILES など）は新しいパスに書き換えたので、これ以降の config.json の sha256 のキーは新しいパスになる。それ以前の結果フォルダのキーは旧い名前のまま。
+- 記述用の `data_properties` が部品になっていた t50・peak_of・smooth・frames・SIGMAS・PEAK_SIGMA・PEAK_WINDOW は `awa_vca/base/response_timing.py` に移した（prediction_timing・optimization_budget はここから import。properties も同じものを使う）。
+- 取り出し方：移す前の形は `git show coupled-64start:<旧パス>`、移した後は main の `analyses/…`。
+
+| 旧パス | 新パス | 実行コマンド（新） |
+|---|---|---|
+| record_cv_splits.py | analyses/splits/fig1d.py | `python -m analyses.splits.fig1d` |
+| fig5_record_cv_splits.py | analyses/splits/fig5.py | `python -m analyses.splits.fig5` |
+| data_properties.py | analyses/data_description/properties.py | `python -m analyses.data_description.properties` |
+| v_ca_record_covariation.py | analyses/data_description/v_ca_covariation.py | `python -m analyses.data_description.v_ca_covariation` |
+| beta_scale_check.py | analyses/data_description/beta_scale_check.py | `python -m analyses.data_description.beta_scale_check` |
+| concentration_weight_check.py | analyses/data_description/concentration_weight_check.py | `python -m analyses.data_description.concentration_weight_check` |
+| metric_checks.py | analyses/v_metric/checks.py | `python -m analyses.v_metric.checks` |
+| metric_checks_fixed_n.py | analyses/v_metric/checks_fixed_n.py | `python -m analyses.v_metric.checks_fixed_n` |
+| coupled_search.py | analyses/coupled_fig1d/search.py | `python -m analyses.coupled_fig1d.search` |
+| coupled_evaluation.py | analyses/coupled_fig1d/evaluation.py | `python -m analyses.coupled_fig1d.evaluation` |
+| coupled_judgment.py | analyses/coupled_fig1d/judgment.py | `python -m analyses.coupled_fig1d.judgment` |
+| null_comparison.py | analyses/coupled_fig1d/null_comparison.py | `python -m analyses.coupled_fig1d.null_comparison` |
+| null_noise_comparison.py | analyses/coupled_fig1d/null_noise_comparison.py | `python -m analyses.coupled_fig1d.null_noise_comparison` |
+| coupled_waveforms.py | analyses/coupled_fig1d/waveforms.py | `python -m analyses.coupled_fig1d.waveforms` |
+| fig5_data.py | analyses/coupled_fig5/data.py | `python -m analyses.coupled_fig5.data` |
+| fig5_coupled_search.py | analyses/coupled_fig5/search.py | `python -m analyses.coupled_fig5.search` |
+| fig5_coupled_evaluation.py | analyses/coupled_fig5/evaluation.py | `python -m analyses.coupled_fig5.evaluation` |
+| fig5_coupled_judgment.py | analyses/coupled_fig5/judgment.py | `python -m analyses.coupled_fig5.judgment` |
+| fig5_coupled_waveforms.py | analyses/coupled_fig5/waveforms.py | `python -m analyses.coupled_fig5.waveforms` |
+| ca_readout_state.py | analyses/readout_stage3/state.py | `python -m analyses.readout_stage3.state` |
+| ca_readout_judgment.py | analyses/readout_stage3/judgment.py | `python -m analyses.readout_stage3.judgment` |
+| prediction_timing.py | analyses/readout_stage3/prediction_timing.py | `python -m analyses.readout_stage3.prediction_timing` |
+| optimization_budget_check.py | analyses/search_checks/optimization_budget.py | `python -m analyses.search_checks.optimization_budget` |
+| representative_rule_sensitivity.py | analyses/search_checks/representative_rule_sensitivity.py | `python -m analyses.search_checks.representative_rule_sensitivity` |
+| representative_rule_comparison.py | analyses/search_checks/representative_rule_comparison.py | `python -m analyses.search_checks.representative_rule_comparison` |
+| search_coverage_check.py | analyses/search_checks/coverage.py | `python -m analyses.search_checks.coverage` |
+| search_reference_check.py | analyses/search_checks/reference.py | `python -m analyses.search_checks.reference` |
+| search_sufficiency_summary.py | analyses/search_checks/sufficiency_summary.py | `python -m analyses.search_checks.sufficiency_summary` |
+| search_coverage_waveforms.py | analyses/search_checks/coverage_waveforms.py | `python -m analyses.search_checks.coverage_waveforms` |
+| model_structure_figures_en.py | analyses/thesis_figures/model_structure_en.py | `python -m analyses.thesis_figures.model_structure_en` |
+| model_architecture_ml.py | analyses/thesis_figures/model_architecture_ml.py | `python -m analyses.thesis_figures.model_architecture_ml` |
+| v_waveform_figures_en.py | analyses/thesis_figures/v_waveforms_en.py | `python -m analyses.thesis_figures.v_waveforms_en` |
+
+ルートに残したのは `code_map_tables.py`（道具）だけ。

@@ -3,7 +3,7 @@
 手で書く地図（docs/code_map.md）と分け、こちらはいつでも作り直せる生成物にする。読むだけで、コードも結果も変えない。
 
 読むもの:
-- ルート・awa_vca/・data/・figures/・tests/ の .py：import 文（ast）と、文字列に書いた data/・configs/・results/・figures/ のパス
+- ルート・analyses/・awa_vca/・data/・figures/・tests/ の .py：import 文（ast）と、文字列に書いた data/・configs/・results/・figures/ のパス
 - configs/*.json：中に書いた結果フォルダのパス
 - results/YYYY-MM-DD/<検証>/HHMMSS/ の .md・.json・.txt・.csv（3 MB まで）：中に書いた、それより前の実行フォルダのパス
   （本文での言及も含むので、入力とは限らない。2026-11-17 までの移行前の形 HHMMSS_<名前>/ は対象外）
@@ -19,7 +19,7 @@ from datetime import datetime
 from zoneinfo import ZoneInfo
 
 OUTPUT = pathlib.Path("docs/code_dependencies.md")
-CODE_DIRS = ["awa_vca", "data", "figures", "tests"]
+CODE_DIRS = ["analyses", "awa_vca", "data", "figures", "tests"]
 PATH_IN_STRING = re.compile(r"[\"']((?:data|configs|results|figures)/[^\"'\s）、。]*)")
 RUN_PATH = re.compile(r"(20\d\d-\d\d-\d\d)/([A-Za-z0-9_]+)/(\d{6})")
 MAX_TEXT_BYTES = 3_000_000
@@ -34,7 +34,7 @@ def code_files() -> list[pathlib.Path]:
 
 
 def module_index(files: list[pathlib.Path]) -> dict[str, str]:
-    """import の名前 → ファイルのパス。ルートのスクリプトは名前だけ（import run）、ほかは点つき（awa_vca.base.data）。"""
+    """import の名前 → ファイルのパス（analyses.coupled_fig1d.search、awa_vca.base.data。ルートの道具は名前だけ）。"""
     index = {}
     for p in files:
         name = ".".join(p.with_suffix("").parts)
@@ -147,23 +147,30 @@ def cell(items: list[str]) -> str:
     return "<br>".join(items) if items else "—"
 
 
+def is_script(path: str) -> bool:
+    """analyses/ のスクリプトか、ルートの道具（code_map_tables.py）か。"""
+    return path.startswith("analyses/") or "/" not in path
+
+
 def short(path: str) -> str:
-    """表に出す短い名前（awa_vca/base/data.py → data、ルートの x.py → x.py）。"""
-    return path.removeprefix("awa_vca/").removesuffix(".py") if path.startswith("awa_vca/") else path
+    """表に出す短い名前（awa_vca/base/data.py → base/data、analyses/coupled_fig1d/search.py → coupled_fig1d/search.py、ルートの x.py → x.py）。"""
+    if path.startswith("awa_vca/"):
+        return path.removeprefix("awa_vca/").removesuffix(".py")
+    return path.removeprefix("analyses/")
 
 
 def script_table(code, reverse) -> list[str]:
-    """ルートのスクリプトの表。"""
+    """analyses/ のスクリプトと、ルートの道具の表。"""
     lines = ["| スクリプト | import するスクリプト | import する awa_vca | import されるスクリプト | テスト | 文字列に書いたパス |",
              "|---|---|---|---|---|---|"]
-    for path in sorted(p for p in code if "/" not in p):
+    for path in sorted(p for p in code if is_script(p)):
         imports = code[path]["imports"]
         users = reverse.get(path, [])
         lines.append("| " + " | ".join([
-            path,
-            cell([i for i in imports if "/" not in i]),
+            short(path),
+            cell([short(i) for i in imports if is_script(i)]),
             ", ".join(short(i) for i in imports if i.startswith("awa_vca/")) or "—",
-            cell(sorted(u for u in users if not u.startswith("tests/"))),
+            cell(sorted(short(u) for u in users if is_script(u))),
             cell(sorted(u.removeprefix("tests/") for u in users if u.startswith("tests/"))),
             cell(code[path]["paths"]),
         ]) + " |")
@@ -172,11 +179,11 @@ def script_table(code, reverse) -> list[str]:
 
 def package_table(code, reverse) -> list[str]:
     """awa_vca/ の表。"""
-    lines = ["| モジュール | import するもの | import されるスクリプトの数 | import するルートのスクリプト | テスト |",
+    lines = ["| モジュール | import するもの | import されるスクリプトの数 | import する analyses のスクリプト | テスト |",
              "|---|---|---|---|---|"]
     for path in sorted(p for p in code if p.startswith("awa_vca/")):
         users = reverse.get(path, [])
-        scripts = sorted(u for u in users if "/" not in u)
+        scripts = sorted(short(u) for u in users if is_script(u))
         package_users = sorted(short(u) for u in users if u.startswith("awa_vca/"))
         lines.append("| " + " | ".join([
             short(path),
@@ -197,7 +204,7 @@ def build() -> str:
         "",
         f"`python code_map_tables.py` が {stamp}（JST）に書いた。手で直さない。読み方と系列の地図は `docs/code_map.md`。",
         "",
-        "## 1. ルートのスクリプト",
+        "## 1. analyses/ のスクリプトと、ルートの道具",
         "",
         "「import される」が — のものは末端（ほかのスクリプトの部品になっていない）。",
         "",

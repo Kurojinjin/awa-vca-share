@@ -1,7 +1,7 @@
-"""prediction_timing.py の時間差の向きと、窓の端の印のテスト（合成の波形だけ）。"""
+"""analyses/readout_stage3/prediction_timing.py の時間差の向きと、窓の端の印のテスト（合成の波形だけ）。"""
 import numpy as np
 
-import prediction_timing as pt
+from analyses.readout_stage3 import prediction_timing as pt
 
 
 def ramp(start_frame: int) -> np.ndarray:

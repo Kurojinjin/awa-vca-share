@@ -1,4 +1,4 @@
-"""Fig5AB の当てはめ直し（fig5_data.py・fig5_coupled_*.py）の小さな確認。
+"""Fig5AB の当てはめ直し（analyses/coupled_fig5/data.py・fig5_coupled_*.py）の小さな確認。
 
 確かめること：分割の選び方（数・重複・inner_fold）、記録の読み込みの形と hash の照合、fold のデータ、read_inputs の照合（保存値と違えば止まる）、
 帰無の 10⁻⁹ の関門の比（20/20、最大 V 0.73・Ca 0.95。計画書 8 節の主の確認の値）、仕事の数（探索 1,200・本評価 500）、設定が Fig1D と違うのは決めた項目だけ。
@@ -10,11 +10,11 @@ import numpy as np
 import pandas as pd
 import pytest
 
-import coupled_search as cs
-import fig5_coupled_evaluation as fe
-import fig5_coupled_judgment as fj
-import fig5_coupled_search as fs
-import fig5_data
+from analyses.coupled_fig1d import search as cs
+from analyses.coupled_fig5 import evaluation as fe
+from analyses.coupled_fig5 import judgment as fj
+from analyses.coupled_fig5 import search as fs
+from analyses.coupled_fig5 import data as fig5_data
 from awa_vca.record_cv.data import load_splits
 
 KEYS = [(s, o) for s in range(1, 6) for o in range(1, 5)]

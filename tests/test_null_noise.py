@@ -1,8 +1,8 @@
 """null_noise_comparison の確認：差し引いた帰無が真の波形の J と平均で一致すること、幅 0 の平滑化が元の帰無と一致すること。"""
 import numpy as np
 
-import coupled_search as cs
-import null_noise_comparison as nn
+from analyses.coupled_fig1d import search as cs
+from analyses.coupled_fig1d import null_noise_comparison as nn
 
 
 def test_noise_corrected_null_matches_true_mean_on_average():

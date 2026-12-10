@@ -1,7 +1,7 @@
-"""data_properties.py の手計算・性質のテスト（合成データだけ。実データは読まない）。"""
+"""analyses/data_description/properties.py の手計算・性質のテスト（合成データだけ。実データは読まない）。"""
 import numpy as np
 
-import data_properties as dp
+from analyses.data_description import properties as dp
 
 
 def test_d_plus_scale_and_sign():

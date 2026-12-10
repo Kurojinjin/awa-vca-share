@@ -1,7 +1,7 @@
 """null_comparison の小さな確認：帰無との差の向き、印での分け方の件数、読み方の規則。"""
 import numpy as np
 
-import null_comparison as nc
+from analyses.coupled_fig1d import null_comparison as nc
 
 
 def test_null_delta_sign_and_sum():

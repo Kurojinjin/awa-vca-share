@@ -1,4 +1,4 @@
-"""coupled_judgment.py のテスト（合成の小さい例だけ。実データは読まない）。
+"""analyses/coupled_fig1d/judgment.py のテスト（合成の小さい例だけ。実データは読まない）。
 
 確かめること：δ_P の手計算、共通の基準のラベル（支持・悪い・保留・区別できない）、関門で「支持」が止まる、H1 の V・Ca の条件（案 A）で「支持」が止まる、
 frame_error が window で j_score と一致する、山の誤差・刺激後の誤差（案 B）の手計算、関門の fold の数え方、1 本抜きの評価平均、
@@ -11,8 +11,8 @@ import numpy as np
 import pandas as pd
 import pytest
 
-import coupled_judgment as cj
-import coupled_search as cs
+from analyses.coupled_fig1d import judgment as cj
+from analyses.coupled_fig1d import search as cs
 from awa_vca.coupled import direct as cd
 from awa_vca.calcium.prior_sensitivity import WINDOW
 from awa_vca.base.timebase import ALL_C, FOUR_INDEX

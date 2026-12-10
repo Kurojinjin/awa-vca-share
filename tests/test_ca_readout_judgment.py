@@ -1,9 +1,9 @@
-"""ca_readout_judgment.py の判定の部品のテスト（合成の配列だけ。実データは読まない）。計画 第 4 版 5.1 節・5.3 節。"""
+"""analyses/readout_stage3/judgment.py の判定の部品のテスト（合成の配列だけ。実データは読まない）。計画 第 4 版 5.1 節・5.3 節。"""
 import json
 
 import numpy as np
 
-import ca_readout_judgment as rj
+from analyses.readout_stage3 import judgment as rj
 
 with open("configs/coupled_judgment.json") as f:
     CONFIG = json.load(f)

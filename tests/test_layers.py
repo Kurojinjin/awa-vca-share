@@ -1,7 +1,7 @@
 """awa_vca の層の向きのテスト（docs/common_base_plan.md 4 節）。ast で import を拾うだけで、モジュールは import しない。
 
 層の順：base ← reservoir ← voltage ← record_cv ← calcium ← coupled（下の層は上の層を import しない）。
-figures は base だけを使う。check_folder・output は awa_vca の何も import しない。awa_vca はルートのスクリプトを import しない。
+figures は base だけを使う。check_folder・output は awa_vca の何も import しない。awa_vca はルートのスクリプトと analyses を import しない（analyses は awa_vca を import してよい）。
 """
 import ast
 import pathlib
@@ -65,6 +65,12 @@ def test_awa_vca_does_not_import_root_scripts():
     for path in package_files():
         bad = [n for n in imported(path) if n.split(".")[0] in ROOT_SCRIPTS | {"tests"}]
         assert not bad, f"{path} がルートのスクリプトを import している：{bad}"
+
+
+def test_awa_vca_does_not_import_analyses():
+    for path in package_files():
+        bad = [n for n in imported(path) if n.split(".")[0] == "analyses"]
+        assert not bad, f"{path} が analyses を import している：{bad}"
 
 
 def test_package_imports_resolve_to_files():

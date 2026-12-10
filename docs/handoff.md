@@ -1142,3 +1142,4 @@
   - awa_vca を層ごとのサブパッケージ（base・reservoir・voltage・record_cv・calcium・coupled・figures）に分け、接頭辞を外した名前にした（例：coupled_update → coupled/update）。下の層は上の層を import しない（tests/test_layers.py）。check_folder・output は直下のまま、中身は変えていない。
   - 確認：pytest 217 件が通る。整理の前（coupled-64start）と後で、判定・帰無との比較・再現波形・当てはめの smoke・V の指標・データの性質など 12 対象の CSV と PNG が一致（smoke の経過秒の列だけ違う）。results・data は変えていない。
   - 直していないもの：configs の note と古い計画書・REPORT の中の旧いモジュール名（configs は結果の config.json の元なので変えない）。beta_scale_check・concentration_weight_check の本体を消すかは未決。
+- 2026-12-10：ルートのスクリプト 32 本を analyses/ の系列ごとのサブパッケージ（splits・data_description・v_metric・coupled_fig1d・coupled_fig5・readout_stage3・search_checks・thesis_figures）に分けた（利用者が案 B を選択。docs/common_base_plan.md 5 節）。実行は `python -m analyses.<系列>.<名前> …`。旧 → 新の対応表は docs/removed_code.md の末尾。data_properties の部品は awa_vca/base/response_timing.py に移した。pytest 218 件が通り、12 対象の出力が整理の前と一致（smoke の経過秒の列を除く）。run_folder の検証の名前は変えていない。

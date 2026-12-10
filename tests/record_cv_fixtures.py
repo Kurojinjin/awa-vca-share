@@ -10,7 +10,7 @@ import os
 import numpy as np
 import pandas as pd
 
-import record_cv_splits as splits_script
+from analyses.splits import fig1d as splits_script
 from awa_vca.base import data
 from awa_vca.record_cv import data as rd
 

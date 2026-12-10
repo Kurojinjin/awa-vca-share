@@ -1,10 +1,10 @@
-"""V の評価指標（v_metrics.py）と確認（metric_checks.py）のテスト。docs/v_metric_plan.md 第 3 版の 2 節・7.1 節。"""
+"""V の評価指標（v_metrics.py）と確認（analyses/v_metric/checks.py）のテスト。docs/v_metric_plan.md 第 3 版の 2 節・7.1 節。"""
 import json
 
 import numpy as np
 import pytest
 
-import metric_checks as mc
+from analyses.v_metric import checks as mc
 from awa_vca.base import ridge_readout
 from awa_vca.voltage import metrics as vm
 
@@ -139,8 +139,8 @@ def test_load_train_excludes_test_concentration():
     assert len(log10_c) == 48
 
 
-# ---------------------------------------------------------------- 合成試験の固定分母（metric_checks_fixed_n.py）
-import metric_checks_fixed_n as mf
+# ---------------------------------------------------------------- 合成試験の固定分母（analyses/v_metric/checks_fixed_n.py）
+from analyses.v_metric import checks_fixed_n as mf
 
 
 def test_case_denominator_fixed_over_draws_predictions_and_sigma():

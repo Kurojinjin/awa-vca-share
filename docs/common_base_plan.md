@@ -91,3 +91,26 @@ awa_vca/
 - 接頭辞を外すのは、パッケージ名と重なるため（例：`from awa_vca.coupled import update as cu`）。
 - 先に消す（2026-12-10 利用者の判断）：テストからしか使われなくなった ca_power_synthesis、ca_stage_a、coupled_model、record_cv_outer、direct_ca_inner、direct_ca と、それらを使うテスト（関数単位で消し、残るテストはそのまま）、configs/coupled_quick_check.json・coupled_stage0_timing.json。
 - 確認は 3 節と同じ（pytest、静的な import の確認、旧い木との出力の一致）。
+
+## 5. ルートのスクリプトを analyses/ の系列ごとのフォルダに分ける（2026-12-10 利用者が案 B を選択）
+
+利用者の判断：ルートの 33 本を、系列ごとのサブパッケージに分ける。実行は `python -m analyses.<系列>.<名前> …`。部品を awa_vca に寄せる大きな変更（案 C）はしない。
+
+| フォルダ | 旧 → 新 |
+|---|---|
+| analyses/splits/ | record_cv_splits → fig1d、fig5_record_cv_splits → fig5 |
+| analyses/data_description/ | data_properties → properties、v_ca_record_covariation → v_ca_covariation、beta_scale_check、concentration_weight_check |
+| analyses/v_metric/ | metric_checks → checks、metric_checks_fixed_n → checks_fixed_n |
+| analyses/coupled_fig1d/ | coupled_search → search、coupled_evaluation → evaluation、coupled_judgment → judgment、null_comparison、null_noise_comparison、coupled_waveforms → waveforms |
+| analyses/coupled_fig5/ | fig5_data → data、fig5_coupled_search → search、fig5_coupled_evaluation → evaluation、fig5_coupled_judgment → judgment、fig5_coupled_waveforms → waveforms |
+| analyses/readout_stage3/ | ca_readout_state → state、ca_readout_judgment → judgment、prediction_timing |
+| analyses/search_checks/ | optimization_budget_check → optimization_budget、representative_rule_sensitivity、representative_rule_comparison、search_coverage_check → coverage、search_reference_check → reference、search_sufficiency_summary → sufficiency_summary、search_coverage_waveforms → coverage_waveforms |
+| analyses/thesis_figures/ | model_structure_figures_en → model_structure_en、model_architecture_ml、v_waveform_figures_en → v_waveforms_en |
+| ルートに残す | code_map_tables.py（道具） |
+
+- 記述用の data_properties が部品になっている箇所（prediction_timing・optimization_budget_check が使う frames・PEAK_WINDOW・peak_of・t50・smooth・SIGMAS・PEAK_SIGMA と、それらが使うもの）は、awa_vca/base/response_timing.py に移す（数式・値は変えない）。
+- run_folder に渡す検証の名前は変えない（results の並びは今と同じ）。
+- スクリプトの中のパスの文字列（sha256 を記録する一覧、figures/v_method への相対パス、__file__ からの相対パス）を新しい場所に合わせる。docstring の「使い方」は `python -m` の形に直す。
+- import の向き：analyses は awa_vca を import してよい。awa_vca は analyses を import しない（tests/test_layers.py に足す）。analyses の中の系列どうしの import は今の依存のまま許す。
+- 旧 → 新の対応表を docs/removed_code.md に置く（過去の REPORT・計画書・handoff の古いコマンドは直さず、ここから辿る）。README・code_map.md・code_dependencies.md（code_map_tables.py が analyses/ を扱うように直す）を新しいパスに直す。
+- 確認は 3 節と同じ（pytest、静的な import の確認、旧い木との 12 対象の出力の一致）。

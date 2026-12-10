@@ -1,10 +1,10 @@
-"""search_sufficiency_summary.py の部品のテスト（合成のデータだけ。実データは読まない）。計画 第 3 版 6・11 節。"""
+"""analyses/search_checks/sufficiency_summary.py の部品のテスト（合成のデータだけ。実データは読まない）。計画 第 3 版 6・11 節。"""
 import json
 
 import numpy as np
 import pandas as pd
 
-import search_sufficiency_summary as ss
+from analyses.search_checks import sufficiency_summary as ss
 
 with open("configs/coupled_judgment.json") as f:
     CONFIG = json.load(f)

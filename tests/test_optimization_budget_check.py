@@ -1,9 +1,9 @@
-"""optimization_budget_check.py の判定の部品のテスト（合成の配列だけ。実データは読まない）。計画 第 2 版 7 節。"""
+"""analyses/search_checks/optimization_budget.py の判定の部品のテスト（合成の配列だけ。実データは読まない）。計画 第 2 版 7 節。"""
 import numpy as np
 from scipy.optimize import least_squares
 from scipy.optimize._numdiff import approx_derivative
 
-import optimization_budget_check as ob
+from analyses.search_checks import optimization_budget as ob
 from awa_vca.calcium import prior_sensitivity as cps
 
 WIDTH_RATIO, WIDTH_T50 = 0.227, 0.436        # Fig1D 10⁻⁷

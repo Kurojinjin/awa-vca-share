@@ -11,7 +11,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-import coupled_search as cs
+from analyses.coupled_fig1d import search as cs
 from awa_vca.base import data
 from awa_vca.voltage import filter_readout as fr
 from awa_vca.base.timebase import ALL_C
