@@ -30,7 +30,7 @@ import coupled_judgment
 import fig5_coupled_judgment
 import null_comparison
 import null_noise_comparison
-from awa_vca.ca_stage_a_scoring import markdown_table
+from awa_vca.base.markdown import markdown_table
 from awa_vca.check_folder import run_folder
 
 RUN_NAME = "representative_rule_comparison"

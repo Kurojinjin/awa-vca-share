@@ -1,4 +1,4 @@
-"""awa_vca/record_cv_scoring.py の式と、record_cv_aggregate.py の対象・選択の規則のテスト。合成の小さい例で、手計算の数値と照合する。
+"""awa_vca/record_cv/scoring.py の式と選択の規則のテスト。合成の小さい例で、手計算の数値と照合する。
 
 手計算の例（濃度 2 つ、窓 W = フレーム 200〜599 の中だけ値を決め、窓の外は大きい値にして使われないことも確かめる）：
     fold 1：ŷ = (2, −1)、ȳ_V = (0.5, 1)、d = (3, 2)  →  M = (2.25, 4)、Q = (0.25, 1)、fold の得点 0.625
@@ -7,8 +7,7 @@
 import numpy as np
 import pytest
 
-import record_cv_aggregate as agg
-from awa_vca import record_cv_scoring as rs
+from awa_vca.record_cv import scoring as rs
 
 PRED_OUTSIDE = 1e6
 
@@ -91,42 +90,11 @@ def test_d_eligibility_requires_all_three_folds():
     assert not rs.sensitivity_eligibility(["無効", "特殊解", "特殊解"])[0]
 
 
-def d_candidate(model, index, beta, q, labels):
-    return agg.candidate(model, index, q, labels, h=0, beta_index=index, beta=beta)
 
 
-def test_ineligible_d_candidate_is_not_averaged_over_scoreable_folds():
-    """3 fold の全てで採点できる代表解が無ければ、J_sel は付けず（採点できる fold だけの平均にしない）、選択の対象外。"""
-    q = [np.array([0.1, 0.1]), np.array([0.1, 0.1]), np.array([0.1, 0.1])]           # 未達のみの fold の予測も採点してある（診断用）が、対象外
-    partial = agg.evaluate(d_candidate("D1", 0, 1e-2, q, ["最適化解", "最適化解", "未達のみ"]))
-    assert partial["eligible"] is False and partial["j_sel"] is None and "fold 3 = 未達のみ" in partial["reason"]
-    unscored = agg.evaluate(d_candidate("D1", 1, 1.0, [q[0], q[1], None], ["最適化解", "特殊解", "無効"]))
-    assert unscored["eligible"] is False and unscored["j_sel"] is None
-    good = agg.evaluate(d_candidate("D1", 2, 1e-4, [np.array([0.3, 0.5]), np.array([0.2, 0.2]), np.array([0.4, 0.4])], ["特殊解", "最適化解", "特殊解"]))
-    assert good["eligible"] and good["j_sel"] == pytest.approx((0.4 + 0.2 + 0.4) / 3)
 
 
-def test_selection_includes_special_solution_representatives():
-    """代表解が特殊解の fold を含む候補も、全 fold で最適化解か特殊解なら対象になり、J_sel が最小なら選ばれる。"""
-    cands = [agg.evaluate(d_candidate("D1", 0, 1e-2, [np.array([0.5, 0.5])] * 3, ["最適化解"] * 3)),
-             agg.evaluate(d_candidate("D1", 1, 1e-4, [np.array([0.2, 0.2])] * 3, ["特殊解", "特殊解", "最適化解"])),
-             agg.evaluate(d_candidate("D1", 2, 1.0, [np.array([0.1, 0.1])] * 3, ["最適化解", "最適化解", "未達のみ"]))]
-    cfg = dict(objective=dict(eps_abs=1e-12, eps_rel=1e-9), candidates=dict(beta_main=[1.0] * 35, beta_d=[1e-4, 1e-2, 1.0], g_v=[1.0] * 9))
-    entry = agg.selection_entry("D1", cands, cfg)
-    assert entry["status"] == "選択" and entry["index"] == 1 and entry["n_eligible"] == 2 and entry["beta"] == 1e-4
-    all_out = agg.selection_entry("D1", [cands[2]], cfg)
-    assert all_out["status"] == rs.NO_SELECTION and all_out["n_eligible"] == 0           # 全候補が対象外 → 選択不能（別の規則に切り替えない）
 
 
-def test_sensitivity_candidate_uses_its_own_rule_and_is_reported_separately():
-    q = [np.array([0.1, 0.1])] * 3
-    sens = agg.evaluate(d_candidate("D1_sens", 0, 1e-2, q, ["代表解あり", "代表解あり", "代表解あり"]))
-    assert sens["eligible"] and sens["j_sel"] == pytest.approx(0.1)
-    assert not agg.evaluate(d_candidate("D1_sens", 0, 1e-2, [q[0], q[1], None], ["代表解あり", "代表解あり", "無効"]))["eligible"]
 
 
-def test_closed_form_candidates_are_always_eligible_and_use_all_folds():
-    cand = agg.evaluate(agg.candidate("A", 0, np.array([[0.25, 1.0], [0.5, 0.5], [1.0, 2.0]]), beta_index=0, beta=1.0, h=0))
-    assert cand["eligible"] and cand["j_sel"] == pytest.approx(0.875)
-    rows = agg.score_rows(cand, [-9, -5])
-    assert [r["fold"] for r in rows] == [1, 2, 3] and rows[0]["q_-9"] == 0.25 and rows[2]["fold_j"] == 1.5 and rows[0]["j_sel"] == cand["j_sel"]

@@ -44,12 +44,12 @@ from scipy.optimize import differential_evolution
 import coupled_search as cs
 import optimization_budget_check as obc
 import search_coverage_check as scc
-from awa_vca import ca_prior_sensitivity as cps
-from awa_vca import coupled_direct as cd
-from awa_vca import coupled_update as cu
-from awa_vca import coupled_voltage_brake as cb
-from awa_vca import data
-from awa_vca.ca_stage_a_scoring import markdown_table
+from awa_vca.calcium import prior_sensitivity as cps
+from awa_vca.coupled import direct as cd
+from awa_vca.coupled import update as cu
+from awa_vca.coupled import voltage_brake as cb
+from awa_vca.base import data
+from awa_vca.base.markdown import markdown_table
 from awa_vca.check_folder import run_folder
 
 RUN_NAME = "search_reference_check"

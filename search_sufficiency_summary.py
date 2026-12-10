@@ -39,8 +39,8 @@ import null_comparison as nc
 import null_noise_comparison as nnc
 import representative_rule_comparison as rrc
 import search_coverage_check as scc
-from awa_vca import data
-from awa_vca.ca_stage_a_scoring import markdown_table
+from awa_vca.base import data
+from awa_vca.base.markdown import markdown_table
 from awa_vca.check_folder import run_folder
 
 RUN_NAME = "search_sufficiency_summary"

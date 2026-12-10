@@ -17,14 +17,14 @@ import numpy as np
 import pandas as pd
 import scipy
 
-import v_metrics as vm
-from awa_vca.data import file_sha256
+from awa_vca.voltage import metrics as vm
+from awa_vca.base.data import file_sha256
 from awa_vca.output import run_folder
-from awa_vca.plot import _pyplot
-from structure_search_128 import load_train
+from awa_vca.base.record_load import load_train
+from awa_vca.figures.waveforms import pyplot
 
 N_FRAMES = 600
-CODE_FILES = ["metric_checks.py", "v_metrics.py", "structure_search_128.py", "awa_vca/data.py"]
+CODE_FILES = ["metric_checks.py", "awa_vca/voltage/metrics.py", "awa_vca/base/record_load.py", "awa_vca/base/data.py"]
 
 
 # ---------------------------------------------------------------- 合成の型
@@ -295,7 +295,7 @@ def adoption(cfg: dict, single: pd.DataFrame, mdd: pd.DataFrame, shapes: pd.Data
 
 # ---------------------------------------------------------------- 図
 def plot_curves(path: str, curves: pd.DataFrame, cfg: dict) -> None:
-    plt = _pyplot()
+    plt = pyplot()
     cases = [("flat", "fake_peak")] + [(t, c) for t in cfg["templates"] for c in ["amplitude", "delay", "duration"]]
     fig, axes = plt.subplots(2, len(cases), figsize=(2.6 * len(cases), 5.4), sharey=True)
     colors = {0.0: "#0b0b0b", 0.05: "#2a78d6", 0.1: "#eb6834", 0.25: "#1baf7a"}
@@ -320,7 +320,7 @@ def plot_curves(path: str, curves: pd.DataFrame, cfg: dict) -> None:
 
 
 def plot_real(path: str, cfg: dict, voltage: np.ndarray, log10_c: np.ndarray, means: dict) -> None:
-    plt = _pyplot()
+    plt = pyplot()
     t = time_axis()
     fig, axes = plt.subplots(len(means), 1, figsize=(10, 2.6 * len(means)), sharex=True)
     colors = {0.05: "#2a78d6", 0.1: "#eb6834", 0.25: "#1baf7a"}

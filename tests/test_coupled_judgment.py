@@ -13,9 +13,9 @@ import pytest
 
 import coupled_judgment as cj
 import coupled_search as cs
-from awa_vca import coupled_direct as cd
-from awa_vca.ca_prior_sensitivity import WINDOW
-from beta_scale_check import ALL_C, FOUR_INDEX
+from awa_vca.coupled import direct as cd
+from awa_vca.calcium.prior_sensitivity import WINDOW
+from awa_vca.base.timebase import ALL_C, FOUR_INDEX
 
 with open("configs/coupled_judgment.json") as f:
     CONFIG = json.load(f)

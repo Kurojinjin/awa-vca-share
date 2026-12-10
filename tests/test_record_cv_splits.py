@@ -1,4 +1,4 @@
-"""record_cv_splits.py と awa_vca/record_cv_data.py のテスト。合成の対応表・波形だけ（実データは読まない）。
+"""record_cv_splits.py と awa_vca/record_cv/data.py のテスト。合成の対応表・波形だけ（実データは読まない）。
 
 分割表：pair_id を単位とした V–Ca の対応、濃度ごとの層化、fold の重なりの無さ、seed での決定性、上書きの拒否、波形を読まないこと。
 候補集合：Sobol の点（128 点、先頭を除かない、対数一様）、U_B が既存モデルの制約と両立すること。
@@ -13,9 +13,10 @@ import pytest
 from scipy.stats import qmc
 
 import record_cv_splits as sp
-from awa_vca import data
-from awa_vca import record_cv_data as rd
-from awa_vca import reservoir, single_reservoir
+from awa_vca.base import data
+from awa_vca.record_cv import data as rd
+from awa_vca.reservoir import reservoir
+from awa_vca.reservoir import single_reservoir
 from tests import record_cv_fixtures as fx
 
 COUNTS = [8, 16, 16, 8, 16]
@@ -144,7 +145,7 @@ def test_candidate_parameters_are_the_confirmed_values():
     assert c["beta_d"] == [1e-8, 1e-6, 1e-4, 1e-2, 1.0]
     assert c["g_v"] == np.geomspace(0.01, 10, 9).tolist() and len(c["g_v"]) == 9
     assert c["two_stage"]["n_total"] == 256 and c["two_stage"]["n_features"] == 128 and c["delay"] == dict(max_lag=399, n_features=400)
-    from awa_vca import delay_models
+    from awa_vca.voltage import delay_models
     assert delay_models.MAX_LAG == 399 and delay_models.delay_features(np.zeros(600)).shape == (600, 400)
     with open("configs/record_cv_inner.json") as f:
         assert json.load(f)["candidates"] == json.loads(json.dumps(c))       # config の具体値は同じ関数の値

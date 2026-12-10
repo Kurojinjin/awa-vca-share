@@ -14,13 +14,12 @@ import numpy as np
 import pandas as pd
 from scipy.stats import spearmanr
 
-from awa_vca import data
-from awa_vca.ca_stage_a_scoring import markdown_table
+from awa_vca.base import data
+from awa_vca.base.markdown import markdown_table
 from awa_vca.check_folder import run_folder
-from awa_vca.waveform_features import baseline_slope
+from awa_vca.base.record_load import load
+from awa_vca.base.waveform_features import baseline_slope
 
-RECORDINGS = "data/recordings.csv"
-PRE = slice(0, 200)
 STIM_ONSET_S = 10.0
 WINDOWS = {"onset_narrow": (10, 11), "onset_wide": (10, 13), "sustained": (13, 20), "post": (20, 25)}
 FEATURES = list(WINDOWS) + ["pre_slope"]
@@ -30,19 +29,6 @@ N_PERMUTATIONS = 2000
 SEED = 20261201
 BIN_S = 1.0
 LAG_BINS = range(-3, 4)
-
-
-# ---------------------------------------------------------------- 読み込み
-def load() -> tuple:
-    """返り値：V′ (64, 600)、Ca′ (64, 600)、log10_c (64,)、recording_id のリスト。"""
-    table = data.load_recordings(RECORDINGS)
-    table = table[(table.panel == "Fig1D") & (table.genotype == "N2")].sort_values("recording_id")
-    if len(table) != 64:
-        raise ValueError(f"Fig1D・N2 の記録が 64 でない: {len(table)}")
-    voltage, calcium, log10_c = data.load_traces(table)
-    v = voltage - voltage[:, PRE].mean(axis=1, keepdims=True)
-    ca = calcium - calcium[:, PRE].mean(axis=1, keepdims=True)
-    return v, ca, log10_c, table.recording_id.tolist()
 
 
 def frames(window: tuple) -> slice:

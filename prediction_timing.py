@@ -31,10 +31,10 @@ import pandas as pd
 
 import coupled_judgment as cj
 import data_properties as dp
-from awa_vca import data
-from awa_vca.ca_stage_a_scoring import markdown_table
+from awa_vca.base import data
+from awa_vca.base.markdown import markdown_table
 from awa_vca.check_folder import run_folder
-from beta_scale_check import ALL_C
+from awa_vca.base.timebase import ALL_C
 
 RUN_NAME = "prediction_timing"
 CASES = {

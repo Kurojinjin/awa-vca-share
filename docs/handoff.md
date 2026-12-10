@@ -1135,3 +1135,10 @@
   - 範囲と構造の議論（会話、未保存の部分あり）：最良の端点の張り付きは τ_m 下限（全データ）、χ_zm 上限（上限 100 でも）、γ_z は Fig1D 上限・案 A 下限。極限側の張り付き（τ_m・χ_zm・s・τ_v）は「機構は使われるが値は決まらない」、0 側（γ_z の案 A）は「そのデータでは要らない」と読む案。確かめる候補（a_m = 0、γ_z だけ 0、χ_zm = 0）は、どれも計画を出していない。
   - 未了：結果の解釈（critic を通すか利用者の判断待ち）、修論の文への反映。
 - 2026-12-10：EGL-19 の変異の扱いの計画 docs/egl19_perturbation_plan.md 第 2 版（流入の項 q に g_E を掛ける。N2 の係数は固定、当てはめなし）。外部の査読 3 回を反映。着手の条件（0 節）のうち、探し方の確認は済んだ。残りは、Fig4A を対応表に載せる合意、アレルと刺激の時刻の確認（原論文 Tokunaga et al. 2024 の Supplementary Table 1）、前処理の確認。実装・critic は未着手。
+- 2026-12-10：記録のブランチを切った（利用者の判断、docs/common_base_plan.md）。`coupled-4start` = fe85d1ff（開始点 4 の評価と 12-09 の代表解の選び方の確認まで、会話での Ver.1）、`coupled-64start` = 07619931（開始点 64 の確認まで、Ver.2）。push はしていない。以後の整理（部品を awa_vca に寄せる、波形の図のモジュール、B1 固有のものの削除、単発のスクリプトの削除）は main で行う。範囲の議論は docs/code_retention_plan.md（9 節に判断）。
+- 2026-12-10：main の整理（利用者の判断。計画 docs/common_base_plan.md、範囲 docs/code_retention_plan.md 9 節、消したものと取り出し方 docs/removed_code.md）。
+  - 消した：単発の記述・確認・図 43 本、B1 と構造探索（run.py、structure_search_128 など）、V の記録単位 CV と Ca の段の実行スクリプト 16 本（照合済みのコードでしか走らない仕組みのため、ブランチから回す。案 D）、使われなくなった awa_vca の部品（B1 の model・train・evaluate・nested_selection・plot、ca_power_synthesis・ca_stage_a・coupled_model・record_cv_outer・direct_ca・direct_ca_inner）、それらだけのテスト・config。ルートのスクリプトは 96 → 33 本。
+  - 移した：記述用スクリプトから借りていた定数・読み込み・主成分の読み出し、v_metrics、リッジの部品、評価の窓、Markdown の表を awa_vca に。波形の図は awa_vca/figures/waveforms.py に。
+  - awa_vca を層ごとのサブパッケージ（base・reservoir・voltage・record_cv・calcium・coupled・figures）に分け、接頭辞を外した名前にした（例：coupled_update → coupled/update）。下の層は上の層を import しない（tests/test_layers.py）。check_folder・output は直下のまま、中身は変えていない。
+  - 確認：pytest 217 件が通る。整理の前（coupled-64start）と後で、判定・帰無との比較・再現波形・当てはめの smoke・V の指標・データの性質など 12 対象の CSV と PNG が一致（smoke の経過秒の列だけ違う）。results・data は変えていない。
+  - 直していないもの：configs の note と古い計画書・REPORT の中の旧いモジュール名（configs は結果の config.json の元なので変えない）。beta_scale_check・concentration_weight_check の本体を消すかは未決。

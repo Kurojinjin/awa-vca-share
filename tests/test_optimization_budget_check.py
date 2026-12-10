@@ -4,7 +4,7 @@ from scipy.optimize import least_squares
 from scipy.optimize._numdiff import approx_derivative
 
 import optimization_budget_check as ob
-from awa_vca import ca_prior_sensitivity as cps
+from awa_vca.calcium import prior_sensitivity as cps
 
 WIDTH_RATIO, WIDTH_T50 = 0.227, 0.436        # Fig1D 10⁻⁷
 TARGET = 1.38

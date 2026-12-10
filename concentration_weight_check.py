@@ -17,34 +17,12 @@ import numpy as np
 import pandas as pd
 
 from awa_vca import check_folder
-from awa_vca.ca_stage_a_scoring import markdown_table
-from awa_vca.record_cv_data import load_splits, select_split
-from v_ca_record_covariation import load
+from awa_vca.base.markdown import markdown_table
+from awa_vca.record_cv.data import load_splits, select_split
+from awa_vca.base.record_load import load
+from awa_vca.base.timebase import FOUR, SPLITS, T, T_PRE, WINDOW, pre_slope, rms, spread
 
-FS = 20.0
-PRE = slice(0, 200)
-WINDOW = slice(200, 600)
-FOUR = [-8, -7, -6, -5]
-SPLITS = "data/record_cv/splits.csv"
 SHARE_RATIO_LIMIT = 2.0        # 仮の基準：weight_share の fold 間の最大/最小
-T = np.arange(600) / FS
-T_PRE = T[PRE].mean()          # 4.975 s
-
-
-def pre_slope(trace: np.ndarray) -> float:
-    """trace (600,) の刺激前の直線の傾き [1/s]。"""
-    return float(np.polyfit(T[PRE], trace[PRE], 1)[0])
-
-
-def rms(trace: np.ndarray) -> float:
-    return float(np.sqrt(np.mean(trace[WINDOW] ** 2)))
-
-
-def spread(records: np.ndarray) -> float:
-    """records (n, 600) → σ²（窓の各フレームの分散の平均）。"""
-    if len(records) < 2:
-        raise ValueError(f"分散に記録が 2 本以上要る: {len(records)}")
-    return float(records[:, WINDOW].var(axis=0, ddof=1).mean())
 
 
 def fold_rows(fold: str, output: str, train: np.ndarray, train_c: np.ndarray, ev: np.ndarray, ev_c: np.ndarray) -> tuple:

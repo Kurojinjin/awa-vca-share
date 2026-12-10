@@ -5,8 +5,8 @@ from code_map_tables import group_label, imported_names
 
 
 def test_imported_names_covers_both_forms():
-    tree = ast.parse("import run\nfrom awa_vca import data\nimport coupled_search as cs\n")
-    assert {"run", "awa_vca", "awa_vca.data", "coupled_search"} <= imported_names(tree)
+    tree = ast.parse("import coupled_judgment\nfrom awa_vca import data\nimport coupled_search as cs\n")
+    assert {"coupled_judgment", "awa_vca", "awa_vca.data", "coupled_search"} <= imported_names(tree)
 
 
 def test_group_label_collapses_long_runs():

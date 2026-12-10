@@ -1,6 +1,6 @@
 """結合モデルと比較モデルの構成図を、機械学習の論文の作法（パイプライン＋拡大図、凍結／学習の色分け、テンソルの形、学習時だけの損失）で描く（英語、2026-12-09、利用者の依頼）。
 
-数値の計算はしない。図だけを SVG・PDF・PNG で書き出す。式・接続は実装（awa_vca/coupled_update.py・coupled_voltage_brake.py・coupled_direct.py・
+数値の計算はしない。図だけを SVG・PDF・PNG で書き出す。式・接続は実装（awa_vca/coupled/update.py・coupled_voltage_brake.py・coupled_direct.py・
 tandem_readout.py・filter_readout.py、coupled_search.py）に合わせる。
 - overview：上段に全体のパイプライン（刺激 → 凍結リザバー → 凍結の主成分射影 → 学習するセル（T フレームを再帰）→ V̂・Ĉa → 損失）、下段にセルの内部。
 - variants：セルの比較モデル 5 種（main・one-way・k_q = 0・G5・direct）と、読み出しだけの比較 2 種（tandem・filter）。
@@ -14,7 +14,7 @@ from matplotlib.patches import Circle, FancyArrowPatch, FancyBboxPatch, Rectangl
 from matplotlib.path import Path
 
 from awa_vca.check_folder import run_folder
-from awa_vca.plot import _pyplot
+from awa_vca.figures.waveforms import pyplot
 
 FONT = "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc"
 INK, SUB = "#1d2330", "#5b6470"
@@ -28,7 +28,7 @@ CUT, ADD = "#b9bec4", "#f2c94c"
 # ---------------------------------------------------------------- 部品
 def setup(width: float, height: float):
     """図と軸（座標は 1 単位 = 1/100 インチ、y は下向き）。"""
-    plt = _pyplot()
+    plt = pyplot()
     font_manager.fontManager.addfont(FONT)
     plt.rcParams.update({"font.family": "Noto Sans CJK JP", "mathtext.fontset": "dejavusans", "svg.fonttype": "path"})
     fig = plt.figure(figsize=(width / 100, height / 100))

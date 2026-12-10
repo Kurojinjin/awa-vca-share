@@ -1,7 +1,7 @@
 """Fig5AB の N2 での当てはめ直しの判定の集計（docs/fig5_coupled_plan.md 4・5・8 節）。案 A と案 B の本評価の結果フォルダを両方読む。
 
 新しい当てはめはしない。入力は fig5_coupled_evaluation.py の結果フォルダ（jobs.csv・predictions.npz・folds.csv・folds.npz・config.json）。
-量・共通の基準・関門は coupled_judgment、帰無との比較・収束の有無は null_comparison、再現波形の図は coupled_waveforms の関数をそのまま使う（H6 と r の感度は無い）。
+量・共通の基準・関門は coupled_judgment、帰無との比較・収束の有無は null_comparison、再現波形の図は awa_vca/waveform_figures の関数をそのまま使う（H6 と r の感度は無い）。
 違いはデータ（fig5_data.read_inputs。保存値との照合つき）と、次の 3 つを足したこと。
     帰無の 10⁻⁹ の関門の確認（計画書 8 節）：fold ごとに、帰無（外側学習の 10⁻⁹ の記録の平均）の窓 W の RMS ÷ √(σ_9²/m_9)。V・Ca とも 1 以下なら通る。
     10⁻⁶ と 10⁻⁵ の山の高さの比：山 = V のフレーム start〜stop−1 の最大。観測（評価平均）・帰無（学習平均）・予測（seed 平均）の fold 中央値。
@@ -28,17 +28,17 @@ import pandas as pd
 
 import coupled_judgment as cj
 import coupled_search as cs
-import coupled_waveforms as cw
 import fig5_data
 import null_comparison as nc
-from awa_vca import data
-from awa_vca.ca_prior_sensitivity import WINDOW
-from awa_vca.ca_stage_a_scoring import markdown_table
+from awa_vca.base import data
+from awa_vca.figures import waveforms as wfig
+from awa_vca.calcium.prior_sensitivity import WINDOW
+from awa_vca.base.markdown import markdown_table
 from awa_vca.check_folder import run_folder
-from beta_scale_check import ALL_C
+from awa_vca.base.timebase import ALL_C
 
 RUN_NAME = "fig5_coupled_judgment"
-CODE_FILES = ["fig5_coupled_judgment.py", "fig5_data.py", "coupled_judgment.py", "null_comparison.py", "coupled_waveforms.py", "coupled_search.py"]
+CODE_FILES = ["fig5_coupled_judgment.py", "fig5_data.py", "coupled_judgment.py", "null_comparison.py", "awa_vca/figures/waveforms.py", "coupled_search.py"]
 CASES = {"A": "case_a", "B": "case_b"}
 
 
@@ -81,7 +81,7 @@ def peak_ratio(run: dict, inputs: dict, groups: list, judge: np.ndarray, config:
     """観測（評価平均）・帰無（学習平均）・各モデル（seed 平均）の V の 10⁻⁶ と 10⁻⁵ の山の高さ（fold 中央値）と、その比（fold ごとの比の中央値、中央値どうしの比）。判定の fold と 20 fold。"""
     p = config["peak_ratio"]
     window = slice(p["start"], p["stop"])
-    sources = {"observed": run["eval_mean_v"], "train_mean": cw.train_means(inputs["records"], "v"),
+    sources = {"observed": run["eval_mean_v"], "train_mean": wfig.train_means(inputs["records"], "v"),
                **{g: cj.group_predictions(run, g)[0].mean(axis=1) for g in groups}}
     rows = []
     for scope, mask in (("judge", judge), ("all", np.ones_like(judge))):
@@ -105,7 +105,7 @@ def case_tables(run: dict, inputs: dict, config: dict) -> tuple:
     """案 1 つの表。返り値：({名前: DataFrame}, 比べる group の順)。coupled_judgment.analyze + null_comparison の 3 表 + モデルごとの収束 + 山の比。"""
     sets = np.array([key[0] for key in run["keys"]])
     judge = np.isin(sets, config["judge_split_sets"])
-    groups = [g for g in cw.MODELS if g in set(run["jobs"].group)]
+    groups = [g for g in wfig.MODELS if g in set(run["jobs"].group)]
     tables = cj.analyze(run, inputs, config)
     measures = {g: cj.group_measures(run, inputs, g, config) for g in groups}
     tables.update(null_judgments=nc.null_judgments(measures, inputs, tables["gate"], sets, judge, config),
@@ -118,11 +118,11 @@ def case_tables(run: dict, inputs: dict, config: dict) -> tuple:
 
 
 def make_figures(run: dict, inputs: dict, groups: list, judge: np.ndarray, out: str) -> list:
-    """V と Ca の再現波形の図（coupled_waveforms.draw。縦軸は図全体でそろう）を out に書く。返り値：ファイル名。"""
+    """V と Ca の再現波形の図（waveform_figures.draw。縦軸は図全体でそろう）を out に書く。返り値：ファイル名。"""
     names = []
     for index, name in enumerate(("v", "ca")):
         predicted = {g: cj.group_predictions(run, g)[index][judge].mean(axis=1) for g in groups}
-        cw.draw(name, run[f"eval_mean_{name}"][judge], cw.train_means(inputs["records"], name)[judge], predicted, os.path.join(out, f"waveforms_{name}.png"))
+        wfig.draw(name, run[f"eval_mean_{name}"][judge], wfig.train_means(inputs["records"], name)[judge], predicted, os.path.join(out, f"waveforms_{name}.png"))
         names.append(f"waveforms_{name}.png")
     return names
 

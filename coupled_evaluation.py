@@ -30,11 +30,10 @@ import numpy as np
 import pandas as pd
 import scipy
 
-from awa_vca import data
-from awa_vca.ca_stage_a_scoring import markdown_table
+from awa_vca.base import data
+from awa_vca.base.markdown import markdown_table
 from awa_vca.check_folder import run_folder
-from beta_scale_check import BETAS
-from coupled_search import CODE_FILES, make_context, make_jobs, model_summary, read_folds, run_jobs, write_outputs
+from coupled_search import BETAS, CODE_FILES, make_context, make_jobs, model_summary, read_folds, run_jobs, write_outputs
 
 RUN_NAME = "coupled_evaluation"
 SHARED = ["splits", "reservoir", "stimulus_concentrations", "train_concentrations", "tau_k", "e_factor", "beta", "denominators", "starts", "fit", "bounds", "tolerances", "filter"]

@@ -1,4 +1,4 @@
-"""awa_vca/coupled_readout_state.py のテスト（docs/ca_readout_state_plan.md 3 節の再現の条件。合成の例だけ、実データは読まない）。
+"""awa_vca/coupled/readout_state.py のテスト（docs/ca_readout_state_plan.md 3 節の再現の条件。合成の例だけ、実データは読まない）。
 
 1. τ_c = τ_z の予測が main（cu.simulate）と一致する（複数の係数の組、許容 1e-12）。
 2. τ_c を τ_z に拘束して当てはめると、main の当てはめ（cu.fit_model、同じ開始点・予算）と同じ終点になる（座標・予測の許容 1e-10）。
@@ -10,8 +10,8 @@ import json
 
 import numpy as np
 
-from awa_vca import coupled_readout_state as cr
-from awa_vca import coupled_update as cu
+from awa_vca.coupled import readout_state as cr
+from awa_vca.coupled import update as cu
 
 TAU_K, E, R, SEED, N_STARTS = 0.4, 6.0, 3, 20261221, 4
 with open("configs/coupled_search.json") as f:

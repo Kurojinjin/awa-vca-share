@@ -42,21 +42,20 @@ import numpy as np
 import pandas as pd
 
 import coupled_search as cs
-import v_ca_record_covariation as covariation
-from awa_vca import coupled_direct as cd
-from awa_vca import coupled_update as cu
-from awa_vca import data
-from awa_vca import record_cv_objective as ro
-from awa_vca import record_cv_scoring as rs
-from awa_vca.ca_prior_sensitivity import WINDOW
-from awa_vca.ca_stage_a_scoring import markdown_table
+from awa_vca.coupled import direct as cd
+from awa_vca.coupled import update as cu
+from awa_vca.base import data
+from awa_vca.record_cv import objective as ro
+from awa_vca.record_cv import scoring as rs
+from awa_vca.base import record_load
+from awa_vca.calcium.prior_sensitivity import WINDOW
+from awa_vca.base.markdown import markdown_table
 from awa_vca.check_folder import run_folder
-from awa_vca.record_cv_data import load_splits, select_split
-from beta_scale_check import ALL_C, FOUR_INDEX
-from concentration_weight_check import T, T_PRE, spread
+from awa_vca.record_cv.data import load_splits, select_split
+from awa_vca.base.timebase import ALL_C, FOUR_INDEX, T, T_PRE, spread
 
 RUN_NAME = "coupled_judgment"
-CODE_FILES = ["coupled_judgment.py", "coupled_search.py", "awa_vca/coupled_direct.py", "awa_vca/coupled_update.py", "beta_scale_check.py", "concentration_weight_check.py"]
+CODE_FILES = ["coupled_judgment.py", "coupled_search.py", "awa_vca/coupled/direct.py", "awa_vca/coupled/update.py", "awa_vca/base/timebase.py"]
 ALL_ROWS = list(range(len(ALL_C)))
 JUDGED = dict(H1="J", H2="peak", H5="post", H6="J", upstream="J")        # 仮説ごとに判定する量（計画書 4 節）
 GATE_BLOCKED = "保留（10⁻⁹ の関門）"
@@ -116,7 +115,7 @@ def read_inputs(run: dict) -> dict:
     再計算した評価平均・分母・ρ が保存した値と違えば止める（保存した本評価と同じデータ・分割を読んでいることの確認）。"""
     config = run["config"]
     folds = cs.read_folds(config, run["keys"])
-    loaded, splits = covariation.load(), load_splits(config["splits"])
+    loaded, splits = record_load.load(), load_splits(config["splits"])
     w2, w3 = config["denominators"]["w2_coefficient"], config["denominators"]["w3_ratio"]
     out = dict(train_j_v=[], train_j_ca=[], sigma2_9_v=[], sigma2_9_ca=[], m9=[], d5_v=[], d5_ca=[], records=[])
     for f, key in enumerate(run["keys"]):

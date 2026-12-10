@@ -18,12 +18,12 @@ import numpy as np
 import pandas as pd
 
 import metric_checks as mc
-import v_metrics as vm
-from awa_vca.data import file_sha256
+from awa_vca.voltage import metrics as vm
+from awa_vca.base.data import file_sha256
 from awa_vca.output import run_folder
-from structure_search_128 import load_train
+from awa_vca.base.record_load import load_train
 
-CODE_FILES = ["metric_checks_fixed_n.py", "metric_checks.py", "v_metrics.py"]
+CODE_FILES = ["metric_checks_fixed_n.py", "metric_checks.py", "awa_vca/voltage/metrics.py"]
 
 
 def case_denominator(y_true: np.ndarray, a_floor: float) -> float:

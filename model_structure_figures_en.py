@@ -1,7 +1,7 @@
 """結合モデルと比べる相手の構造図の英語版（指導教員への共有用・修論用、2026-12-09、利用者の依頼）。model_structure_figures.py の配置をそのまま使い、文言だけを英語にした（状態の欄は除いた）。
 
 数値の計算はしない。図だけを SVG・PDF・PNG で書き出す。見た目は docs/coupled_transition_page.html の「実装の定義つきの図」に合わせ、
-式・記号・接続は実装（awa_vca/coupled_update.py・coupled_direct.py・coupled_voltage_brake.py・tandem_readout.py・filter_readout.py）と
+式・記号・接続は実装（awa_vca/coupled/update.py・coupled_direct.py・coupled_voltage_brake.py・tandem_readout.py・filter_readout.py）と
 docs/coupled_implementation_spec.md に合わせる。座標は元の SVG と同じ（横 1100、y は下向き）。
 使い方：python model_structure_figures_en.py
 """
@@ -12,7 +12,7 @@ from matplotlib.patches import Circle, FancyArrowPatch, FancyBboxPatch
 from matplotlib.path import Path
 
 from awa_vca.check_folder import run_folder
-from awa_vca.plot import _pyplot
+from awa_vca.figures.waveforms import pyplot
 
 FONTS = ("/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc", "/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc")
 INK, SUB, LINE = "#16191c", "#5b636b", "#d9dde1"
@@ -73,7 +73,7 @@ def box(ax, x, y, w, h, title, sub, color, lw=1.5, bold=False, size=13, fill="wh
 
 def frame(title: str, n_coefficients: str, caption: list):
     """図の枠：題、係数の数、状態、凡例、注。返り値 (fig, ax)。"""
-    plt = _pyplot()
+    plt = pyplot()
     for path in FONTS:
         font_manager.fontManager.addfont(path)
     plt.rcParams.update({"font.family": "Noto Sans CJK JP", "mathtext.fontset": "dejavusans", "svg.fonttype": "path"})
@@ -319,7 +319,7 @@ FIGURES = (
 
 def write_all(folder: str) -> list:
     """全図を folder に SVG・PDF・PNG で書く。返り値：書いた図の名前。"""
-    plt = _pyplot()
+    plt = pyplot()
     for name, draw, title, n_coefficients, caption in FIGURES:
         fig, ax = frame(title, n_coefficients, caption)
         draw(ax)

@@ -1,8 +1,8 @@
 """結合モデルと比べる相手の探索（第 1 段。docs/coupled_evaluation_plan.md 2 節・6 節・6.1 節）。
 
 仕事 1 つ = (モデル, 格子の点, fold, seed)。split_set 1 の 4 fold × 探索用の seed 3 個で、12 回の (J_V + J_Ca) の平均が最小の点を、モデルと r ごとに選ぶ。
-- モデル（それぞれ別のファイルの別の関数）：主（awa_vca/coupled_update.py）、一方向（κ_q = γ_z = 0 に固定）、k_q = 0（κ_q = 0 に固定）、
-  G5（awa_vca/coupled_voltage_brake.py）、直接の経路（awa_vca/coupled_direct.py）、二段のリザバー（tandem_readout.py）、線形フィルタ（filter_readout.py）。
+- モデル（それぞれ別のファイルの別の関数）：主（awa_vca/coupled/update.py）、一方向（κ_q = γ_z = 0 に固定）、k_q = 0（κ_q = 0 に固定）、
+  G5（awa_vca/coupled/voltage_brake.py）、直接の経路（awa_vca/coupled/direct.py）、二段のリザバー（tandem_readout.py）、線形フィルタ（filter_readout.py）。
 - 格子：主・一方向・k_q = 0・G5・直接の経路は r × α × input_scale（80 点）、二段のリザバーは α_S・α_V・input_scale・inter_scale（81 点）、線形フィルタは 1 点。
 - 結合モデル：N = 128 のリザバー（single_reservoir）の状態を、5 濃度の刺激だけで中心化せずに特異値分解した上位 r 本、刺激だけの RMS でそろえた ξ (5, 600, r)。
   学習は 4 濃度（10⁻⁸〜10⁻⁵）の濃度平均、E は fold ごとに 2 × 学習側の V′ の濃度平均の窓の最大、β = 1e-4、ρ は fold ごとに固定（Ca は褪色を除いた目標）、λ = 1。
@@ -36,25 +36,27 @@ import numpy as np
 import pandas as pd
 import scipy
 
-import v_ca_record_covariation as covariation
-from awa_vca import ca_prior_sensitivity as cps
-from awa_vca import coupled_direct as cd
-from awa_vca import coupled_update as cu
-from awa_vca import coupled_voltage_brake as cb
-from awa_vca import data
-from awa_vca import filter_readout as fr
-from awa_vca import record_cv_objective as ro
-from awa_vca import record_cv_scoring as rs
-from awa_vca import single_reservoir, tandem_readout
-from awa_vca.ca_stage_a_scoring import markdown_table
+from awa_vca.calcium import prior_sensitivity as cps
+from awa_vca.coupled import direct as cd
+from awa_vca.coupled import update as cu
+from awa_vca.coupled import voltage_brake as cb
+from awa_vca.base import data
+from awa_vca.voltage import filter_readout as fr
+from awa_vca.record_cv import objective as ro
+from awa_vca.record_cv import scoring as rs
+from awa_vca.base import record_load
+from awa_vca.reservoir import single_reservoir
+from awa_vca.voltage import tandem_readout
+from awa_vca.base.markdown import markdown_table
 from awa_vca.check_folder import run_folder
-from awa_vca.record_cv_data import load_splits, select_split
-from beta_scale_check import ALL_C, BETAS, FOUR_INDEX, inner_curve
-from concentration_weight_check import FOUR, T, T_PRE, pre_slope
+from awa_vca.record_cv.pc_readout import betas, inner_curve
+from awa_vca.record_cv.data import load_splits, select_split
+from awa_vca.base.timebase import ALL_C, FOUR, FOUR_INDEX, T, T_PRE, pre_slope
 
+BETAS = betas()
 RUN_NAME = "coupled_search"
-CODE_FILES = ["coupled_search.py", "awa_vca/coupled_update.py", "awa_vca/coupled_voltage_brake.py", "awa_vca/coupled_direct.py", "awa_vca/tandem_readout.py",
-              "awa_vca/filter_readout.py", "beta_scale_check.py", "concentration_weight_check.py", "configs/record_cv_outer.json"]
+CODE_FILES = ["coupled_search.py", "awa_vca/coupled/update.py", "awa_vca/coupled/voltage_brake.py", "awa_vca/coupled/direct.py", "awa_vca/voltage/tandem_readout.py",
+              "awa_vca/voltage/filter_readout.py", "awa_vca/record_cv/pc_readout.py", "awa_vca/base/timebase.py", "configs/record_cv_outer.json"]
 ONE_WAY = dict(kappa_q=0.0, gamma_z=0.0)         # 一方向（H1）：Ca → V の経路を切る（χ_zm は学習する）
 KQ_ZERO = dict(kappa_q=0.0)                      # k_q = 0（H2）
 CONTEXT = {}                                     # 仕事が使う設定と fold のデータ（init_worker が入れる。仕事の中では読むだけ）
@@ -62,7 +64,7 @@ CONTEXT = {}                                     # 仕事が使う設定と fold
 
 # ---------------------------------------------------------------- fold のデータ（外側学習は当てはめ・β の選択、外側評価は採点だけ）
 def fold_data(split: pd.DataFrame, loaded: tuple, config: dict) -> dict:
-    """split（select_split の返り値）と covariation.load() の返り値 → 1 fold のデータ。
+    """split（select_split の返り値）と record_load.load() の返り値 → 1 fold のデータ。
 
     外側学習 48 のうち 4 濃度の記録だけを学習に使う（records：V′・褪色を除いた Ca′ (n, 600)、train_c、inner、scales：分母と濃度平均）。
     ρ = 外側学習の全記録の刺激前の傾きの中央値。外側評価は濃度平均 eval_mean（5 濃度、(5, 600)）だけを持つ（採点用）。
@@ -90,7 +92,7 @@ def read_folds(config: dict, keys: list) -> dict:
     """{(split_set, outer_fold): fold_data}。濃度の設定が beta_scale_check・concentration_weight_check と違えば止める。"""
     if config["stimulus_concentrations"] != ALL_C or config["train_concentrations"] != FOUR:
         raise ValueError("設定の濃度が beta_scale_check・concentration_weight_check と違う")
-    loaded, splits = covariation.load(), load_splits(config["splits"])
+    loaded, splits = record_load.load(), load_splits(config["splits"])
     return {key: fold_data(select_split(splits, *key), loaded, config) for key in keys}
 
 
@@ -196,7 +198,7 @@ def run_coupled(job: dict, fold: dict) -> tuple:
 def ridge_prediction(f: np.ndarray, fold: dict, target: str) -> tuple:
     """特徴 f (5, T, F) → 予測 (5, T)、選ばれた β。β は内側 3 fold の J が最小（同値は大きい β）、重みは 4 濃度の 1/d²。target は "v" か "ca"。"""
     f4 = f[FOUR_INDEX]
-    j = inner_curve(f4, fold["records"][target], fold["train_c"], fold["inner"])
+    j = inner_curve(f4, fold["records"][target], fold["train_c"], fold["inner"], BETAS)
     beta = BETAS[int(np.flatnonzero(np.isclose(j, j.min(), rtol=1e-9, atol=1e-12)).max())]
     w = ro.ridge_weights(f4, fold["scales"][target], [beta])[0]
     return f @ w, float(beta)

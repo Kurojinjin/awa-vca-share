@@ -45,26 +45,26 @@ from scipy.optimize._lsq.common import CL_scaling_vector
 from scipy.optimize._numdiff import approx_derivative
 
 import coupled_search as cs
+import data_properties as dp
 import fig5_data
-from awa_vca import ca_prior_sensitivity as cps
-from awa_vca import coupled_update as cu
-from awa_vca import data
-from awa_vca.ca_stage_a_scoring import markdown_table
+from awa_vca.calcium import prior_sensitivity as cps
+from awa_vca.coupled import update as cu
+from awa_vca.base import data
+from awa_vca.base.markdown import markdown_table
 from awa_vca.check_folder import run_folder
-from beta_scale_check import FOUR_INDEX
-from concentration_weight_check import FOUR
+from awa_vca.base.timebase import FOUR, FOUR_INDEX
 from prediction_timing import read_t50
-from train_side_fit import early_ratio
 
 RUN_NAME = "optimization_budget_check"
-CODE_FILES = ["optimization_budget_check.py", "coupled_search.py", "fig5_data.py", "awa_vca/coupled_update.py", "awa_vca/ca_prior_sensitivity.py",
-              "train_side_fit.py", "prediction_timing.py"]
+CODE_FILES = ["optimization_budget_check.py", "coupled_search.py", "fig5_data.py", "awa_vca/coupled/update.py", "awa_vca/calcium/prior_sensitivity.py",
+              "data_properties.py", "prediction_timing.py"]
 PANELS = {"Fig1D": ("results/2026-12-03/coupled_evaluation/231132", cs.read_folds),
           "Fig5AB_case_b": ("results/2026-12-04/fig5_coupled_evaluation/153303", fig5_data.read_folds)}
 SPLIT_SET, FOLDS, SEEDS = 1, (1, 2, 3, 4), (20261211, 20261212)
 SETTINGS = ("A1", "A2", "A3", "B")
 ALL_SETTINGS = ("current",) + SETTINGS
 RULES = ("best_loss", "best_met")
+EARLY, LATER = slice(200, 260), slice(260, 320)        # 刺激開始から 0〜3 s、3〜6 s
 JUDGED = (-7, -6, -5)                                     # 判定に使う濃度（log10）。目標・予測の (4, 600) では FOUR.index で引く
 # 計画 7 節の必要な幅（t50 [s]、早い山の比）。(パネル, 濃度) → (t50, 比)。結果を見る前に固定した値
 WIDTHS = {("Fig1D", -7): (0.436, 0.227), ("Fig1D", -6): (0.343, 0.263), ("Fig1D", -5): (0.351, 0.199),
@@ -233,6 +233,11 @@ def setting_ends(endpoints: pd.DataFrame, problem: int, setting: str, n_current:
 def pick(rows: pd.DataFrame, rule: str) -> pd.Series:
     ends = rows.to_dict("records")
     return rows.iloc[best_loss_index(ends) if rule == "best_loss" else cps.representative(ends)]
+
+
+def early_ratio(trace: np.ndarray) -> float:
+    y = dp.smooth(trace, dp.PEAK_SIGMA)        # σ 0.25 s（5 フレーム）
+    return float(y[EARLY].max() / y[LATER].mean())
 
 
 def shape_of(trace: np.ndarray, target: np.ndarray) -> dict:

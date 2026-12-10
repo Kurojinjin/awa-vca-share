@@ -16,58 +16,12 @@ import json
 import os
 import sys
 
-import matplotlib
-
-matplotlib.use("Agg")
-import matplotlib.pyplot as plt
 import numpy as np
 
 import coupled_judgment as cj
-from awa_vca import data
+from awa_vca.base import data
+from awa_vca.figures import waveforms as wfig
 from awa_vca.check_folder import run_folder
-from beta_scale_check import ALL_C
-from concentration_weight_check import T
-
-RUN_NAME = "coupled_waveforms"
-MODELS = {"main_r3": "tab:red", "oneway_r3": "tab:orange", "kq_zero_r3": "tab:olive", "g5_r3": "tab:green", "direct_r3": "tab:blue", "tandem": "tab:purple", "filter": "tab:brown"}
-SIGNALS = {"v": "V", "ca": "Ca (bleach removed)"}
-
-
-def train_means(records: list, name: str) -> np.ndarray:
-    """fold ごとの外側学習の記録 (n, 600) → 5 濃度の濃度平均 (F, 5, 600)。"""
-    return np.array([[rec[f"train_{name}"][rec["train_c"] == c].mean(axis=0) for c in ALL_C] for rec in records])
-
-
-def fold_summary(stack: np.ndarray) -> tuple:
-    """(F, 5, 600) → fold の中央値・10 % 点・90 % 点、それぞれ (5, 600)。"""
-    low, median, high = np.percentile(stack, [10, 50, 90], axis=0)
-    return median, low, high
-
-
-def draw(name: str, observed: np.ndarray, null: np.ndarray, predicted: dict, path: str) -> None:
-    """observed・null (F, 5, 600)、predicted {group: (F, 5, 600)} → 段 = モデル、列 = 濃度の図。"""
-    obs, null_med = fold_summary(observed)[0], fold_summary(null)[0]
-    fig, axes = plt.subplots(len(predicted), len(ALL_C), figsize=(3.0 * len(ALL_C), 1.9 * len(predicted)), sharex=True, sharey=True)
-    for row, (group, stack) in enumerate(predicted.items()):
-        median, low, high = fold_summary(stack)
-        for c, log10_c in enumerate(ALL_C):
-            ax = axes[row, c]
-            ax.fill_between(T, low[c], high[c], color=MODELS[group], alpha=0.2, lw=0)
-            ax.plot(T, null_med[c], color="tab:gray", ls="--", lw=1.0, label="train mean")
-            ax.plot(T, obs[c], color="black", lw=1.0, label="observed (eval mean)")
-            ax.plot(T, median[c], color=MODELS[group], lw=1.4, label=f"{group} (median, 10-90%)")
-            if row == 0:
-                ax.set_title(f"10^{log10_c}")
-            if c == 0:
-                ax.set_ylabel(group)
-            if row == len(predicted) - 1:
-                ax.set_xlabel("time (s)")
-    handles = [plt.Line2D([], [], color="black", lw=1.0), plt.Line2D([], [], color="tab:gray", ls="--", lw=1.0)]
-    fig.legend(handles, ["observed: eval mean (fold median)", "train mean (fold median)"], loc="upper right", ncol=2, fontsize=8)
-    fig.suptitle(f"{SIGNALS[name]}: prediction = seed mean, fold median and 10-90% band (16 judged folds)", x=0.01, ha="left", fontsize=10)
-    fig.tight_layout(rect=(0, 0, 1, 0.96))
-    fig.savefig(path, dpi=130)
-    plt.close(fig)
 
 
 def make_figures(run: dict, inputs: dict, judge: np.ndarray, out: str) -> list:
@@ -75,10 +29,10 @@ def make_figures(run: dict, inputs: dict, judge: np.ndarray, out: str) -> list:
     paths = []
     for index, name in enumerate(("v", "ca")):
         observed = run[f"eval_mean_{name}"][judge]
-        null = train_means(inputs["records"], name)[judge]
-        predicted = {g: cj.group_predictions(run, g)[index][judge].mean(axis=1) for g in MODELS}
+        null = wfig.train_means(inputs["records"], name)[judge]
+        predicted = {g: cj.group_predictions(run, g)[index][judge].mean(axis=1) for g in wfig.MODELS}
         path = os.path.join(out, f"waveforms_{name}.png")
-        draw(name, observed, null, predicted, path)
+        wfig.draw(name, observed, null, predicted, path)
         paths.append(os.path.basename(path))
     return paths
 
@@ -97,12 +51,12 @@ def main(argv: list) -> int:
     if args.draft:
         print(make_figures(run, inputs, judge, args.draft))
         return 0
-    with run_folder(RUN_NAME, f"結合モデルの本評価の再現波形の列挙（{args.eval_folder}、判定の 16 fold）") as out:
+    with run_folder(wfig.RUN_NAME, f"結合モデルの本評価の再現波形の列挙（{args.eval_folder}、判定の 16 fold）") as out:
         files = make_figures(run, inputs, judge, out)
-        sha256 = {path: data.file_sha256(path) for path in [args.config, "coupled_waveforms.py", "coupled_judgment.py"]}
+        sha256 = {path: data.file_sha256(path) for path in [args.config, "coupled_waveforms.py", "awa_vca/figures/waveforms.py", "coupled_judgment.py"]}
         sha256["jobs.csv"] = data.file_sha256(os.path.join(args.eval_folder, "jobs.csv"))
         with open(os.path.join(out, "config.json"), "w") as f:
-            json.dump(dict(args=vars(args), sha256=sha256, models=list(MODELS)), f, indent=1, ensure_ascii=False)
+            json.dump(dict(args=vars(args), sha256=sha256, models=list(wfig.MODELS)), f, indent=1, ensure_ascii=False)
         with open(os.path.join(out, "REPORT.md"), "w") as f:
             f.write("\n".join([
                 "# 結合モデルの本評価の再現波形の列挙（記述）",

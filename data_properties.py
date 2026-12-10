@@ -24,9 +24,9 @@ from scipy.ndimage import gaussian_filter1d
 from scipy.stats import rankdata
 
 import fig5_data
-import v_ca_record_covariation as covariation
-from awa_vca import data
-from awa_vca.ca_stage_a_scoring import markdown_table
+from awa_vca.base import data
+from awa_vca.base import record_load
+from awa_vca.base.markdown import markdown_table
 from awa_vca.check_folder import run_folder
 
 FS = 20.0
@@ -113,7 +113,7 @@ def remove_bleach(ca: np.ndarray, mode: str) -> np.ndarray:
 
 def load_panels() -> dict:
     """{パネル: dict(V, Ca′（褪色は除く前）, c, ids)}。読み込みは対応表だけ。"""
-    loaded = {"Fig1D": covariation.load(), "Fig5AB": fig5_data.load("data/fig5_refit_recordings.csv")}
+    loaded = {"Fig1D": record_load.load(), "Fig5AB": fig5_data.load("data/fig5_refit_recordings.csv")}
     panels = {}
     for name, (v, ca, log10_c, ids) in loaded.items():
         if v.shape != ca.shape or v.shape[1] != N_FRAMES:
@@ -598,7 +598,7 @@ def main() -> int:
             pd.concat([results[n][table] for n in PANEL_ORDER]).to_csv(os.path.join(out, f"{table}.csv"), index=False)
         shape_figure(panels, os.path.join(out, "shape_overlay.png"))
         covariation_figure(results, os.path.join(out, "covariation_onset.png"))
-        files = ["data_properties.py", "v_ca_record_covariation.py", "fig5_data.py", "data/recordings.csv", "data/fig5_refit_recordings.csv", "docs/data_properties_plan.md"]
+        files = ["data_properties.py", "awa_vca/base/record_load.py", "fig5_data.py", "data/recordings.csv", "data/fig5_refit_recordings.csv", "docs/data_properties_plan.md"]
         with open(os.path.join(out, "config.json"), "w") as f:
             json.dump(dict(settings=settings(), commit=code_commit(), sha256={p_: data.file_sha256(p_) for p_ in files},
                            records={n: len(panels[n]["c"]) for n in PANEL_ORDER}), f, indent=1, ensure_ascii=False, default=str)

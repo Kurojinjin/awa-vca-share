@@ -5,8 +5,8 @@ import numpy as np
 import pytest
 
 import metric_checks as mc
-import v_metrics as vm
-from awa_vca import train
+from awa_vca.base import ridge_readout
+from awa_vca.voltage import metrics as vm
 
 CFG = json.load(open("configs/v_metric_checks.json"))
 
@@ -29,8 +29,8 @@ def test_design_matrix_target_with_individual_baselines():
     v = wave(rng, 6)
     log10_c = np.array([-9, -9, -8, -8, -8, -6], dtype=float)
     states = {c: rng.normal(size=(600, 5)) for c in [-9.0, -8.0, -6.0]}
-    _, y_raw = train.design_matrix(states, v, log10_c, [-9.0, -8.0, -6.0])
-    _, y_corr = train.design_matrix(states, vm.baseline_correct(v), log10_c, [-9.0, -8.0, -6.0])
+    _, y_raw = ridge_readout.design_matrix(states, v, log10_c, [-9.0, -8.0, -6.0])
+    _, y_corr = ridge_readout.design_matrix(states, vm.baseline_correct(v), log10_c, [-9.0, -8.0, -6.0])
     expected = []
     for c in [-9.0, -8.0, -6.0]:
         n = (log10_c == c).sum()
@@ -133,7 +133,7 @@ def test_detection_and_minimum_detectable():
 
 
 def test_load_train_excludes_test_concentration():
-    from structure_search_128 import load_train
+    from awa_vca.base.record_load import load_train
     _, log10_c = load_train()
     assert -7.0 not in set(log10_c.tolist())
     assert len(log10_c) == 48

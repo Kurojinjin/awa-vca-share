@@ -11,20 +11,17 @@
   あわせて、その候補での内側の J が、セルの最小から 1 % 以内に入る割合を V・Ca・r ごとに記録する。
 - 限界：結合モデルの w は V を直接読むのではなく、駆動 I を通して V・Ca に効く。ここで選ばれる β は罰則の大きさの目安にとどまる。
 """
-import json
 import os
 
 import numpy as np
 import pandas as pd
 
-from awa_vca import record_cv_objective as ro
-from awa_vca import record_cv_scoring as rs
-from awa_vca.ca_stage_a_scoring import markdown_table
+from awa_vca.base.markdown import markdown_table
 from awa_vca.check_folder import run_folder
-from awa_vca.record_cv_data import load_splits, select_split
-from concentration_weight_check import FOUR, SPLITS, T, T_PRE, pre_slope
-from pc_readout_reconstruction import reservoir_states
-import v_ca_record_covariation as covariation
+from awa_vca.record_cv.pc_readout import betas, features, inner_curve, reservoir_states
+from awa_vca.record_cv.data import load_splits, select_split
+from awa_vca.base.record_load import load
+from awa_vca.base.timebase import FOUR, SPLITS, T, T_PRE, pre_slope
 
 N = 128
 SEEDS = [20261201, 20261202, 20261203]
@@ -32,32 +29,8 @@ ALPHAS = [0.03, 0.1, 0.3]
 INPUT_SCALES = [0.03, 0.1, 0.3]
 RANKS = [3, 5, 10, 20]
 SPLIT_SET = 1
-BETAS = json.load(open("configs/record_cv_outer.json"))["candidates"]["beta_main"]
-ALL_C = [-9, -8, -7, -6, -5]          # reservoir_states の濃度の順
-FOUR_INDEX = [ALL_C.index(c) for c in FOUR]
+BETAS = betas()
 BAND = 0.01
-
-
-def features(x: np.ndarray, r: int) -> dict:
-    """X (5, 600, N) → {raw, rms: F (4, 600, r)}。P_r は中心化しない特異値分解の上位 r 本。"""
-    _, _, vt = np.linalg.svd(x.reshape(-1, x.shape[2]), full_matrices=False)
-    f = x @ vt[:r].T
-    scale = np.sqrt(np.mean(f.reshape(-1, r) ** 2, axis=0))
-    if (scale <= 0).any():
-        raise ValueError(f"主成分の RMS が 0: {scale}")
-    return dict(raw=f[FOUR_INDEX], rms=(f / scale)[FOUR_INDEX])
-
-
-def inner_curve(f: np.ndarray, records: np.ndarray, log10_c: np.ndarray, inner: np.ndarray) -> np.ndarray:
-    """内側 3 fold の J の平均 (len(BETAS),)。f (4, 600, r)、records (48, 600)。"""
-    j = np.zeros(len(BETAS))
-    for k in (1, 2, 3):
-        train, val = inner != k, inner == k
-        scales = ro.denominators(records[train], log10_c[train], FOUR, 1.0, 100.0)
-        mean = rs.concentration_means(records[val], log10_c[val], FOUR)
-        for i, w in enumerate(ro.ridge_weights(f, scales, BETAS)):
-            j[i] += rs.fold_score(rs.normalized_mse(rs.window_mse(f @ w, mean), scales["d"])) / 3
-    return j
 
 
 def fold_data(split: pd.DataFrame, index: dict, v: np.ndarray, ca: np.ndarray, log10_c: np.ndarray) -> dict:
@@ -70,7 +43,7 @@ def fold_data(split: pd.DataFrame, index: dict, v: np.ndarray, ca: np.ndarray, l
 
 
 def main() -> None:
-    v, ca, log10_c, ids = covariation.load()
+    v, ca, log10_c, ids = load()
     index = {rid: i for i, rid in enumerate(ids)}
     splits = load_splits(SPLITS)
     folds = {o: fold_data(select_split(splits, SPLIT_SET, o), index, v, ca, log10_c) for o in [1, 2, 3, 4]}
@@ -86,7 +59,7 @@ def main() -> None:
                         for kind, f in features(x, r).items():
                             for o, d in folds.items():
                                 for target in ["V", "Ca"]:
-                                    j = inner_curve(f, d[target], d["c"], d["inner"])
+                                    j = inner_curve(f, d[target], d["c"], d["inner"], BETAS)
                                     best = np.flatnonzero(np.isclose(j, j.min(), rtol=1e-9, atol=1e-12)).max()
                                     key = dict(target=target, features=kind, r=r, seed=seed, alpha=alpha, input_scale=scale, outer_fold=o)
                                     rows.append(key | dict(beta=BETAS[best], log10_beta=np.log10(BETAS[best]), j_min=j[best]))

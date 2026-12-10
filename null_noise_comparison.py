@@ -36,12 +36,11 @@ import coupled_judgment as cj
 import coupled_search as cs
 import fig5_data as fd
 import null_comparison as nc
-from awa_vca import data
-from awa_vca.ca_stage_a_scoring import markdown_table
+from awa_vca.base import data
+from awa_vca.base.markdown import markdown_table
 from awa_vca.check_folder import run_folder
-from awa_vca.record_cv_data import load_splits, select_split
-from beta_scale_check import FOUR_INDEX
-from concentration_weight_check import T
+from awa_vca.record_cv.data import load_splits, select_split
+from awa_vca.base.timebase import FOUR_INDEX, T
 
 RUN_NAME = "null_noise_comparison"
 CODE_FILES = ["null_noise_comparison.py", "null_comparison.py", "coupled_judgment.py", "coupled_search.py", "fig5_data.py"]

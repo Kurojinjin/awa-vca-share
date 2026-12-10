@@ -11,8 +11,8 @@ import numpy as np
 import pandas as pd
 
 import record_cv_splits as splits_script
-from awa_vca import data
-from awa_vca import record_cv_data as rd
+from awa_vca.base import data
+from awa_vca.record_cv import data as rd
 
 SMALL_CANDIDATES = dict(
     beta_main=[1e-4, 1e-2, 1.0], beta_d=[1e-2], g_v=[0.05, 0.5, 5.0],

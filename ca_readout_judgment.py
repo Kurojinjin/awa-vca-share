@@ -21,10 +21,10 @@ import pandas as pd
 import coupled_judgment as cj
 import fig5_data
 import prediction_timing as pt
-from awa_vca import data
-from awa_vca.ca_stage_a_scoring import markdown_table
+from awa_vca.base import data
+from awa_vca.base.markdown import markdown_table
 from awa_vca.check_folder import run_folder
-from beta_scale_check import ALL_C
+from awa_vca.base.timebase import ALL_C
 from ca_readout_state import MAIN_GROUP, NEST_TOLERANCE, PANELS
 
 RUN_NAME = "ca_readout_judgment"

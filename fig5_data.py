@@ -13,12 +13,10 @@ import pandas as pd
 
 import coupled_judgment as cj
 import coupled_search as cs
-import v_ca_record_covariation as covariation
-from awa_vca import data
-from awa_vca import record_cv_objective as ro
-from awa_vca.record_cv_data import N_INNER, OUTER_EVAL, OUTER_TRAIN, load_splits
-from beta_scale_check import ALL_C, FOUR_INDEX
-from concentration_weight_check import FOUR, spread
+from awa_vca.base import data
+from awa_vca.record_cv import objective as ro
+from awa_vca.record_cv.data import N_INNER, OUTER_EVAL, OUTER_TRAIN, load_splits
+from awa_vca.base.timebase import ALL_C, FOUR, FOUR_INDEX, PRE, spread
 from fig5_record_cv_splits import EXPECTED_COUNTS
 
 SOURCE_MANIFEST = "data/source_manifest.csv"
@@ -52,8 +50,8 @@ def load(path: str) -> tuple:
         raise ValueError(f"{path}: 濃度ごとの記録数が計画と違う: {sorted(counts.items())}")
     check_source_hashes(table)
     voltage, calcium, log10_c = data.load_traces(table)
-    v = voltage - voltage[:, covariation.PRE].mean(axis=1, keepdims=True)
-    ca = calcium - calcium[:, covariation.PRE].mean(axis=1, keepdims=True)
+    v = voltage - voltage[:, PRE].mean(axis=1, keepdims=True)
+    ca = calcium - calcium[:, PRE].mean(axis=1, keepdims=True)
     return v, ca, log10_c, table.recording_id.tolist()
 
 

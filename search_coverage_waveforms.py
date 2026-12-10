@@ -13,10 +13,10 @@ import sys
 import numpy as np
 
 import coupled_judgment as cj
-import coupled_waveforms as cw
 import fig5_coupled_judgment as fj
 import fig5_data
-from awa_vca import data
+from awa_vca.base import data
+from awa_vca.figures import waveforms as wfig
 from awa_vca.check_folder import run_folder
 
 RUNS = {
@@ -30,13 +30,13 @@ FOUR_START = {"fig1d": "results/2026-12-04/coupled_waveforms/101657", "fig5_a": 
 
 
 def main() -> int:
-    with run_folder(cw.RUN_NAME, "64 開始点の探索の代表解の再現波形の列挙（214527・225619・001203、best_loss・best_met、判定の 16 fold）") as out:
+    with run_folder(wfig.RUN_NAME, "64 開始点の探索の代表解の再現波形の列挙（214527・225619・001203、best_loss・best_met、判定の 16 fold）") as out:
         lines = ["# 64 開始点の探索の代表解の再現波形の列挙（記述）", "",
                  "- 入力：64 開始点の探索（search_coverage_check）の best_loss/（主）と best_met/。判定の 16 fold（split_set 2〜5）。当てはめはしていない。判定には使わない。",
                  "- 4 開始点の図と同じ形。段 = モデル（r = 3）、列 = 濃度。黒 = 外側評価の濃度平均の fold 中央値、灰の破線 = 外側学習の濃度平均（帰無）の fold 中央値、"
                  "色 = 予測（seed 平均）の fold 中央値と 10〜90 % の幅。Ca は褪色を除いた目標の形。縦軸は図ごとに全パネルでそろえている。",
                  "- fold 中央値は時刻ごとに取るので、どの fold の波形とも一致しない形になりうる。", ""]
-        sha256 = {path: data.file_sha256(path) for path in ["search_coverage_waveforms.py", "coupled_waveforms.py", "fig5_coupled_judgment.py", "coupled_judgment.py", "fig5_data.py"]}
+        sha256 = {path: data.file_sha256(path) for path in ["search_coverage_waveforms.py", "awa_vca/figures/waveforms.py", "fig5_coupled_judgment.py", "coupled_judgment.py", "fig5_data.py"]}
         for name, (label, folder, config_path, read_inputs) in RUNS.items():
             with open(config_path) as f:
                 config = json.load(f)
@@ -46,7 +46,7 @@ def main() -> int:
                 run = cj.read_run(os.path.join(folder, rule))
                 inputs = read_inputs(run)
                 judge = np.isin(np.array([key[0] for key in run["keys"]]), config["judge_split_sets"])
-                groups = [g for g in cw.MODELS if g in set(run["jobs"].group)]
+                groups = [g for g in wfig.MODELS if g in set(run["jobs"].group)]
                 sub = os.path.join(name, rule)
                 os.makedirs(os.path.join(out, sub))
                 files = fj.make_figures(run, inputs, groups, judge, os.path.join(out, sub))

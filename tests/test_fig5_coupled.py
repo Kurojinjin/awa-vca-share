@@ -15,7 +15,7 @@ import fig5_coupled_evaluation as fe
 import fig5_coupled_judgment as fj
 import fig5_coupled_search as fs
 import fig5_data
-from awa_vca.record_cv_data import load_splits
+from awa_vca.record_cv.data import load_splits
 
 KEYS = [(s, o) for s in range(1, 6) for o in range(1, 5)]
 

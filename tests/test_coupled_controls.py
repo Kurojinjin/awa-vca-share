@@ -9,13 +9,14 @@ import math
 import numpy as np
 import pytest
 
-from awa_vca import ca_prior_sensitivity as cps
-from awa_vca import coupled_direct as cd
-from awa_vca import coupled_update as cu
-from awa_vca import coupled_voltage_brake as cb
-from awa_vca import filter_readout as fr
-from awa_vca import single_reservoir, tandem_readout
-from awa_vca.passive_voltage import DT
+from awa_vca.calcium import prior_sensitivity as cps
+from awa_vca.coupled import direct as cd
+from awa_vca.coupled import update as cu
+from awa_vca.coupled import voltage_brake as cb
+from awa_vca.voltage import filter_readout as fr
+from awa_vca.reservoir import single_reservoir
+from awa_vca.voltage import tandem_readout
+from awa_vca.voltage.passive_voltage import DT
 from tests.test_coupled_update import E, R, TAU_K, coefficient_vector, features
 
 ONE_WAY = dict(kappa_q=0.0, gamma_z=0.0)

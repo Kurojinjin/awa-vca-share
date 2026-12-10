@@ -1,4 +1,4 @@
-"""段階 3（docs/ca_readout_state_plan.md）：Ca の読み出し元を分けたモデル（awa_vca/coupled_readout_state.py）の当てはめ。
+"""段階 3（docs/ca_readout_state_plan.md）：Ca の読み出し元を分けたモデル（awa_vca/coupled/readout_state.py）の当てはめ。
 
 比較の相手は保存した main_r3（Fig1D 231132、Fig5AB 案 B 153303）。設定・点・fold・seed は、その結果フォルダの config.json と jobs.csv から読む（同じ値を使うため）。
 段は 2 つ（計画 6 節）：
@@ -31,19 +31,18 @@ import scipy
 
 import coupled_search as cs
 import fig5_data
-from awa_vca import coupled_readout_state as cr
-from awa_vca import data
-from awa_vca.ca_stage_a_scoring import markdown_table
+from awa_vca.coupled import readout_state as cr
+from awa_vca.base import data
+from awa_vca.base.markdown import markdown_table
 from awa_vca.check_folder import run_folder
-from beta_scale_check import FOUR_INDEX
-from concentration_weight_check import FOUR
+from awa_vca.base.timebase import FOUR, FOUR_INDEX
 
 RUN_NAME = "ca_readout_state"
 MAIN_GROUP = "main_r3"
 PANELS = dict(Fig1D=dict(folder="results/2026-12-03/coupled_evaluation/231132", read_folds=cs.read_folds, eligible=[-8, -6, -5]),
               Fig5AB_case_b=dict(folder="results/2026-12-04/fig5_coupled_evaluation/153303", read_folds=fig5_data.read_folds, eligible=[-5]))
 NEST_TOLERANCE = 1e-6               # 新の学習損失 > main の学習損失 × (1 + 1e-6) を入れ子の破れと数える
-CODE_FILES = ["ca_readout_state.py", "awa_vca/coupled_readout_state.py", "awa_vca/coupled_update.py", "coupled_search.py", "fig5_data.py"]
+CODE_FILES = ["ca_readout_state.py", "awa_vca/coupled/readout_state.py", "awa_vca/coupled/update.py", "coupled_search.py", "fig5_data.py"]
 
 
 # ---------------------------------------------------------------- 入力（保存した main）
@@ -137,7 +136,7 @@ def fold_keys(main: dict, stage: str) -> list:
 
 def report_text(args: argparse.Namespace, out: str, main: dict, info: dict, tables: dict) -> str:
     lines = [f"# 段階 3：Ca の読み出し元を分けたモデルの当てはめ（{args.panel}、{args.stage}）", "",
-             "- 計画：docs/ca_readout_state_plan.md。モデル：awa_vca/coupled_readout_state.py。比較の相手：保存した main_r3（" + main["folder"] + "）。",
+             "- 計画：docs/ca_readout_state_plan.md。モデル：awa_vca/coupled/readout_state.py。比較の相手：保存した main_r3（" + main["folder"] + "）。",
              f"- 結果フォルダ：{out}。点 {main['point']}、fold {info['folds']}、seed {info['seeds']}、開始点 {info['n_starts']}、max_nfev {info['max_nfev']}、"
              f"β {info['beta']:g}、E = {info['e_factor']} × 学習側の V の最大、τ_K {info['tau_k']} s。壁時計 {info['seconds_total']:.0f} s（{args.processes} プロセス）。",
              f"- smoke：{args.smoke}。コードの sha256 は config.json。"]

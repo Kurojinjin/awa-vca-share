@@ -37,11 +37,11 @@ import pandas as pd
 
 import coupled_judgment as cj
 import coupled_search as cs
-from awa_vca import data
-from awa_vca import record_cv_scoring as rs
-from awa_vca.ca_stage_a_scoring import markdown_table
+from awa_vca.base import data
+from awa_vca.record_cv import scoring as rs
+from awa_vca.base.markdown import markdown_table
 from awa_vca.check_folder import run_folder
-from beta_scale_check import ALL_C, FOUR_INDEX
+from awa_vca.base.timebase import ALL_C, FOUR_INDEX
 
 RUN_NAME = "null_comparison"
 CODE_FILES = ["null_comparison.py", "coupled_judgment.py", "coupled_search.py"]

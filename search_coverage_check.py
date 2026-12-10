@@ -49,10 +49,10 @@ import coupled_evaluation as ce
 import fig5_data as fd
 import optimization_budget_check as obc
 import representative_rule_sensitivity as rrs
-from awa_vca import ca_prior_sensitivity as cps
-from awa_vca import coupled_update as cu
-from awa_vca import data
-from awa_vca.ca_stage_a_scoring import markdown_table
+from awa_vca.calcium import prior_sensitivity as cps
+from awa_vca.coupled import update as cu
+from awa_vca.base import data
+from awa_vca.base.markdown import markdown_table
 from awa_vca.check_folder import run_folder
 
 RUN_NAME = "search_coverage_check"

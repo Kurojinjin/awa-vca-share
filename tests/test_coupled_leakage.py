@@ -12,9 +12,9 @@ import pandas as pd
 import pytest
 
 import coupled_search as cs
-from awa_vca import data
-from awa_vca import filter_readout as fr
-from beta_scale_check import ALL_C
+from awa_vca.base import data
+from awa_vca.voltage import filter_readout as fr
+from awa_vca.base.timebase import ALL_C
 
 CONFIG = dict(denominators=dict(w2_coefficient=0.5, w3_ratio=100.0))
 N_PER_C, N_EVAL_PER_C = 6, 2

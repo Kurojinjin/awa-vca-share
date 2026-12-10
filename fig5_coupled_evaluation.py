@@ -33,8 +33,8 @@ import scipy
 import coupled_evaluation as ce
 import coupled_search as cs
 import fig5_data
-from awa_vca import data
-from awa_vca.ca_stage_a_scoring import markdown_table
+from awa_vca.base import data
+from awa_vca.base.markdown import markdown_table
 from awa_vca.check_folder import run_folder
 
 RUN_NAME = "fig5_coupled_evaluation"

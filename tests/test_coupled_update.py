@@ -1,4 +1,4 @@
-"""awa_vca/coupled_update.py のテスト（合成の小さい例だけ。実データは読まない）。
+"""awa_vca/coupled/update.py のテスト（合成の小さい例だけ。実データは読まない）。
 
 確かめること：静止状態（u = 0、ξ = 0）が固定点、c_zm = g_z = 0 なら z が v・m に効かない（A.4 の 5）、
 手で書いたスカラーの更新（A.3、ブレーキは z_{k−1}）と simulate が一致する、‖f‖² = J_V + J_Ca + β‖w‖²。
@@ -8,9 +8,9 @@ import math
 import numpy as np
 import pytest
 
-from awa_vca import ca_prior_sensitivity as cps
-from awa_vca import coupled_update as cu
-from awa_vca.passive_voltage import DT
+from awa_vca.calcium import prior_sensitivity as cps
+from awa_vca.coupled import update as cu
+from awa_vca.voltage.passive_voltage import DT
 
 TAU_K = 0.4
 E = 6.0

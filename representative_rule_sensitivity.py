@@ -32,7 +32,7 @@ import pandas as pd
 
 import coupled_evaluation
 import fig5_coupled_evaluation
-from awa_vca import coupled_update as cu
+from awa_vca.coupled import update as cu
 from awa_vca.check_folder import run_folder
 
 RUN_NAME = "representative_rule_sensitivity"

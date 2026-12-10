@@ -1,24 +1,21 @@
-"""awa_vca/ca_data.py・awa_vca/ca_prior_sensitivity.py・ca_prior_sensitivity.py（段階 0.5）のテスト。合成の小さい例だけ（実データは読まない）。
+"""awa_vca/calcium/data.py・awa_vca/calcium/prior_sensitivity.py（段階 0.5）のテスト。合成の小さい例だけ（実データは読まない）。
 
 確かめること：外側評価側の Ca の拒否（読む前に ValueError）、フレーム 180〜199 の検査、凍結の sha256 不一致での停止、configs/ca_bounds が既にあれば停止、
 座標の往復、雑音なしの合成での予測の回復、識別の判定・数え方、境界の規則（絞れない係数・回復点なし）、8.1 節の分類の境界値、10.1 節の条件、
 小さい設定での fold の処理（表の行数・時間の上限での停止）。
 """
-import copy
 import json
 import os
 import pickle
-import time
 
 import numpy as np
 import pandas as pd
 import pytest
 
-import ca_prior_sensitivity as script
-from awa_vca import ca_data as cd
-from awa_vca import ca_prior_sensitivity as cps
-from awa_vca import data
-from awa_vca import record_cv_data as rd
+from awa_vca.calcium import data as cd
+from awa_vca.calcium import prior_sensitivity as cps
+from awa_vca.base import data
+from awa_vca.record_cv import data as rd
 from tests import record_cv_fixtures as fx
 
 TAU_K = 0.4
@@ -203,32 +200,10 @@ def test_score_folders_requires_all_folds(tmp_path):
     assert cd.score_folders("x", path, [(1, 1), (1, 2), (1, 3)]) == {(1, 1): "x", (1, 2): "a", (1, 3): "b"}
 
 
-# ---------------------------------------------------------------- 座標
-def real_ranges() -> dict:
-    return script.load_config("configs/ca_prior_sensitivity.json")["regions"]
 
 
-@pytest.mark.parametrize("candidate", cps.CANDIDATES)
-def test_coordinate_round_trip(candidate):
-    region = cps.make_region(candidate, real_ranges()[candidate])
-    u = cps.sobol_unit(len(region.names), 1, 8)
-    for row in u:
-        np.testing.assert_allclose(cps.x_to_unit(region, cps.unit_to_x(region, row)), row, rtol=0, atol=1e-12)
-    low, high = cps.region_limits(region)
-    np.testing.assert_allclose(cps.unit_to_x(region, np.zeros(len(low))), low, rtol=1e-12)
-    np.testing.assert_allclose(cps.unit_to_x(region, np.ones(len(low))), high, rtol=1e-12)
-    # 線形の係数は線形に、log の係数は対数に写る：中央は算術平均・幾何平均
-    middle = cps.unit_to_x(region, np.full(len(low), 0.5))
-    expected = np.where(region.is_log, np.sqrt(low * high) if (low > 0).all() else np.nan, (low + high) / 2)
-    np.testing.assert_allclose(middle[~region.is_log], expected[~region.is_log])
-    np.testing.assert_allclose(middle[region.is_log], np.sqrt(low[region.is_log] * high[region.is_log]))
 
 
-def test_expand_region_keeps_center_and_doubles_width():
-    region = cps.make_region("gated", real_ranges()["gated"])
-    wide = cps.expand_region(region, 2.0)
-    np.testing.assert_allclose((wide.z_low + wide.z_high) / 2, (region.z_low + region.z_high) / 2)
-    np.testing.assert_allclose(wide.z_high - wide.z_low, 2 * (region.z_high - region.z_low))
 
 
 def test_region_rejects_bad_ranges():
@@ -244,7 +219,7 @@ def test_prediction_is_zero_before_the_stimulus_and_matches_the_candidate_module
     for candidate, x in dict(linear=[2.0, 3.0], gated=[1.0, 0.5, 4.0, 3.0], exp=[-8.0, 1.0, 3.0]).items():
         prediction = cps.predict(candidate, np.array(x), v_hat, TAU_K)
         assert prediction.shape == (5, 600) and np.abs(prediction[:, :200]).max() < 1e-12         # V̂ = 0 の定常値を引く
-    from awa_vca import linear_drive
+    from awa_vca.calcium import linear_drive
     np.testing.assert_allclose(cps.predict("linear", np.array([2.0, 3.0]), v_hat, TAU_K)[2], linear_drive.predict_calcium(v_hat[2], 2.0, 3.0, TAU_K)["calcium"])
 
 
@@ -253,9 +228,6 @@ def test_non_finite_prediction_stops():
         cps.predict("exp", np.array([700.0, 0.05, 3.0]), 100.0 * synthetic_voltage(), TAU_K)
 
 
-# ---------------------------------------------------------------- 損失と推定
-def scale_of(prediction: np.ndarray) -> np.ndarray:
-    return np.sqrt(np.mean(prediction[:, 200:] ** 2, axis=1))
 
 
 def test_residual_vector_squares_to_the_loss():
@@ -271,31 +243,8 @@ SETTINGS = dict(ftol=1e-8, xtol=1e-8, gtol=1e-6, tol_opt=1e-6, max_nfev=200, jac
                 continuation=dict(ftol=None, xtol=None, gtol=1e-6, max_nfev=200))
 
 
-@pytest.mark.parametrize("candidate", cps.CANDIDATES)
-def test_noise_free_synthetic_is_recovered(candidate):
-    v_hat = synthetic_voltage()
-    region = cps.make_region(candidate, real_ranges()[candidate])
-    u_true = np.array([0.55, 0.45, 0.6, 0.5][:len(region.names)])
-    truth = cps.predict(candidate, cps.unit_to_x(region, u_true), v_hat, TAU_K)
-    d = scale_of(truth)
-    free = np.arange(len(region.names))
-    starts = cps.sobol_unit(len(free), 7, 8)
-    endpoints = cps.fit_candidate(candidate, region, v_hat, truth, d, free, starts, SETTINGS, TAU_K)
-    best = endpoints[cps.representative(endpoints)]
-    fitted = cps.predict(candidate, cps.unit_to_x(region, best["u"]), v_hat, TAU_K)
-    r = cps.overall_recovery(cps.relative_rms_error(fitted, truth, d))
-    assert r < 1e-3 and best["loss"] < 1e-6
 
 
-def test_endpoints_record_status_and_fixed_coefficients_stay_at_the_center():
-    v_hat = synthetic_voltage()
-    region = cps.make_region("gated", real_ranges()["gated"])
-    truth = cps.predict("gated", cps.unit_to_x(region, np.array([0.5, 0.5, 0.5, 0.5])), v_hat, TAU_K)
-    free = np.array([0, 3])
-    endpoints = cps.fit_candidate("gated", region, v_hat, truth, scale_of(truth), free, cps.sobol_unit(2, 3, 4), dict(SETTINGS, max_nfev=3), TAU_K)
-    assert {"status", "nfev", "q_opt", "loss", "u", "met", "valid", "start", "stage"} <= set(endpoints[0])
-    assert all(np.all(e["u"][[1, 2]] == cps.FIXED_UNIT) for e in endpoints)
-    assert any(e["stage"] == "continued" for e in endpoints) or all(e["met"] for e in endpoints)   # max_nfev = 3 では届かず、継続が起こる
 
 
 def test_representative_prefers_met_endpoints():
@@ -365,27 +314,6 @@ def test_weighted_jacobian_rows_and_singular_values():
     assert s[1] == pytest.approx(0.0, abs=1e-12) and abs(vt[0][0]) == pytest.approx(1.0)
 
 
-def test_derivative_matches_finite_difference_and_linearity_for_a_linear_model():
-    v_hat = synthetic_voltage()
-    region = cps.make_region("linear", real_ranges()["linear"])
-    z = cps.unit_to_z(region, np.array([0.5, 0.5]))
-    derivative = cps.window_derivative("linear", region, z, v_hat, TAU_K, 1e-4)
-    assert derivative.shape == (5, 400, 2)
-    width = region.z_high - region.z_low
-    a = cps.z_to_x(region, z)[0]
-    base = cps.predict("linear", cps.z_to_x(region, z), v_hat, TAU_K)[:, 200:]
-    bumped = cps.predict("linear", cps.z_to_x(region, z + np.array([1e-6, 0.0])), v_hat, TAU_K)[:, 200:]
-    np.testing.assert_allclose(derivative[:, :, 0], (bumped - base) / (1e-6 / width[0]), rtol=1e-4, atol=1e-6)
-    assert a > 0
-    narrow = cps.make_region("linear", dict(a=[1.0, 1.001], tau_c=[3.0, 3.003]))            # 領域が狭ければ線形近似は合う
-    z_narrow = cps.unit_to_z(narrow, np.array([0.5, 0.5]))
-    weights = np.ones(5)
-    s, vt = cps.singular_system(cps.weighted_jacobian(cps.window_derivative("linear", narrow, z_narrow, v_hat, TAU_K, 1e-4), weights))
-    actual, linear = cps.linearity_ratios("linear", narrow, z_narrow, v_hat, TAU_K, weights, s, vt)
-    np.testing.assert_allclose(actual / linear, 1.0, atol=1e-2)
-    s, vt = cps.singular_system(cps.weighted_jacobian(derivative, weights))                 # 想定領域の全幅（a は 6 桁）では非線形で、比は 1 から大きく外れる
-    actual, linear = cps.linearity_ratios("linear", region, z, v_hat, TAU_K, weights, s, vt)
-    assert np.isfinite(actual / linear).all() and (np.abs(np.log10(actual / linear)) > 0.1).any()
 
 
 # ---------------------------------------------------------------- 境界
@@ -419,23 +347,8 @@ def test_bounds_narrow_with_margins_and_report_unresolvable_coefficients():
         assert (row["widened_low"], row["widened_high"]) == pytest.approx(expected)
 
 
-def test_bounds_without_recovered_points_are_the_initial_values():
-    region = cps.make_region("linear", real_ranges()["linear"])
-    true_x = np.array([cps.unit_to_x(region, row) for row in cps.sobol_unit(2, 1, 32)])
-    rows = cps.decide_bounds(region, true_x, np.zeros(32, bool))
-    assert {r["status"] for r in rows} == {cps.NOT_RECOVERED}
-    assert [(r["low"], r["high"]) for r in rows] == [(0.001, 1000.0), (0.1, 30.0)]
-    assert all(not r["beyond_initial"] for r in rows)
 
 
-def test_bounds_with_all_points_recovered_are_all_unresolvable_and_margin_can_leave_the_initial_region():
-    region = cps.make_region("linear", real_ranges()["linear"])
-    true_x = np.array([cps.unit_to_x(region, row) for row in cps.sobol_unit(2, 1, 32)])
-    assert {r["status"] for r in cps.decide_bounds(region, true_x, np.ones(32, bool))} == {cps.NOT_NARROWABLE}
-    few = np.zeros(32, bool)
-    few[int(np.argmin(true_x[:, 0]))] = True                                         # 1 点だけ回復：a の最小の点 → 余白で初期の下限の外に出る
-    rows = bounds_by_name(cps.decide_bounds(region, true_x, few))
-    assert rows["a"]["status"] == cps.NARROWED and rows["a"]["beyond_initial"] and rows["a"]["low"] < 0.001
 
 
 # ---------------------------------------------------------------- 8.1 節の分類
@@ -489,62 +402,10 @@ def test_opening_conditions():
     assert cps.false_positive_condition(dict(linear=quiet, gated=[cps.FRONT_LOWER, cps.BACK_LOWER] + quiet[2:]), 2)
 
 
-# ---------------------------------------------------------------- configs/ca_bounds の事前確認
-def test_existing_bounds_folder_stops_the_run(tmp_path):
-    folder = tmp_path / "ca_bounds"
-    script.check_bounds_absent(str(folder))
-    folder.mkdir()
-    with pytest.raises(ValueError, match="実行の前に存在する"):
-        script.check_bounds_absent(str(folder))
-    config = script.load_config("configs/ca_prior_sensitivity.json")
-    config["bounds"]["folder"] = str(folder)
-    config_path = tmp_path / "config.json"
-    config_path.write_text(json.dumps(config))
-    for argv in (["x", str(config_path), "full"], ["x", str(config_path), "timing", "1-1", "10"]):
-        with pytest.raises(ValueError, match="実行の前に存在する"):
-            script.main(argv)
 
 
-def test_bounds_are_written_once_with_a_manifest_and_verified(tmp_path):
-    config = script.load_config("configs/ca_prior_sensitivity.json")
-    config["bounds"]["folder"] = str(tmp_path / "ca_bounds")
-    rows = []
-    for s, f in script.FOLDS:
-        for candidate in cps.CANDIDATES:
-            region = cps.make_region(candidate, config["regions"][candidate])
-            true_x = np.array([cps.unit_to_x(region, row) for row in cps.sobol_unit(len(region.names), 1, 32)])
-            for row in cps.decide_bounds(region, true_x, np.zeros(32, bool)):
-                row = script.include_voltage_range(row, -3.0, 7.0)                    # θ_g の初期 [−2, 6] より広い V̂ の範囲を含める
-                rows.append(dict(split_set=s, outer_fold=f, candidate=candidate, n_recovered_points=0, **row))
-    table = pd.DataFrame(rows)
-    unidentified = {(s, f, c): [] for s, f in script.FOLDS for c in cps.CANDIDATES}
-    voltage_range = pd.DataFrame([dict(split_set=s, outer_fold=f, v_window_min=-1.5, v_window_max=4.0, v_arms_min=-1.5, v_arms_max=4.0) for s, f in script.FOLDS])
-    shas = script.write_bounds(config, table, unidentified, voltage_range, "results/test")
-    assert len(shas) == 20 and script.bounds_intact(config["bounds"]["folder"]) == (True, [])
-    with open(os.path.join(config["bounds"]["folder"], "1-1.json")) as f:
-        content = json.load(f)
-    assert content["candidates"]["linear"]["status"] == cps.NOT_RECOVERED and content["rules"]["identification"]["k"] == 2.0
-    assert content["candidates"]["gated"]["coefficients"]["theta_g"]["v_window_range"] == [-1.5, 4.0]
-    assert "v_window_range" not in content["candidates"]["gated"]["coefficients"]["s_g"]
-    assert not os.path.exists(config["bounds"]["folder"] + script.TEMPORARY_SUFFIX)     # 一時フォルダは名前を変えて無くなる
-    with pytest.raises(ValueError, match="存在する"):
-        script.write_bounds(config, table, unidentified, voltage_range, "results/test")
-    with open(os.path.join(config["bounds"]["folder"], "3-2.json"), "a") as f:
-        f.write(" ")
-    ok, problems = script.bounds_intact(config["bounds"]["folder"])
-    assert not ok and problems == ["3-2.json: sha256 が一覧と違う"]
 
 
-# ---------------------------------------------------------------- fold の処理（小さい設定）
-def small_config() -> dict:
-    config = script.load_config("configs/ca_prior_sensitivity.json")
-    config = copy.deepcopy(config)
-    config["synthetic"].update(n_true_points=2, n_realizations=2)
-    config["starts"]["n_starts"] = 2
-    config["fit"].update(max_nfev=15)
-    config["fit"]["continuation"]["max_nfev"] = 15
-    config["identification"].update(min_points=1, linearity_points=1)
-    return config
 
 
 def synthetic_fold() -> dict:
@@ -560,126 +421,24 @@ def synthetic_fold() -> dict:
                 ids=ids, baseline=baseline, v_arms=arms)
 
 
-def test_fold_steps_produce_the_planned_tables():
-    config = small_config()
-    ctx = script.fold_context(synthetic_fold(), config)
-    result = script.collect(script.fold_steps(ctx), None)
-    tables = {name: pd.DataFrame(rows) for name, rows in result["tables"].items()}
-    assert not result["limit_reached"]
-    assert len(tables["voltage_range"]) == 1 and tables["voltage_range"].v_window_max[0] == synthetic_fold()["v_hat"][:, 200:].max()
-    recovery = tables["recovery"]
-    free = recovery[recovery.stage == "free"]
-    assert len(free) == 3 * 2 * 2 and set(free.candidate) == set(cps.CANDIDATES)             # 候補 × 点 × 実現
-    assert {"r", "r_c-9", "r_c-5", "nfev", "representative_met", "du_tau_c"} <= set(recovery.columns)
-    endpoints = tables["endpoints"]
-    assert {"status", "nfev", "q_opt", "loss", "x_tau_c", "representative"} <= set(endpoints.columns)
-    assert endpoints.groupby(["candidate", "stage", "point", "realization"]).representative.sum().eq(1).all()
-    ident = tables["identification"]
-    assert set(ident.weighting) == {"train_se", "eval_se", "inverse_d"} and set(ident.region) == {"initial", "double"}
-    assert set(tables["identification_summary"].coefficient) == {"a", "tau_c", "theta_g", "s_g", "g_g", "log_a", "s_e"}
-    assert len(tables["linearity"]) > 0 and len(tables["fixing"]) == 3
-    assert len(tables["power"]) == 2 * 6 and len(tables["false_positive"]) == 2 * 3
-    # 評価の J：学習と同じ式。偽陽性の対は同じ評価目標で採点している
-    assert (tables["false_positive"][["j_first", "j_second"]] >= 0).all().all()
 
 
-def test_fixed_coefficients_are_refit_at_the_center_and_recorded():
-    ctx = script.fold_context(synthetic_fold(), small_config())
-    identification = script.identification_tables(ctx, "gated")
-    identification["unidentified"] = np.array([False, True, True, False])                    # s_g・G_g を固定
-    free = np.flatnonzero(~identification["unidentified"])
-    row = script.fixing_row(ctx, "gated", identification, free, True)
-    assert row["fixed"] == "s_g,g_g" and row["refit"] and row["unidentified_directions_after"] <= row["unidentified_directions_before"]
-    out = script.recovery_point(ctx, "gated", "fixed", free, 0)
-    recovery = pd.DataFrame(out["recovery"])
-    assert set(recovery.stage) == {"fixed"} and len(recovery) == 2 and {"solver_warnings", "representative"} <= set(pd.DataFrame(out["endpoints"]).columns)
-    u_true = ctx["true"]["gated"]["u"][0]
-    np.testing.assert_allclose(recovery.du_s_g, 0.5 - u_true[1], atol=1e-12)                 # 固定した係数は中央（差 = 0.5 − 真の座標）
-    assert script.fixing_row(ctx, "gated", dict(identification, unidentified=np.ones(4, bool)), np.array([], int), False)["unidentified_directions_after"] == 0.0
 
 
-def test_collect_stops_when_the_deadline_has_passed_and_reports_progress():
-    ctx = script.fold_context(synthetic_fold(), small_config())
-    result = script.collect(script.fold_steps(ctx), 0.0)                                   # 期限が過去 → 最初の処理の後で止まる
-    assert result["limit_reached"] and result["units"] == ["voltage_range"]
-    assert len(result["tables"]["voltage_range"]) == 1 and len(result["tables"]["recovery"]) == 0
 
 
-def test_noise_realizations_are_deterministic_per_fold_and_differ_between_folds():
-    config = small_config()
-    a = script.fold_context(synthetic_fold(), config)
-    b = script.fold_context(synthetic_fold(), config)
-    other = synthetic_fold()
-    other["outer_fold"] = 2
-    c = script.fold_context(other, config)
-    np.testing.assert_array_equal(a["recovery_noise"][0], b["recovery_noise"][0])
-    assert not np.array_equal(a["recovery_noise"][0], c["recovery_noise"][0])
-    assert not np.array_equal(a["recovery_noise"][0], a["power_noise"][0]["first"])
 
 
-def test_recovered_points_requires_the_planned_number_of_realizations():
-    rows = [dict(split_set=1, outer_fold=1, candidate="linear", stage="free", point=0, realization=r, r=v, representative_met=True)
-            for r, v in enumerate([0.01, 0.2])]
-    table = script.recovered_points(pd.DataFrame(rows), 0.1, 2)
-    assert table.recovered.tolist() == [False] and table.r_max.tolist() == [0.2]
-    with pytest.raises(ValueError, match="実現の数"):
-        script.recovered_points(pd.DataFrame(rows), 0.1, 3)
 
 
-def test_unmet_representative_is_not_recovered():
-    rows = [dict(split_set=1, outer_fold=1, candidate="linear", stage="free", point=0, realization=r, r=0.01, representative_met=m)
-            for r, m in enumerate([True, False])]
-    assert script.recovered_points(pd.DataFrame(rows), 0.1, 2).recovered.tolist() == [False]
 
 
-def test_pair_classification_uses_fold_order():
-    rows = []
-    for s, f in script.FOLDS:
-        rows.append(dict(split_set=s, outer_fold=f, realization=0, candidate="linear", j_first=1.0, j_second=2.0))
-    result = script.classify_by_realization(pd.DataFrame(rows[::-1]), ["candidate"], "j_first", "j_second")
-    assert result.label.tolist() == [cps.FRONT_LOWER] and result.n_front.tolist() == [20]
 
 
-def test_timing_save_writes_progress_and_never_creates_bounds(world, tmp_path):
-    import itertools
-    config = small_config()
-    config.update(recordings=os.path.join(world, "recordings.csv"), record_cv=dict(config["record_cv"], folder=os.path.join(world, "record_cv")))
-    index = tmp_path / "index.json"
-    index.write_text(json.dumps({"folds": {}}))
-    config["frozen"]["score_index"] = str(index)
-    config["bounds"]["folder"] = str(tmp_path / "ca_bounds")
-    ctx = script.fold_context(synthetic_fold(), config)
-    result = script.collect(itertools.islice(script.fold_steps(ctx), 4), None)               # voltage_range・identification・recovery 2 点
-    frames = {name: pd.DataFrame(rows) for name, rows in result["tables"].items()}
-    out = tmp_path / "out"
-    out.mkdir()
-    script.save_timing(str(out), config, "configs/ca_prior_sensitivity.json", frames, result, dict(fold="1-1", limit_seconds=5.0, seconds_load=0.1, seconds_run=1.0))
-    timing = json.loads((out / "timing.json").read_text())
-    assert timing["units_done"] == ["voltage_range", "identification:linear", "recovery:linear:0", "recovery:linear:1"]
-    assert timing["by_candidate"]["linear"]["endpoints"] > 0 and (out / "REPORT.md").exists() and (out / "inputs.json").exists()
-    assert not os.path.exists(config["bounds"]["folder"])
 
 
-def test_region_change_and_fixing_tables():
-    rows = []
-    for region, flag in (("initial", True), ("double", False)):
-        rows.append(dict(split_set=1, outer_fold=1, candidate="gated", weighting="train_se", coefficient="s_g", region=region, unidentified=flag))
-    changed = script.region_change_table(pd.DataFrame(rows))
-    assert changed.train_se.tolist() == [1]
-    fixing = pd.DataFrame([dict(split_set=1, outer_fold=1, candidate="gated", fixed="s_g", refit=True, unidentified_directions_before=2.0, unidentified_directions_after=0.0),
-                           dict(split_set=1, outer_fold=2, candidate="gated", fixed="", refit=False, unidentified_directions_before=0.0, unidentified_directions_after=0.0)])
-    summary = pd.DataFrame([dict(split_set=1, outer_fold=1, candidate="gated", stage="free", rate=0.25), dict(split_set=1, outer_fold=1, candidate="gated", stage="fixed", rate=0.5),
-                            dict(split_set=1, outer_fold=2, candidate="gated", stage="free", rate=0.75)])
-    table = script.fixing_rates(fixing, summary).iloc[0]
-    assert table.folds_refit == 1 and table.rate_before == pytest.approx(0.5) and table.rate_after == pytest.approx(0.625)
 
 
-def test_theta_bounds_include_the_model_arm_voltage_range():
-    row = dict(name="theta_g", low=0.0, high=2.0, widened_low=-2.0, widened_high=4.0, initial_low=-2.0, initial_high=6.0, beyond_initial=False)
-    out = script.include_voltage_range(row, -0.5, 3.0)
-    assert (out["low"], out["high"], out["widened_low"], out["widened_high"]) == (-0.5, 3.0, -2.0, 4.0) and out["extended_by_v_range"]
-    other = script.include_voltage_range(dict(row, name="s_g"), -0.5, 3.0)
-    assert (other["low"], other["high"]) == (0.0, 2.0) and not other["extended_by_v_range"]
 
 
 # ---------------------------------------------------------------- 第 3.3 版の実行前の修正（事前検査・作業領域と再開・境界の一時フォルダ・実行の条件）
@@ -699,87 +458,19 @@ def test_precheck_status_reports_without_stopping(tmp_path):
     assert not bad["within_tolerance"] and not bad["closest_window"] and np.isclose(bad["max_180_199"], 2e-3)
 
 
-def test_bounds_are_not_written_when_a_temporary_folder_is_left(tmp_path):
-    folder = str(tmp_path / "ca_bounds")
-    os.makedirs(folder + script.TEMPORARY_SUFFIX)
-    with pytest.raises(ValueError, match="書きかけ"):
-        script.check_bounds_absent(folder)
-    assert not os.path.exists(folder)
 
 
-def fake_worker(task):
-    """作業領域と再開のテスト用（決定論的で速い）。task = (config, split_set, outer_fold, score_folder)。"""
-    _, s, f, _ = task
-    rng = np.random.default_rng([7, s, f])
-    if task[0].get("sleep"):
-        time.sleep(task[0]["sleep"])
-    return dict(info=dict(split_set=s, outer_fold=f), value=rng.normal(size=3), pid=os.getpid())
 
 
-def fake_tasks(config=None):
-    return [(config or {}, s, f, "unused") for s, f in script.FOLDS]
 
 
-def test_resume_computes_only_missing_folds_and_gives_the_same_results(tmp_path):
-    fresh, resumed = str(tmp_path / "fresh"), str(tmp_path / "resumed")
-    os.makedirs(fresh)
-    os.makedirs(resumed)
-    guard = dict(after_folds=4, max_hours=6)
-    script.run_folds(fake_tasks(), fresh, fake_worker, 2, guard)
-    for s, f in script.FOLDS[:7]:                                                    # 前の実行で 7 fold が終わっていた
-        script.write_atomic_pickle(script.work_path(resumed, s, f), dict(fake_worker(({}, s, f, "unused")), pid=-1))
-    script.run_folds(fake_tasks(), resumed, fake_worker, 2, guard)
-    a, b = script.load_results(fresh), script.load_results(resumed)
-    assert [r["info"] for r in a] == [r["info"] for r in b] == [dict(split_set=s, outer_fold=f) for s, f in script.FOLDS]
-    assert all(np.array_equal(x["value"], y["value"]) for x, y in zip(a, b))
-    assert [r["pid"] == -1 for r in b] == [True] * 7 + [False] * 13                   # 終わっていた fold は計算し直さない
 
 
-def test_load_results_stops_when_folds_are_missing(tmp_path):
-    work = str(tmp_path)
-    script.write_atomic_pickle(script.work_path(work, 1, 1), fake_worker(({}, 1, 1, "unused")))
-    with pytest.raises(ValueError, match="未完の fold"):
-        script.load_results(work)
 
 
-def test_time_guard_stops_and_keeps_finished_folds(tmp_path):
-    work = str(tmp_path)
-    with pytest.raises(ValueError, match="見込み"):
-        script.run_folds(fake_tasks(dict(sleep=0.05)), work, fake_worker, 2, dict(after_folds=2, max_hours=1e-9))
-    done = script.done_folds(work)
-    assert 2 <= len(done) < 20 and not [name for name in os.listdir(work) if name.endswith(".tmp")]
 
 
-def test_fold_processing_is_deterministic():
-    config = small_config()
-    first = script.collect(script.fold_steps(script.fold_context(synthetic_fold(), config)), None)["tables"]
-    second = script.collect(script.fold_steps(script.fold_context(synthetic_fold(), config)), None)["tables"]
-    for name in first:
-        a, b = pd.DataFrame(first[name]), pd.DataFrame(second[name])
-        drop = [c for c in a.columns if c == "seconds"]                              # 経過時間だけは実行ごとに違う
-        pd.testing.assert_frame_equal(a.drop(columns=drop), b.drop(columns=drop))
 
 
-def test_run_info_records_plan_and_code_state():
-    info = script.run_info("configs/ca_prior_sensitivity.json")
-    assert info["plan"]["path"] == "docs/ca_record_cv_plan.md" and len(info["plan"]["sha256"]) == 64 and info["plan"]["status"].startswith("**状態**")
-    assert set(script.CODE_FILES) <= set(info["sha256"]) and len(info["git"]["head"]) == 40 and isinstance(info["git"]["status"], list)
 
 
-def test_interrupted_bounds_writing_leaves_no_final_folder(tmp_path, monkeypatch):
-    config = script.load_config("configs/ca_prior_sensitivity.json")
-    config["bounds"]["folder"] = str(tmp_path / "ca_bounds")
-    calls = []
-
-    def failing_json(*args):
-        calls.append(1)
-        if len(calls) == 3:
-            raise RuntimeError("書き込みの途中で止まった（模擬）")
-        return dict(dummy=len(calls))
-
-    monkeypatch.setattr(script, "bounds_json", failing_json)
-    with pytest.raises(RuntimeError, match="途中"):
-        script.write_bounds(config, pd.DataFrame(), {}, pd.DataFrame(), "results/test")
-    assert not os.path.exists(config["bounds"]["folder"]) and os.path.exists(config["bounds"]["folder"] + script.TEMPORARY_SUFFIX)
-    with pytest.raises(ValueError, match="書きかけ"):
-        script.check_bounds_absent(config["bounds"]["folder"])

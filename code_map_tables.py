@@ -26,15 +26,15 @@ MAX_TEXT_BYTES = 3_000_000
 
 
 def code_files() -> list[pathlib.Path]:
-    """依存を読む .py の一覧（ルート直下と CODE_DIRS の下）。"""
+    """依存を読む .py の一覧（ルート直下と CODE_DIRS の下。空の __init__.py は除く）。"""
     files = sorted(pathlib.Path(".").glob("*.py"))
     for folder in CODE_DIRS:
-        files += sorted(p for p in pathlib.Path(folder).rglob("*.py") if "source" not in p.parts)
+        files += sorted(p for p in pathlib.Path(folder).rglob("*.py") if "source" not in p.parts and p.name != "__init__.py")
     return files
 
 
 def module_index(files: list[pathlib.Path]) -> dict[str, str]:
-    """import の名前 → ファイルのパス。ルートのスクリプトは名前だけ（import run）、ほかは点つき（awa_vca.data）。"""
+    """import の名前 → ファイルのパス。ルートのスクリプトは名前だけ（import run）、ほかは点つき（awa_vca.base.data）。"""
     index = {}
     for p in files:
         name = ".".join(p.with_suffix("").parts)
@@ -148,7 +148,7 @@ def cell(items: list[str]) -> str:
 
 
 def short(path: str) -> str:
-    """表に出す短い名前（awa_vca/data.py → data、ルートの x.py → x.py）。"""
+    """表に出す短い名前（awa_vca/base/data.py → data、ルートの x.py → x.py）。"""
     return path.removeprefix("awa_vca/").removesuffix(".py") if path.startswith("awa_vca/") else path
 
 

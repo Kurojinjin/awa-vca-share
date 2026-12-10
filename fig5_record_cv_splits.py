@@ -15,8 +15,8 @@ from datetime import datetime
 import numpy as np
 import pandas as pd
 
-from awa_vca import data
-from awa_vca import record_cv_data as rd
+from awa_vca.base import data
+from awa_vca.record_cv import data as rd
 from awa_vca.check_folder import JST
 
 RECORDINGS = "data/fig5_refit_recordings.csv"
