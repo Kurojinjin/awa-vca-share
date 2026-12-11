@@ -1,4 +1,4 @@
-"""結合モデルと比べる相手の本評価（第 2 段。docs/coupled_evaluation_plan.md 2 節・6 節・6.1 節）。
+"""結合モデルと比べる相手の本評価（第 2 段。docs/coupled/coupled_evaluation_plan.md 2 節・6 節・6.1 節）。
 
 第 1 段（analyses/coupled_fig1d/search.py）の選択の表（selection.csv）の点で、全 20 fold（split_set 1〜5 × outer fold 1〜4）× 評価用の seed 5 個（探索用の 3 個と重ならない）を当てはめて、
 外側評価の J_V・J_Ca（4 濃度）を採点し、予測（V̂・Ĉa、5 濃度 × 600、10⁻⁹ を含む）・係数・境界・収束とともに保存する。

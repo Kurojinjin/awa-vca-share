@@ -1,4 +1,4 @@
-"""雑音を除いた帰無で比べ直す（docs/null_noise_plan.md、2026-12-04 利用者が承認）。
+"""雑音を除いた帰無で比べ直す（docs/coupled/null_noise_plan.md、2026-12-04 利用者が承認）。
 
 新しい当てはめはしない。入力は本評価の結果フォルダ 3 つ（Fig1D 231132、Fig5AB 案 A 152645・案 B 153303）。
 記号：F = fold（20）、c = 4 濃度（10⁻⁸〜10⁻⁵）、W = フレーム 200〜599、d_c = J の分母（外側学習から）。
@@ -172,7 +172,7 @@ def report_text(out: str, sha256: dict, texts: list) -> str:
     return "\n".join([
         "# 雑音を除いた帰無で比べ直す",
         "",
-        f"- 計画：docs/null_noise_plan.md（2026-12-04 利用者が承認）。結果：{out}。コードと入力の sha256 は config.json。",
+        f"- 計画：docs/coupled/null_noise_plan.md（2026-12-04 利用者が承認）。結果：{out}。コードと入力の sha256 は config.json。",
         "- 当てはめはしていない。保存した予測と、データ・分割表から計算し直した量だけを使う。元の帰無の J は coupled_judgment.read_inputs（Fig5AB は fig5_data.read_inputs）と一致を確かめた。",
         "- 帰無：元の帰無（外側学習の濃度平均）、雑音を差し引いた帰無（主、J − N_train）、平滑化した帰無（副、σ を内側 3 fold で選ぶ。候補 "
         + "・".join(f"{s}" for s in SIGMA_S) + " s）。定義はスクリプトの冒頭。",

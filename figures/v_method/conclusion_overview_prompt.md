@@ -48,11 +48,11 @@
 
 | 文書 | 使い方 |
 |---|---|
-| `docs/v_record_cv_design.md`（第 5 版） | モデル式、指標、候補集合、代表解・特殊解の規則の正本 |
-| `docs/v_record_cv_inner_plan.md`、`docs/v_record_cv_outer_plan.md` | 内側選択と外側再学習の手順 |
-| `docs/v_record_cv_acceptance_plan.md` | 採用条件（q_opt ≤ 10⁻⁶）と感度版の由来 |
-| `docs/v_record_cv_expansion_plan.md` | 20 fold への展開。0 節に決定事項、限界、J_out^{−9} が事後追加であること |
-| `docs/handoff.md` | 2026-11-25 昼〜夕の 4 項目。訂正と、利用者が採用した結果の段落 |
+| `docs/voltage/v_record_cv_design.md`（第 5 版） | モデル式、指標、候補集合、代表解・特殊解の規則の正本 |
+| `docs/voltage/v_record_cv_inner_plan.md`、`docs/voltage/v_record_cv_outer_plan.md` | 内側選択と外側再学習の手順 |
+| `docs/voltage/v_record_cv_acceptance_plan.md` | 採用条件（q_opt ≤ 10⁻⁶）と感度版の由来 |
+| `docs/voltage/v_record_cv_expansion_plan.md` | 20 fold への展開。0 節に決定事項、限界、J_out^{−9} が事後追加であること |
+| `docs/current/handoff.md` | 2026-11-25 昼〜夕の 4 項目。訂正と、利用者が採用した結果の段落 |
 | `figures/v_method/README.md`、`captions_ja.md`、`sources.md` | 方法図の記号・色・用語 |
 
 使わない文書が 2 つあります。
@@ -312,7 +312,7 @@
 7. 図中の主張と、その根拠の対応表（各記述に「観察」「未検証の解釈」「限界」の区分と、出所の CSV と行）
 8. 再生成の方法を書いた README
 
-あわせて、`docs/handoff.md` と、日付フォルダの README.md に一行ずつ追記してください。
+あわせて、`docs/current/handoff.md` と、日付フォルダの README.md に一行ずつ追記してください。
 
 ---
 

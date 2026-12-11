@@ -1,4 +1,4 @@
-"""V → Ca の指数駆動（docs/ca_pathway_plan.md 第 2 版）：J = A exp(V̂/σ) → 蓄積・除去 τC → 観測フィルタ K。
+"""V → Ca の指数駆動（docs/b1/ca_pathway_plan.md 第 2 版）：J = A exp(V̂/σ) → 蓄積・除去 τC → 観測フィルタ K。
 
     J[k] = A exp(V̂[k] / σ) = exp(log A + V̂[k] / σ)         A > 0，σ > 0
     C[k] = aC C[k−1] + τC (1 − aC) J[k]                      calcium.accumulate

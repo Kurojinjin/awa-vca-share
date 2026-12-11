@@ -1,0 +1,24 @@
+{
+ "runs": {
+  "fig1d": "results/2026-12-09/search_coverage_check/214527",
+  "fig5_a": "results/2026-12-09/search_coverage_check/225619",
+  "fig5_b": "results/2026-12-10/search_coverage_check/001203"
+ },
+ "rules": [
+  "best_loss",
+  "best_met"
+ ],
+ "rtol": 1e-09,
+ "z_limit": 2.0,
+ "max_rel_diff_j": 6.06671777591119e-16,
+ "sha256": {
+  "analyses/search_checks/residual_tables.py": "ae44ca1a44bb6a9954a0cf9a2186da7e3c3ccb72d6b1e20c7737516a05fe6213",
+  "analyses/search_checks/residual_waveforms.py": "4b19a00407616941f6ac750be37e6cfcfdf61a92c8ce76a33dd1698e0f4cdbea",
+  "results/2026-12-09/search_coverage_check/214527/best_loss/jobs.csv": "ca5fac870f70fe151c67e6e4d5782dc26bfd62e322a3ad4383797939056d54d0",
+  "results/2026-12-09/search_coverage_check/214527/best_met/jobs.csv": "ce1a2852ca80fc5c7997dda99e308b9539dad2b817533b1f788d01109288eb53",
+  "results/2026-12-09/search_coverage_check/225619/best_loss/jobs.csv": "6475d7ace8110dfe3d4724beab966f5a76719d7bd92bf7bcb9b78c79ef28af76",
+  "results/2026-12-09/search_coverage_check/225619/best_met/jobs.csv": "f183e2fb708ae38bd8bb69c6bb723123f62996105d7f394b4faf77aadb794440",
+  "results/2026-12-10/search_coverage_check/001203/best_loss/jobs.csv": "c24382bb41235a51d16d1562ffae777d4b0c6a0c78b72e6719e9286566e65fd7",
+  "results/2026-12-10/search_coverage_check/001203/best_met/jobs.csv": "c69095393a6af9a799092d25f608298cd599cb201c1c7bf807d9f110ec09e192"
+ }
+}

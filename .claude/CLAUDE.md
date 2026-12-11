@@ -1,7 +1,7 @@
 # このリポジトリでの作業の規則
 
 修論（AWA ニューロンの V–Ca モデル、提出は 2027 年 1 月末）用のリポジトリ。
-進捗と未決事項は `docs/handoff.md`、研究方針は `docs/research.md`、構成と実行は `README.md` にある。
+進捗と未決事項は `docs/current/handoff.md`、研究方針は `docs/current/research.md`、構成と実行は `README.md` にある。
 旧リポジトリ `/data/Users/kuroki/JintoKuroki_MRC` から 2026-11-09 に移した。この規則は、旧リポジトリで利用者が出した指示を集めたもの。
 
 ## やり取り

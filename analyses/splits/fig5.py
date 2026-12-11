@@ -1,4 +1,4 @@
-"""Fig5AB の N2 の記録単位 CV の分割表を作る（docs/fig5_coupled_plan.md 2 節、2026-12-04 利用者が承認）。
+"""Fig5AB の N2 の記録単位 CV の分割表を作る（docs/coupled/fig5_coupled_plan.md 2 節、2026-12-04 利用者が承認）。
 
 読むのは data/fig5_refit_recordings.csv（117 記録、10⁻⁹〜10⁻⁵）のメタデータだけ。波形は読まない。作った後は変えない（既にあれば止まる）。
 作り方は analyses/splits/fig1d.py（Fig1D）と同じ（濃度ごとに層化、セット s = 1..5、分割 seed = 2026120410 + s、同じ Generator を固定の順で使う）。違いは 1 点だけ：

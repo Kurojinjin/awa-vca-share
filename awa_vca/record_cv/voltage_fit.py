@@ -1,4 +1,4 @@
-"""D1・D2 の範囲・開始点・特殊解・当てはめ・有効性・代表解（docs/v_record_cv_design.md 6・7 節、第 5 版）。
+"""D1・D2 の範囲・開始点・特殊解・当てはめ・有効性・代表解（docs/voltage/v_record_cv_design.md 6・7 節、第 5 版）。
 
 座標・形は voltage_amplification.py と同じ。x は状態 (C, 600, n)、scales は record_cv_objective.denominators の返り値。
 cost = ½‖f‖²（trf の cost）。代表解の選択と「届かない」の印は L_T = 2·cost + K_T（7.1 節）で比べ、同値は record_cv_objective.equivalent。

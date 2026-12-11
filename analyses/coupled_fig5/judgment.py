@@ -1,4 +1,4 @@
-"""Fig5AB の N2 での当てはめ直しの判定の集計（docs/fig5_coupled_plan.md 4・5・8 節）。案 A と案 B の本評価の結果フォルダを両方読む。
+"""Fig5AB の N2 での当てはめ直しの判定の集計（docs/coupled/fig5_coupled_plan.md 4・5・8 節）。案 A と案 B の本評価の結果フォルダを両方読む。
 
 新しい当てはめはしない。入力は analyses/coupled_fig5/evaluation.py の結果フォルダ（jobs.csv・predictions.npz・folds.csv・folds.npz・config.json）。
 量・共通の基準・関門は coupled_judgment、帰無との比較・収束の有無は null_comparison、再現波形の図は awa_vca/waveform_figures の関数をそのまま使う（H6 と r の感度は無い）。

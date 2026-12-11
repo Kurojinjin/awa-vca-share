@@ -1,4 +1,4 @@
-"""結合モデルの本評価（第 2 段）の判定の集計（docs/coupled_evaluation_plan.md 3・4・8 節、docs/coupled_implementation_spec.md 13 節の 1・14 節）。
+"""結合モデルの本評価（第 2 段）の判定の集計（docs/coupled/coupled_evaluation_plan.md 3・4・8 節、docs/coupled/coupled_implementation_spec.md 13 節の 1・14 節）。
 
 新しい当てはめはしない。入力は本評価の結果フォルダ（analyses/coupled_fig1d/evaluation.py の jobs.csv・predictions.npz・folds.csv・folds.npz・config.json）。
 データ・分割表から計算し直すもの：学習平均の J、10⁻⁹ の関門の σ_9²・m_9、5 濃度の分母、1 本抜きの評価平均。直接の項の大きさは、保存した係数で順方向の計算をし直す。
@@ -14,7 +14,7 @@
     逆の向きですべて満たせば「悪い」。「支持」でも「悪い」でもなく ①〜③ のどれかを（支持の向きで）満たせば「保留」、どれも満たさなければ「区別できない」。
 関門（10⁻⁹）：fold ごとに、主の予測の 10⁻⁹ の窓 W の RMS（5 seed の平均）≤ √(σ_9²/m_9) を V・Ca の両方で満たす fold が 18 以上。
     σ_9² = 学習側の 10⁻⁹ の記録の窓の各フレームの分散（ddof = 1）の平均（Ca は褪色を除いた目標）、m_9 = その fold の評価側の 10⁻⁹ の記録数
-    （docs/coupled_update_spec.md A.7、concentration_weight_check.spread と同じ）。満たさなければ「支持」は「保留（10⁻⁹ の関門）」にする。
+    （docs/coupled/coupled_update_spec.md A.7、awa_vca/base/timebase.spread と同じ）。満たさなければ「支持」は「保留（10⁻⁹ の関門）」にする。
 
 案 A〜C（2026-12-04 利用者が承認。それぞれ独立の関数）
     案 A（h1_component_bad）：H1 の V・Ca 別の「悪い」の δ を、ΔJ_V・ΔJ_Ca それぞれから δ_P と同じ作り方で作る。
@@ -476,7 +476,7 @@ def report_text(config: dict, args: argparse.Namespace, out: str, run: dict, sha
         f"- 共通の基準・δ_P・勝ち数の感度・組ごとの向き・20 fold の併記は計画書 3・4 節のとおり。ΔX̄[f] = ΔX[f, s] の seed 平均、ΔX_med = 判定の fold の中央値。δ_Q は全 fold × 全 seed の組（{len(run['keys'])} fold × {len(run['seeds']) * (len(run['seeds']) - 1) // 2} 組）の |d| で作る（計画書の「全 200 個」）。20 fold の併記の δ_P は 20 fold の d から同じ作り方で作る。",
         "- 判定のラベル：「支持」= ①〜③ すべて。「悪い」= 逆の向きで ①〜③ すべて。「保留」= 上のどちらでもなく、①〜③ のどれかを支持の向きで満たす。「区別できない」= それ以外（逆の向きの一部だけ満たす場合を含む。losses・set_pos 列で確かめられる）。保留と区別できないの境は計画書に明記がなく、この集計で置いた。",
         "- 関門：fold の判定には 5 seed の平均 RMS を使い、V と Ca の両方が √(σ_9²/m_9) 以下の fold を数える（18 以上で合格）。計画書は「予測の窓の RMS」としか書いておらず、seed の束ね方・V と Ca の両方か片方かは文書から決まらない。seed の中央値・5 seed すべてで数えた fold の数と、V 単独・Ca 単独の数も gate.csv に並べた。"
-        "σ_9² = 学習側の 10⁻⁹ の記録の窓（フレーム 200〜599）の各フレームの分散（ddof = 1）の平均（Ca は褪色を除いた目標）、m_9 = その fold の評価側の 10⁻⁹ の記録数（docs/coupled_update_spec.md A.7 の案 a、concentration_weight_check.spread と同じ）。"
+        "σ_9² = 学習側の 10⁻⁹ の記録の窓（フレーム 200〜599）の各フレームの分散（ddof = 1）の平均（Ca は褪色を除いた目標）、m_9 = その fold の評価側の 10⁻⁹ の記録数（docs/coupled/coupled_update_spec.md A.7 の案 a、awa_vca/base/timebase.spread と同じ）。"
         "関門は支持される側のモデルに当てる（対称、2026-12-04 利用者の判断）：共通の基準が「支持」なら主、「悪い」なら相手が関門を満たさないとき、それぞれ「保留（10⁻⁹ の関門）」「保留（相手の 10⁻⁹ の関門）」にする。H6 の非劣性の判定は関門で止めず、関門の結果を並べる（H6 に関門を当てるかは文書に明記がない）。",
         "- 学習平均の J：外側学習の記録の 4 濃度の濃度平均を予測として、評価平均に対して計算した J（V + Ca、d は学習側）。妥当性の確認 ②：δ_P と、判定の fold での |主の J̄[f] − 学習平均の J[f]| の中央値（trainmean_gap）の比。「学習平均との差」の作り方は文書に書かれておらず、この集計で置いた。",
         "- 5 濃度の J：10⁻⁹ を含む 5 濃度の濃度平均への MSE を、学習側の 5 濃度から作り直した d（a_floor が効く）で割って平均。ΔJ_med は報告だけ（判定に使わない）。",

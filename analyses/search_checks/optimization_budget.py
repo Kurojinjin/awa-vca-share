@@ -1,4 +1,4 @@
-"""最適化の量の確認（docs/optimization_budget_check_plan.md 第 2 版）。main（r = 3）の当てはめの量・方法を増やすと、学習側の損失と Ca の形が変わるか。
+"""最適化の量の確認（docs/coupled/optimization_budget_check_plan.md 第 2 版）。main（r = 3）の当てはめの量・方法を増やすと、学習側の損失と Ca の形が変わるか。
 
 問題：Fig1D・Fig5AB 案 B の split_set 1 の外側 4 fold × seed 20261211・20261212 = パネルごと 8 問題。格子の点は本評価の main_r3（jobs.csv の point）。
     使うのは各 fold の外側学習の 4 濃度（10⁻⁸〜10⁻⁵）の濃度平均だけ（外側評価は読まない）。当てはめは coupled_search.run_coupled と同じ問題の作り方。
@@ -600,7 +600,7 @@ def report_text(args: argparse.Namespace, out: str, plan: dict, tables: dict, se
         return markdown_table(tables[name], digits)
     sections = [
         "# 最適化の量の確認", "",
-        "計画：docs/optimization_budget_check_plan.md 第 2 版。結果を見る前に固定した基準（7 節）をそのまま適用した。この文書は条件と数値だけで、8 節の読みは書かない。", "",
+        "計画：docs/coupled/optimization_budget_check_plan.md 第 2 版。結果を見る前に固定した基準（7 節）をそのまま適用した。この文書は条件と数値だけで、8 節の読みは書かない。", "",
         "## 条件", "",
         f"- 結果フォルダ：{out}。引数：processes {args.processes}、smoke {args.smoke}。全体の壁時計 {seconds:.0f} s。scipy {scipy.__version__}、numpy {np.__version__}。",
         f"- 問題：パネルごとに split_set {SPLIT_SET} の fold {list(FOLDS)} × seed {list(SEEDS)}（合計 {len(tables['problems'])} 問題）。格子の点：{tables['points']}。",

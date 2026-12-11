@@ -1,6 +1,6 @@
-"""コードの依存と、実行フォルダの間の参照を、コードと結果から読み取って docs/code_dependencies.md に書く。
+"""コードの依存と、実行フォルダの間の参照を、コードと結果から読み取って docs/current/code_dependencies.md に書く。
 
-手で書く地図（docs/code_map.md）と分け、こちらはいつでも作り直せる生成物にする。読むだけで、コードも結果も変えない。
+手で書く地図（docs/current/code_map.md）と分け、こちらはいつでも作り直せる生成物にする。読むだけで、コードも結果も変えない。
 
 読むもの:
 - ルート・analyses/・awa_vca/・data/・figures/・tests/ の .py：import 文（ast）と、文字列に書いた data/・configs/・results/・figures/ のパス
@@ -18,7 +18,7 @@ import re
 from datetime import datetime
 from zoneinfo import ZoneInfo
 
-OUTPUT = pathlib.Path("docs/code_dependencies.md")
+OUTPUT = pathlib.Path("docs/current/code_dependencies.md")
 CODE_DIRS = ["analyses", "awa_vca", "data", "figures", "tests"]
 PATH_IN_STRING = re.compile(r"[\"']((?:data|configs|results|figures)/[^\"'\s）、。]*)")
 RUN_PATH = re.compile(r"(20\d\d-\d\d-\d\d)/([A-Za-z0-9_]+)/(\d{6})")
@@ -202,7 +202,7 @@ def build() -> str:
     lines = [
         "# コードの依存と、実行フォルダの参照（生成物）",
         "",
-        f"`python code_map_tables.py` が {stamp}（JST）に書いた。手で直さない。読み方と系列の地図は `docs/code_map.md`。",
+        f"`python code_map_tables.py` が {stamp}（JST）に書いた。手で直さない。読み方と系列の地図は `docs/current/code_map.md`。",
         "",
         "## 1. analyses/ のスクリプトと、ルートの道具",
         "",

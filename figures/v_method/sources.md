@@ -1,7 +1,7 @@
 # 図中の構造・式と根拠の対応表
 
 2026-11-25 時点のリポジトリで照合した。行番号はその時点のもの。
-略号：design = `docs/v_record_cv_design.md`（第 5 版）、inner = `docs/v_record_cv_inner_plan.md`、outer = `docs/v_record_cv_outer_plan.md`、expansion = `docs/v_record_cv_expansion_plan.md`、config = `configs/record_cv_inner.json`。
+略号：design = `docs/voltage/v_record_cv_design.md`（第 5 版）、inner = `docs/voltage/v_record_cv_inner_plan.md`、outer = `docs/voltage/v_record_cv_outer_plan.md`、expansion = `docs/voltage/v_record_cv_expansion_plan.md`、config = `configs/record_cv_inner.json`。
 
 ## 図 1
 

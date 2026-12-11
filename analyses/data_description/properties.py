@@ -1,4 +1,4 @@
-"""第 1 段：データに現れる性質の確認（docs/data_properties_plan.md 第 4 版、関門 2 承認 2026-12-07）。モデルを当てはめないデータの記述。
+"""第 1 段：データに現れる性質の確認（docs/coupled/data_properties_plan.md 第 4 版、関門 2 承認 2026-12-07）。モデルを当てはめないデータの記述。
 
 方針 C：分布の裾で「性質がある／ない」を判定しない。効果の大きさ・向き・参照の分布との関係・感度を記述する。
 問い 1：応答の形の濃度依存（D₊ = 1 − cos）。問い 2：同じ濃度の中での V と Ca の記録間の共変動（列の対応を仮定した探索的な結果）。
@@ -541,7 +541,7 @@ def code_commit() -> str:
 
 
 def settings() -> dict:
-    return dict(plan="docs/data_properties_plan.md（第 4 版、11 節）", policy="C：採否のラベルを付けない", concentrations=CONCENTRATIONS, pooled=POOLED,
+    return dict(plan="docs/coupled/data_properties_plan.md（第 4 版、11 節）", policy="C：採否のラベルを付けない", concentrations=CONCENTRATIONS, pooled=POOLED,
                 pairs=PAIRS, shape_window=SHAPE_WINDOW, peak_window=PEAK_WINDOW, sustained_window=SUSTAINED_WINDOW, post_window=POST_WINDOW,
                 covariation_windows=COVARIATION_WINDOWS, baseline_modes=BASELINE_MODES, bleach_modes=BLEACH_MODES,
                 strength_limits=STRENGTH_LIMITS, strength_main=STRENGTH_MAIN, sigmas_frames=SIGMAS, peak_sigma_frames=PEAK_SIGMA,
@@ -560,7 +560,7 @@ def main() -> int:
             pd.concat([results[n][table] for n in PANEL_ORDER]).to_csv(os.path.join(out, f"{table}.csv"), index=False)
         shape_figure(panels, os.path.join(out, "shape_overlay.png"))
         covariation_figure(results, os.path.join(out, "covariation_onset.png"))
-        files = ["analyses/data_description/properties.py", "awa_vca/base/record_load.py", "analyses/coupled_fig5/data.py", "data/recordings.csv", "data/fig5_refit_recordings.csv", "docs/data_properties_plan.md"]
+        files = ["analyses/data_description/properties.py", "awa_vca/base/record_load.py", "analyses/coupled_fig5/data.py", "data/recordings.csv", "data/fig5_refit_recordings.csv", "docs/coupled/data_properties_plan.md"]
         with open(os.path.join(out, "config.json"), "w") as f:
             json.dump(dict(settings=settings(), commit=code_commit(), sha256={p_: data.file_sha256(p_) for p_ in files},
                            records={n: len(panels[n]["c"]) for n in PANEL_ORDER}), f, indent=1, ensure_ascii=False, default=str)
@@ -578,7 +578,7 @@ def write_report(results: dict, out: str) -> None:
     timing = cat("timing")
     syn = cat("synthetic")
     lines = ["# 第 1 段：データに現れる性質の確認（記述。方針 C）", "",
-             "- 計画：docs/data_properties_plan.md 第 4 版（関門 2 承認 2026-12-07）。設定は config.json。採否のラベルは付けない。",
+             "- 計画：docs/coupled/data_properties_plan.md 第 4 版（関門 2 承認 2026-12-07）。設定は config.json。採否のラベルは付けない。",
              "- データ：Fig1D の N2 64 記録（10⁻⁷ を含む。すでに見たデータで、独立な評価ではない）、Fig5AB の N2 117 記録（すでに探索・解析した別のパネルに同じ手順を当てたもの）。",
              "- 窓・k・S_c の目安・±0.25 s は、データを見たあとに決めた。結論は全体として探索的。", "",
              "## 応答の大きさ S_c（strength.csv）", "", markdown_table(cat("strength").pivot_table(index=["panel", "signal", "bleach"], columns="c", values="strength").round(2).reset_index()), "",

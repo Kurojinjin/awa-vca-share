@@ -1,4 +1,4 @@
-"""波形の特徴量と比較の指標（docs/fig5_transfer_plan.md 4・9 節）。評価の窓 PHASES・PEAK_WINDOW は旧 evaluate.py と同じ。
+"""波形の特徴量と比較の指標（docs/b1/fig5_transfer_plan.md 4・9 節）。評価の窓 PHASES・PEAK_WINDOW は旧 evaluate.py と同じ。
 
 波形は最後の軸が時間（600 フレーム、20 Hz、0〜30 s）。個体を束ねたものは (recordings, time)、単位は %ΔF/F0。
 未定義の値は NaN にして、理由の文字列を別に返す（0 や既定値で埋めない）。理由が "" なら定義されている。

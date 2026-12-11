@@ -1,4 +1,4 @@
-"""結合モデルと比べる相手の探索（第 1 段。docs/coupled_evaluation_plan.md 2 節・6 節・6.1 節）。
+"""結合モデルと比べる相手の探索（第 1 段。docs/coupled/coupled_evaluation_plan.md 2 節・6 節・6.1 節）。
 
 仕事 1 つ = (モデル, 格子の点, fold, seed)。split_set 1 の 4 fold × 探索用の seed 3 個で、12 回の (J_V + J_Ca) の平均が最小の点を、モデルと r ごとに選ぶ。
 - モデル（それぞれ別のファイルの別の関数）：主（awa_vca/coupled/update.py）、一方向（κ_q = γ_z = 0 に固定）、k_q = 0（κ_q = 0 に固定）、
@@ -7,7 +7,7 @@
 - 結合モデル：N = 128 のリザバー（single_reservoir）の状態を、5 濃度の刺激だけで中心化せずに特異値分解した上位 r 本、刺激だけの RMS でそろえた ξ (5, 600, r)。
   学習は 4 濃度（10⁻⁸〜10⁻⁵）の濃度平均、E は fold ごとに 2 × 学習側の V′ の濃度平均の窓の最大、β = 1e-4、ρ は fold ごとに固定（Ca は褪色を除いた目標）、λ = 1。
   当てはめは 2 段（第 1 段はブレーキなし → 第 2 段は全係数）、Sobol の開始点 4（seed は行列と Sobol の両方に使う）。
-- 二段のリザバー・線形フィルタ：特徴から V と Ca へ別々のリッジ（重みは 4 濃度の 1/d²）。β は外側学習の内側 3 fold で選ぶ（beta_scale_check.inner_curve と同じ規則、同値は大きい β）。
+- 二段のリザバー・線形フィルタ：特徴から V と Ca へ別々のリッジ（重みは 4 濃度の 1/d²）。β は外側学習の内側 3 fold で選ぶ（awa_vca/record_cv/pc_readout.inner_curve と同じ規則、同値は大きい β）。
 - 外側評価の V・Ca は、採点（J_V・J_Ca、4 濃度の濃度平均への MSE/d²）にだけ使う。当てはめ・β の選択には使わない。
 記号：C = 5（予測は 10⁻⁹ を含む。学習・採点は 4 濃度）、T = 600、W = フレーム 200〜599、V・Ca は %ΔF/F0。
 結果：results/<日付>/coupled_search/<時刻>/（jobs.csv、predictions.npz（v_hat・ca_hat (仕事, 5, 600)）、folds.csv・folds.npz、point_means.csv、selection.csv、config.json、REPORT.md）。
@@ -89,9 +89,9 @@ def fold_data(split: pd.DataFrame, loaded: tuple, config: dict) -> dict:
 
 
 def read_folds(config: dict, keys: list) -> dict:
-    """{(split_set, outer_fold): fold_data}。濃度の設定が beta_scale_check・concentration_weight_check と違えば止める。"""
+    """{(split_set, outer_fold): fold_data}。濃度の設定が awa_vca/base/timebase の定数と違えば止める。"""
     if config["stimulus_concentrations"] != ALL_C or config["train_concentrations"] != FOUR:
-        raise ValueError("設定の濃度が beta_scale_check・concentration_weight_check と違う")
+        raise ValueError("設定の濃度が awa_vca/base/timebase の定数と違う")
     loaded, splits = record_load.load(), load_splits(config["splits"])
     return {key: fold_data(select_split(splits, *key), loaded, config) for key in keys}
 
@@ -127,7 +127,7 @@ def single_states(seed: int, point: dict) -> np.ndarray:
 
 
 def rms_components(x: np.ndarray, r: int) -> np.ndarray:
-    """x (5, T, N) → ξ (5, T, r)：中心化せずに特異値分解した上位 r 本を、刺激だけ（5 濃度 × T）の RMS で割る（beta_scale_check.features の rms と同じ。5 濃度を残す）。"""
+    """x (5, T, N) → ξ (5, T, r)：中心化せずに特異値分解した上位 r 本を、刺激だけ（5 濃度 × T）の RMS で割る（awa_vca/record_cv/pc_readout.features の rms と同じ。5 濃度を残す）。"""
     _, _, vt = np.linalg.svd(x.reshape(-1, x.shape[2]), full_matrices=False)
     f = x @ vt[:r].T
     scale = np.sqrt(np.mean(f.reshape(-1, r) ** 2, axis=0))

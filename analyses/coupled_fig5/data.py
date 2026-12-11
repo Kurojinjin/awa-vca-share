@@ -1,4 +1,4 @@
-"""Fig5AB の N2 の当てはめ直し（docs/fig5_coupled_plan.md）の入力：記録の読み込み・分割の選び方・fold のデータ・判定の入力。
+"""Fig5AB の N2 の当てはめ直し（docs/coupled/fig5_coupled_plan.md）の入力：記録の読み込み・分割の選び方・fold のデータ・判定の入力。
 
 違いはデータだけで、モデル・当てはめ・採点は Fig1D のもの（analyses/coupled_fig1d/search.py・analyses/coupled_fig1d/judgment.py）をそのまま使う。
 - load：data/fig5_refit_recordings.csv（role = refit の 117 記録）。読む前に、元ファイルの sha256 を data/source_manifest.csv と照合する。
@@ -81,7 +81,7 @@ def fold_split(splits: pd.DataFrame, loaded: tuple, key: tuple) -> pd.DataFrame:
 
 def check_config(config: dict) -> None:
     if config["stimulus_concentrations"] != ALL_C or config["train_concentrations"] != FOUR:
-        raise ValueError("設定の濃度が beta_scale_check・concentration_weight_check と違う")
+        raise ValueError("設定の濃度が awa_vca/base/timebase の定数と違う")
 
 
 def read_folds(config: dict, keys: list) -> dict:

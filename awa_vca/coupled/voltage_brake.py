@@ -1,4 +1,4 @@
-"""G5：Ca を介さない、電位による不活性化の対照モデル（docs/coupled_update_spec.md A.6 ④ の (a)、docs/coupled_evaluation_plan.md 1 節・6.1 節）。純粋関数。ファイルは読まない・書かない。
+"""G5：Ca を介さない、電位による不活性化の対照モデル（docs/coupled/coupled_update_spec.md A.6 ④ の (a)、docs/coupled/coupled_evaluation_plan.md 1 節・6.1 節）。純粋関数。ファイルは読まない・書かない。
 
 主のモデル（awa_vca/coupled/update.py）との違いは、ブレーキを駆動するのが z でなく電位の遅い成分 v̄ だけ。z は τ_z で流入を溜め、観測 b_C z̃ のためだけに残る（z のブレーキは無い）。
 記号・配列は coupled_update と同じ（ξ (C, T, r)、v・m・q・z・ca・v̄ (C, T)）。1 フレーム（k−1 → k。初期値は v = 0、m = m_rest、q = 0、z = 0、z̃ = 0、v̄ = 0）：

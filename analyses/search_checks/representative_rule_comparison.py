@@ -1,4 +1,4 @@
-"""代表解の規則の感度：best_loss で当てはめ直した本評価に既存の判定を当て、元の判定と 4 段で比べる（docs/representative_rule_sensitivity_plan.md 第 4 版 7・8 節、2026-12-09）。
+"""代表解の規則の感度：best_loss で当てはめ直した本評価に既存の判定を当て、元の判定と 4 段で比べる（docs/coupled/representative_rule_sensitivity_plan.md 第 4 版 7・8 節、2026-12-09）。
 
 入力：analyses/search_checks/representative_rule_sensitivity.py の結果フォルダ 3 つ（Fig1D、Fig5AB 案 A、案 B）。
 手順：

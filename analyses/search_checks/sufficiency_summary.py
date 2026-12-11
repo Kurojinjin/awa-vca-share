@@ -1,4 +1,4 @@
-"""探し方の十分性の集計（docs/search_coverage_check_plan.md 第 3 版 5・6・11 節、2026-12-09）。解釈は書かない。計画に固定した基準で機械的に読みを出す。
+"""探し方の十分性の集計（docs/current/search_coverage_check_plan.md 第 3 版 5・6・11 節、2026-12-09）。解釈は書かない。計画に固定した基準で機械的に読みを出す。
 
 入力：analyses/search_checks/coverage.py の結果フォルダ 3 つ（Fig1D、Fig5AB 案 A、案 B）と、analyses/search_checks/reference.py の結果フォルダ（1 つ以上。Fig1D・案 B の 5 モデル）。
 元の 4 開始点の側は、既存の結果を読む：元の判定（rrc.OLD）、4 開始点・best_loss の判定（results/2026-12-09/representative_rule_comparison/115346）、
@@ -476,7 +476,7 @@ def panel_note(table: pd.DataFrame, saturation: pd.DataFrame, check: pd.DataFram
 
 def report_text(args: argparse.Namespace, out: str, per_panel: dict, notes: dict, shared: dict) -> str:
     lines = ["# 探し方の十分性の集計", "",
-             "- 計画：docs/search_coverage_check_plan.md 第 3 版。読みは計画に固定した基準で機械的に出した。解釈は書かない。",
+             "- 計画：docs/current/search_coverage_check_plan.md 第 3 版。読みは計画に固定した基準で機械的に出した。解釈は書かない。",
              f"- 入力：Fig1D {args.fig1d}、案 A {args.fig5_a}、案 B {args.fig5_b}、参照 {args.reference}。結果：{out}。コードの sha256 は config.json。",
              "- 4 開始点の指標は 64 開始点の実行の先頭 4 終点から作った。判定の 4 通りの ①② は既存の結果（元の判定、115346）、③④ は既存の判定のスクリプトを 64 開始点の本評価に当てた。",
              "- 読みの閾値：改善した仕事の割合 5 %・25 %、32 → 64 の g ≥ 1 % が 5 % 超で未飽和、k ≥ 3 が 75 % 以上、入れ子の破れ・参照の負けは相対 1 % 以上。"

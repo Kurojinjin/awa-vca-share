@@ -1,4 +1,4 @@
-"""awa_vca の層の向きのテスト（docs/common_base_plan.md 4 節）。ast で import を拾うだけで、モジュールは import しない。
+"""awa_vca の層の向きのテスト（docs/current/common_base_plan.md 4 節）。ast で import を拾うだけで、モジュールは import しない。
 
 層の順：base ← reservoir ← voltage ← record_cv ← calcium ← coupled（下の層は上の層を import しない）。
 figures は base だけを使う。check_folder・output は awa_vca の何も import しない。awa_vca はルートのスクリプトと analyses を import しない（analyses は awa_vca を import してよい）。

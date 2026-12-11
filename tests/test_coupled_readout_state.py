@@ -1,4 +1,4 @@
-"""awa_vca/coupled/readout_state.py のテスト（docs/ca_readout_state_plan.md 3 節の再現の条件。合成の例だけ、実データは読まない）。
+"""awa_vca/coupled/readout_state.py のテスト（docs/coupled/ca_readout_state_plan.md 3 節の再現の条件。合成の例だけ、実データは読まない）。
 
 1. τ_c = τ_z の予測が main（cu.simulate）と一致する（複数の係数の組、許容 1e-12）。
 2. τ_c を τ_z に拘束して当てはめると、main の当てはめ（cu.fit_model、同じ開始点・予算）と同じ終点になる（座標・予測の許容 1e-10）。

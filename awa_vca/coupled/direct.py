@@ -1,4 +1,4 @@
-"""直接の経路の対照モデル（docs/coupled_evaluation_plan.md 1 節・6 節）。主のモデル（awa_vca/coupled/update.py）に、主成分から z への線形の直接項を足したもの。純粋関数。
+"""直接の経路の対照モデル（docs/coupled/coupled_evaluation_plan.md 1 節・6 節）。主のモデル（awa_vca/coupled/update.py）に、主成分から z への線形の直接項を足したもの。純粋関数。
 上流（主成分）だけで Ca を作れるかを見る相手。ファイルは読まない・書かない。
 
 記号・配列は coupled_update と同じ（ξ (C, T, r)、v・m・q・z・ca (C, T)）。主のモデルの z の式だけが違う：

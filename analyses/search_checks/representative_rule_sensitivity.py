@@ -1,4 +1,4 @@
-"""代表解の規則の感度：本評価を同じ設定で当てはめ直し、代表解だけを best_loss にする（docs/representative_rule_sensitivity_plan.md 第 3 版、2026-12-09）。
+"""代表解の規則の感度：本評価を同じ設定で当てはめ直し、代表解だけを best_loss にする（docs/coupled/representative_rule_sensitivity_plan.md 第 3 版、2026-12-09）。
 
 best_loss = 第 2 段の開始点ごとの最後の終点のうち、有効（損失が有限）なものの中で学習損失が最小のもの。met（q_opt ≤ 1e-6）は見ない。
 本評価の best_met（cps.representative）からの、結果を見たあとの変更なので逸脱として記録する。元の判定は差し替えない。

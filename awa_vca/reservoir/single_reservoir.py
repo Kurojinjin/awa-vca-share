@@ -1,4 +1,4 @@
-"""単一のリザバー（構造比較の対照。docs/structure_comparison_design.md）。行列は学習しない。
+"""単一のリザバー（構造比較の対照。docs/voltage/structure_comparison_design.md）。行列は学習しない。
 
     x[k] = (1 − α) x[k−1] + α tanh(W x[k−1] + Win u[k])
 

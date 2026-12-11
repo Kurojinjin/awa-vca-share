@@ -1,4 +1,4 @@
-"""二段のリザバー（docs/coupled_evaluation_plan.md 1 節・6 節）の行列と状態。純粋関数。読み出し（リッジ）は含まない。
+"""二段のリザバー（docs/coupled/coupled_evaluation_plan.md 1 節・6 節）の行列と状態。純粋関数。読み出し（リッジ）は含まない。
 
     xS[k] = (1 − αS) xS[k−1] + αS tanh(W xS[k−1] + Win u[k])             （1 段目。single_reservoir.run と同じ式。W・Win は single_reservoir.make_matrices のもの）
     xV[k] = (1 − αV) xV[k−1] + αV tanh(WV xV[k−1] + WVS xS[k])           （2 段目。reservoir.run の xV と同じ式。同じフレームの xS[k] を受け取る）

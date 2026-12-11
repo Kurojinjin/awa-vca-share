@@ -1,4 +1,4 @@
-"""C 受動電位（docs/v_record_cv_design.md 3 節）：電流 I の 1 次の低域フィルタ。
+"""C 受動電位（docs/voltage/v_record_cv_design.md 3 節）：電流 I の 1 次の低域フィルタ。
 
     v_k = a_v v_{k−1} + (1 − a_v) I_k，  v_{−1} = 0，  a_τ = exp(−Δt/τ)，  Δt = 1/FS = 0.05 s
 

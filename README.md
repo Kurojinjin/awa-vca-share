@@ -1,7 +1,7 @@
 # awa-vca
 
 AWA ニューロンの V（paQuasAr3）と Ca（GCaMP6f）の応答を、固定リザバーの主成分を入力とする結合モデル（V と Ca が同じ流入 q を通る）で説明する修論用のリポジトリ（提出 2027 年 1 月末）。
-研究方針は [docs/research.md](docs/research.md)、進捗と未決事項は [docs/handoff.md](docs/handoff.md)、作業の規則は [.claude/CLAUDE.md](.claude/CLAUDE.md)。
+研究方針は [docs/current/research.md](docs/current/research.md)、文書の索引は [docs/README.md](docs/README.md)、進捗と未決事項は [docs/current/handoff.md](docs/current/handoff.md)、作業の規則は [.claude/CLAUDE.md](.claude/CLAUDE.md)。
 2026-11-09 に旧リポジトリ `/data/Users/kuroki/JintoKuroki_MRC` から移した。
 
 ## 記録のブランチ
@@ -11,11 +11,11 @@ AWA ニューロンの V（paQuasAr3）と Ca（GCaMP6f）の応答を、固定�
 | ブランチ | 中身 |
 |---|---|
 | `coupled-4start` | 開始点 4 の本評価と、12-09 の代表解の選び方の確認まで |
-| `coupled-64start` | 開始点 64 の探し方の確認まで。main から消したスクリプト（B1、V の記録単位 CV、Ca の段、単発の確認・図）はここにある。一覧と取り出し方は [docs/removed_code.md](docs/removed_code.md) |
+| `coupled-64start` | 開始点 64 の探し方の確認まで。main から消したスクリプト（B1、V の記録単位 CV、Ca の段、単発の確認・図）はここにある。一覧と取り出し方は [docs/current/removed_code.md](docs/current/removed_code.md) |
 
 ## 構成
 
-コードの層と系列ごとの結果の受け渡しは [docs/code_map.md](docs/code_map.md)（手書き）、import と実行フォルダの間の参照の全表は [docs/code_dependencies.md](docs/code_dependencies.md)（`python code_map_tables.py` で作り直す生成物）。
+コードの層と系列ごとの結果の受け渡しは [docs/current/code_map.md](docs/current/code_map.md)（手書き）、import と実行フォルダの間の参照の全表は [docs/current/code_dependencies.md](docs/current/code_dependencies.md)（`python code_map_tables.py` で作り直す生成物）。
 
 ```
 analyses/                   系列ごとのスクリプト（下の一覧）
@@ -31,17 +31,17 @@ awa_vca/                    部品（下の層は上の層を import しない�
  └ figures/                 waveforms（観測と予測の波形の図、matplotlib の準備）
 ```
 
-スクリプトは `analyses/<系列>/` の下（32 本）。リポジトリの根から `python -m analyses.<系列>.<名前> …` で実行する（例：`python -m analyses.coupled_fig1d.judgment configs/coupled_judgment.json results/2026-12-03/coupled_evaluation/231132`）。`analyses` は `awa_vca` を import してよく、`awa_vca` は `analyses` を import しない（tests/test_layers.py）。旧い名前との対応は [docs/removed_code.md](docs/removed_code.md)。
+スクリプトは `analyses/<系列>/` の下（32 本）。リポジトリの根から `python -m analyses.<系列>.<名前> …` で実行する（例：`python -m analyses.coupled_fig1d.judgment configs/coupled_judgment.json results/2026-12-03/coupled_evaluation/231132`）。`analyses` は `awa_vca` を import してよく、`awa_vca` は `analyses` を import しない（tests/test_layers.py）。旧い名前との対応は [docs/current/removed_code.md](docs/current/removed_code.md)。
 
 | 系列（`analyses/` の下） | スクリプト |
 |---|---|
 | `splits/` 分割表 | `fig1d.py`（data/record_cv/）、`fig5.py`（data/fig5_record_cv/） |
-| `data_description/` データの性質（第 1 段） | `properties.py`、`v_ca_covariation.py`。部品の由来の確認（本体は単発）：`beta_scale_check.py`（w の罰則 β の目安）、`concentration_weight_check.py`（4 濃度の重み） |
+| `data_description/` データの性質（第 1 段） | `properties.py`、`v_ca_covariation.py` |
 | `v_metric/` V の指標の根拠 | `checks.py`、`checks_fixed_n.py` |
 | `coupled_fig1d/` 結合モデル Fig1D | `search.py` → `evaluation.py` → `judgment.py`、`null_comparison.py`、`null_noise_comparison.py`、`waveforms.py` |
 | `coupled_fig5/` 結合モデル Fig5AB | `data.py`（入力）、`search.py` → `evaluation.py` → `judgment.py`、`waveforms.py` |
 | `readout_stage3/` 段階 3（Ca の読み出し元） | `state.py` → `judgment.py`、`prediction_timing.py` |
-| `search_checks/` 探し方・代表解の確認 | `optimization_budget.py`、`representative_rule_sensitivity.py` → `representative_rule_comparison.py`、`coverage.py`・`reference.py` → `sufficiency_summary.py`、`coverage_waveforms.py` |
+| `search_checks/` 探し方・代表解の確認 | `optimization_budget.py`、`representative_rule_sensitivity.py` → `representative_rule_comparison.py`、`coverage.py`・`reference.py` → `sufficiency_summary.py`、`reference.py` → `reference_fold_comparison.py`（案 B main の 16 fold）、`coverage_waveforms.py`・`residual_waveforms.py`（fold ごとの残差の図） |
 | `thesis_figures/` 修論の図 | `model_structure_en.py`、`model_architecture_ml.py`、`v_waveforms_en.py`（ほかに `figures/v_method/`） |
 
 ルートに残すのは道具の `code_map_tables.py` だけ。

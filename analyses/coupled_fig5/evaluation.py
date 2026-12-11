@@ -1,4 +1,4 @@
-"""Fig5AB の N2 での結合モデルと比べる相手の本評価（第 2 段。docs/fig5_coupled_plan.md 3 節）。
+"""Fig5AB の N2 での結合モデルと比べる相手の本評価（第 2 段。docs/coupled/fig5_coupled_plan.md 3 節）。
 
 analyses/coupled_fig1d/evaluation.py（Fig1D の第 2 段）と同じ手順を、Fig5AB の全 20 fold（split_set 1〜5 × outer fold 1〜4）× 評価用の seed 5 個に当てはめる。
 モデル・当てはめ・採点は coupled_search の関数をそのまま使う。違いはデータと分割（analyses/coupled_fig5/data.py）と、使う点の出どころだけ。判定の集計は含めない（analyses/coupled_fig5/judgment.py）。

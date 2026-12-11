@@ -1,4 +1,4 @@
-"""外側評価の記録が学習側の量に入らないことのテスト（docs/coupled_implementation_spec.md 14.3 節。合成の小さい例だけ。実データは読まない）。
+"""外側評価の記録が学習側の量に入らないことのテスト（docs/coupled/coupled_implementation_spec.md 14.3 節。合成の小さい例だけ。実データは読まない）。
 
 方法：外側評価の記録の V・Ca の値を大きく変える（または NaN にする）入力で coupled_search.fold_data を計算し、
 学習側に関わる量（ρ、E の元になる peak、A_T、分母 d・a・濃度平均、学習側の記録、内側 fold）が完全に同じで、評価平均だけが変わることを確かめる。

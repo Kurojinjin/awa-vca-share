@@ -1,4 +1,4 @@
-"""学習平均（帰無）との組比較と、収束の有無による再集計（docs/null_comparison_plan.md、2026-12-04 利用者が承認）。
+"""学習平均（帰無）との組比較と、収束の有無による再集計（docs/coupled/null_comparison_plan.md、2026-12-04 利用者が承認）。
 
 新しい当てはめはしない。入力は本評価の結果フォルダ（analyses/coupled_fig1d/evaluation.py の出力）。読み込み・J の計算・共通の基準は coupled_judgment のものを使う。
 記号：F = fold（20）、S = seed（5）、4 濃度 = 10⁻⁸〜10⁻⁵、W = フレーム 200〜599。
@@ -177,7 +177,7 @@ def report_text(args: argparse.Namespace, out: str, run: dict, sha256: dict, tab
     return "\n".join([
         "# 学習平均（帰無）との組比較と、収束の有無による再集計",
         "",
-        f"- 計画：docs/null_comparison_plan.md（2026-12-04 利用者が承認）。入力：{args.eval_folder}（jobs.csv の sha256 `{sha256['jobs.csv']}`）。結果：{out}。コードの sha256 は config.json。",
+        f"- 計画：docs/coupled/null_comparison_plan.md（2026-12-04 利用者が承認）。入力：{args.eval_folder}（jobs.csv の sha256 `{sha256['jobs.csv']}`）。結果：{out}。コードの sha256 は config.json。",
         f"- 当てはめはしていない。保存した予測から J を計算し直し、jobs.csv と一致を確かめた（coupled_judgment.group_measures）。fold {len(run['keys'])}、seed {len(run['seeds'])}、判定は split_set 2〜5 の 16 fold。",
         "- 帰無 = 外側学習の記録の 4 濃度の濃度平均を予測にしたもの（seed によらない）。ΔJ_null = J_モデル − J_帰無。負ならモデルが帰無より良い。",
         "- 判定は共通の基準 ①〜③（δ_P はモデルの seed の揺れだけ）。10⁻⁹ の関門はかけず、通った fold の数（gate_n_pass、20 のうち）を並べる。p 値・検定・信頼区間は使わない。",

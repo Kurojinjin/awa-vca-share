@@ -1,4 +1,4 @@
-"""記録単位 CV の分割表と候補集合（上流の点 U・U_B）を作り、manifest に sha256 を記録する（docs/v_record_cv_inner_plan.md 2 節）。
+"""記録単位 CV の分割表と候補集合（上流の点 U・U_B）を作り、manifest に sha256 を記録する（docs/voltage/v_record_cv_inner_plan.md 2 節）。
 
 読むのは data/recordings.csv の対応表（メタデータ）だけ。波形の CSV は読まない。作った後は変えない（既に同名のファイルがあれば止まる）。
 対象：Fig1D・N2 の 64 ペア（pair_id = recording_id。V の列と Ca の列は同じ行にあり、同じ fold に入る）。濃度（log10）ごとの数は 8・16・16・8・16。

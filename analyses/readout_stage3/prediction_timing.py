@@ -1,4 +1,4 @@
-"""保存予測の t50 の記述的な点検（docs/explanatory_models_plan.md 第 2 版、作業 B。利用者が承認 2026-12-07）。
+"""保存予測の t50 の記述的な点検（docs/current/explanatory_models_plan.md 第 2 版、作業 B。利用者が承認 2026-12-07）。
 
 V–Ca の間の遅れ（Δ = t50_Ca − t50_V）と、観測に対する予測の遅れ（予測 − 観測、V・Ca それぞれ）を分けて出す。
 新しい当てはめ・判定・探索はしない。δ_P・関門・採否のラベル・閾値は付けない。
@@ -159,7 +159,7 @@ def write_report(out: str, summary: pd.DataFrame) -> None:
     lines = [
         "# 保存予測の t50 の記述的な点検（作業 B。記述）",
         "",
-        "- 計画：docs/explanatory_models_plan.md 第 2 版（作業 B、利用者が承認 2026-12-07）。設定は config.json。新しい当てはめ・判定はしていない。採否のラベルは付けない。",
+        "- 計画：docs/current/explanatory_models_plan.md 第 2 版（作業 B、利用者が承認 2026-12-07）。設定は config.json。新しい当てはめ・判定はしていない。採否のラベルは付けない。",
         "- 入力：" + "、".join(f"{case} {folder}" for case, (folder, _) in CASES.items()) + "。モデルは r = 3 の 5 つ。",
         "- 観測は各 fold の評価側の濃度平均（予測の採点に使ったもの）。fold ごとに評価側の記録は少ない。第 1 段の全記録の平均波形の値とは別の量である。",
         "- t50 は第 1 段と同じ関数。M は σ 0.25 s の波形の 10〜15 s の最大で、窓は延長していない。peak_at_end は M が窓の最後のフレームにあった件数（窓の外まで上がり続ける波形を示す）。",
@@ -179,7 +179,7 @@ def write_report(out: str, summary: pd.DataFrame) -> None:
         "",
         "## 読み",
         "",
-        "（統合の文書 docs/existing_evaluation_synthesis.md と critic のあとに追記する）",
+        "（統合の文書 docs/current/existing_evaluation_synthesis.md と critic のあとに追記する）",
         "",
     ]
     with open(os.path.join(out, "REPORT.md"), "w") as f:

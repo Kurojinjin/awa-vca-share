@@ -1,4 +1,4 @@
-"""探し方の確認：判定の 16 fold を、開始点 64 で当てはめ直す（docs/search_coverage_check_plan.md 第 3 版 3・4・7 節、2026-12-09）。
+"""探し方の確認：判定の 16 fold を、開始点 64 で当てはめ直す（docs/current/search_coverage_check_plan.md 第 3 版 3・4・7 節、2026-12-09）。
 
 仕事 1 つ = (モデル, fold, seed)。モデルは main・oneway・kq_zero・g5・direct（r = 3）、fold は判定の split_set 2〜5 の 16 個、seed は評価用の 5 個（20261221〜25）。
   データごとに 400 仕事（Fig1D、Fig5AB 案 A、案 B。1 回の実行で 1 データ）。split_set 1・r = 5・10・20・tandem・filter は当てはめ直さない。
@@ -211,7 +211,7 @@ def report_text(name: str, spec: dict, out: str, info: dict, models: pd.DataFram
     bad = check[check.max_relative_difference > TOLERANCE]
     return "\n".join([
         f"# 探し方の確認：開始点 {info['n_starts']}（{spec['label']}）", "",
-        "- 計画：docs/search_coverage_check_plan.md 第 3 版。元の本評価の設定のまま、開始点の数だけ 4 → 64（Sobol。先頭 4 点は元の 4 開始点）。評価のスクリプトは変えていない。",
+        "- 計画：docs/current/search_coverage_check_plan.md 第 3 版。元の本評価の設定のまま、開始点の数だけ 4 → 64（Sobol。先頭 4 点は元の 4 開始点）。評価のスクリプトは変えていない。",
         f"- 結果フォルダ：{out}。引数：dataset {name}、processes {info['processes']}、smoke {info['smoke']}。設定：{spec['config']}、第 1 段：{spec['search']}、元の結果：{spec['original']}。コードの sha256 は config.json。",
         f"- 仕事：{info['n_jobs']} 個（モデル {len(MODELS)} × fold {len(info['folds'])}（判定の split_set {JUDGE_SETS}）× seed {len(info['seeds'])}）。seed {info['seeds']}。全体の壁時計 {info['seconds_total']:.0f} s。",
         f"- 条件：開始点 {info['n_starts']}、max_nfev {info['max_nfev']}、継続 1 回、w の罰則 β・E の倍率は元の config。代表解は best_loss（主）と best_met。",

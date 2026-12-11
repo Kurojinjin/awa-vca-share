@@ -1,4 +1,4 @@
-"""記録単位 CV の候補集合・分割表の読み出し・外側学習の V の列だけの読み込み（docs/v_record_cv_inner_plan.md 0.1・2・3 節）。
+"""記録単位 CV の候補集合・分割表の読み出し・外側学習の V の列だけの読み込み（docs/voltage/v_record_cv_inner_plan.md 0.1・2・3 節）。
 
 - 候補集合：上流の点 U（α, input_scale）と U_B（α_S, α_V, input_scale, inter_scale）は、scrambled Sobol（random_base2）の点を対数一様に写したもの。
   β・G_v・B_D・遅延の長さは candidate_parameters に具体値を持つ（config と manifest に同じ値を保存する）。

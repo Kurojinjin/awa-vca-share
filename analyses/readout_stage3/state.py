@@ -1,4 +1,4 @@
-"""段階 3（docs/ca_readout_state_plan.md）：Ca の読み出し元を分けたモデル（awa_vca/coupled/readout_state.py）の当てはめ。
+"""段階 3（docs/coupled/ca_readout_state_plan.md）：Ca の読み出し元を分けたモデル（awa_vca/coupled/readout_state.py）の当てはめ。
 
 比較の相手は保存した main_r3（Fig1D 231132、Fig5AB 案 B 153303）。設定・点・fold・seed は、その結果フォルダの config.json と jobs.csv から読む（同じ値を使うため）。
 段は 2 つ（計画 6 節）：
@@ -136,7 +136,7 @@ def fold_keys(main: dict, stage: str) -> list:
 
 def report_text(args: argparse.Namespace, out: str, main: dict, info: dict, tables: dict) -> str:
     lines = [f"# 段階 3：Ca の読み出し元を分けたモデルの当てはめ（{args.panel}、{args.stage}）", "",
-             "- 計画：docs/ca_readout_state_plan.md。モデル：awa_vca/coupled/readout_state.py。比較の相手：保存した main_r3（" + main["folder"] + "）。",
+             "- 計画：docs/coupled/ca_readout_state_plan.md。モデル：awa_vca/coupled/readout_state.py。比較の相手：保存した main_r3（" + main["folder"] + "）。",
              f"- 結果フォルダ：{out}。点 {main['point']}、fold {info['folds']}、seed {info['seeds']}、開始点 {info['n_starts']}、max_nfev {info['max_nfev']}、"
              f"β {info['beta']:g}、E = {info['e_factor']} × 学習側の V の最大、τ_K {info['tau_k']} s。壁時計 {info['seconds_total']:.0f} s（{args.processes} プロセス）。",
              f"- smoke：{args.smoke}。コードの sha256 は config.json。"]

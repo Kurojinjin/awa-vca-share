@@ -1,4 +1,4 @@
-"""記録単位 CV の内側の計算の本体（docs/v_record_cv_design.md 3〜7 節、docs/v_record_cv_inner_plan.md 4 節）。ファイルの読み書きはしない。
+"""記録単位 CV の内側の計算の本体（docs/voltage/v_record_cv_design.md 3〜7 節、docs/voltage/v_record_cv_inner_plan.md 4 節）。ファイルの読み書きはしない。
 
 3 つの層を、別々の関数に分けている。
   1. 固定の状態（single_states・two_stage_states・delay_states）：行列 seed・ハイパーパラメータ・濃度だけで決まる。各濃度の入力 u(c) だけを使い、

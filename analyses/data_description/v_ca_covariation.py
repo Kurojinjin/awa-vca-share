@@ -1,4 +1,4 @@
-"""V と Ca の記録ごとの対応の確認（docs/v_ca_record_covariation_plan.md）。モデルを当てはめないデータの記述。
+"""V と Ca の記録ごとの対応の確認（docs/coupled/v_ca_record_covariation_plan.md）。モデルを当てはめないデータの記述。
 
 読むもの：data/recordings.csv の Fig1D・N2 の 64 記録（10⁻⁷ を含む）。
 V′・Ca′ (records, 600) %ΔF/F0 = 記録ごとに刺激前（フレーム 0〜199）の平均を引いたもの。
@@ -207,7 +207,7 @@ def report_text(folder: str, crit: pd.DataFrame, summary: pd.DataFrame, conc: pd
     return "\n".join([
         "# V と Ca の記録ごとの対応の確認",
         "",
-        "- 計画：docs/v_ca_record_covariation_plan.md（2026-12-01、利用者と合意）。モデルを当てはめないデータの記述。",
+        "- 計画：docs/coupled/v_ca_record_covariation_plan.md（2026-12-01、利用者と合意）。モデルを当てはめないデータの記述。",
         f"- データ：data/recordings.csv の Fig1D・N2 の 64 記録（10⁻⁷ を含む）。V′・Ca′ = 刺激前（フレーム 0〜199）の平均を引いた %ΔF/F0。結果フォルダ：{folder}",
         "- 前提：V と Ca は同じ CSV の同じ列番号で対応する。animal_id は不明。対応が無い結果のときは「対応が無い」と「列の対応が違う」を区別できない。",
         f"- 窓：{WINDOWS}（s）。pre_slope = 0〜10 s の一次の傾き（陰性対照）。帰無：濃度の中で Ca の記録を入れ替え {N_PERMUTATIONS} 回（seed {SEED}）。",

@@ -1,4 +1,4 @@
-"""D1・D2 の安定性と、一定の I での固定点（docs/v_record_cv_design.md 6.1・6.4 節）。
+"""D1・D2 の安定性と、一定の I での固定点（docs/voltage/v_record_cv_design.md 6.1・6.4 節）。
 
 離散写像（フレーム更新）の解析ヤコビ行列。状態 D1 = (v, m)、D2 = (v, m, r)。m の行・r の行は v_{k−1} から、v の行は m_k・r_k を代入して作る。
 m∞′(v) = σ′((v − θ)/s)/s。基礎状態（u = 0、I = 0、v = 0、m = m_rest、r = 0）では m′ = m∞′(0) = m_rest (1 − m_rest)/s、κ = g m′。

@@ -1,0 +1,74 @@
+{
+ "plan": {
+  "n_starts": 64,
+  "de_maxiter": 1000,
+  "budgets": {
+   "A3": 2000,
+   "B": 2000
+  }
+ },
+ "args": {
+  "processes": 18,
+  "models": [
+   "main"
+  ],
+  "problems": [
+   2,
+   3,
+   4,
+   5
+  ],
+  "outer_folds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "datasets": [
+   "fig5_b"
+  ],
+  "smoke": false,
+  "timing": false,
+  "out": null
+ },
+ "seed": 20261221,
+ "outer_folds": [
+  1,
+  2,
+  3,
+  4
+ ],
+ "split_sets": [
+  2,
+  3,
+  4,
+  5
+ ],
+ "datasets": [
+  "fig5_b"
+ ],
+ "seconds": 388.3508463082835,
+ "sha256": {
+  "analyses/coupled_fig1d/search.py": "8959068ff8aabef115be27aa165e13e16c199f94753c1c094f2362b1d9199d48",
+  "awa_vca/coupled/update.py": "4b32f606146f372144b36b99276296d5629e256009db322fa02c8ea0a5ea1569",
+  "awa_vca/coupled/voltage_brake.py": "f50c31a81c5d1420422e5fae77890f3b98a4b030e1295d4ddca823603fb32169",
+  "awa_vca/coupled/direct.py": "52c9cf7413f017b37be78a56cf59b534b053c89d88333e14135f8cb6d50c543e",
+  "awa_vca/voltage/tandem_readout.py": "e9b7f1166adc6c8f57215a6783abf71508f62cfc7e6e0e7a5e42b1c8f6beac72",
+  "awa_vca/voltage/filter_readout.py": "d3b8150d769a8eb6aaceca98ac6e5b1aec24f749fe6add79d397c75853b74ff1",
+  "awa_vca/record_cv/pc_readout.py": "0ce56707e26801ac840be7b8b901e5a0930e03f0ddf4169bb8b752cde713d567",
+  "awa_vca/base/timebase.py": "71763531302b5d2f36f14bc9cf29eb2200b06818e1c967ab94d8ca26fdd6246a",
+  "configs/record_cv_outer.json": "c966f1b774832ca94d942c1b136cb86a0dfdf73643c4386bb71a671eff539239",
+  "analyses/coupled_fig1d/evaluation.py": "ef9d6048d12cd54d2e11de0da68551a4a0bbca11f8383e70c16f79b8161233cf",
+  "analyses/coupled_fig5/evaluation.py": "f549c6c3b18a8453ca662e8604af12f8243bf86ba5756c0f45fb3135630056f3",
+  "analyses/coupled_fig5/data.py": "7959d2ceabc449a94f44507bd2d86fed29b420713d18471347b5512e09fce932",
+  "analyses/search_checks/optimization_budget.py": "049006b2d2008522e8d8a4935490eb94fcadc056c9c96319e38e1cc1d1a53fbc",
+  "analyses/search_checks/representative_rule_sensitivity.py": "452acf8c358cebac4e90462d6324abf994abe7f45ea230012d80fb8563a5ea08",
+  "analyses/search_checks/coverage.py": "3db150b9e4a63324898d40add55a94720135b5b2231b3eb19c27007597056504",
+  "analyses/search_checks/reference.py": "d3bc9a53b6ac48408a2ab3789ef227a3ae18bf6417fff2d2a94a78e0576d7550"
+ },
+ "versions": {
+  "numpy": "1.26.4",
+  "scipy": "1.13.1",
+  "pandas": "2.2.3"
+ }
+}

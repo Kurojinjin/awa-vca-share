@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>比べる相手のモデルの詳細</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE 研究室の進捗報告。指導教員が読む技術文書。記録にあることと無いことを分けて書く
+   IDEA 部品表：主モデルを基準に、相手ごとに「変えた式・意図・判定・選ばれた設定・未決」を同じ欄で並べる
+   PICTURE 冒頭の差分表と状態の帯。相手ごとの節は図を全幅、下に 2 列の要点
+   COLOUR 白地・黒の文字。図と同じ 5 色を印だけに使う。訂正の節は赤の細い線
+   TYPE Noto Sans JP
+   LAYOUT 題 → 状態 → 共通の土台 → 差分表 → 相手ごとの節 → 判定の基準 → 探索で選ばれた設定 → 原稿からの訂正 → 未決 */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121416);--ink:light-dark(#16191c,#e8eaec);--sub:light-dark(#5b636b,#a3abb3);--line:light-dark(#d9dde1,#343a40);--panel:light-dark(#f5f6f7,#1b1f22);--up:light-dark(#6a3fb0,#b294f0);--v:light-dark(#c8282d,#ff6b6f);--g:light-dark(#c4690f,#f2a24e);--ca:light-dark(#178a46,#4fd08a);--br:light-dark(#2f6fb5,#6fa8ec);--cut:light-dark(#8a3b3b,#e58b8b);--add:light-dark(#f2c94c,#c9a227)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.alt{background:var(--panel)}
+h1{font-size:clamp(28px,4vw,42px);line-height:1.15;letter-spacing:-.02em;margin:0 0 14px;font-weight:800;text-wrap:balance}
+h2{font-size:clamp(20px,2.3vw,25px);line-height:1.35;margin:0 0 10px;font-weight:800;text-wrap:balance}
+h3{font-size:17px;margin:18px 0 6px;font-weight:800}
+p{margin:0 0 12px;max-width:76ch}
+.lead{font-size:17px}
+.note{color:var(--sub);font-size:14px}
+.nav{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px;margin-top:14px}
+.nav a{color:var(--br);text-decoration:none;white-space:nowrap}
+.nav a:hover{text-decoration:underline}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:13.5px;color:var(--sub);font-weight:700;line-height:1.4}
+td.num,th.num{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+tr.base td{background:color-mix(in srgb,var(--panel) 70%,transparent)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:8px}
+.step{border:1px solid var(--line);border-radius:6px;padding:12px 14px;background:var(--bg)}
+.step.done{border-top:4px solid var(--ca)}
+.step.later{border-top:4px dashed var(--sub)}
+.step b{display:block;font-size:16px}
+.step span{font-size:13.5px;color:var(--sub);display:block;line-height:1.5}
+figure{margin:0}
+.figbox{border:1px solid var(--line);border-radius:6px;background:#fff;padding:6px;overflow-x:auto}
+.figbox img{display:block;width:100%;min-width:640px;height:auto}
+.pts{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px;margin-top:16px}
+ul{margin:0 0 8px;padding-left:1.2em}
+li{margin-bottom:5px}
+dl{margin:0}
+dt{font-weight:700;font-size:14px;color:var(--sub)}
+dd{margin:0 0 12px}
+.eq{font-family:"Noto Sans JP",system-ui,sans-serif;background:var(--panel);border-radius:4px;padding:1px 6px;white-space:nowrap}
+.alt .eq{background:var(--bg)}
+pre{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:10px 12px;font-size:13.5px;line-height:1.55;overflow-x:auto;margin:0 0 10px}
+.alt pre{background:var(--bg)}
+.none{display:inline-block;font-size:12.5px;font-weight:700;color:var(--cut);border:1px solid var(--cut);border-radius:999px;padding:0 7px;margin:0 2px;white-space:nowrap}
+.open{display:inline-block;font-size:12.5px;font-weight:700;color:var(--g);border:1px solid var(--g);border-radius:999px;padding:0 7px;margin:0 2px;white-space:nowrap}
+.badge{display:inline-block;font-size:13px;font-weight:700;padding:2px 10px;border-radius:999px;border:1px solid var(--line);background:var(--panel);margin:0 6px 6px 0;white-space:nowrap}
+.alt .badge{background:var(--bg)}
+.fix td:first-child{border-left:3px solid var(--cut)}
+code{font-size:.92em;overflow-wrap:anywhere}
+html{scroll-padding-top:16px}
+@media(max-width:800px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.pts{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 5px}}
+</style>
+</head>
+<body>
+
+<section class="band">
+<div class="wrap">
+<h1>比べる相手 6 つの詳細：主モデルから何を外し、何を足し、何で判定するか</h1>
+<p class="lead">V–Ca 結合モデル（主モデル、spec A.3）と比べる相手を、式・意図・判定の基準・探索で選ばれた設定・未決の点の順に並べました。どの相手も、主モデルの経路を 0 に固定して外すか、経路を 1 本足すかの違いだけでできています。ただし、二段のリザバーと線形フィルタは、ゲートも Ca の状態も持たない別の作りです。</p>
+<p class="note">2026-12-03 時点。正とするのは実装（<code>awa_vca/*.py</code>）、<code>docs/coupled/coupled_implementation_spec.md</code>、<code>docs/coupled/coupled_evaluation_plan.md</code>（確定・第 3 版）です。下書きの原稿にあって記録と合わない記述は、<a href="#fix">原稿からの訂正</a>にまとめました。根拠が記録に見つからない選択は<span class="none">記録なし</span>、決まっていない点は<span class="open">未決</span>と書いています。</p>
+<nav class="nav"><a href="#status">状態</a><a href="#common">共通の土台</a><a href="#diff">差分の一覧</a><a href="#h1">一方向（H1）</a><a href="#h2">k_q = 0（H2）</a><a href="#direct">直接の経路</a><a href="#h5">G5（H5）</a><a href="#h6">二段のリザバー・線形フィルタ（H6）</a><a href="#rule">判定の基準</a><a href="#search">探索で選ばれた設定</a><a href="#fix">原稿からの訂正</a><a href="#todo">未決・未実装</a></nav>
+</div>
+</section>
+
+<section class="band alt" id="status">
+<div class="wrap">
+<h2>状態</h2>
+<div class="steps">
+<div class="step done"><b>実装・テスト</b><span>6 つの相手とも実装済み。12 本のテストが通過（静止状態が固定点、w_z = 0 で主モデルと完全一致など）</span></div>
+<div class="step done"><b>探索（第 1 段）</b><span>完了。<code>results/2026-12-03/coupled_search/121543/</code>。5784 仕事、9 プロセスで 8947 s。非有限の評価 0</span></div>
+<div class="step later"><b>本評価（第 2 段）</b><span>未実行。選ばれた 22 点 × 20 fold × 評価用 seed 5 個 = 2200 仕事</span></div>
+<div class="step later"><b>判定</b><span>集計のスクリプトは未作成。下の<span class="open">未決</span>の点を先に決める必要がある</span></div>
+</div>
+<p class="note" style="margin-top:12px">「第 1 段・第 2 段」には 2 つの意味があります。ここの見出しは<strong>実行の段階</strong>（探索・本評価）です。図の凡例の青い破線や、本文の「当てはめの第 1 段・第 2 段」は、<strong>1 回の当てはめの中の 2 段</strong>（第 1 段でブレーキを 0 に固定し、第 2 段で全係数を学習する）を指します。</p>
+</div>
+</section>
+
+<section class="band" id="common">
+<div class="wrap">
+<h2>全モデルに共通の土台</h2>
+<p>相手どうしの差を「経路の有無」だけに絞るため、次のものはすべてのモデルでそろえています。</p>
+<div class="pts">
+<div>
+<h3>データと窓</h3>
+<ul>
+<li>同時記録の 600 フレーム（Δt = 0.05 s、20 Hz）。刺激はフレーム 200〜399。窓 W はフレーム 200〜599（10〜30 s）。</li>
+<li>学習と判定には 4 濃度（10⁻⁸〜10⁻⁵）を使う。10⁻⁹ は「応答が出ないこと」の関門（後述）と、報告だけの 5 濃度の J に使う。</li>
+<li>損失 L = J_V + J_Ca（λ = 1）。J_X = (1/4) Σ_c mean_W (ŷ_c − ȳ_c)² / d_c²。ȳ_c は学習側の濃度平均、d_c は学習側の窓での RMS。</li>
+<li>Ca の目標からは褪色の項 ρ(t − t̄_pre) を除く。ρ は fold ごとに学習側の刺激前の傾きの中央値で固定する。</li>
+</ul>
+<h3>上流</h3>
+<ul>
+<li>リザバー N = 128（density 0.2、スペクトル半径 0.9）。1 段目の行列 W・W_in は、リザバーを使う全モデルで共有する（同じ seed なら同じ行列）。</li>
+<li>結合モデル 5 つは、刺激だけ（5 濃度 × 600 フレーム）から作った主成分 r 本を使う。中心化せず（静止状態が ξ = 0 のまま）、各成分を RMS でそろえる。r ∈ {3, 5, 10, 20} を探索する。</li>
+<li>r を小さく抑えるのは、上流の読み出しだけで Ca まで作れてしまうのを防ぐため。前の確認で、r ≤ 5 では上流の読み出しだけでは Ca を作れなかった（<code>coupled_update_spec</code> 8 節、054427）。作業の既定は N = 128・r = 3（利用者の既出の方針）。</li>
+</ul>
+</div>
+<div>
+<h3>結合モデル 5 つに共通の係数と手順</h3>
+<ul>
+<li>反転電位 E：fold ごとに「学習側の濃度平均の V′ の窓での最大」の 2 倍に固定（感度 1.5 倍・4 倍）。</li>
+<li>w の罰則 β = 10⁻⁴：<strong>全 fold で 1 つの値に固定</strong>（利用者の判断）。split_set 1 の外側学習の内側 3 fold での確認（<code>results/2026-12-02/beta_scale_check/202813/</code>）をもとに決めた。感度 3.16×10⁻⁸・10⁻³。</li>
+<li>観測：V̂ = v（即時）。Ca は z を 1 次の指示薬フィルタ K（τ_K = 0.4 s 固定）に通して Ĉa = b_C z̃。τ_K の値は GCaMP6f の減衰 約 400 ms（<code>docs/calcium/ca_stage05_spec.md</code>。1 次フィルタにするのはモデル側の仮定）。</li>
+<li>当てはめ：trf、Sobol の開始点 4、max_nfev 400、継続 1 回。<strong>当てはめの第 1 段</strong>でブレーキ（主は γ_z・χ_zm、G5 は γ_n・χ_n）を 0 に固定し、<strong>第 2 段</strong>で全係数を学習する。</li>
+<li>範囲：χ_zm（G5 は χ_n）の上限 100、m_rest の下限 10⁻³。張り付いたら境界解として記録する（例外にしない）。</li>
+</ul>
+<h3>seed</h3>
+<ul>
+<li>seed はリザバーの行列と Sobol の開始点の両方を変える。探索用 20261211〜20261213、評価用 20261221〜20261225（重ならない）。</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band alt" id="diff">
+<div class="wrap">
+<h2>差分の一覧</h2>
+<p>主モデルを基準に、変えた点だけを並べました。係数の数は r = 3 のときの値です。</p>
+<div class="scroll">
+<table>
+<thead><tr><th>モデル</th><th>仮説</th><th>主モデルからの違い</th><th class="num">係数</th><th>判定に使う量</th><th>実装</th></tr></thead>
+<tbody>
+<tr class="base"><td><b>主モデル</b></td><td>—</td><td>基準。流入 q が V を押し上げ（③）、溜まった Ca z がゲートと V にブレーキをかける（④）</td><td class="num">9 + r（12）</td><td>—</td><td><code>coupled_update.py</code></td></tr>
+<tr><td><b>一方向</b></td><td>H1</td><td>k_q = g_z = 0。Ca → V の 2 本を外す。c_zm は学習する</td><td class="num">7 + r（10）</td><td>V + Ca の合成 J。V・Ca の内訳も「悪い」でないこと</td><td>主に <code>fixed</code></td></tr>
+<tr><td><b>k_q = 0</b></td><td>H2</td><td>流入 → V（③）だけを外す。ブレーキ 2 本は残す</td><td class="num">8 + r（11）</td><td>10⁻⁶ のフレーム 200〜239 での V の山の高さの誤差</td><td>主に <code>fixed</code></td></tr>
+<tr><td><b>直接の経路</b></td><td>上流だけの Ca</td><td>主成分 ξ → z の線形の項 (1 − a_z) w_zᵀξ_k を足す</td><td class="num">9 + 2r（15）</td><td>合成 J。直接の項の大きさも報告</td><td><code>coupled_direct.py</code></td></tr>
+<tr><td><b>G5</b></td><td>H5</td><td>ブレーキを動かすのを z から電位の遅い成分 v̄（τ_n）に替える</td><td class="num">10 + r（13）</td><td>刺激の後の区間（400〜599）の誤差</td><td><code>coupled_voltage_brake.py</code></td></tr>
+<tr><td><b>二段のリザバー</b></td><td>H6</td><td>ゲート・流入・Ca の状態を持たない。2 段目の状態から V と Ca を別々のリッジで読み出す</td><td class="num">256</td><td>合成 J の非劣性（δ_P 以上には悪くない）</td><td><code>tandem_readout.py</code></td></tr>
+<tr><td><b>線形フィルタ</b></td><td>基準</td><td>刺激 u を固定の時定数 16 個の指数フィルタに通し、V と Ca を別々のリッジで読み出す</td><td class="num">16 × 2</td><td>（基準として並べる）</td><td><code>filter_readout.py</code></td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap">
+<h2>主モデル（基準）</h2>
+<figure><div class="figbox"><img src="figs/coupled_main.svg" alt="主モデルの構造図。刺激からリザバー、主成分を経て膜電位へ入力し、膜電位がゲートを開いて Ca が流入し、溜まった Ca がゲートと膜電位にブレーキをかける"></div></figure>
+<div class="pts">
+<div>
+<pre>I_k = wᵀξ_k
+m_k = a_m m_{k−1} + (1 − a_m) σ((v_{k−1} − θ)/s) h(z_{k−1})
+      h(z) = 1 / (1 + c_zm max(z, 0))
+q_k = (E − v_{k−1}) (m_k − m_rest)
+v_k = a_v v_{k−1} + (1 − a_v) (I_k + k_q q_k − g_z z_{k−1})
+z_k = a_z z_{k−1} + (1 − a_z) τ_z q_k
+z̃_k = a_K z̃_{k−1} + (1 − a_K) z_k,   Ĉa = b_C z̃_k</pre>
+</div>
+<div>
+<dl>
+<dt>学習する係数</dt><dd>τ_v・τ_m・s・m_rest・κ_q・τ_z・γ_z・χ_zm・b_C と w（r 個）。学習の座標は κ_q = k_q E、γ_z = g_z E τ_z、χ_zm = c_zm E τ_z。</dd>
+<dt>2 本の戻り</dt><dd>③ 流入 → V（+k_q q_k）は、その時点の流入で速く効く正の戻り。④ 溜まった Ca → ゲート（h）・V（−g_z z）は、τ_z で溜まった z で遅く効く負の戻り。④ は当てはめの第 1 段で 0、第 2 段で学習する。</dd>
+<dt>矢印ごとの意図</dt><dd>別のページ「主モデルの矢印の設計意図」にまとめています。</dd>
+</dl>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band alt" id="h1">
+<div class="wrap">
+<h2>一方向（H1 の相手）</h2>
+<span class="badge">k_q = g_z = 0</span><span class="badge">係数 7 + r</span><span class="badge">主の比較は r = 3 に事前に固定</span>
+<figure style="margin-top:8px"><div class="figbox"><img src="figs/one_way_h1.svg" alt="一方向モデルの構造図。流入から膜電位への矢印と、溜まった Ca から膜電位へのブレーキが灰色の破線とバツで外されている"></div></figure>
+<div class="pts">
+<div>
+<dl>
+<dt>変えた式</dt><dd><span class="eq">v_k = a_v v_{k−1} + (1 − a_v) I_k</span>。V は上流の入力だけで決まり、Ca は V から作られるが V へは戻らない。κ_q は対数の座標なので、座標ではなく物理の値で 0 に上書きする。</dd>
+<dt>意図（記録）</dt><dd>H1 は結合の中心の主張で、「Ca から V へ戻る経路が要るか」を問う。計画書は c_zm を「Ca の側の中のブレーキ」と呼び、一方向でも学習するとしている。感度として c_zm も 0 にしたものを並べる。</dd>
+<dt>c_zm を残す理由</dt><dd>計画書には「残す」とだけあり、理由は<span class="none">記録なし</span>。原稿の「一方向が不当に弱くなるのを防ぎ、差を Ca → V の有無に絞る」は、記録と矛盾しない解釈だが、確定した根拠ではない。</dd>
+</dl>
+</div>
+<div>
+<dl>
+<dt>判定</dt><dd>共通の基準に加えて、ΔJ_V と ΔJ_Ca のどちらも「悪い」でないこと（合成の ΔJ が V に約 2.5 倍引っ張られるのを抑える）。主の比較は r = 3、r = 5・10・20 は感度。評価側の記録を 1 本ずつ抜いて判定が変わるかも報告する（当てはめ直しはしない）。</dd>
+<dt>未決・未実装</dt><dd><span class="open">未決</span> 主と一方向の r = 3 は α・input_scale を別々に選ぶので、点がずれると「リザバーを共有して差をとる」前提が弱くなる（実際に、主は α 0.03・input_scale 0.1、一方向は α 0.1・input_scale 0.03 が選ばれた）。<span class="open">未決</span> 内訳の判定に使う δ を V・Ca 別に作るか。<br>未実装：c_zm も 0 にした感度、前の一方向のモデル（副次の相手）。</dd>
+</dl>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band" id="h2">
+<div class="wrap">
+<h2>k_q = 0（H2 の相手）</h2>
+<span class="badge">k_q = 0</span><span class="badge">係数 8 + r</span>
+<figure style="margin-top:8px"><div class="figbox"><img src="figs/no_flux_drive_h2.svg" alt="k_q = 0 モデルの構造図。流入から膜電位への矢印だけが外され、二本のブレーキは残っている"></div></figure>
+<div class="pts">
+<div>
+<dl>
+<dt>変えた式</dt><dd><span class="eq">v_k = a_v v_{k−1} + (1 − a_v)(I_k − g_z z_{k−1})</span>。流入が V を押し上げる ③ だけを外し、④ の 2 本（ゲートと V へのブレーキ）は残す。</dd>
+<dt>意図（記録）</dt><dd>正の戻り（③）だけを切り分け、負の戻りは残したまま、V の山の形成に ③ が要るかを問う。</dd>
+<dt>実装で分かったこと</dt><dd>smoke（r = 20）では γ_z が下限 0 に行き、一方向と同じ解になった。</dd>
+</dl>
+</div>
+<div>
+<dl>
+<dt>判定</dt><dd>10⁻⁶ のフレーム 200〜239 での山の高さの誤差 P[f, s] = |max V̂ − max V̄_eval| / d_{10⁻⁶}（利用者の判断）。差 ΔP に共通の基準 ①〜③ を当て、δ も ΔP から同じ作り方で作る。評価平均は 2 記録なので山は雑音で高めに出るが、両モデルで同じ評価平均を使うので差では打ち消し合う。</dd>
+<dt>未決</dt><dd><span class="open">未決</span> 主モデルのどの r と比べるか（H1 以外は r が決まっていない）。</dd>
+</dl>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band alt" id="direct">
+<div class="wrap">
+<h2>直接の経路（上流だけで Ca を作れるかの相手）</h2>
+<span class="badge">＋ w_zᵀξ_k → z</span><span class="badge">係数 9 + 2r</span><span class="badge">H 番号なし（H2 の相手ではない）</span>
+<figure style="margin-top:8px"><div class="figbox"><img src="figs/direct_path.svg" alt="直接の経路モデルの構造図。主成分から溜まった Ca へ、黄色の下地の太い矢印が足されている"></div></figure>
+<div class="pts">
+<div>
+<dl>
+<dt>変えた式</dt><dd><span class="eq">z_k = a_z z_{k−1} + (1 − a_z) τ_z q_k + (1 − a_z) w_zᵀξ_k</span>。w_z（r 個）は ±10·A_T の線形の座標で、初期値 0、当てはめの両方の段で自由。罰則は β‖w_z‖²（w と同じ β）。</dd>
+<dt>入れ子の関係</dt><dd>w_z = 0 なら主モデルと同じ演算になり、値が完全に一致する（テスト <code>test_direct_with_zero_wz_equals_main</code>、<code>array_equal</code>）。主モデルを含む上位のモデル。</dd>
+<dt>意図（記録）</dt><dd>コンセプトでは「x から Ca への直接の経路は本体に入れず、対照として別に置く」。主モデルの Ca が流入の機構を通らずに上流だけで作れてしまわないかを確かめる相手。</dd>
+</dl>
+</div>
+<div>
+<dl>
+<dt>判定</dt><dd>直接の項を足しても良くならないこと。直接の項の大きさも報告する。</dd>
+<dt>未決</dt><dd><span class="open">未決</span> 直接の項の大きさを何で測るか。仕様書は例として「(1 − a_z) w_zᵀξ と (1 − a_z) τ_z q の窓の RMS の比」を挙げているだけで、決まっていない。<span class="open">未決</span> 主のどの r と比べるか。</dd>
+<dt>ブレーキの有無との組み合わせ</dt><dd>「直接の経路 × ブレーキあり・なし」の全組み合わせを置かない理由は<span class="none">記録なし</span>。原稿の「図 4 と図 6 で両端を押さえる」は解釈として書かれたもの。</dd>
+</dl>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band" id="h5">
+<div class="wrap">
+<h2>G5（H5 の相手）：電位の遅い成分によるブレーキ</h2>
+<span class="badge">z → v̄ に置き換え</span><span class="badge">係数 10 + r（主より 1 多い）</span>
+<figure style="margin-top:8px"><div class="figbox"><img src="figs/voltage_brake_g5.svg" alt="G5 モデルの構造図。ブレーキの起点が溜まった Ca から、膜電位の遅い成分に置き換えられている"></div></figure>
+<div class="pts">
+<div>
+<pre>h_k = 1 / (1 + c_n max(v̄_{k−1}, 0))
+m_k = a_m m_{k−1} + (1 − a_m) σ((v_{k−1} − θ)/s) h_k
+q_k = (E − v_{k−1}) (m_k − m_rest)
+v_k = a_v v_{k−1} + (1 − a_v)(I_k + k_q q_k − g_n v̄_{k−1})
+z_k = a_z z_{k−1} + (1 − a_z) τ_z q_k     （観測のためだけ）
+v̄_k = a_n v̄_{k−1} + (1 − a_n) v_k        （初期値 0）</pre>
+<p class="note">係数の範囲：τ_n ∈ [0.1, 30] s（τ_z と同じ）、γ_n = g_n ∈ [0, 10]、χ_n = c_n E ∈ [0, 100]（χ_zm と同じ上限）。当てはめの第 1 段は γ_n = χ_n = 0 で、τ_n は第 1 段では出力に効かず、Sobol の開始値のまま第 2 段へ進む。</p>
+</div>
+<div>
+<dl>
+<dt>意図（記録）</dt><dd>Ca を介さない、電位による不活性化（spec A.6 ④ の (a)、利用者の判断）。主モデルとの違いは「ブレーキを動かすのが z か v̄ か」だけ。τ_n を別に足したので係数は主より 1 個多く、主モデルに不利な（保守的な）比較になる（6.1 節の 1）。</dd>
+<dt>判定</dt><dd>刺激の後の区間（フレーム 400〜599）の誤差に共通の基準を当てる。差がなければ「区別できない」と報告する。</dd>
+<dt>未決</dt><dd><span class="open">未決</span> 区間の誤差の正規化（d を窓 200〜599 のものにするか、区間の RMS にするか）と、δ を同じ区間の差から作るか。<span class="open">未決</span> 主のどの r と比べるか。</dd>
+<dt>計算</dt><dd>1 回の当てはめは主の約 7 倍の時間がかかる（r = 20 で約 100 s）。</dd>
+</dl>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band alt" id="h6">
+<div class="wrap">
+<h2>二段のリザバー（H6 の相手）と線形フィルタ（基準）</h2>
+<span class="badge">ゲート・流入・Ca の状態なし</span><span class="badge">V・Ca を別々のリッジで読み出す</span>
+<figure style="margin-top:8px"><div class="figbox"><img src="figs/readout_baselines_h6.svg" alt="二段のリザバーと線形フィルタの構造図。特徴から V と Ca を別々に読み出す"></div></figure>
+<div class="pts">
+<div>
+<h3>(a) 二段のリザバー</h3>
+<pre>x_S,k = (1 − α_S) x_S,k−1 + α_S tanh(W x_S,k−1 + W_in u_k)
+x_V,k = (1 − α_V) x_V,k−1 + α_V tanh(W_V x_V,k−1 + W_VS x_S,k)
+V̂ = x_V w_V,   Ĉa = x_V w_Ca   （別々のリッジ、各 128 係数）</pre>
+<ul>
+<li>1 段目の W・W_in は主モデルと同じ行列。2 段目の W_V・W_VS は同じ seed の別の子から作る。</li>
+<li>探索：α_S・α_V・input_scale ∈ {0.03, 0.1, 0.3}、inter_scale ∈ {0.1, 0.3, 1.0}（81 点）。</li>
+</ul>
+<h3>(b) 線形フィルタ</h3>
+<pre>y_j[k] = a_j y_j[k−1] + (1 − a_j) u[k],  a_j = exp(−Δt/τ_j)
+τ_j：0.05〜50 s の対数の間隔で 16 個（固定）</pre>
+<ul>
+<li>乱数を使わない（決定的）。探索する設定は持たない。</li>
+</ul>
+</div>
+<div>
+<dl>
+<dt>共通の読み出し</dt><dd>特徴は RMS 化せず、切片も置かない。重みは 4 濃度の 1/d²。リッジの β は外側学習の内側 3 fold で 35 候補（10⁻¹²〜10⁵）から選び、外側学習の全体で解き直す。</dd>
+<dt>意図（記録）</dt><dd>ゲート・流入・ブレーキを持たない汎用の時系列モデルに対して、機構を入れた主モデルが劣らないかを見る。線形フィルタは、もっとも単純な基準として並べる。</dd>
+<dt>判定（H6）</dt><dd>「δ_P 以上には悪くない」（非劣性）。中央値と範囲を並べ、同等とは主張しない。</dd>
+<dt>未決</dt><dd><span class="open">未決</span> 主のどの r と比べるか。</dd>
+</dl>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band" id="rule">
+<div class="wrap">
+<h2>判定の共通の基準</h2>
+<p>本評価（全 20 fold × 評価用 seed 5 個）の結果を、探索の選択に使った split_set 1 を除く <strong>16 fold（split_set 2〜5）</strong>で判定します。p 値や信頼区間は使いません。</p>
+<div class="pts">
+<div>
+<h3>量</h3>
+<ul>
+<li>差：ΔJ[f, s] = J_主[f, s] − J_相手[f, s]（同じ seed で、リザバーの行列を共有）。ΔJ̄[f] は 5 seed の平均、ΔJ_med は 16 fold の中央値。</li>
+<li>δ_P：seed の 10 組 (s, s′) ごとに d[f] = ΔJ[f, s] − ΔJ[f, s′] を作り、16 fold での中央値の絶対値の、10 組での最大。モデルの差そのものの seed による揺れから作るので、共有したリザバーの相関が入る。5 seed の平均に対しては保守的（大きめ）。</li>
+<li>感度：δ_P/√5、δ_Q（全 200 個の |d[f]| の中央値と 75 % 点）。δ_P が δ_Q の 75 % 点から極端に離れていないか、学習平均との差より小さいかを確かめ、満たさなければ「判定の感度が足りない」と書く。</li>
+</ul>
+</div>
+<div>
+<h3>「支持」の条件（すべて満たす）</h3>
+<ol>
+<li>ΔJ_med &lt; −δ_P</li>
+<li>16 fold のうち 12 勝以上（勝ち＝ΔJ̄[f] &lt; 0、符号だけで数える）。感度 11/16・14/16</li>
+<li>4 組（split_set 2〜5）のうち 3 組以上で、組の中の中央値が負</li>
+</ol>
+<ul>
+<li>一部が欠けたら「保留」とし、内訳を報告する。逆の向きで満たせば「悪い」、どちらでもなければ「区別できない」。</li>
+<li>10⁻⁹ の関門：「支持」側のモデルが、予測の窓の RMS ≤ √(σ_9²/m_9) を 20 fold のうち 18 以上で満たさなければ「支持」にしない。</li>
+<li>併記：20 fold での ①〜③（15/20 勝・5 組のうち 4 組）、10⁻⁹ を含む 5 濃度の ΔJ_med（報告だけ）。</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band alt" id="search">
+<div class="wrap">
+<h2>探索（第 1 段）で選ばれた設定</h2>
+<p>split_set 1 の 4 fold × 探索用 seed 3 個の 12 回で、J_V + J_Ca の平均が最小の点を、モデルと r の組ごとに 1 つ選びました。表は α / input_scale です。<strong>この段の得点は選択のためのもので、判定には使いません</strong>（split_set 1 は判定から除く）。得点そのものは <code>results/2026-12-03/coupled_search/121543/REPORT.md</code> にあります。</p>
+<div class="scroll">
+<table>
+<thead><tr><th>モデル</th><th class="num">r = 3</th><th class="num">r = 5</th><th class="num">r = 10</th><th class="num">r = 20</th><th class="num">最適性の基準を満たした割合</th><th class="num">境界に張り付いた係数（平均）</th></tr></thead>
+<tbody>
+<tr class="base"><td><b>主モデル</b></td><td class="num">0.03 / 0.1</td><td class="num">0.03 / 0.1</td><td class="num">0.1 / 0.03</td><td class="num">0.1 / 0.1</td><td class="num">0.68</td><td class="num">3.1</td></tr>
+<tr><td><b>一方向</b></td><td class="num">0.1 / 0.03</td><td class="num">0.03 / 0.03</td><td class="num">0.3 / 0.03</td><td class="num">0.1 / 0.03</td><td class="num">0.96</td><td class="num">2.8</td></tr>
+<tr><td><b>k_q = 0</b></td><td class="num">0.1 / 0.03</td><td class="num">0.1 / 0.03</td><td class="num">0.3 / 0.03</td><td class="num">0.1 / 0.03</td><td class="num">0.99</td><td class="num">3.1</td></tr>
+<tr><td><b>直接の経路</b></td><td class="num">0.03 / 0.03</td><td class="num">0.03 / 0.3</td><td class="num">0.1 / 0.03</td><td class="num">0.1 / 0.1</td><td class="num">0.57</td><td class="num">3.2</td></tr>
+<tr><td><b>G5</b></td><td class="num">0.3 / 0.03</td><td class="num">0.03 / 0.1</td><td class="num">0.1 / 0.03</td><td class="num">0.1 / 0.1</td><td class="num">0.52</td><td class="num">2.1</td></tr>
+</tbody>
+</table>
+</div>
+<ul style="margin-top:12px">
+<li>二段のリザバー：α_S 0.1・α_V 0.3・input_scale 0.1・inter_scale 1.0。線形フィルタ：フィルタ 16 個（探索する設定なし）。</li>
+<li>「最適性の基準を満たした割合」は、代表解が一次最適性の基準（q_opt ≤ 10⁻⁶）を満たした仕事の割合（各 960 仕事）。満たさなかった解も、有効なら損失最小のものを代表解として使っている。境界解は結果として記録している。</li>
+<li>主モデルと一方向の r = 3 で選ばれた点が違う。H1 で「点をそろえるか」は<span class="open">未決</span>（上の一方向の節）。</li>
+</ul>
+</div>
+</section>
+
+<section class="band" id="fix">
+<div class="wrap">
+<h2>原稿からの訂正</h2>
+<p>共有用に用意された原稿「V–Ca 結合モデルおよび比較実験の設計意図」を記録と照らし合わせ、合わない点と、記録で裏づけられない点を並べました。このページは右の欄に合わせています。</p>
+<div class="scroll">
+<table class="fix">
+<thead><tr><th>原稿の記述</th><th>記録</th><th>出所</th></tr></thead>
+<tbody>
+<tr><td>全仮説で主判定を r = 3 に統一する</td><td>r = 3 に事前に固定したのは <strong>H1 だけ</strong>（r = 5・10・20 は感度）。ほかの仮説で主のどの r と比べるかは<span class="open">未決</span>。探索は全モデルで r ∈ {3, 5, 10, 20} を振り、r ごとに 1 点を本評価へ送る</td><td>計画書 4 節、実装仕様 14.1 の 1</td></tr>
+<tr><td>勝ち数 15/20 以上</td><td>主の基準は <strong>判定の 16 fold で 12 勝以上</strong>。15/20 は 20 fold での併記</td><td>計画書 4 節</td></tr>
+<tr><td>本評価は探索と独立した評価用 seed（20 条件）で比較する</td><td>評価用 seed は <strong>5 個</strong>（20261221〜20261225）× 20 fold</td><td>計画書 2 節・6.1 節</td></tr>
+<tr><td>d_c、E、β などはすべて各 fold の学習側だけから算出する</td><td>d_c・E・ρ は fold ごとの学習側から。<strong>β = 10⁻⁴ は全 fold で 1 つに固定</strong>（split_set 1 の外側学習の内側 3 fold での確認から、利用者の判断）。読み出しのモデルのリッジの β だけは内側 3 fold で選ぶ</td><td>計画書 1 節、実装仕様 5.6・6 節</td></tr>
+<tr><td>情報漏洩は非漏洩テストで自動検証</td><td>結合モデルの探索・本評価には、該当するテストは<strong>ない</strong>。探索・本評価は全記録を読んで fold ごとに分ける（第 0 段の読み方と fold 1-1 で差 0 を確認）。外側評価を読まないことのテストがあるのは、前の段階 A のスクリプト</td><td>実装仕様 12 節の 9・10 節</td></tr>
+<tr><td>直接の経路の寄与は窓 W での RMS 比で測る</td><td>測り方は<span class="open">未決</span>。RMS の比は仕様書の例</td><td>実装仕様 14.1 の 5</td></tr>
+<tr><td>一方向で c_zm を残すのは、一方向が不当に弱くなるのを防ぐため。c_zm は CDI に当たる</td><td>「残して学習する」は記録あり。理由は<span class="none">記録なし</span>。記録での呼び名は「Ca の側の中のブレーキ」「Ca による不活性化」</td><td>計画書 1 節</td></tr>
+<tr><td>④ の −g_z z は K_Ca 相当の再分極</td><td>記録では「再分極 −g_z z」まで。K_Ca との対応は<span class="none">記録なし</span>（作業仮説としても書かれていない）</td><td>コンセプト（12/1）</td></tr>
+<tr><td>直接の経路とブレーキの有無の全組み合わせをしないのは、両端を押さえているため</td><td>理由は<span class="none">記録なし</span></td><td>—</td></tr>
+<tr><td>paQuasAr3 の応答時定数 0.8〜0.9 ms、元論文 [2302]・[2304] の引用</td><td>20 Hz（Δt = 0.05 s）と GCaMP6f の減衰 約 400 ms は記録あり。paQuasAr3 の値と、[2302]・[2304] が指す文献は、リポジトリに<span class="none">記録なし</span>。共有の前に出典を確かめる必要がある</td><td>実装仕様 3 節、<code>ca_stage05_spec.md</code></td></tr>
+</tbody>
+</table>
+</div>
+<p class="note" style="margin-top:12px">原稿のうち、③ が当てはめの両方の段で学習され ④ が第 1 段で 0 であること、H2 の窓（200〜239）、H5 の区間（400〜599）、H6 の非劣性、G5 が主より 1 個多い係数で保守的な比較であること、直接の経路が w_z = 0 で主と一致する入れ子であることは、記録と合っています。</p>
+</div>
+</section>
+
+<section class="band alt" id="todo">
+<div class="wrap">
+<h2>未決・未実装</h2>
+<div class="pts">
+<div>
+<h3>判定の前に決める必要があるもの</h3>
+<ol>
+<li>H2・H5・H6・直接の経路で、主モデルのどの r と比べるか。</li>
+<li>H1 の組（主 r = 3 と一方向 r = 3）の α・input_scale をそろえるか。</li>
+<li>H1 の「V・Ca のどちらも悪くない」に使う δ を、V・Ca 別に作るか、合成のものを使うか。</li>
+<li>H5 の区間の誤差の正規化と δ の作り方。</li>
+<li>直接の経路の「直接の項の大きさ」の測り方。</li>
+<li>κ_q の上限を広げる基準（「上限側に張り付くことが多ければ」の閾値）。広げると探索のやり直しになる。</li>
+</ol>
+</div>
+<div>
+<h3>計画にあるが、まだ実装していないもの</h3>
+<ul>
+<li>判定の集計のスクリプト（ΔJ、δ_P、勝ち数、組ごとの向き、10⁻⁹ の関門、H2 の山の誤差、H5 の区間の誤差、H6 の非劣性、1 本抜き）。</li>
+<li>一方向の感度（c_zm も 0）。前の一方向のモデル（H1 の副次の相手）。</li>
+<li>H3（時定数の固定）・H4（線形のゲート）のモデル。図も作っていない。</li>
+<li>λ = 0 の診断（V だけの損失）。</li>
+<li>学習平均の対照の J、10⁻⁹ の関門の σ_9²・m_9（保存した予測とデータから計算し直す）。</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+
+</body>
+</html>

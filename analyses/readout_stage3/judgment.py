@@ -1,4 +1,4 @@
-"""段階 3 の判定（docs/ca_readout_state_plan.md 第 4 版 5 節・6 節）：Ca の読み出し元を分けたモデル（新）と、保存した main_r3 の比較。新しい当てはめはしない。
+"""段階 3 の判定（docs/coupled/ca_readout_state_plan.md 第 4 版 5 節・6 節）：Ca の読み出し元を分けたモデル（新）と、保存した main_r3 の比較。新しい当てはめはしない。
 
 入力：新の評価側の結果フォルダ（analyses/readout_stage3/state.py evaluation）と、保存した main の結果フォルダ（ca_readout_state.PANELS）。
 - 波形の誤差（5.2 節）：ΔX = 新 − main の J_Ca・J_V・10⁻⁶ の V の山の誤差・J を、coupled_judgment.evaluate_pair（fold の値は seed の平均）と 10⁻⁹ の関門で判定する。
@@ -204,7 +204,7 @@ def judge_panel(panel: str, main: dict, new: dict, inputs: dict, config: dict, n
 # ---------------------------------------------------------------- 実行
 def report_text(args: argparse.Namespace, out: str, tables: dict) -> str:
     s = tables["summary"].iloc[0]
-    lines = [f"# 段階 3 の判定（{args.panel}）", "", f"- 計画：docs/ca_readout_state_plan.md 第 4 版。新：{args.new_folder}、main：{PANELS[args.panel]['folder']}。結果フォルダ：{out}。",
+    lines = [f"# 段階 3 の判定（{args.panel}）", "", f"- 計画：docs/coupled/ca_readout_state_plan.md 第 4 版。新：{args.new_folder}、main：{PANELS[args.panel]['folder']}。結果フォルダ：{out}。",
              f"- 判定の fold は split_set {tables['config']['judge_split_sets']}。数値は条件ごとの表と CSV。解釈はこのファイルには書かない（統合の文書で行う）。", "",
              "## 分類（5.3 節）と終了の条件（6 節）", "", markdown_table(tables["summary"], 4), ""]
     if s.nest_broken_half:

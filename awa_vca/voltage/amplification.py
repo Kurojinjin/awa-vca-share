@@ -1,4 +1,4 @@
-"""D1・D2 の順伝播と解析ヤコビ行列（docs/v_record_cv_design.md 3 節・6 節）。
+"""D1・D2 の順伝播と解析ヤコビ行列（docs/voltage/v_record_cv_design.md 3 節・6 節）。
 
 最適化の座標 p（w は制約なし、時定数と s は log、他は値）：
     D1 = [w (n), log τ_v, log τ_m, log s, m_rest, κ]                  （n + 5）

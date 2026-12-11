@@ -1,4 +1,4 @@
-"""記録単位 CV の採点と選択の式（docs/v_record_cv_design.md 4.1・4.4・7.2 節、docs/v_record_cv_inner_plan.md 0.1 節）。固定した式。
+"""記録単位 CV の採点と選択の式（docs/voltage/v_record_cv_design.md 4.1・4.4・7.2 節、docs/voltage/v_record_cv_inner_plan.md 0.1 節）。固定した式。
 
 記号：W = フレーム 200〜599（|W| = 400）、C = 濃度の数（5）、y′ = 各記録の基準補正済みの波形 (records, 600) %ΔF/F0。
     ȳ_c^S = 集合 S の濃度 c の記録の平均 (600,)、σ²_c(S) = 平均からの窓 W の二乗偏差の平均

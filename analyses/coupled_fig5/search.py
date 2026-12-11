@@ -1,4 +1,4 @@
-"""Fig5AB の N2 での結合モデルと比べる相手の探索（第 1 段。docs/fig5_coupled_plan.md 3 節の案 B）。
+"""Fig5AB の N2 での結合モデルと比べる相手の探索（第 1 段。docs/coupled/fig5_coupled_plan.md 3 節の案 B）。
 
 analyses/coupled_fig1d/search.py（Fig1D の第 1 段）と同じ手順を、Fig5AB の split_set 1 の 4 fold に当てはめる。違いはデータと分割（analyses/coupled_fig5/data.py）と、対象が r = 3 の 5 モデルだけなことだけ。
 仕事 1 つ = (モデル, 格子の点, fold, seed)。モデル 5（main・oneway・kq_zero・g5・direct）× 格子 20 点（α × input_scale）× 4 fold × 探索用の seed 3 個 = 1,200 仕事。

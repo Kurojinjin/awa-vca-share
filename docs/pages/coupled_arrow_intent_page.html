@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>主モデルの矢印の設計意図</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE 研究の設計記録。落ち着いた技術文書、根拠の出所を必ず添える
+   IDEA 回路の部品表：図の矢印 1 本ごとに「役割・式・根拠・代償・試す相手」を同じ欄で並べる
+   PICTURE 冒頭に主モデルの構造図（実装に合わせた版）、その下に矢印 × 役割 × 比較相手の一覧表
+   COLOUR 白地・黒の文字。矢印の色（紫=上流、橙=ゲート、赤=V、緑=Ca、青=ブレーキ）を各カードの左の印だけに使う
+   TYPE Noto Sans JP（図と同じ書体）
+   LAYOUT 題と要旨 → 図 → 一覧表 → 矢印ごとのカード（2 列の定義リスト）→ 全体の意図 → 記録のない点。600px 未満で 1 列 */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121416);--ink:light-dark(#16191c,#e8eaec);--sub:light-dark(#5b636b,#a3abb3);--line:light-dark(#d9dde1,#343a40);--panel:light-dark(#f5f6f7,#1b1f22);--up:light-dark(#6a3fb0,#b294f0);--v:light-dark(#c8282d,#ff6b6f);--g:light-dark(#c4690f,#f2a24e);--ca:light-dark(#178a46,#4fd08a);--br:light-dark(#2f6fb5,#6fa8ec);--warn:light-dark(#8a3b3b,#e58b8b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.alt{background:var(--panel)}
+h1{font-size:clamp(28px,4vw,42px);line-height:1.15;letter-spacing:-.02em;margin:0 0 14px;font-weight:800;text-wrap:balance}
+h2{font-size:clamp(20px,2.3vw,25px);line-height:1.35;margin:0 0 12px;font-weight:800;text-wrap:balance}
+h3{font-size:18px;line-height:1.4;margin:0 0 10px;font-weight:800}
+p{margin:0 0 12px;max-width:74ch}
+.lead{font-size:17px}
+.note{color:var(--sub);font-size:14px}
+.nav{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;margin-top:14px}
+.nav a{color:var(--br);text-decoration:none;white-space:nowrap}
+.nav a:hover{text-decoration:underline}
+.scroll{overflow-x:auto}
+.figbox{border:1px solid var(--line);border-radius:6px;background:#fff;padding:6px;overflow-x:auto;margin-top:8px}
+.figbox img{display:block;width:100%;min-width:640px;height:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:13.5px;color:var(--sub);font-weight:700}
+td:first-child{font-weight:700;white-space:nowrap}
+.sw{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:1px}
+.cards{display:grid;gap:16px}
+.card{border:1px solid var(--line);border-left:5px solid var(--c,var(--ink));border-radius:6px;background:var(--bg);padding:16px 18px}
+.card dl{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:6px 16px;margin:0}
+.card dt{font-weight:700;font-size:14px;color:var(--sub);padding-top:2px}
+.card dd{margin:0}
+.card dd ul{margin:0;padding-left:1.1em}
+.card dd li{margin-bottom:3px}
+.eq{font-family:"Noto Sans JP",system-ui,sans-serif;background:var(--panel);border-radius:4px;padding:2px 8px;display:inline-block;overflow-wrap:anywhere}
+.none{color:var(--warn);font-weight:700}
+.tag{display:inline-block;font-size:12.5px;font-weight:700;border:1px solid var(--line);border-radius:999px;padding:0 9px;margin-left:8px;color:var(--sub);vertical-align:2px;white-space:nowrap}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.two ul{margin:0;padding-left:1.2em}
+.two li{margin-bottom:6px}
+code{font-size:.92em;overflow-wrap:anywhere}
+html{scroll-padding-top:16px}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 5px}.card dl{grid-template-columns:minmax(0,1fr)}.card dt{padding-top:6px}}
+</style>
+</head>
+<body>
+
+<section class="band">
+<div class="wrap">
+<h1>主モデルの矢印は、1 本ずつ役割を持ち、その多くに「外したら確かめる相手」がある</h1>
+<p class="lead">結合モデル（主モデル、spec A.3）の矢印ごとに、何のために置いたか、どの式と値にしたか、その根拠がどこに記録されているか、代わりに何を失ったかを整理しました。骨格は「Ca の流入を介した V と Ca の相互作用を、1 フレームごとの逐次更新で、同時に学習して再現する」ことです。矢印の多くは、評価の計画で、外すか置き換えた相手と比べることになっています。</p>
+<p class="note">2026-12-03 時点の整理です。出所は <code>docs/coupled/coupled_update_spec.md</code>（A 節）、<code>docs/coupled/coupled_concept_critic_brief.md</code>、<code>docs/coupled/coupled_evaluation_plan.md</code>、<code>docs/coupled/coupled_implementation_spec.md</code>、<code>docs/current/handoff.md</code> です。根拠が記録に見つからない選択は<span class="none">記録なし</span>と書きました。推測で埋めてはいません。生物学との対応は作業仮説で、同定は主張しません。</p>
+<div class="figbox"><img src="figs/coupled_main.svg" alt="主モデルの構造図。刺激からリザバー、主成分を経て膜電位へ入力し、膜電位がゲートを開き、Ca が流入して膜電位を押し上げつつ溜まり、溜まった Ca がゲートと膜電位にブレーキをかける"></div>
+<nav class="nav scroll" aria-label="節">
+<a href="#list">一覧</a><a href="#a0">刺激 → リザバー</a><a href="#a1">射影</a><a href="#a2">① 押し上げ</a><a href="#a3">② ゲート</a><a href="#a4">流入</a><a href="#a5">③ V へ</a><a href="#a6">③ 溜まる</a><a href="#a7">④ ゲートへ</a><a href="#a8">④ V へ</a><a href="#a9">観測</a><a href="#a10">⑤ 置かない</a><a href="#whole">全体の意図</a><a href="#open">記録のない点</a>
+</nav>
+</div>
+</section>
+
+<section class="band alt" id="list">
+<div class="wrap">
+<h2>一覧：役割と、それを試す比較相手</h2>
+<div class="scroll">
+<table>
+<thead><tr><th>矢印</th><th>役割（一言）</th><th>試す比較相手</th></tr></thead>
+<tbody>
+<tr><td><span class="sw" style="background:var(--up)"></span>刺激 → リザバー</td><td>刺激から、時間の表現を作る共通の土台</td><td>全モデルで同じ行列を使う（差をとるため）</td></tr>
+<tr><td><span class="sw" style="background:var(--up)"></span>射影 P_r</td><td>上流の自由度を r 本に絞り、上流だけで Ca を作れないようにする</td><td>r ∈ {3, 5, 10, 20} の比較。直接の経路（⑤）</td></tr>
+<tr><td><span class="sw" style="background:var(--up)"></span>① 押し上げ</td><td>膜電位への駆動を、V・Ca と同時に学習する</td><td>—（全モデル共通）</td></tr>
+<tr><td><span class="sw" style="background:var(--g)"></span>② V → ゲート</td><td>電位で開くチャネル。V の増幅と Ca の流入の共通の源</td><td>H3・H4（未実装）</td></tr>
+<tr><td><span class="sw" style="background:var(--g)"></span>ゲート・駆動力 → 流入</td><td>開いたチャネルを通る流入。静止時は 0、駆動力で頭打ち</td><td>—（E の倍率 1.5・4 を感度）</td></tr>
+<tr><td><span class="sw" style="background:var(--v)"></span>③ 流入 → V</td><td>流入が膜電位をさらに押し上げる（正の戻り）</td><td>H2（k_q = 0）、H1（一方向）</td></tr>
+<tr><td><span class="sw" style="background:var(--ca)"></span>③ 流入 → z</td><td>流入が細胞内にゆっくり溜まる</td><td>—（全モデル共通。G5 では観測のためだけ）</td></tr>
+<tr><td><span class="sw" style="background:var(--br)"></span>④ z → ゲート</td><td>溜まった Ca がゲートを閉じる（遅い負の戻り）</td><td>H5（G5：駆動を v̄ に替える）</td></tr>
+<tr><td><span class="sw" style="background:var(--br)"></span>④ z → V</td><td>溜まった Ca が膜電位を引き下げる（遅い負の戻り）</td><td>H1（一方向）、H5（G5）</td></tr>
+<tr><td><span class="sw" style="background:var(--ca)"></span>観測</td><td>V はそのまま、Ca は指示薬のフィルタと倍率</td><td>—</td></tr>
+<tr><td><span class="sw" style="background:var(--sub)"></span>⑤ 置かない</td><td>V を通らずに Ca へ行く経路は、主モデルに入れない</td><td>直接の経路（上流だけの Ca）</td></tr>
+<tr><td>構造全体</td><td>ゲートと Ca の状態を持つこと自体</td><td>H6（二段のリザバー）、線形フィルタ</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap cards">
+
+<article class="card" id="a0" style="--c:var(--up)">
+<h3>刺激 → リザバー<span class="tag">固定、α・入力の大きさは探索</span></h3>
+<dl>
+<dt>役割</dt><dd>匂いの刺激（濃度のステップ）から、時間の表現 x_k（N = 128）を作る。学習しない土台。</dd>
+<dt>式と値</dt><dd><span class="eq">x_k = (1 − α) x_{k−1} + α tanh(W x_{k−1} + W_in u_k)</span>。バイアスなし、x_{−1} = 0。W は密度 0.2・スペクトル半径 0.9。</dd>
+<dt>根拠の記録</dt><dd><ul><li>バイアスを置かないので、u = 0 なら x = 0 が固定点になる（静止状態が固定点であることの土台）。</li><li>比べる相手と同じ seed・同じ行列を使い、seed ごとの差をとる（評価計画の「リザバーの共有」）。</li><li>α・入力の大きさは、仕様を決めたあとの探索で選ぶ（<code>reservoir_reduction_plan.md</code>）。</li></ul></dd>
+<dt>代わりに失ったもの</dt><dd>リザバーの中身は学習しないので、上流の表現の良し悪しは探索の格子（α 5 通り × 入力の大きさ 4 通り）の範囲に限られる。</dd>
+</dl>
+</article>
+
+<article class="card" id="a1" style="--c:var(--up)">
+<h3>射影 P_r（N → r）<span class="tag">固定、r は探索</span></h3>
+<dl>
+<dt>役割</dt><dd>上流の自由度を r 本の主成分 ξ_k に絞る。上流の読み出しだけで Ca まで作れてしまい、中核（ゲート・流入・蓄積）の役割を吸収するのを防ぐ。</dd>
+<dt>式と値</dt><dd><span class="eq">ξ_k = P_rᵀ x_k</span> を、刺激だけ（5 濃度）での RMS で割る。中心化しない特異値分解。r ∈ {3, 5, 10, 20}（H1 は r = 3 に事前に固定）。</dd>
+<dt>根拠の記録</dt><dd><ul><li>A.6 ① で、全 N（128 個の w）と主成分 r 本を比べ、r 本にした。上流だけで Ca を読み出すと、r ≤ 5 では J が 1.1〜1.2 で、学習平均 0.605 にずっと届かない（<code>pc_readout_reconstruction/054427</code>）。</li><li>中心化しないので、静止状態は ξ = 0 のまま（固定点を保つ）。</li><li>RMS でそろえるのは、β を 1 つの値に固定するため（<code>beta_scale_check/202813</code>：そろえると点ごとの β の違いが小さくなった）。</li></ul></dd>
+<dt>代わりに失ったもの</dt><dd>V の誤差が増える（r = 3〜5 で、全ノードを使う腕 A より約 0.08〜0.2 悪い）。r の選び方が要る。</dd>
+</dl>
+</article>
+
+<article class="card" id="a2" style="--c:var(--up)">
+<h3>① 押し上げ：主成分 → 膜電位<span class="tag">w を学習</span></h3>
+<dl>
+<dt>役割</dt><dd>膜電位への駆動 I_k（増幅の前の押し上げ）。V と Ca の誤差を合わせた 1 つの損失で、他の係数と同時に学ぶ。</dd>
+<dt>式と値</dt><dd><span class="eq">I_k = wᵀξ_k</span>。w の範囲は ±10·A_T、罰則 β‖w‖²（β = 10⁻⁴）。初期値は V へのリッジ解（全開始点で同じ）。</dd>
+<dt>根拠の記録</dt><dd><ul><li>旧版（第 1 段の簡略確認）は、駆動を V だけに合わせた完成形 V̂_A に固定していた。I だけで V にすでに合っているので、③ の k_q q が V を良くする余地が小さかった（spec 3.1 節、A.5）。確定案では w を同時に学ぶ。</li><li>w を Sobol で振らないのは、w が V の読み出しとしてほぼ一意で、振ると開始点の違いが w の違いに埋もれるため（実装の解釈。計画書にはない）。</li></ul></dd>
+<dt>代わりに失ったもの</dt><dd>β = 10⁻⁴ は、事前の規則の候補 3.16×10⁻⁸ からの逸脱として記録（感度は 3.16×10⁻⁸ と 10⁻³）。</dd>
+</dl>
+</article>
+
+<article class="card" id="a3" style="--c:var(--g)">
+<h3>② 膜電位 → ゲート（遅れ τ_m で開く）<span class="tag">太線：1 次の遅れ</span></h3>
+<dl>
+<dt>役割</dt><dd>電位で開くチャネルの開き具合 m_k。V の増幅と Ca の流入の<strong>共通の源</strong>にする。前のモデルでは、V の増幅と Ca の流入が別々の式で、同じ m から出ていなかった（brief 3 節）。</dd>
+<dt>式と値</dt><dd><span class="eq">m_k = a_m m_{k−1} + (1 − a_m) σ((v_{k−1} − θ)/s) · h(z_{k−1})</span>、θ = s ln((1 − m_rest)/m_rest)。学ぶのは m_rest（[10⁻³, 0.5]）で、θ は導出。</dd>
+<dt>根拠の記録</dt><dd><ul><li>遅れ τ_m：「膜電位が上がると、少し遅れて増幅のゲートが開く」（12/1 の構想）。</li><li>m_rest の下限を 0.1 から 10⁻³ に下げた：旧版では 4 fold とも下限 0.1 に張り付き、静止時に 1 割開いたゲートになった。段階 A のゲートつきの θ/s（5.0〜5.8）は旧版の範囲（θ/s ≤ 2.2）の外だった（A.6 ②、handoff 12/1）。</li><li>θ でなく m_rest を学ぶのは、静止状態の開きが範囲で直接決まるため（A.6 ② の (b)）。</li></ul></dd>
+<dt>代わりに失ったもの</dt><dd>第 0 段（1 fold・r = 20）で、m_rest が下限 10⁻³ に 4/4、τ_m が下限に 3/4 張り付いた。利用者の判断で範囲は変えず、境界解として記録する。静止状態の近くでは利得 β = m_rest(1 − m_rest)/s がほぼ 0 になる。</dd>
+</dl>
+</article>
+
+<article class="card" id="a4" style="--c:var(--g)">
+<h3>ゲート・駆動力 → Ca 流入<span class="tag">細線：その場の演算</span></h3>
+<dl>
+<dt>役割</dt><dd>開いたチャネルを通る Ca の流入 q_k。EGL-19 的な機構（電位で開き、駆動力に比例する電流）を表す。</dd>
+<dt>式と値</dt><dd><span class="eq">q_k = (E − v_{k−1})(m_k − m_rest)</span>（g_q = 1）。E = 2 × 学習側の V の濃度平均の窓での最大値（固定、fold ごと）。</dd>
+<dt>根拠の記録</dt><dd><ul><li>(m_k − m_rest) の形：静止時（m = m_rest）にちょうど 0 で、q が負になるのは「ゲートが静止時より閉じたとき」に限られる。旧版の m(E − v) − m_rest E は、m が静止値のままでも v &gt; 0 で負になり、刺激後の負の流入の一因だった可能性がある（A.4 の 2）。</li><li>E を固定：学習すると 4 fold とも上限 20·A_T に張り付き、b_C と平らな方向を作った（A.6 ③）。大きい値（E → ∞）に固定すると駆動力の頭打ちが消えるので、有限の値にした（③ の (c)、利用者の判断）。</li><li>g_q = 1：流入の大きさは k_q と b_C・τ_z が吸収する。</li></ul></dd>
+<dt>代わりに失ったもの</dt><dd>E の値（2 倍）の根拠は弱い（%ΔF/F0 は電位に校正されていない）。そのため 1.5 倍・4 倍を感度として H1 の組で並べる。モデルの v が E を超えると駆動力が逆転するが、保証はしていない。</dd>
+</dl>
+</article>
+
+<article class="card" id="a5" style="--c:var(--v)">
+<h3>③ 流入 → 膜電位（+k_q q_k）<span class="tag">正の戻り</span></h3>
+<dl>
+<dt>役割</dt><dd>流れ込む Ca 自体が膜電位をさらに押し上げる。② → 流入 → ③ の正の戻りで、立ち上がりを鋭くする。V の 10⁻⁶ の刺激直後の鋭い山に、前のモデルはどれも届かなかった（brief 2 節）。</dd>
+<dt>式と値</dt><dd><span class="eq">v_k = a_v v_{k−1} + (1 − a_v)(I_k + k_q q_k − g_z z_{k−1})</span>。学習の座標は κ_q = k_q E ∈ [10⁻³, 10]（対数）。</dd>
+<dt>根拠の記録</dt><dd><ul><li>同じ q が v を押し上げ、z に溜まる（brief 5 節「q の設計意図」）。これが「Ca が V の形成の途中から生まれ、V の完成に関わる」ことの中身。</li><li>E → ∞ の極限で、前の V のモデル D1 の増幅項 g(m − m_rest) と同じ形になる（A.4 の 4）。</li></ul></dd>
+<dt>代わりに失ったもの</dt><dd>静的には k_q と g_z τ_z が退化していて、分けられるのは z の遅れによる時間の形だけ（spec 8.3）。第 0 段で κ_q が 1/4 の開始点で端に張り付いた。上限を広げる基準は数で決まっていない。</dd>
+<dt>試す相手</dt><dd>H2：k_q = 0（10⁻⁶ の山の高さの誤差）。H1：k_q = g_z = 0。</dd>
+</dl>
+</article>
+
+<article class="card" id="a6" style="--c:var(--ca)">
+<h3>③ 流入 → 溜まった Ca（遅れ τ_z）<span class="tag">太線：1 次の遅れ</span></h3>
+<dl>
+<dt>役割</dt><dd>流れ込んだ Ca が細胞内にゆっくり溜まり、ゆっくり抜ける潜在の量 z_k。観測 Ca の元であり、ブレーキ（④）の駆動源。</dd>
+<dt>式と値</dt><dd><span class="eq">z_k = a_z z_{k−1} + (1 − a_z) τ_z q_k</span>、τ_z ∈ [0.1, 30] s。</dd>
+<dt>根拠の記録</dt><dd><ul><li>段階 A の蓄積と同じ離散化（区間で一定とみなした厳密な形）で、段階 A のゲートつきとは τ_m → 0・E → ∞ の極限で同じ形になる（spec 4.1）。</li><li>12/1 の構想の原案（Notion）「V が高いほど EGL-19 から Ca が入り、たまった Ca はゆっくり抜ける」。</li></ul></dd>
+<dt>代わりに失ったもの</dt><dd>Ca の振幅は b_C·τ_z に比例するので、時間の形の情報が弱いと b_C と τ_z の退化が残る（spec 8.3）。z は負にもなれる（クリップしない。ブレーキの中だけ max(z, 0)）。</dd>
+</dl>
+</article>
+
+<article class="card" id="a7" style="--c:var(--br)">
+<h3>④ 溜まった Ca → ゲート（h(z_{k−1}) を掛ける）<span class="tag">破線：当てはめの第 2 段で学習</span></h3>
+<dl>
+<dt>役割</dt><dd>溜まった Ca がゲートを閉じる（Ca 依存の不活性化、作業仮説）。速い正の戻りのあとに効く遅い負の戻りで、応答を終わらせる。</dd>
+<dt>式と値</dt><dd><span class="eq">h(z) = 1/(1 + c_zm max(z, 0))</span> をゲートの目標に掛ける。座標は χ_zm = c_zm E τ_z ∈ [0, 100]。</dd>
+<dt>根拠の記録</dt><dd><ul><li>ゲートの<strong>目標</strong>に掛けるので、不活性化は τ_m の遅れで効き、v（③ 経由）と Ca の両方に効く。z = 0 で h = 1 なので静止状態は固定点のまま（spec 8.1 の (a)）。</li><li>max(z, 0)：簡略確認の計画で確定。理由は<span class="none">記録なし</span>。式の上では、z &lt; 0 で h &gt; 1 になりゲートが目標以上に開くのを防ぐ形になっている（導出）。</li><li>当てはめの第 1 段は c_zm = 0、第 2 段で学習：「まず戻りなしで学習し、そのあと戻りの強さを合わせる」原案（Notion）の順序を、1 回の当てはめの中の 2 段として読んだ（実装の解釈 12.1）。</li><li>前のフレームの z_{k−1} を使う：④ の 2 本の遅れをそろえる（A.5）。</li></ul></dd>
+<dt>代わりに失ったもの</dt><dd>掛ける場所の (b) 流入の開いた部分、(c) q 全体とは比べていない（<span class="none">記録なし</span>：(a) を選んだ理由）。第 0 段で χ_zm が上限 10 に 4/4、上限を 100 に広げても 4/4 が張り付いた（利用者の判断で 100 のまま、境界解として記録）。</dd>
+<dt>試す相手</dt><dd>H5（G5）：ブレーキを動かすのを z から電位の遅い成分 v̄ に替える。一方向（H1）ではこの 1 本だけ残す。</dd>
+</dl>
+</article>
+
+<article class="card" id="a8" style="--c:var(--br)">
+<h3>④ 溜まった Ca → 膜電位（−g_z z_{k−1}）<span class="tag">破線：当てはめの第 2 段で学習</span></h3>
+<dl>
+<dt>役割</dt><dd>溜まった Ca が膜電位を引き下げる（K⁺ チャネルによる再分極などに当たる作業仮説）。もう 1 本の遅い負の戻り。</dd>
+<dt>式と値</dt><dd>膜電位の式に <span class="eq">−g_z z_{k−1}</span>。座標は γ_z = g_z E τ_z ∈ [0, 10]。この座標では g_z z が E・τ_z に依存しにくい（spec 8.4）。</dd>
+<dt>根拠の記録</dt><dd><ul><li>12/1 の構想の「z の帰還：z → v（再分極 −g_z z）、z → m（不活性化）」。</li><li>旧版は同じフレームの z_k を使っていた（遅れの非対称、理由は<span class="none">記録なし</span>）。確定案で z_{k−1} にそろえた。その結果、計算の順は m → q → v → z になった（A.5）。</li></ul></dd>
+<dt>代わりに失ったもの</dt><dd>k_q と静的に退化する（③ と同じ）。smoke（r = 20）の k_q = 0 では γ_z が下限 0 に行き、一方向と同じ解になった。</dd>
+<dt>試す相手</dt><dd>H1（一方向：③ とこの 1 本を切る）。H5（G5：−g_n v̄ に置き換え）。</dd>
+</dl>
+</article>
+
+<article class="card" id="a9" style="--c:var(--ca)">
+<h3>観測：膜電位はそのまま、Ca は指示薬のフィルタを通す</h3>
+<dl>
+<dt>役割</dt><dd>モデルの状態を、観測（paQuasAr3 の V、GCaMP6f の Ca）と比べられる形にする。</dd>
+<dt>式と値</dt><dd><span class="eq">V̂_k = v_k</span>、<span class="eq">z̃_k = a_K z̃_{k−1} + (1 − a_K) z_k</span>（τ_K = 0.4 s 固定）、<span class="eq">ŷ_C = b_C z̃_k</span>。Ca の目標からは褪色 ρ(t − t̄_pre)（ρ は学習側の刺激前の傾きの中央値で固定）を除く。</dd>
+<dt>根拠の記録</dt><dd><ul><li>b_C：g_q = 1 に固定すると Ca の尺度が合わなくなるので、観測の倍率として足した（handoff 12/1）。</li><li>褪色を観測の項にしたのは、データを変えずに、刺激によらない下降を機構（刺激後の戻り、H5）と取り合わせないため（A.7）。</li><li>損失は J_V + λ J_Ca、λ = 1：どちらも学習側の振幅で正規化した無次元の量で、尺度がそろっていて、どちらかを重くする根拠がない（brief 6 節）。</li></ul></dd>
+<dt>代わりに失ったもの</dt><dd>τ_K = 0.4 s は段階 A から引き継いだ値。<code>docs/calcium/ca_stage05_spec.md</code> に「出典は論文本文の GCaMP6f の減衰 400 ms で、1 次フィルタとして使うのはモデル側の仮定」とある（段階 A では 0.2・0.8 s を感度にした）。<code>coupled_update_spec</code> 10 節の 11 は「出所は未確認」のままで、記録どうしが食い違っている。V に観測の倍率やずれは置いていない。</dd>
+</dl>
+</article>
+
+<article class="card" id="a10" style="--c:var(--sub)">
+<h3>⑤ 主成分 → 溜まった Ca：主モデルには置かない</h3>
+<dl>
+<dt>役割</dt><dd>置かないこと自体が設計。Ca は必ず V の途中の量（ゲート m と電位 v）を通って生まれる、という骨格を守る。</dd>
+<dt>根拠の記録</dt><dd><ul><li>前のモデルでは、x から Ca を直接読む対照のほうが、V を経由するゲートつきより J が低かった（18/20 fold）。上流から Ca へ直接行ける経路があると、中核の役割を吸収しうる（A.6 ①）。</li><li>結合モデルの骨格（12/1、利用者）：V を通らずにリザバーから Ca へ行く経路は、主ではなく対照として扱う。</li></ul></dd>
+<dt>試す相手</dt><dd>直接の経路：z の式に (1 − a_z) w_zᵀξ_k を足す（9 + 2r 係数）。「足しても良くならないこと」と、直接の項の大きさを見る。</dd>
+</dl>
+</article>
+
+</div>
+</section>
+
+<section class="band alt" id="whole">
+<div class="wrap">
+<h2>全体の意図：速い正の戻りと遅い負の戻りの速さの違いが、波形の形を決める</h2>
+<div class="two">
+<ul>
+<li><strong>同じゲートを通す</strong>：膜電位と Ca を別々に作ってつなぐのではなく、同じ m・同じ q から両方が動く。前のモデルの「途中の働きを共有しない」作り（V の完成形だけを Ca に渡す）が、直接読む対照に及ばなかったことへの答え。</li>
+<li><strong>2 つの戻り</strong>：② → 流入 → ③ の正の戻りが立ち上がりを鋭くし、④ の遅い負の戻りが応答を終わらせる。</li>
+<li><strong>逐次更新と同時学習</strong>：各フレームで ゲート → 流入 → 膜電位 → 溜まった Ca → 観測 の順に陽に計算し、V と Ca を 1 つの損失で学ぶ。</li>
+</ul>
+<ul>
+<li><strong>静止状態は固定点</strong>：u = 0 なら (v, m, z) = (0, m_rest, 0) から動かない。どの係数でも成り立つ（A.4 の 1、テストで確認）。リザバーにバイアスがないこと、主成分を中心化しないこと、流入が (m − m_rest) の形であることが、結果としてこの性質を支えている。</li>
+<li><strong>戻りは後から</strong>：当てはめの第 1 段は ④ を 0 にし、第 2 段で全係数を学ぶ。原案（Notion）の「まず戻りなしで学習し、そのあと戻りの強さを合わせる」を、1 回の当てはめの中の 2 段として読んだもの（実装の解釈）。</li>
+<li><strong>主張の強さ</strong>：比較で言えるのは「整合する」まで。生物学の要素との対応は作業仮説で、機構の同定や戻りの存在の証明は主張しない。</li>
+</ul>
+</div>
+</div>
+</section>
+
+<section class="band" id="open">
+<div class="wrap">
+<h2>根拠が記録にない点と、未決の点</h2>
+<div class="two">
+<ul>
+<li>④ の h を、ゲートの目標に掛ける (a) を選んだ理由。(b)・(c) と比べた記録はない（spec 10 節の 1）。</li>
+<li>τ_K = 0.4 s の出所：<code>ca_stage05_spec.md</code> では GCaMP6f の減衰 400 ms（論文本文）とされ、spec 10 節の 11 では未確認とされている。どちらに合わせるか。</li>
+<li>κ_q・γ_z・χ_zm の箱を A_T に比例させるか（spec 10 節の 7）。今は旧版と同じ絶対値。</li>
+<li>安定性の条件（ループ利得 G &lt; 1 など）は、範囲の制約に入れていない（spec 10 節の 9）。</li>
+</ul>
+<ul>
+<li>境界解：m_rest の下限、χ_zm の上限、τ_m の下限（第 0 段）。範囲は変えず、結果として記録する方針。</li>
+<li>κ_q の上限を広げる基準が、数で決まっていない（実装の詳細設計 14.1 の 6）。</li>
+<li>H3（時定数の固定）・H4（線形のゲート）は、② の形を試す相手だが未実装。</li>
+<li>直接の経路の「直接の項の大きさ」を何で測るか（14.1 の 5）。</li>
+</ul>
+</div>
+</div>
+</section>
+
+</body>
+</html>

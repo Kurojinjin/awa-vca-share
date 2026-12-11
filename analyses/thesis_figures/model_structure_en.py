@@ -1,8 +1,8 @@
 """結合モデルと比べる相手の構造図の英語版（指導教員への共有用・修論用、2026-12-09、利用者の依頼）。model_structure_figures.py の配置をそのまま使い、文言だけを英語にした（状態の欄は除いた）。
 
-数値の計算はしない。図だけを SVG・PDF・PNG で書き出す。見た目は docs/coupled_transition_page.html の「実装の定義つきの図」に合わせ、
+数値の計算はしない。図だけを SVG・PDF・PNG で書き出す。見た目は docs/pages/coupled_transition_page.html の「実装の定義つきの図」に合わせ、
 式・記号・接続は実装（awa_vca/coupled/update.py・coupled_direct.py・coupled_voltage_brake.py・tandem_readout.py・filter_readout.py）と
-docs/coupled_implementation_spec.md に合わせる。座標は元の SVG と同じ（横 1100、y は下向き）。
+docs/coupled/coupled_implementation_spec.md に合わせる。座標は元の SVG と同じ（横 1100、y は下向き）。
 使い方：python -m analyses.thesis_figures.model_structure_en
 """
 import os

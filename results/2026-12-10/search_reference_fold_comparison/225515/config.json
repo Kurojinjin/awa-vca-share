@@ -1,0 +1,13 @@
+{
+ "args": {
+  "reference": "results/2026-12-10/search_reference_check/224841",
+  "coverage": "results/2026-12-10/search_coverage_check/001203"
+ },
+ "seed": 20261221,
+ "improved": 0.01,
+ "sha256": {
+  "analyses/search_checks/reference_fold_comparison.py": "299aaf8e2e9ac77404db14e94ecbab03c7e41eb10e3fbe9bca8788d6f3df4e08",
+  "results/2026-12-10/search_reference_check/224841/endpoints.csv": "7a4d9fa41384f43a406549f916e52fed4b05c2f2da31d947a913c7977267cb29",
+  "results/2026-12-10/search_coverage_check/001203/endpoints.csv": "904278e18bb0ffc63b717a38a3d0a80c7986605af05b2c8b82ca7a52f5401fbb"
+ }
+}

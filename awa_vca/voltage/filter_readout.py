@@ -1,4 +1,4 @@
-"""線形フィルタ（docs/coupled_evaluation_plan.md 1 節・6 節）の特徴。純粋関数。読み出し（リッジ）は含まない。乱数を使わない。
+"""線形フィルタ（docs/coupled/coupled_evaluation_plan.md 1 節・6 節）の特徴。純粋関数。読み出し（リッジ）は含まない。乱数を使わない。
 
 刺激 u (T,)（data.stimulus）を、対数の間隔で固定した n 個の時定数 τ_j（既定 0.05〜50 s、16 個）の 1 次の指数フィルタに通す：
     y_j[k] = a_j y_j[k−1] + (1 − a_j) u[k]，  a_j = exp(−Δt/τ_j)，  y_j[−1] = 0

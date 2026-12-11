@@ -1,4 +1,4 @@
-"""段階 3 のモデル A（docs/ca_readout_state_plan.md 3 節）：Ca の読み出し元の状態 c を、ブレーキ・不活性化の状態 z から分ける。ファイルは読まない・書かない。
+"""段階 3 のモデル A（docs/coupled/ca_readout_state_plan.md 3 節）：Ca の読み出し元の状態 c を、ブレーキ・不活性化の状態 z から分ける。ファイルは読まない・書かない。
 
 main（awa_vca/coupled/update.py）との違いは次の 2 行だけ。m・q・v・z の更新は main と同じ（z はブレーキと不活性化だけに使う）：
     c_k = a_c c_{k−1} + (1−a_c) τ_c q_k，  a_c = exp(−Δt/τ_c)       （z と同じフレームの q_k を受ける。初期値 c = 0）
